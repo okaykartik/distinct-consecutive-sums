@@ -1,0 +1,226 @@
+% supp/S_intro.tex -- supplement to the Introduction of the paper.
+% Labels preserved: supp:intro:earlier, supp:intro:status, tab:status, supp:intro:new, supp:intro:identity.
+
+This section gives a longer account of the earlier work than the Introduction of the paper, a table of all bounds
+with the kind of proof that each one has, a list of what is due to others and what is new across
+Sections~\ref{sec:count}--\ref{sec:open}, and the proof of the description of the consecutive sums of the
+increasing arrangement.
+
+\subsection{Earlier work}\label{supp:intro:earlier}
+Erd\H{o}s's question is Problem~34 of the Erd\H{o}s problems database~\cite{ErdosProblems34}, which cites a 1977
+paper of Erd\H{o}s~\cite[p.~71]{Erdos1977} (reporting the 1976 origin of the problem with Harzheim) and
+\cite[p.~58]{ErdosGraham1980}. Hegyv\'ari~\cite[Theorem~1]{Hegyvari1986} showed that the longest sequence with
+entries in $\{1,\dots,n\}$ and all consecutive sums distinct has length between $(\tfrac13+o(1))n$ and
+$(\tfrac23+o(1))n$; as Konieczny observes~\cite[Section~1.5]{Konieczny2015}, extending such a sequence to a
+permutation gives $f(n)\ge(\tfrac1{18}+o(1))n^2$. The related paper of Freud~\cite{Freud1983}, as described in
+\cite{Konieczny2015}, concerns sums of two consecutive entries. Konieczny~\cite{Konieczny2015} proved that the
+permutation $1,n,2,n-1,3,\dots$ has at least $n^2/4$ distinct consecutive sums (Proposition~1.1); that
+$\liminf f(n)/n^2\ge\KonLowExact>\KonLowDec$ and $\limsup f(n)/n^2\le\KonUpExact<\KonUpDec$ (Theorem~1.2), where
+$\cpi/16$ cannot be improved for the quantity his proof bounds, the number of runs whose sum exceeds half of the
+total (Remark~5.2); that for a uniformly random permutation $|\Sset(\pi)|/n^2$ converges in probability to
+$(1+e^{-2})/4<0.2839$ (Theorem~1.3); and that $|\Sset(\pi)|\ge n^{3/2}/(4\sqrt2)$ for every permutation, by a
+variant of an argument that he attributes to Solymosi~\cite{Solymosi2005} and to Balog, Granville and
+Solymosi~\cite{BGS2017} (Proposition~6.1). He asks (Questions~2 to~6, paraphrased here) whether $f(n)/n^2$
+converges; whether $g(n)=n^{2-o(1)}$; whether $g(n)\ge c\,|\Sset(\mathrm{id}_n)|$ for an absolute $c>0$, where
+$\mathrm{id}_n$ is the increasing arrangement; whether there is $\varepsilon>0$ such that every permutation with
+at most $\varepsilon n^2$ consecutive sums agrees with an arithmetic progression on a set of positions whose size
+tends to infinity with $n$; and for which $\delta>0$ there is $c_\delta>0$ such that $|B-B|\ge c_\delta n^{2-\delta}$
+for every set $B$ of $n$ positive integers whose $n-1$ consecutive differences are pairwise distinct (Question~6; he
+notes that $\delta=\tfrac12$ follows from~\cite{Solymosi2005} and that, to his knowledge, the answer is not known
+for $0<\delta<\tfrac12$; it is negative for $\delta<0.2365$, see Section~\ref{sec:min} and~\cite{CompanionMin}).
+Question~2 is open, which is why every statement of the paper is about a lower or an upper limit.
+
+In recent work, Chen~\cite{Chen2026} obtains $f(n)\le0.4435834\,n^2+1100\,n$ for every $n\ge1$, and at least
+$0.309799\,n^2$ distinct consecutive sums for $n=3p$ with $p$ a large prime.
+
+On 15~September 2026 Korsky posted on the forum of the database~\cite{KorskyForum2026} a construction with
+$g(2\cdot6^k)\le31^k+35^k+2\cdot6^k$ for $k\ge1$, hence $g(n)=O(n^{\log_6 35})$ along $n=2\cdot6^k$, where
+$\log_6 35<1.9843$, and stated that this disproves the last two conjectures on the problem page, which are
+Questions~3 and~4. A note under the summary adds that the exponent is not optimised, that a further search
+brought it down to about $1.86$, and that the true exponent might even be $\tfrac32$; neither the page nor the
+proof linked from it, whose only theorem is the inequality above, has a construction or a statement for $1.86$.
+To our knowledge Korsky's bound is the first power saving for $g$. The statement that $f(n)$ is not $o(n^2)$ was
+formalised in Lean in February 2026~\cite{AlexeevAristotle2026} (see also~\cite{FormalConjectures34}); that proof
+covers the bound $n^2/4$ and none of the constants of the paper. The preprint~\cite{HegyvariPachTang2026} of
+Hegyv\'ari, Pach and Tang, on increasing sequences with all consecutive sums distinct and on reconstruction from
+consecutive sums, complements Beker~\cite{Beker2024}, who proved that some strictly increasing sequence in
+$\{1,\dots,n\}$ has at least $cn^2$ distinct consecutive sums, answering a question of Erd\H{o}s and Graham. On
+the minimum and convex-sumset side, the companion paper~\cite{CompanionMin} improves the sumset bound of Ruzsa and
+Solymosi~\cite{RuzsaSolymosi2022}, connecting with work of Schoen and Shkredov~\cite{SchoenShkredov2011} and
+Cushman, Demeter and Wu~\cite{CushmanDemeterWu2026}, while Sidon sets and sparse or modular
+rulers~\cite{ErdosTuran1941,Erdos1944,Leech1956,Wichmann1963,BernshteynTait2019,ShenaiChen2026} relate to
+Sections~\ref{sec:crit} and~\ref{sec:open}.
+
+\subsection{The bounds and the kind of proof of each}\label{supp:intro:status}
+Table~\ref{tab:status} lists the bounds. In its column ``proof'', \emph{cited} means quoted from the source
+named; \emph{written}, that the paper gives a proof; \emph{written; formal in part}, that Lean~\cite{Lean4} has in
+addition a weaker statement or a part of the statement (Section~\ref{app:formal} says which); and \emph{formal},
+that the proof (or, where noted, its finite certificate check or construction) is a formal proof in Lean. In each
+row of the last kind the Lean statement is a finite inequality; the passage to a lower limit or an upper limit is
+a short written lemma (Lemmas~\ref{lem:limsup} and~\ref{lem:liminf}, and Corollary~\ref{cor:oddlimsup}). The
+numbers $\cmaxupdec$, $\cfpupdec$ and $\cmaxlowdec$ come from computer searches (Section~\ref{app:cert}), while
+$\minexp$ comes from the base-$16$ search in~\cite{CompanionMin}; $\coddlowdec$ is what one construction gives at
+the prime $10007$; and $\cjointdec$ and $\caltodddec$ come from the unifying continuous and alternating-parity
+certificates in Section~\ref{sec:crit}.
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{4.7cm}>{\raggedright\arraybackslash}p{0.9cm}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{2.1cm}@{}}
+\caption{What is known. Exact value, then a decimal rounded in the safe direction; ``side'' is the side
+on which the quantity is bounded. Section~\ref{app:formal} compares the written proofs with what is proved in
+Lean.}\label{tab:status}\\
+\toprule
+Quantity & Bound & Side & Proof & Where \\
+\midrule
+\endfirsthead
+\toprule
+Quantity & Bound & Side & Proof & Where \\
+\midrule
+\endhead
+\midrule
+\multicolumn{5}{r}{\emph{Continued on next page}}\\
+\endfoot
+\bottomrule
+\endlastfoot
+\multicolumn{5}{@{}l}{\emph{The affine triad and residue-class circulation polytopes (Sections~\ref{sec:count}--\ref{sec:decomp})}}\\
+$\limsup f(n)/n^2$ & $\le\tfrac{\sqrt2}{2}-\tfrac14<\windowdec$ (weaker) & above &
+  written & Sec.~\ref{sec:count}, Cor.~\ref{cor:window} \\
+Drift-frozen $A=2,3$ & $E(\pi)\le(\tfrac12-\tfrac7{1600})n^2+O(n)$ ($A=2$); $(\tfrac12-\tfrac{11}{29952})n^2+O(n)$ ($A=3$) &
+  above & written; finite core formal (Lem.~\ref{open:lem:band}, Prop.~\ref{prop:smallspread}) & Sec.~\ref{sec:count}, Thm.~\ref{thm:main:triadpoly}\,(a), Cor.~\ref{cor:driftphase} \\
+Circulation polytopes & $P_q=Q_q$ ($q\ge2$); facets/vertices for $q=2,3,4$ ($5$ in Lean) & --- &
+  written $P_q=Q_q$; $Q_2$--$Q_4$, facets, $Q_5$ orbits formal & Sec.~\ref{sec:decomp}, Thm.~\ref{thm:polytope} \\
+$|\Sset(\pi)|$, fixed parity & $\le\tfrac7{16}n^2+O(n)$, by counting parities & above &
+  written; formal in part & Sec.~\ref{sec:decomp}, Prop.~\ref{prop:profile} \\
+the same count, any $\pi$ & never gives less than $\tfrac7{16}n^2$ & --- &
+  written & Sec.~\ref{sec:decomp}, Prop.~\ref{prop:profile} \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{The maximum for $1,\dots,n$ (Section~\ref{sec:max})}}\\
+$\limsup f(n)/n^2$ & $\le\KonUpExact<\KonUpDec$ & above & cited & \cite[Thm.~1.2]{Konieczny2015} \\
+$f(n)$, $n\ge1$ & $\le0.4435834\,n^2+1100\,n$ & above & cited & \cite{Chen2026} (preprint) \\
+$\limsup f(n)/n^2$ & $\le\cmaxup=\cmaxupdec$ & above & formal; written reduction & Sec.~\ref{sec:max}, Thm.~\ref{thm:upper} \\
+$|\Sset(\pi)|$, fixed parity & $\le\cfpup=\cfpupdec\,n^2+O(n)$ & above & formal & Sec.~\ref{sec:max}, Prop.~\ref{prop:fixedparity} \\
+one test function, any $\pi$ & never gives less than $0.4375029\,n^2$ ($>\tfrac7{16}n^2$) & --- &
+  formal; written reduction & Sec.~\ref{sec:max}, Prop.~\ref{prop:linearcert} \\
+$|\Sset(\pi)|>0.43745\,n^2+Cn$ & only for $\pi$ with three stated properties & --- &
+  formal; written reduction & Sec.~\ref{sec:max}, Thm.~\ref{thm:corner} \\
+$|\Sset(\pi)|=E(\pi)$ (all $n$) & iff $I(\pi)=0$, forcing $4|\Sset(\pi)|\le n^2+8n-8$ ($n\ge2$) &
+  above & formal; written for even $n$/reversal & Sec.~\ref{sec:max}, Thm.~\ref{thm:overlap} \\
+Universal affine freeze ($S_{2m}$) & $|\Sset(A\pi+B)|=E(\pi)$ for all $A,B$ iff $\sigma_{m,m}$ or $\sigma_{m,1}$ (up to reversal) &
+  --- & formal & Sec.~\ref{sec:max}, Thm.~\ref{thm:overlap}, Prop.~\ref{open:prop:snake} \\
+$\liminf f(n)/n^2$ & $\ge\KonLowExact>\KonLowDec$ & below & cited & \cite[Thm.~1.2]{Konieczny2015} \\
+$\liminf f(n)/n^2$ & $\ge\cmaxlow>\cmaxlowdec$ & below & formal; written reduction to a table &
+  Sec.~\ref{sec:max}, Thm.~\ref{thm:lower} \\
+Shift collapse on $\pi_n$ & $|\Sset(\pi_n+2)|\le\tfrac{49}{144}n^2+\tfrac{250}{3}n$ ($n=11520t$, $t\equiv5\pmod{480}$) & above &
+  formal core; written family match & Sec.~\ref{sec:max}, Prop.~\ref{prop:pivspi2} \\
+$f(n)$, $n=3p$, $p$ a large prime & $\ge0.309799\,n^2$ & below & cited & \cite{Chen2026} (preprint) \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{The values $2\pi(i)+1$ (Section~\ref{sec:crit})}}\\
+$\liminf\fodd(n)/n^2$ & $\ge\tfrac38$ & below & written; formal proof of the exact count behind it &
+  Sec.~\ref{sec:crit}, Thm.~\ref{thm:pairs}, Cor.~\ref{cor:threeeighths} \\
+$\limsup\fodd(n)/n^2$ & $\ge\coddlow>\coddlowdec$ & below & formal; written limit passage and Supp.~\ref{app:primepowers} for \textup{(i),(iii)} &
+  Sec.~\ref{sec:crit}, Thm.~\ref{thm:oddchain}, Cor.~\ref{cor:oddlimsup} \\
+the chain, at every cut & $\tfrac{127}{288}n^2+o(n^2)$ distinct sums & --- &
+  written (Supp.~\ref{app:odd}); formal instances ($p\le61$) & Sec.~\ref{sec:crit}, Thms.~\ref{thm:evenlaw}, \ref{thm:oddlaw} \\
+Delay-$d$ chain ($d\ge1$) & even-length loss law; $A\ge2d+2$ affine freeze & --- &
+  formal polar/Welch and all-odd-$p$ rigid-pair/strand laws; written deduplication & Sec.~\ref{sec:crit}, Thm.~\ref{thm:delaychain} \\
+$\limsup\fodd(n)/n^2$ (cond.) & $\ge\tfrac{127}{288}$ (infinitely many primes with $-2$ prim.\ root) &
+  below & written & Sec.~\ref{sec:crit}, Cor.~\ref{cor:oddlawlimsup}\,(a) \\
+$\liminf\fodd(n)/n^2$ (cond.) & $\ge\tfrac{127}{288}>\coddlowdec$, assuming Hypothesis~(H) (implied by the Generalized Riemann Hypothesis for the Kummer fields $\mathbb{Q}(\zeta_k,(-2)^{1/k})$) &
+  below & written & Sec.~\ref{sec:crit}, Cor.~\ref{cor:oddlawlimsup}\,(b) \\
+$|\Sset(\pi)|+|\Sodd(\pi)|$ & $\le\cjoint\,n^2+Cn=\cjointdec\,n^2+Cn$ & above & formal &
+  Sec.~\ref{sec:crit}, Thm.~\ref{thm:joint} \\
+$|\Sset(2\pi+B)|$, alt.\ parity & $\le\caltodd\,n^2+O_B(n)<\caltodddec\,n^2+O_B(n)$ (every odd $B\ge1$) &
+  above & formal & Sec.~\ref{sec:crit}, Thm.~\ref{thm:altodd} \\
+Localized mesoscopic traps & quadratic loss in $2\pi+1$ outside strip~\textup{(b)(v)} & above & formal &
+  Sec.~\ref{sec:crit}, Prop.~\ref{prop:mesotrap} \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{The minimum (summarized in Section~\ref{sec:min}; proved in~\cite{CompanionMin}) and \#170 calibration (Section~\ref{sec:open})}}\\
+$g(n)$ & $\ge n^{3/2}/(4\sqrt2)$ & below & cited & \cite[Prop.~6.1]{Konieczny2015} \\
+$g(n)$, $\godd(n)$ & $>(n+1)\sqrt{n/8}$ & below & order $n^{3/2}$: cited, \cite[Thm.~1]{Solymosi2005};
+  this inequality: \cite{CompanionMin} & Sec.~\ref{sec:min}, \cite{CompanionMin} \\
+$g(2\cdot6^k)$ & $\le31^k+35^k+2\cdot6^k$ & above & cited & \cite{KorskyForum2026} (forum posting) \\
+$g(n)$, $\godd(n)$, all large $n$ & $\le C\,n^{\minexp}(\log n)^3$ ($<n^{1.7635}$) & above &
+  \cite{CompanionMin} (formal) & Sec.~\ref{sec:min}, \cite{CompanionMin} \\
+all affine readings, $n\ge1$ & $\le 6\,n^{1181/653}$ ($<6\,n^{1.80858}$) & above &
+  \cite{CompanionMin} (formal) & Sec.~\ref{sec:min}, \cite{CompanionMin} \\
+$|A-A|$, $A$ the prefix sums & $<3\,n^{\minexpthree}$ for $n=2\cdot3^k$; $<11\,n^{\minexp}$ for $n=2\cdot16^k$ &
+  above & \cite{CompanionMin} & Sec.~\ref{sec:min}, \cite{CompanionMin} \\
+$|A+A|$, $A$ the prefix sums & $<2\,n^{\sumexpthree}$ for $n=2\cdot3^k$ & above & \cite{CompanionMin} &
+  Sec.~\ref{sec:min}, \cite{CompanionMin} \\
+Fixed-parity and zero-defect bridge & $O(n^{1.8062})$ in fixed parity; $D_d(\pi)=0$ for all $d\mid M$ & --- & formal &
+  Sec.~\ref{sec:min}, App.~\ref{papp:formal} \\
+Erd\H{o}s~\#170 relaxation & $a\le0.4380484$ ($M=960$), $0.4374127$ ($M=1920$) & above & formal ($M=960$); exact integer check ($M=1920$) &
+  Sec.~\ref{sec:open} \\
+\end{longtable}}
+
+In the table, a permutation is \emph{of fixed parity} if every even entry is preceded by an even number of odd
+entries, or every even entry is preceded by an odd number of odd entries (for example, all odd entries before all
+even ones), and ``the same count'' is the bound of Lemma~\ref{lem:parity} in the numbers of even and of odd prefix
+sums: the row ``the same count'' says that $\tfrac7{16}$ is where this way of counting stops. No upper bound for
+$\limsup\fodd(n)/n^2$ below the trivial $\tfrac12$ is known in full generality, though Theorem~\ref{thm:altodd}
+forces $\caltodddec\,n^2+O_B(n)$ across all odd-shift readings $2\pi+B$ for strictly parity-alternating
+permutations. The finite inequalities behind the main bounds of the kind \emph{formal} in this paper are
+non-trivial only for large $n$: the one behind Theorem~\ref{thm:lower} is implied by $|\Sset(\pi)|\ge0$ for every
+$n\le\cmaxlowvac$; the one behind Theorem~\ref{thm:upper} contains a constant whose value is not part of the
+statement; and Corollary~\ref{cor:oddlimsup} uses lengths close to $2\cdot10007^k$ for all $k$ beyond a threshold
+that is not exhibited.
+
+\subsection{What is new and what is not}\label{supp:intro:new}
+\emph{Due to others.} The negative answer to Erd\H{o}s's question and the order $n^2$ of $f(n)$ (Hegyv\'ari,
+Konieczny); the best upper bounds for $f(n)$ with written proofs, namely Konieczny's bound
+$\bigl(\KonUpExact+o(1)\bigr)n^2$, and in a recent preprint Chen's $f(n)\le0.4435834\,n^2+1100\,n$~\cite{Chen2026};
+the lower bound of order $n^{3/2}$ for $g(n)$ (Solymosi's theorem~\cite{Solymosi2005,RSSS2020}; for permutations,
+Konieczny's Proposition~6.1), and the fact that this theorem is best possible for two unrelated sets of equal size
+(Ruzsa's construction, in~\cite{Solymosi2005,RSSS2020}); a construction through digits of sets with distinct
+consecutive differences and $O(|A|^{2-c})$ sums (Ruzsa and Solymosi~\cite[Theorem~11]{RuzsaSolymosi2022}); a power
+saving for $g(n)$ and the negative answers to Questions~3 and~4 (Korsky); the window count (Erd\H{o}s and
+Tur\'an); a formal proof that $f(n)$ is not $o(n^2)$~\cite{AlexeevAristotle2026}; the values of $f(n)$ for
+$n\le15$ and of $g(n)$ for $n\le18$~\cite{OEISA389241,OEISA390187}.
+
+\emph{New, to the best of our knowledge.} For the minimum, the full proofs and Lean~4 formalization of the explicit
+constant $1/\sqrt8$ in $(n+1)\sqrt{n/8}<g(n),\godd(n)$, the digit-additive constructions in bases~$3$ and~$16$
+yielding $g(n),\godd(n)=O(n^{\minexp}(\log n)^3)$, the uniform affine bound $6\,n^{1181/653}$, and the prefix-sum
+set bounds $|A-A|<11\,n^{\minexp}$ (answering Konieczny's Question~6 negatively for $\delta<0.2365$, whereas
+Korsky's bound gives $\delta<0.0157$) and $|A+A|<2\,n^{\sumexpthree}$ (improving the exponent of
+\cite[Theorem~11]{RuzsaSolymosi2022}) appear in the companion paper~\cite{CompanionMin} (whose permutations are
+different from Korsky's~\cite{KorskyForum2026}, which begin $2,12,1,11,4,10,5,8,3,9,6,7$ for $k=1$ whereas
+digit-additive permutations end with their largest entry). In the present paper, Section~\ref{sec:min} establishes
+the four structural connections linking those minimum results to the maximum theory: the absence of a quadratic
+floor in structured classes and fixed parity, zero-defect atomic equality across all divisors of the block
+multiplier, fixed-parity tiling, and the shared one-step extension injection.
+
+Across the affine, maximum, and critical-density sections, what is new here includes:
+\begin{itemize}
+\item in Section~\ref{sec:count}, the triad organizing affine readings $A\pi+B$ by density, prime residue arithmetic,
+  and centred drift spread, together with the drift-freeze phase transitions across $A=1,2,3,4$ and $A\ge5$
+  (Theorem~\ref{thm:main:triadpoly}\,(a)) and prime-arithmetic-progression and parity-collapse laws;
+\item in Section~\ref{sec:decomp}, the $L^1$ shortfall identity, the statement that counting by parity never gives
+  less than $\tfrac7{16}n^2$, the exact link identity uniting fixed-parity Erd\H{o}s~\#34 with the cyclic $-2$
+  chain, and the equality $P_q=Q_q$ of the residue-class circulation polytope with the balanced digraph flow
+  polytope (Theorem~\ref{thm:polytope});
+\item in Section~\ref{sec:max}, the improved bounds $\cmaxupdec$, $\cfpupdec$, and $\cmaxlowdec$, the single
+  linear-certificate barrier above $\tfrac7{16}$, the corner and $L^2$ rigidity reductions, the all-$n$ overlap
+  equivalence $|\Sset(\pi)|=E(\pi)\iff I(\pi)=0$ ($4|\Sset(\pi)|\le n^2+8n-8$ for $n\ge2$) and universal affine freeze
+  classification on $S_{2m}$ (Theorem~\ref{thm:overlap}), the $K$-level class ceilings, and the proved same-parity
+  asymptotic collapse between $\pi_n$ and $\pi_n+2$;
+\item in Section~\ref{sec:crit}, the introduction of the odd variant $2\pi(i)+1$ whose prefix sums lie in an interval
+  of $(n+1)^2$ integers, the unconditional continuous joint ceiling $|\Sset(\pi)|+|\Sodd(\pi)|\le\cjointdec\,n^2+Cn$
+  (Theorem~\ref{thm:joint}), the unconditional alternating-parity ceiling $|\Sset(2\pi+B)|\le\caltodddec\,n^2+O_B(n)$
+  (Theorem~\ref{thm:altodd}), the Welch-pair lower bound $\tfrac38$, the cyclic $-2$ chain count
+  $\tfrac{127}{288}n^2+o(n^2)$ (Theorem~\ref{thm:oddlaw}), and the unconditional separation $\coddlowdec>\cmaxupdec$
+  (Theorem~\ref{thm:oddchain}, Corollary~\ref{cor:oddlimsup});
+\item in Section~\ref{sec:open}, the calibration of the Erd\H{o}s~\#170 sparse-ruler relaxation alongside two
+  conjectural extremal values.
+\end{itemize}
+The paper has no result on Konieczny's Questions~2 and~5.
+
+\subsection{The identity permutation}\label{supp:intro:identity}
+The increasing arrangement shows the connection with the multiplication table. Section~\ref{sec:intro} states
+that the consecutive sums of $1,2,\dots,n$ are exactly the numbers $de$ with $d$ a positive odd integer, $e\ge1$ and
+$d+2e\le2n+1$. Indeed, the run $u+1,\dots,v$ has sum $\tfrac12ab$ with $a=v-u$ and $b=v+u+1$, and
+$(u,v)\mapsto(a,b)$ is a bijection from the pairs $0\le u<v\le n$ onto the pairs $1\le a<b$ with $a+b$ odd and at
+most $2n+1$. Exactly one of $a$, $b$ is even; call it $2e$ and the other one $d$. Conversely $d\ne2e$, so every
+admissible $(d,e)$ arises. Konieczny states~\cite[equation~(5)]{Konieczny2015} that $|\Sset(\mathrm{id}_n)|$ has
+order $n^2(\log n)^{-\delta}(\log\log n)^{-3/2}$ with $\delta=1-(1+\log\log2)/\log2$, the order of the number of
+distinct products in a multiplication table (Ford~\cite{Ford2008}; see also~\cite{Ford2021,OEISA234813}):
+$\mathrm{id}_n$ has $o(n^2)$ but $n^{2-o(1)}$ consecutive sums.

@@ -1,0 +1,42 @@
+% 01_introduction.tex -- Introduction for the minimum companion paper. Label: sec:intro.
+\section{Introduction}\label{sec:intro}
+
+For a permutation $\pi$ of $\{1,\dots,n\}$, write $\Sset(\pi)$ for the set of sums of its non-empty contiguous blocks (runs) and $\Sodd(\pi)$ for the corresponding set of consecutive sums of the odd-valued sequence $(2\pi(i)+1)_{1\le i\le n}$, whose entries are $3,5,\dots,2n+1$ (Definition~\ref{def:S}). We study the minimum sizes
+\[
+  g(n) \;=\; \min_{\pi\in\mathfrak{S}_n}|\Sset(\pi)|
+  \qquad\text{and}\qquad
+  \godd(n) \;=\; \min_{\pi\in\mathfrak{S}_n}|\Sodd(\pi)|.
+\]
+The maximisation dual $f(n)=\max_\pi|\Sset(\pi)|$ is Erd\H{o}s Problem~\#34 \cite{Erdos1977,ErdosGraham1980,ErdosProblems34}, studied by Hegyv\'ari \cite{Hegyvari1986} and Konieczny \cite{Konieczny2015} and treated in the companion paper \cite{CompanionMax}. The minimisation problem for $g(n)$ was raised by Konieczny \cite[Question~6]{Konieczny2015} in terms of difference bases formed by the prefix sums of a permutation, and its initial values are recorded in OEIS A390187 \cite{OEISA390187}. On the Erd\H{o}s Problems forum, Korsky \cite{KorskyForum2026} announced the first subquadratic upper bound $g(2\cdot 6^k)\le 31^k+35^k+2\cdot 6^k$, giving exponent $\log_6 35=1.98427\ldots<1.9843$. By contrast, unrestricted difference bases $B$ for $\{1,\dots,m\}$ satisfy $m\le |B|^2$ and have sharp asymptotic constants studied by R\'edei and R\'enyi \cite{RedeiRenyi1949}, Leech \cite{Leech1956}, and Bernshteyn and Tait \cite{BernshteynTait2019}, whereas here the gaps between consecutive elements of $B$ must themselves be $1,\dots,n$ in some order.
+
+\subsection{Main results}
+
+On the lower side, Solymosi's bound \cite{Solymosi2005} for sets with distinct consecutive differences implies $g(n)=\Omega(n^{3/2})$ (Konieczny \cite[Proposition~6.1]{Konieczny2015}). Separating the two target sets in Solymosi's one-step extension argument (Lemma~\ref{lem:extension}) sharpens the leading constant to $1/\sqrt{8}$ for both $g(n)$ and $\godd(n)$: Theorem~\ref{thm:minlower} gives $8\,|\Sset(\pi)|^2\ge (n+1)(n^2+n+2)$ for every sequence of $n$ distinct positive integers, so $g(n)>(n+1)\sqrt{n/8}$ and $\godd(n)>(n+1)\sqrt{n/8}$ for every $n\ge 1$.
+
+On the upper side, we introduce \emph{digit-additive permutations} (Definition~\ref{def:digit}), which interleave small entries $x_j$ and large entries $y_j$ in a fixed base $b$ so that the prefix sums depend digitwise on $j$ and pairs $(\text{length},\text{sum})$ of runs are governed by self-similar difference tables $Z_1,Z_2,Z_3\subset\Z^2$ (Theorem~\ref{thm:digit}). In base $3$ this gives $g(2\cdot 3^k)\le 8^k+7^k+2\cdot 3^k-1$, and counting distinct points of $Z_3$ via a two-state linear recursion reduces the bound to $a_k+7^k-1+2\cdot 3^k$ with $a_k=O(\lambda^k)$, $\lambda=\tfrac12(9+\sqrt{33})$, exponent $\log_3\lambda<\minexpthree$ (Proposition~\ref{prop:recursion}). In base $16$, an explicit pattern together with three sheared two-state recursions checked by a Lean kernel certificate yields
+\[
+  g(2\cdot 16^k) \;\le\; 4\cdot 132.8647^k + 2\cdot 16^k
+\]
+for every $k\ge 1$, establishing $\liminf_{n\to\infty}\log g(n)/\log n\le \theta<\minexp$, where $\theta=\log_{16}132.8647=1.76345351\ldots$ (Theorem~\ref{thm:base16} and Lemma~\ref{lem:exponent}).
+
+Passing from powers $n=2\cdot 16^k$ to every integer $n\ge 32$ by a digit-reversed variable-block-size construction yields $g(n),\godd(n)\le 8\cdot 132.8647^k K(k)+2n$ with $K(k)=O(k^3)$ (Theorem~\ref{thm:everyn}(a)), so both $g(n)$ and $\godd(n)$ are $O\bigl(n^{\theta}(\log n)^3\bigr)$ and hence satisfy
+\[
+  \frac{3}{2} \;\le\; \liminf_{n\to\infty}\frac{\log g(n)}{\log n} \;\le\; \limsup_{n\to\infty}\frac{\log g(n)}{\log n} \;\le\; \theta \;<\; \minexp ,
+\]
+and the same for $\godd$ (Corollary~\ref{cor:everyn}). We also record a uniform all-$n$ bound $6\,n^{1181/653}$ for every affine reading $(a\pi(i)+c)$ with $a\ge 1$ and $c\ge 0$ (Theorem~\ref{thm:everyn}(b)). Finally, interpreting the prefix sums $A(\pi)=\{P_0,\dots,P_n\}$ as a set with consecutive differences $1,\dots,n$ refutes Konieczny's Question~6 for all $\delta<2-\theta$ (Corollary~\ref{cor:differences}), and the same sets satisfy subquadratic sumset bounds $|A+A|=O(n^{\sumexpthree})$ in base $3$ (Theorem~\ref{thm:sumset} and Proposition~\ref{prop:sumrecursion}), complementing results on semiconvex and distinct-difference sumsets \cite{BGS2017,RSSS2020,RuzsaSolymosi2022}.
+
+\subsection{Origins in the companion maximum paper}\label{sec:origins}
+
+The constructions and lower-bound barrier of this paper emerged directly from analysing structural classes in the companion paper \cite{CompanionMax}:
+\begin{enumerate}
+\item \emph{Collapse of quadratic floors in structured classes.} Mapping the upper ceilings across parity and residue classes in \cite{CompanionMax} revealed that imposing balanced parity structure removes any quadratic lower bound. Starting from paired permutations with $|\Sset(\pi)|=n^2/4+O(n)$, a single transposition of two entries on $n = 12r$ ($r \ge 5$) lowers the count to at most $\frac{2}{9}n^2 + 4n + 6$ \cite{CompanionMax}; inside the fixed-parity class (Definition~\ref{def:S}), a base-$10$ digit-additive construction already reduces the count to $O(n^{1.8062})$ along $n=2\cdot 10^k$ (Appendix~\ref{app:formal}).
+\item \emph{Zero defect in the modulo-$d$ decomposition.} In the residue-class analysis modulo $d$ of \cite{CompanionMax}, every sequence $\pi$ of length $n$ satisfies the exact identity $2c_0+D_d(\pi)=n+\mathrm{keep}_d(\pi)+2$, where $c_0$ counts partial sums $P_m\equiv 0\pmod d$ ($0\le m\le n$), $\mathrm{keep}_d(\pi)$ counts entries $\pi(i)\equiv 0\pmod d$, and $D_d(\pi)\ge 0$ is the modulo-$d$ pairing defect. Digit-additive permutations with block multiplier $M\ge 2$ have $D_d(\pi)=0$ for every divisor $d\mid M$ ($d\ge 2$), decomposing atomically modulo $d$ and achieving exact equality in the maximum-side share bound $2c_0\le n+\mathrm{keep}_d(\pi)+2$ (Appendix~\ref{app:formal}).
+\item \emph{Fixed-parity subquadratic bounds.} Whenever the multiplier $M\ge 2$ is even, zero defect at $d=2$ places the permutation inside the fixed-parity class. Varying block sizes in steps of $2$ with the base-$16$ pattern of Theorem~\ref{thm:base16} produces fixed-parity permutations for every $n\ge 64$ with $n\equiv 0,1\pmod 4$ attaining $O\bigl(n^{\theta}(\log n)^3\bigr)$ distinct sums (Appendix~\ref{app:formal}).
+\item \emph{A shared extension barrier.} The one-step extension injection of Lemma~\ref{lem:extension} underlies both the general lower bound $g(n),\godd(n)=\Omega(n^{3/2})$ (Theorem~\ref{thm:minlower}) and the table-size product lower bound $|A|\,|C|\ge M^3$ (Proposition~\ref{prop:cube}), showing that no digit-additive construction built from a single base-$b$ pattern can beat exponent $\tfrac32$.
+\end{enumerate}
+
+\subsection{Conventions and roadmap}
+
+Markers \leanok{} and \leanokw{} on theorem headings indicate formal verification in Lean~4: \leanok{} denotes a statement whose formal counterpart in Appendix~\ref{app:formal} matches the printed theorem, while \leanokw{} denotes a theorem whose formal version is weaker or covers a special case, as detailed in Table~\ref{tab:lean}. Constants obtained by numerical bounding are given in exact form alongside one decimal rounded in the safe direction.
+
+Section~\ref{sec:setting} records the basic definitions and affine-reading bounds. Sections~\ref{min:sec:lower}--\ref{min:sec:sets} develop the $n^{3/2}$ lower bound, the digit-additive construction in general base and in base~$3$, the base-$16$ construction and its extension to every~$n$, and the consequences for difference sets and sumsets of prefix sums. Section~\ref{sec:questions} collects open problems, Appendix~\ref{app:formal} documents the formal Lean~4 development and certificates, and Appendix~\ref{app:small} tabulates exact values of $g(n)$ and $\godd(n)$ for small~$n$.

@@ -1,0 +1,458 @@
+% Section 2: prefix sums, affine readings, and the triad.
+% Labels defined here: sec:count, sec:triad, def:S, count:ex:four, lem:readings, rem:allreadings,
+% prop:oddascprime, count:eq:picture, prop:window, cor:window, fig:densities, cor:altwindow,
+% open:ss:scale, open:lem:residues, tab:mod6, count:eq:spreadfloor, open:lem:band, prop:smallspread,
+% cor:driftphase.
+% Proofs and details in supp/S_sec2.tex (Section supp:sec2) and sections/D_proofs.tex (Section app:proofs).
+
+\section{Prefix sums, affine readings, and the triad}\label{sec:count}\label{sec:triad}
+
+This section fixes the notation and develops the common framework governing every affine reading $A\pi+B$ of a
+permutation $\pi$ of $\{1,\dots,n\}$: one-dimensional density, prime residue-class arithmetic, and prefix-sum
+drift spread.
+
+\subsection{Prefix sums, Golomb rulers, and affine readings}
+
+Throughout, $n$ is a positive integer. A \emph{sequence} is a finite sequence $a=(a_1,\dots,a_n)$ of positive
+integers. Its \emph{prefix sums} are $P_0=0$ and $P_j=a_1+\dots+a_j$ for $1\le j\le n$, and its \emph{total} is
+$T=P_n$; so $0=P_0<P_1<\dots<P_n=T$. A \emph{run} is a non-empty block of consecutive entries
+$a_{i+1},\dots,a_j$ with $0\le i<j\le n$; its \emph{length} is $j-i$ and its \emph{sum} is $P_j-P_i$. There are
+$\binom{n+1}{2}=n(n+1)/2$ runs, one for each pair $i<j$ of indices in $\{0,1,\dots,n\}$. For a real number
+$x$ we write $x^{+}=\max(x,0)$. The letter $\pi$ always denotes a permutation; the number $3.14159\ldots$ is
+written $\cpi$.
+
+The prefix sums $\{P_0,P_1,\dots,P_n\}$ form an integer ruler of $n+1$ marks whose consecutive gaps are
+$a_1,\dots,a_n$, and the set $\Sset(a)$ of run sums is the set of positive pairwise differences of these marks. A
+finite set of integers whose positive pairwise differences are all distinct is a \emph{Sidon set} (called a
+\emph{Golomb ruler} in ruler design)~\cite{ErdosTuran1941,Drakakis2011,OEISA169942,OBryant2022}. Thus all
+$\binom{n+1}{2}$ run sums of $a$ are distinct if and only if its prefix sums form a Sidon set.
+
+\begin{definition}\label{def:S}
+\textup{(1)} For a sequence $a$, let $\Sset(a)=\{P_j-P_i : 0\le i<j\le n\}$ be the set of sums of its runs,
+$\Sset^{\mathrm{odd}}(a)$ and $\Sset^{\mathrm{even}}(a)$ the sets of sums of its runs of odd and of even length,
+$I(a)=|\Sset^{\mathrm{odd}}(a)\cap\Sset^{\mathrm{even}}(a)|$ the number of cross-parity collisions, and $E(a)$ the
+number of distinct pairs $(\text{length},\text{sum})$ of its runs. Thus
+$|\Sset(a)|=|\Sset^{\mathrm{odd}}(a)|+|\Sset^{\mathrm{even}}(a)|-I(a)$ and
+$|\Sset(a)|\le E(a)\le\binom{n+1}{2}$. Write $\lambda_{\mathrm{in}}(a)=\binom{n+1}{2}-E(a)$ for the
+same-length shortfall.
+
+\textup{(2)} A \emph{permutation of $1,\dots,n$} is a sequence $\pi=(\pi(1),\dots,\pi(n))$ in which each of
+$1,\dots,n$ occurs exactly once; its total is $n(n+1)/2$. We put
+$f(n)=\max_{\pi}|\Sset(\pi)|$ and $g(n)=\min_{\pi}|\Sset(\pi)|$, over all permutations $\pi$ of $1,\dots,n$.
+
+\textup{(3)} For coprime integers $A\ge1$ and $B\ge0$ we write $A\pi+B$ for the \emph{affine reading}
+$(A\pi(1)+B,\dots,A\pi(n)+B)$, $\Sset_{A,B}(\pi)=\Sset(A\pi+B)$, $f_{A,B}(n)=\max_{\pi}|\Sset_{A,B}(\pi)|$, and
+$\lambda_{\mathrm{ac}}^{A,B}(\pi)=E(\pi)-|\Sset_{A,B}(\pi)|$ for the cross-length shortfall; similarly
+$\Sset_{A,B}^{\mathrm{odd}}(\pi)$, $\Sset_{A,B}^{\mathrm{even}}(\pi)$, and $I_{A,B}(\pi)$ denote the odd-length,
+even-length, and overlap counts of $A\pi+B$. The critical case $(A,B)=(2,1)$ has its own notation:
+\[
+  \Sodd(\pi)=\Sset_{2,1}(\pi),\qquad \fodd(n)=\max_{\pi}|\Sodd(\pi)|,\qquad \godd(n)=\min_{\pi}|\Sodd(\pi)|.
+\]
+The sequence $2\pi+1$ is an arrangement of the consecutive odd integers $3,5,\dots,2n+1$.
+
+\textup{(4)} Write $\cinf=\liminf_{n\to\infty}f(n)/n^2$ and $\csup=\limsup_{n\to\infty}f(n)/n^2$.
+\end{definition}
+
+It is not known whether $f(n)/n^2$ or $\fodd(n)/n^2$ converges, so every asymptotic statement in this paper
+concerns a lower limit or an upper limit and specifies which. Taking $B\ge1$ in $2\pi+1$ starts the odd
+progression at $3$ rather than $1$ so that every reading $A\pi+B$ has first term at least its common difference
+$A$ (Remark~\ref{rem:allreadings} compares $1,3,\dots,2n-1$ with $3,5,\dots,2n+1$). We know of no earlier source
+for the arrangements of $3,5,\dots,2n+1$. The theorems of Sections~\ref{sec:max} and~\ref{sec:crit} mainly
+concern $(1,0)$ and $(2,1)$, while Subsection~\ref{open:ss:scale} and Section~\ref{sec:crit} treat the wider
+family $(A,B)$.
+
+\begin{example}\label{count:ex:four}
+Let $\pi=(2,4,1,3)$. The prefix sums are $0,2,6,7,10$, and the ten runs have the sums $2,4,1,3$ (length one),
+$6,5,4$ (length two), $7,8$ (length three), and $10$ (length four). The value $4$ occurs twice, so
+$|\Sset(\pi)|=9$, while $E(\pi)=10$ because the two runs of sum $4$ have different lengths. The sequence
+$2\pi+1=(5,9,3,7)$ has prefix sums $0,5,14,17,24$, and its ten run sums $5,9,3,7,14,12,10,17,19,24$ are
+pairwise distinct: $|\Sodd(\pi)|=10$.
+\end{example}
+
+\begin{lemma}[Runs with equal sums\,\leanokw]\label{lem:readings}
+Let $a$ be a sequence, let $A\ge1$ and $B\ge0$ be coprime integers, and write $Aa+B=(Aa_1+B,\dots,Aa_n+B)$. A
+run of $a$ of length $L$ and sum $\Sigma$ has sum $A\Sigma+BL$ in $Aa+B$.
+\begin{enumerate}
+\item[\textup{(a)}] Two runs of $a$, of lengths $L,L'$ and sums $\Sigma,\Sigma'$, have the same sum in $Aa+B$ if
+  and only if $L'-L=kA$ and $\Sigma-\Sigma'=kB$ for some integer $k$.
+\item[\textup{(b)}] We have $E(Aa+B)=E(a)$, and hence
+  $|\Sset(Aa+B)|=\binom{n+1}{2}-\lambda_{\mathrm{in}}(a)-\lambda_{\mathrm{ac}}^{A,B}(a)\le E(a)$, where
+  $\lambda_{\mathrm{ac}}^{A,B}(a):=E(a)-|\Sset(Aa+B)|$ extends the definition from Definition~\ref{def:S} to any
+  finite sequence $a$. Equality
+  $|\Sset(Aa+B)|=E(a)$ holds if and only if no two runs of different lengths have the same sum in $Aa+B$; in
+  particular, it holds whenever $A\ge n$.
+\item[\textup{(c)}] In $2a+1$ a run has an odd sum exactly when its length is odd.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For \textup{(a)}, the equality $A\Sigma+BL=A\Sigma'+BL'$ means $A(\Sigma-\Sigma')=B(L'-L)$. Since $\gcd(A,B)=1$,
+the integer $A$ divides $L'-L$; writing $L'-L=kA$ and cancelling $A$ gives $\Sigma-\Sigma'=kB$. The converse is
+immediate by substitution. For \textup{(b)}, taking $k=0$ in \textup{(a)} shows that two runs of the same length
+have the same sum in $Aa+B$ exactly when they have the same sum in $a$. Thus for each length $L$ the runs of
+length $L$ take as many distinct sums in $Aa+B$ as in $a$, giving $E(Aa+B)=E(a)$; the union over $L$ has size at
+most $E(a)$, with equality precisely when distinct lengths yield disjoint sets of sums. If two runs of distinct
+lengths $L\ne L'$ share a sum in $Aa+B$, then $A$ divides $L'-L$ and $1\le |L'-L|\le n-1$, so $A\le n-1$. Part
+\textup{(c)} follows because the sum in $2a+1$ is $2\Sigma+L$.
+\end{proof}
+
+Lemma~\ref{lem:readings} separates the losses into a reading-invariant same-length term
+$\lambda_{\mathrm{in}}(\pi)=\binom{n+1}{2}-E(\pi)$ and a reading-dependent cross-length term
+$\lambda_{\mathrm{ac}}^{A,B}(\pi)=E(\pi)-|\Sset_{A,B}(\pi)|$: only meetings between runs whose lengths differ by
+a positive multiple of $A$ depend on $(A,B)$. In Example~\ref{count:ex:four}, the two runs of sum $4$ meet for
+$A=1$ and are separated by \textup{(c)} in $2\pi+1$. Every upper bound for $E(\pi)$ bounds $|\Sset_{A,B}(\pi)|$
+for all $(A,B)$ at once; the uniform upper bounds for the minimum in Section~\ref{sec:min} rest on this.
+
+\begin{remark}[All readings and shift sensitivity]\label{rem:allreadings}
+Three reductions organize the progressions $A\pi+B$ whose first term is at least their common difference. First,
+if $g=\gcd(A,B)$, then $A\pi+B$ is $g$ times $(A/g)\pi+(B/g)$, so only reduced pairs matter. Second, among
+readings with the same $A$ and the same residue of $B$ modulo $A$, the smallest $B\ge0$ is extremal: the maximum
+of $|\Sset_{A,B+A}(\pi)|$ over permutations of $1,\dots,n$ is at most $f_{A,B}(n+1)$, and the minimum for
+$(A,B)$ at $n+1$ exceeds that for $(A,B+A)$ at $n$ by at most $n+1$ (Section~\ref{s2:ss:readings} of the
+supplement). At fixed $n$ the comparison can go the other way: $f(4)=9$, whereas $(2,4,3,5)$ in $\pi+1$ has
+$10$ distinct run sums. Third, there are three parity types: when $A$ is even, all entries are odd and a run sum
+has the parity of its length; when $A$ is odd and $B$ is even, run sums have the same parity as in $\pi$; and
+when $A$ and $B$ are both odd, a run has an odd sum exactly when it contains an odd number of even entries of
+$\pi$. Parity counting (Lemma~\ref{lem:parity}) gives a non-trivial bound only for $A=1$. Sorted by $A$ and then
+by the least $B\ge0$ coprime to $A$, the readings begin $\pi$; $2\pi+1$; $3\pi+1$, $3\pi+2$. As a benchmark at
+$A=1$, the identity permutation $\mathrm{id}_n=(1,2,\dots,n)$ satisfies $\lambda_{\mathrm{in}}(\mathrm{id}_n)=0$,
+yet its run sums are the products $de$ with $d$ odd and $d+2e\le 2n+1$, numbering $o(n^2)$
+\cite{Konieczny2015,Ford2008,Ford2021,OEISA234813}.
+
+While $E(\pi)$ is invariant under shifting $B$, under reversal $\pi^{\mathrm{rev}}(i)=\pi(n+1-i)$, and under
+value complementation $\pi^\circ(i)=n+1-\pi(i)$ (for which a run of length $L$ and sum $\Sigma$ has sum
+$L(n+1)-\Sigma$), changing $B$ can dramatically alter cross-length collisions $\lambda_{\mathrm{ac}}^{A,B}(\pi)$.
+Even moving from $B=0$ to $B=1$ or $B=2$, or comparing $(A,1)$ with $(A,A+1)$, breaks cross-length alignment:
+the two-block arrangement of Table~\ref{tab:readings} of the supplement at $n=1152$ drops from $0.3549\,n^2$
+sums in $\pi$ to $0.2960\,n^2$ in $\pi+1$ and $0.2731\,n^2$ in $\pi+2$. Likewise, for every $h\ge1$ an explicit
+family $\varsigma_h$ of permutations of $1,\dots,24h$ separates $2\pi+1$ from $2\pi+3$, with
+$|\Sset_{2,1}(\varsigma_h)|\ge\tfrac{33}{144}n^2-6n$ ($0.317\,n^2$ at $n=1200$) and
+$|\Sset_{2,3}(\varsigma_h)|\le\tfrac{31}{144}n^2+23n$ ($0.219\,n^2$ at $n=1200$), while a mirror construction
+reverses the counts to $0.219\,n^2$ in $2\pi+1$ and $0.326\,n^2$ in $2\pi+3$ (Section~\ref{s6:ss:readings} of the
+supplement). In Proposition~\ref{prop:pivspi2} of Section~\ref{sec:max}, the same mechanism produces an
+asymptotic drop of more than $0.0145\,n^2$ between the lower-bound family $\pi_n$ and its same-parity shift
+$\pi_n+2$.
+\end{remark}
+
+For $A=1$, parity-split permutations can still achieve zero same-length collisions: the ascending odd--even
+arrangement provides an exact prime characterization of $E(\pi)=\binom{n+1}{2}$.
+
+\begin{proposition}[Prime perfection of the ascending odd--even arrangement\,\leanokw]\label{prop:oddascprime}
+Let $n=2m$ with $m\ge2$, and let $\pi=(1,3,\dots,2m-1,\,2,4,\dots,2m)$ be the permutation placing the odd
+integers in increasing order before the even integers in increasing order. Then $E(\pi)=\binom{n+1}{2}$ if and
+only if $2m-1$ is prime.
+\end{proposition}
+
+\begin{proof}
+Suppose first that $2m-1$ is composite, so $2m-1=ab$ with odd integers $a,b\ge3$ and $m=(ab+1)/2$. Inside the
+odd block, the $a$ consecutive odd entries $b,b+2,\dots,b+2a-2$ lie at positions $\frac{b+1}{2}$ through
+$\frac{b-1}{2}+a\le m$ (since $(a-1)(b-2)\ge0$) and have sum $a(a+b-1)$. Across the block boundary, the run
+$(2m-1,2,4,\dots,2a-2)$ of length $a$ (valid since $m+a-1\le 2m$) has sum
+$(2m-1)+a(a-1)=ab+a(a-1)=a(a+b-1)$. For $m=5$ ($2m-1=9=3\times3$), these are $(3,5,7)$ and $(9,2,4)$, both
+summing to $15$. Hence $E(\pi)<\binom{n+1}{2}$.
+
+Conversely, suppose $2m-1$ is prime, and fix a length $L\in\{1,\dots,2m\}$. For a run starting after index $u$
+($0\le u\le 2m-L$), the prefix sums give the run sum
+\[
+  \Sigma(u,L)=
+  \begin{cases}
+    L(2u+L), & u+L\le m,\\
+    L\bigl(2(u-m)+L+1\bigr), & u\ge m,\\
+    L(L+1)+r(2m-1)-2Lr, & u<m<u+L,\quad r=m-u\in\{1,\dots,L-1\}.
+  \end{cases}
+\]
+Within each of the three regimes $\Sigma(u,L)$ is strictly monotone in $u$ (for the third regime, the step in $r$
+is $2m-1-2L\ne0$ because $2m-1$ is odd). Sums from the first and second regimes cannot coincide because
+$\Sigma(u,L)/L$ has parity $L$ in the first and $L+1$ in the second. Finally, if a crossing run ($1\le r<L$)
+matched a run from the first or second regime, then $L$ would divide $\Sigma(u,L)$ and hence $r(2m-1)$. This is
+impossible: for $L\ge 2m-1$ no run fits in a single block of length $m$ (since $m\ge2$), while for $L<2m-1$ the
+primality of $2m-1$ gives $\gcd(L,2m-1)=1$, forcing $L\mid r$ despite $1\le r<L$.
+\end{proof}
+
+\subsection{The triad and the one-dimensional window bound}
+
+Every affine reading $A\pi+B$ is governed by a triad of parameters: its one-dimensional density (the ratio of the
+$\binom{n+1}{2}$ runs to the ambient interval $\{1,\dots,N\}$), its reading-invariant same-length count $E(\pi)$,
+and its cross-length overlap $I_{A,B}(\pi)$ (or cross-length shortfall $\lambda_{\mathrm{ac}}^{A,B}(\pi)$). Let
+$Q_k=AP_k+Bk$ ($0\le k\le n$) be the prefix sums of $A\pi+B$. Then
+\begin{equation}\label{count:eq:picture}
+  0=Q_0<Q_1<\dots<Q_n=N,\qquad N=A\,\frac{n(n+1)}{2}+Bn,
+\end{equation}
+the consecutive gaps $Q_k-Q_{k-1}$ are the numbers $A+B,2A+B,\dots,nA+B$ in some order, and
+$\Sset_{A,B}(\pi)$ is the set of positive differences of $Q=\{Q_0,\dots,Q_n\}$, with
+$|\Sset_{A,B}(\pi)|=|\Sset_{A,B}^{\mathrm{odd}}(\pi)|+|\Sset_{A,B}^{\mathrm{even}}(\pi)|-I_{A,B}(\pi)$. Hence
+\emph{all $\binom{n+1}{2}$ run sums of $A\pi+B$ are distinct if and only if its $n+1$ prefix sums form a Sidon
+set in $\{0,1,\dots,N\}$.}
+
+Erd\H{o}s and Tur\'an~\cite{ErdosTuran1941} bounded the size of a Sidon set in an interval by counting pairs of
+elements in short windows. Applied to an arbitrary set, the same count bounds the number of repeated differences
+from below.
+
+\begin{proposition}[Window count, after Erd\H{o}s and Tur\'an]\label{prop:window}
+Let $Q\subset\{0,1,\dots,N\}$ have $m$ elements and let $D$ be the number of distinct positive differences of
+elements of $Q$. Then for every integer $u\ge2$,
+\[
+  (u-1)\Bigl(\binom{m}{2}-D\Bigr)\;\ge\;\frac{m^2u^2}{2(N+u)}-\frac{mu}{2}-\frac{u(u-1)}{2}.
+\]
+\end{proposition}
+
+\begin{corollary}[Three densities]\label{cor:window}
+Let $\pi$ be a permutation of $1,\dots,n$, let $A\ge1$ and $B\ge0$ be coprime, and apply
+Proposition~\textup{\ref{prop:window}} to the prefix sums of $A\pi+B$, so that $m=n+1$ and $N$ is as in
+\eqref{count:eq:picture}.
+\begin{enumerate}
+\item[\textup{(a)}] \textup{(}$A=1$, $B=0$.\textup{)} For every $n\ge1$,
+  \[
+    \binom{n+1}{2}-|\Sset(\pi)|\;\ge\;\frac{3-2\sqrt2}{4}\,n^2-n-1,
+    \qquad \frac{3-2\sqrt2}{4}=\frac12\Bigl(1-\frac1{\sqrt2}\Bigr)^2>0.0428.
+  \]
+  The right-hand side is positive from $n=25$ on. Consequently,
+  $f(n)\le\bigl(\tfrac{\sqrt2}{2}-\tfrac14\bigr)n^2+\tfrac32n+1$ and
+  $\csup\le\tfrac{\sqrt2}{2}-\tfrac14<\windowdec$.
+\item[\textup{(b)}] \textup{(}$A\ge2$.\textup{)} Here $(n+1)^2\le N+1$, with equality for $A=2$ precisely when
+  $B=1$ and strict inequality for $A\ge3$; the right-hand side of Proposition~\textup{\ref{prop:window}} is at
+  most $0$ for every $u\ge2$, so the one-dimensional window count gives no information.
+\end{enumerate}
+\end{corollary}
+
+The proofs are in Section~\ref{s2:ss:window} of the supplement. Proposition~\ref{prop:window} counts in two ways
+the pairs of elements of $Q$ in the $N+u$ windows of $u$ consecutive integers; part~\textup{(a)} takes
+$u=\lceil(\sqrt2-1)n^2/2\rceil$, and part~\textup{(b)} holds because $(n+1)^2\le N+1\le N+u$.
+
+The ratio $(n+1)^2/(N+1)$ tends to $2/A$, and it decides what one-dimensional counting can see
+(Figure~\ref{fig:densities}). For $A=1$ the prefix sums are $\sqrt2$ times too dense to form a Sidon set in
+$[0,N]$; for $A\ge3$ there is room to spare; and for $2\pi+1$ we have $N+1=(n+1)^2$ \emph{identically}. This
+is the critical density at which one-dimensional counting stops forcing repetitions, and the reason why
+Section~\ref{sec:crit} focuses on the gaps $3,5,\dots,2n+1$.
+
+\begin{figure}[ht]
+\centering
+\includegraphics{figures/fig_three_densities.pdf}
+\caption{One permutation, three sets of values: $n=16$ and
+$\pi=(1,2,13,9,12,7,6,14,16,15,10,8,4,5,11,3)$. For each of the values $\pi(i)$, $2\pi(i)+1$ and $3\pi(i)+1$,
+the upper line shows the $17$ prefix sums in $\{0,\dots,N\}$, with $N$ as in \eqref{count:eq:picture}, all on
+one scale; below it there is, for every integer $s\in[1,N]$, a bar whose height is the number of runs with sum
+$s$. The ratio $(n+1)^2/(N+1)$ is $289/137$, $1$ and $17/25$, and the $136$ runs have $96$, $136$ and $134$
+distinct sums. The middle row is a Sidon set: $\pi$ is one of the $165$ arrangements for $n=16$ counted in
+Table~\ref{tab:perfect}. Some repetition is forced in the first row for every $n\ge4$
+(Proposition~\ref{prop:triangular} of the supplement) and a positive proportion for large $n$
+(Corollary~\ref{cor:window}(a)); in the other two rows the window count forces none
+(Corollary~\ref{cor:window}(b)), and the two repeated sums of the third row belong to this $\pi$.}
+\label{fig:densities}
+\end{figure}
+
+The bound $\csup<\windowdec$ is weaker than Konieczny's $\csup\le\KonUpExact<\KonUpDec$
+\cite[Theorem~1.2]{Konieczny2015}; it is the shortest proof of a quadratic shortfall and exhibits its
+one-dimensional origin. For $n\ge4$ no permutation of $1,\dots,n$ has all run sums distinct
+(Proposition~\ref{prop:triangular} of the supplement), whereas for $2\pi+1$ all sums can be distinct for every
+$n\le20$ (Table~\ref{tab:perfect}).
+
+Although Corollary~\ref{cor:window}(b) gives nothing for general permutations in $2\pi+1$, a parity constraint
+can collapse the effective box and restore the one-dimensional window bound.
+
+\begin{corollary}[Alternating-parity window bound]\label{cor:altwindow}
+Let $B\ge1$ be a fixed odd integer, and let $\pi$ be a parity-alternating permutation of $1,\dots,n$ (meaning
+$\pi(i)\not\equiv\pi(i+1)\pmod2$ for $1\le i<n$). Then no run sum of $2\pi+B$ is congruent to $2$ modulo $4$,
+and
+\[
+  |\Sset(2\pi+B)|\;\le\;\Bigl(\frac18+\frac{\sqrt2}{4}\Bigr)n^2+O_B(n)\;<\;0.4786\,n^2+O_B(n).
+\]
+\end{corollary}
+
+\begin{proof}
+Every adjacent pair in $2\pi+B$ has one odd and one even value of $\pi$, so its sum is congruent to
+$2(1)+2B\equiv0\pmod4$. Thus $Q_{2j}$ and $Q_{2j+1}-Q_1$ are divisible by $4$ for all indices, and no
+even-length run sum can be $2\pmod4$, while odd-length runs have odd sums. Setting $X_0=\{Q_{2j}/4\}$ and
+$X_1=\{(Q_{2j+1}-Q_1)/4\}$ inside $\{0,\dots,N'\}$ with $N'=\lfloor N/4\rfloor\le(n^2+(B+1)n)/4$, we have
+$|X_0|+|X_1|=n+1$ and $|X_0|^2+|X_1|^2\ge(n+1)^2/2$. Every even-length run sum is $4d$ for a difference $d$ of
+$X_0$ or $X_1$, so summing the two-way window count of Proposition~\ref{prop:window} over $X_0$ and $X_1$ at
+$u=\lceil(\sqrt2-1)n^2/4\rceil$ shows that the even-length runs lose at least
+$\tfrac{3-2\sqrt2}{8}n^2-O_B(n)$ sums (details in Section~\ref{s2:ss:window} of the supplement), leaving at most
+$\bigl(\tfrac12-\tfrac{3-2\sqrt2}{8}\bigr)n^2+O_B(n)=\bigl(\tfrac18+\tfrac{\sqrt2}{4}\bigr)n^2+O_B(n)$ distinct
+run sums in total.
+\end{proof}
+
+In Theorem~\ref{thm:altodd} of Section~\ref{sec:crit}, positive-semidefinite Fourier weights sharpen this ceiling
+unconditionally to $\caltodd\,n^2+O_B(n)<\caltodddec\,n^2+O_B(n)$ for all $n$ and all odd $B$.
+
+\subsection{Residue decoupling, drift spread, and phase transitions}\label{open:ss:scale}
+
+Density alone does not determine which runs can collide: readings with the same density can behave quite
+differently, and two further axes of the triad---prime arithmetic along $(A,B)$ and prefix-sum drift
+spread---control cross-length and same-length repetitions.
+
+\begin{lemma}[Residues\,\leanokw]\label{open:lem:residues}
+Let $A\ge1$ and $B\ge0$ be coprime, let $q$ be a prime, and let $\pi$ be a permutation of $1,\dots,n$.
+\begin{enumerate}
+\item[\textup{(a)}] If $q\mid A$, two runs with the same sum in $A\pi+B$ have lengths that are congruent modulo
+  $q$.
+\item[\textup{(b)}] If $q\nmid A$, there is exactly one residue $v^*$ modulo $q$ with $Av^*+B\equiv0\pmod q$, and
+  all runs inside a block of entries congruent to $v^*$ have sums divisible by $q$.
+\item[\textup{(c)}] Let $0\le\rho<q$. The entries of $\{1,\dots,n\}$ congruent to $\rho$ modulo $q$ are the
+  numbers $qu+\rho$, and $A(qu+\rho)+B=(qA)u+(A\rho+B)$, where $\gcd(qA,\,A\rho+B)$ is $q$ if $q\nmid A$ and
+  $\rho\equiv v^*\pmod q$, and $1$ otherwise. Thus in $A\pi+B$ a block consisting of these entries, in any order,
+  is $q$ times an arrangement of an arithmetic progression with difference $A$ in the first case, and an
+  arrangement of one with difference $qA$ in all other cases.
+\item[\textup{(d)}] The runs of even length of $A\pi+B$ starting at an odd position are the runs of the values
+  $A\bigl(\pi(2j-1)+\pi(2j)\bigr)+2B$, and those starting at an even position are the runs of the values
+  $A\bigl(\pi(2j)+\pi(2j+1)\bigr)+2B$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~\textup{(a)} is Lemma~\ref{lem:readings}\textup{(a)}, and \textup{(b)} holds because $A$ is invertible
+modulo $q$. In \textup{(c)}, $\gcd(qA,A\rho+B)$ divides $q\gcd(A,A\rho+B)=q\gcd(A,B)=q$, and $q$ divides
+$A\rho+B$ precisely when $q\nmid A$ and $\rho\equiv v^*\pmod q$, since $q\mid A$ gives
+$A\rho+B\equiv B\not\equiv0\pmod q$. Part~\textup{(d)} is immediate.
+\end{proof}
+
+In case~\textup{(a)} we say that $q$ is \emph{locked}, and in case~\textup{(b)} that $q$ \emph{traps} the
+residue $v^*$. An arrangement of an arithmetic progression with difference $A'$ has box density
+$\varrho=\binom{n+1}{2}/N\sim 1/A'$. Hence by~\textup{(c)} the entries of a trapped residue class form, apart
+from its least element, a reading of the same density again, whereas every other residue class forms a sparser
+progression whose density is divided by $q$. For $\pi$ itself and $q=2$, the even entries form the original
+problem at half size, while the odd entries $1,3,5,\dots$ are, apart from the entry $1$, the values $2\pi'+1$ of
+Section~\ref{sec:crit}. Combining $q=2$ and $q=3$, the six residue classes of $\{1,\dots,n\}$ modulo $6$ become
+progressions with differences $1$ (the class of $0$), $2$ (the class of $3$), $3$ (the classes of $2$ and $4$),
+and $6$ (the classes of $1$ and $5$), corresponding to Table~\ref{tab:mod6}.
+
+\begin{table}[ht]
+\centering
+\caption{The readings $A\pi+B$ by $\gcd(A,6)$: whether the primes $2$ and $3$ are locked or trap a residue
+(Lemma~\ref{open:lem:residues}), and the limiting density $\varrho=\lim_{n\to\infty}\binom{n+1}{2}/N=1/A$ of the
+first reading of each row. In $\pi$, $2$ traps the even entries and $3$ traps multiples of $3$; in $2\pi+1$, $3$
+traps entries congruent to $1\pmod3$; in $3\pi+1$, $2$ traps the odd entries.}\label{tab:mod6}
+\begin{tabular}{@{}cllll@{}}
+\toprule
+$\gcd(A,6)$ & first readings & the prime $2$ & the prime $3$ & $\varrho$\\
+\midrule
+$1$ & $\pi$;\ \ $5\pi+1$, \dots, $5\pi+4$ & traps & traps & $1$\\
+$2$ & $2\pi+1$;\ \ $4\pi+1$, $4\pi+3$ & locked & traps & $\tfrac12$\\
+$3$ & $3\pi+1$, $3\pi+2$ & traps & locked & $\tfrac13$\\
+$6$ & $6\pi+1$, $6\pi+5$ & locked & locked & $\tfrac16$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With respect to the primes $2$ and $3$, the reading $2\pi+1$ sits strictly between $\pi$, where both primes trap,
+and the readings with $6\mid A$, where both are locked (Table~\ref{tab:mod6}); all primes $q\ge5$ trap in all of
+these readings. By Lemma~\ref{open:lem:residues}\textup{(d)}, pairing consecutive entries implements the dyadic
+shift $(A,B)\mapsto(A,2B)$ as an exact run-sum identity, and repeating residue splitting or dyadic pairing
+cascades these reductions (Section~\ref{s6:ss:readings} of the supplement). In every reading with
+$A\equiv2\pmod4$ and $B$ odd, alternating-parity permutations satisfy the same collapse modulo $4$ as in
+Corollary~\ref{cor:altwindow}.
+
+The third axis of the triad measures how far the prefix sums deviate from a line of slope $c/2$. For any real
+number $c$, set
+\[
+  z_i^c=2P_i-ci\quad(0\le i\le n),\qquad W_c(\pi)=\max_{0\le i\le n}z_i^c-\min_{0\le i\le n}z_i^c,
+\]
+and write $W(\pi)=W_{n+1}(\pi)$ for the centred drift spread. Every permutation $\pi$ of $1,\dots,n$ satisfies
+the universal spread floor
+\begin{equation}\label{count:eq:spreadfloor}
+  W_c(\pi)\;\ge\;\max\bigl(n-1,\;n|n+1-c|,\;2n-c,\;c-2\bigr):
+\end{equation}
+indeed, $z_n^c-z_0^c=n(n+1-c)$, while $z_k^c-z_{k-1}^c=2n-c$ where $\pi(k)=n$ and $z_{k'-1}^c-z_{k'}^c=c-2$ where
+$\pi(k')=1$, and $\max(2n-c,c-2)\ge\tfrac12\bigl((2n-c)+(c-2)\bigr)=n-1$.
+
+\begin{lemma}[Drift freeze\,\leanokw]\label{open:lem:band}
+Let $\pi$ be a permutation of $1,\dots,n$, let $c\in\mathbb{R}$, and let $A\ge1$ and $B\ge0$ be coprime. If two
+runs of $\pi$ whose lengths differ by $kA$ ($k\ge1$) have equal sums in $A\pi+B$, then
+$2W_c(\pi)\ge k(Ac+2B)$. In particular, if $2W_c(\pi)<Ac+2B$ for some $c\in\mathbb{R}$, then $I_{A,B}(\pi)=0$
+and $|\Sset_{A,B}(\pi)|=E(\pi)$.
+\end{lemma}
+
+\begin{proof}
+Let the runs correspond to $i<j$ and $i'<j'$ with $j'-i'=j-i+kA$. By Lemma~\ref{lem:readings}\textup{(a)},
+$2(P_j-P_i)-2(P_{j'}-P_{i'})=2kB$, which rewrites as $(z_j^c-z_i^c)-(z_{j'}^c-z_{i'}^c)=k(Ac+2B)$. Since
+$|z_j^c-z_i^c|\le W_c(\pi)$ and $|z_{j'}^c-z_{i'}^c|\le W_c(\pi)$, we obtain $2W_c(\pi)\ge k(Ac+2B)$. Whenever
+$2W_c(\pi)<Ac+2B$ (forcing $Ac+2B>0$), no two runs of different lengths share a sum in $A\pi+B$, so
+$|\Sset_{A,B}(\pi)|=E(\pi)$ by Lemma~\ref{lem:readings}\textup{(b)}; since an odd length and an even length are
+always different, it also follows that $I_{A,B}(\pi)=0$.
+\end{proof}
+
+In the opposite direction, a small drift spread $W_c(\pi)$ forces same-length repetitions---hence a loss in
+$E(\pi)$ and therefore in every affine reading $A\pi+B$ at once---by a two-dimensional window count on the
+points $(k,P_k-\tfrac{c}{2}k)$ (Theorem~\ref{thm:smallspreadproof} in Section~\ref{app:proofs} of the supplement,
+and Section~\ref{s2:ss:window}).
+
+\begin{proposition}[Loss at small spread\,\leanokw]\label{prop:smallspread}
+Let $\pi$ be a permutation of $1,\dots,n$ and let $c\in\mathbb{R}$.
+\begin{enumerate}
+\item[\textup{(a)}] For every integer $u\ge2$ and every even integer $v\ge2$,
+  \[
+    (u-1)\Bigl(\binom{n+1}{2}-E(\pi)\Bigr)\;\ge\;
+    \frac{u^2v\,(n+1)^2}{2(n+u)\bigl(W_c(\pi)+v\bigr)}-\frac{u(n+1)}{2}-\frac{u(u-1)v}{4}.
+  \]
+\item[\textup{(b)}] For every $0<\varepsilon\le1$, if $W_c(\pi)\le2(1-\varepsilon)(n+1)$, then for all coprime
+  integers $A\ge1$ and $B\ge0$,
+  \[
+    |\Sset_{A,B}(\pi)|\;\le\;E(\pi)\;<\;\frac{n(n+1)}{2}-\frac{\varepsilon^3}{64}(n+1)^2+\frac{n+2}{2}.
+  \]
+\end{enumerate}
+\end{proposition}
+
+Part~\textup{(b)} is proved in Section~\ref{app:proofs} of the supplement (Theorem~\ref{thm:smallspreadproof}),
+and part~\textup{(a)} is proved by the same argument in Section~\ref{s2:ss:window} of the supplement; Lean
+establishes a centre-free variant with weaker constants (Appendix~\ref{papp:formal}). Combining
+Lemma~\ref{open:lem:band} with Proposition~\ref{prop:smallspread} reveals a sharp phase-transition ladder across
+the readings $A\pi+B$.
+
+\begin{corollary}[Drift-freeze phase transitions across $A\pi+B$]\label{cor:driftphase}
+Fix coprime integers $A\ge1$ and $B\ge0$, and consider the class of permutations $\pi$ of $1,\dots,n$ satisfying
+the drift-freeze hypothesis $2W_c(\pi)<Ac+2B$ of Lemma~\textup{\ref{open:lem:band}} for some $c\in\mathbb{R}$
+(so that $|\Sset_{A,B}(\pi)|=E(\pi)$). For $2n>A$, any such $\pi$ satisfies $|c-(n+1)|=O_{A,B}(1)$ and
+$W_c(\pi)<\tfrac{A}{2}n+O_{A,B}(1)$, and the freeze class exhibits the following transitions:
+\begin{enumerate}
+\item[\textup{(a)}] \textup{($A=1$, $B=0$.)} For every $n\ge3$ and every $c\in\mathbb{R}$, $2W_c(\pi)\ge c$, so
+  the drift-freeze class is empty.
+\item[\textup{(b)}] \textup{($A=2$, $B$ odd.)} Every $\pi$ in the freeze class satisfies $W_c(\pi)\le n+O_B(1)$
+  and suffers a forced same-length loss
+  \[
+    \binom{n+1}{2}-E(\pi)\;\ge\;\frac{7}{1600}\,n^2-O_B(n)\;=\;0.004375\,n^2-O_B(n).
+  \]
+  At $c=n+1$ and $B=1$, where the freeze threshold is $W_{n+1}(\pi)\le n+1$,
+  Proposition~\textup{\ref{prop:smallspread}}\textup{(a)} already forces $\binom{n+1}{2}-E(\pi)\ge1$ for every
+  $n\ge93$.
+\item[\textup{(c)}] \textup{($A=3$, $3\nmid B$.)} Every $\pi$ in the freeze class satisfies
+  $W_c(\pi)\le\tfrac32n+O_B(1)$ and suffers a forced same-length loss
+  \[
+    \binom{n+1}{2}-E(\pi)\;\ge\;\frac{11}{29952}\,n^2-O_B(n)\;>\;0.000367\,n^2-O_B(n).
+  \]
+\item[\textup{(d)}] \textup{($A=4$ critical edge and $A\ge5$ open window.)} At $A=4$, the freeze threshold
+  $W_c(\pi)<2n+O_B(1)$ meets the compression edge $W_c(\pi)=2n$, where the lower bound of
+  Proposition~\textup{\ref{prop:smallspread}}\textup{(a)} vanishes. For $A\ge5$, a positive-width window
+  $2n\le W_c(\pi)<\tfrac{A}{2}n+O_B(1)$ opens above the compression threshold, admitting drift-frozen
+  permutations with $E(\pi)=\binom{n+1}{2}$ (realized in Section~\ref{sec:crit} by prime arithmetic
+  progressions in $(6,17)$ and $(8,1)$).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For \textup{(a)}, if $n\ge3$ then $\tfrac{4}{3}n\ge4$, so every $c\in\mathbb{R}$ satisfies either $c\le\tfrac{4}{3}n$
+(giving $W_c(\pi)\ge 2n-c\ge c/2$ by \eqref{count:eq:spreadfloor}) or $c\ge4$ (giving $W_c(\pi)\ge c-2\ge c/2$).
+In general, if $2W_c(\pi)<Ac+2B$ and $2n>A$, then \eqref{count:eq:spreadfloor} yields
+$2n|n+1-c|<Ac+2B$, whence $|c-(n+1)|<\tfrac{A(n+1)+2B}{2n-A}=O_{A,B}(1)$ and
+$W_c(\pi)<\tfrac{A}{2}(n+1)+O_{A,B}(1)$.
+
+Now suppose $W_c(\pi)\le wn+O_{A,B}(1)$ with $w>0$, and put $u=\lceil\alpha n\rceil$,
+$v=2\lceil\beta n/2\rceil$ for rationals $\alpha,\beta>0$. Dividing Proposition~\ref{prop:smallspread}\textup{(a)}
+by $(u-1)n^2$ yields
+\[
+  \frac{1}{n^2}\Bigl(\binom{n+1}{2}-E(\pi)\Bigr)\;\ge\;\kappa(w,\alpha,\beta)-O_{A,B}\Bigl(\frac{1}{n}\Bigr),
+  \qquad \kappa(w,\alpha,\beta):=\frac{\alpha\beta}{4}\Bigl(\frac{2}{(1+\alpha)(w+\beta)}-1\Bigr).
+\]
+Substituting $(w,\alpha,\beta)=(1,\tfrac14,\tfrac14)$ gives
+$\kappa(1,\tfrac14,\tfrac14)=\tfrac{1}{64}\bigl(\tfrac{32}{25}-1\bigr)=\tfrac{7}{1600}$, proving \textup{(b)},
+while $(w,\alpha,\beta)=(\tfrac32,\tfrac18,\tfrac18)$ gives
+$\kappa(\tfrac32,\tfrac18,\tfrac18)=\tfrac{1}{256}\bigl(\tfrac{128}{117}-1\bigr)=\tfrac{11}{29952}$, proving
+\textup{(c)}. For $W_{n+1}(\pi)\le n+1$, taking $u=\lfloor(n+1)/4\rfloor$ and $v=2\lceil n/7\rceil$ makes the
+right-hand side of Proposition~\ref{prop:smallspread}\textup{(a)} strictly positive for every $n\ge93$ (verified
+directly for $93\le n<500$, and holding for $n\ge500$ since $\kappa(1,\tfrac14,\tfrac27)=\tfrac{11}{2520}>0$).
+Finally, at $w=2$ we have $(1+\alpha)(2+\beta)>2$ and hence $\kappa(2,\alpha,\beta)<0$ for all
+$\alpha,\beta>0$, giving \textup{(d)}.
+\end{proof}
+
+Corollary~\ref{cor:driftphase} bounds only permutations in the drift-freeze regime $2W_c(\pi)<Ac+2B$, not the
+unconstrained extrema $f_{A,B}(n)$: a permutation with larger drift spread can achieve higher counts in $2\pi+1$
+or $3\pi+1$ by allowing bounded cross-length collisions while keeping $E(\pi)$ near $\binom{n+1}{2}$.

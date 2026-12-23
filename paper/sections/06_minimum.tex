@@ -1,0 +1,86 @@
+% 06_minimum.tex -- Section 6: the minimum as a consequence (companion paper bridge).
+% Label preserved: sec:min.
+\section{The minimum as a consequence}\label{sec:min}
+
+Recall from Definition~\ref{def:S} (Section~\ref{sec:count}) that $g(n)=\min_{\pi}|\Sset(\pi)|$ and
+$\godd(n)=\min_{\pi}|\Sodd(\pi)|$ are the smallest numbers of distinct consecutive sums of $\pi$ and of $2\pi+1$,
+taken over all permutations $\pi$ of $\{1,\dots,n\}$. Building on Solymosi's $n^{3/2}$ lower bound for sets with
+distinct consecutive differences~\cite{Solymosi2005,RSSS2020} (applied to permutations by
+Konieczny~\cite[Proposition~6.1]{Konieczny2015}) and Korsky's first power-saving
+construction~\cite{KorskyForum2026}, the companion paper~\cite{CompanionMin} establishes the following bounds on
+$g(n)$ and $\godd(n)$; complete proofs and formal verification in Lean~4 appear there.
+
+\begin{itemize}
+\item \emph{Asymptotic window.} For all $n\ge1$, $(n+1)\sqrt{n/8}<g(n),\godd(n)$, while for all sufficiently
+  large $n$ a base-$16$ digit-additive construction yields
+  \[
+    \Bigl(\frac{\sqrt{2}}{4}-o(1)\Bigr)n^{3/2}\;\le\;g(n),\,\godd(n)\;\le\;C\,n^{\minexp}(\log n)^3,
+  \]
+  where $\theta=\log_{16}132.8647<\minexp$ (so $g(n),\godd(n)<n^{1.7635}$ for all large $n$).
+\item \emph{Uniform affine bound.} For every $n\ge1$ there exists a permutation $\pi$ of $\{1,\dots,n\}$ such that,
+  simultaneously for all integers $A_0\ge1$ and $B_0\ge0$, the affine sequence $(A_0\pi(i)+B_0)_{1\le i\le n}$ has at
+  most $6\,n^{1181/653}$ distinct consecutive sums ($1181/653<1.80858$).
+\item \emph{Prefix-sum difference sets and sumsets.} For the set $A(\pi)=\{P_0,P_1,\dots,P_n\}$ of prefix sums
+  (whose consecutive differences are $1,\dots,n$), $A(\pi)-A(\pi)=\Sset(\pi)\cup\{0\}\cup(-\Sset(\pi))$, so
+  $|A(\pi)-A(\pi)|=2|\Sset(\pi)|+1$ (against $n^2+n+1$ for a Sidon set of $n+1$ elements). The base-$16$
+  permutations give $|A(\pi)-A(\pi)|<11\,n^{\minexp}$, answering Konieczny's~\cite[Question~6]{Konieczny2015}
+  negatively for $\delta<2-\theta\approx0.2365$ (whereas~\cite{Solymosi2005,RSSS2020} gives $\delta=\tfrac12$),
+  and along $n=2\cdot3^k$ a base-$3$ construction gives $|A-A|<3\,n^{\minexpthree}$ together with
+  $|A+A|<2\,n^{\sumexpthree}=O(|A|^{\sumexpthree})$, improving the sumset exponent $1+\log_{43}28>1.8859$ of
+  Ruzsa and Solymosi~\cite[Theorem~11]{RuzsaSolymosi2022}.
+\end{itemize}
+
+Rather than standing apart from the maximum problem, these subquadratic constructions and lower bounds arise
+directly from four structural features uncovered in Sections~\ref{sec:count}--\ref{sec:crit}.
+
+\begin{enumerate}
+\item \emph{From level ceilings to arbitrarily low counts in structured classes (\leanokw).} Mapping the $K$-level
+  counting ceilings (Sections~\ref{sec:decomp} and~\ref{sec:max}; Appendix~\ref{papp:levels}) showed that
+  restricting to structured macroscopic shapes or to fixed parity imposes no positive quadratic floor on
+  $|\Sset(\pi)|$. Starting from the alternating complement arrangement $(1,n,2,n-1,\dots)$ of
+  Theorem~\ref{thm:overlap} (Section~\ref{sec:max}, which has $|\Sset(\sigma)|=\tfrac14n^2+\tfrac32n-1$), along
+  $n=12r$ ($r\ge5$) a single transposition lowers $|\Sset(\pi)|$ from $\tfrac14n^2+O(n)$ to at most
+  $\tfrac29n^2+4n+6$ while preserving its flat prefix-sum profile (\leanok, Appendix~\ref{papp:formal}). More
+  decisively, recursive base-$10$ digit-additive block refinements inside the fixed-parity
+  class (Section~\ref{sec:decomp}) produce, for every $k\ge1$ and $n=2\cdot10^k=4h$ ($h=5\cdot10^{k-1}$), a
+  fixed-parity permutation with $z_0=3h+1$ and
+  \[
+    |\Sset(\pi)|\;\le\;\frac{61^k-1}{2}+\frac{61^k-1}{2}+64^k+4h\;=\;O(n^{1.8062})\;=\;o(n^2)
+  \]
+  (\leanok, Appendix~\ref{papp:formal}; see also Supplement Section~\ref{supp:sec6}). Refining these digit-additive
+  blocks in base~$16$ pushes the fixed-parity upper bound down to $O(n^{\minexp}(\log n)^3)$~\cite{CompanionMin}.
+
+\item \emph{Zero-defect equality across all divisors of the block multiplier (\leanok).} In the modulo-$q$
+  prefix-sum decomposition of Section~\ref{sec:decomp} and Proposition~\ref{prop:qdefect} (Section~\ref{sec:max}; see
+  also Supplement Remark~\ref{rem:residue}), the count $z_0$ (written $c_0$ in~\cite{CompanionMin}) of prefix sums
+  $P_j\equiv0\pmod q$ ($0\le j\le n$) obeys the exact identity
+  \[
+    2z_0+D_q(\pi)\;=\;n+K_0(\pi)+2,
+  \]
+  where $K_0(\pi)=\lfloor n/q\rfloor$ (written $\mathrm{keep}_q(\pi)$ in~\cite{CompanionMin}) is the number of
+  entries divisible by $q$ and the nonnegative defect $D_q(\pi)$
+  vanishes if and only if $\pi$ decomposes into minimal zero-sum atoms modulo $q$ (single entries divisible by $q$
+  and adjacent pairs of non-multiples whose sum is divisible by $q$; \leanok). Digit-additive base-$M$
+  permutations with block multiplier $M\ge2$ satisfy exact zero-defect equality $D_d(\pi)=0$ simultaneously for
+  every divisor $d\mid M$ with $d\ge2$ (\leanok, Appendix~\ref{papp:formal}), attaining exact equality in that
+  maximum-side share bound across all divisor scales (and forcing $8d\,|\Sset(\pi)|\le(3d+1)n^2+4dn$ at $n=2BM$)
+  while compressing $|\Sset(\pi)|$ to $o(n^2)$~\cite{CompanionMin}.
+
+\item \emph{Fixed-parity tiling (\leanokw).} Whenever the block multiplier $M$ is even, the digit-additive block
+  permutations have $D_2(\pi)=0$ and therefore lie in the fixed-parity class (\leanok, Appendix~\ref{papp:formal};
+  Section~\ref{sec:decomp}), where the sharper maximum upper bound $\cfpupdec\,n^2+O(n)$ of
+  Proposition~\ref{prop:fixedparity} (Section~\ref{sec:max}) holds. Furthermore, for every $n\equiv0,1\pmod4$ with
+  $n\ge64$, the $O(n^{\minexp}(\log n)^3)$ upper bound on $g(n)$ is attained inside this fixed-parity
+  class~\cite{CompanionMin}.
+
+\item \emph{A shared two-set injection.} For sequences $P,Q$ on $\{0,\dots,M-1\}$ with injective difference $Q-P$,
+  the lag-indexed extension map $(j,j+d)\mapsto(d,\,P_{j+d}-P_j,\,Q_{j+d}-P_j)$ is injective (since
+  $(Q_{j+d}-P_j)-(P_{j+d}-P_j)=Q_{j+d}-P_{j+d}$ recovers $j+d$, and $d$ recovers $j$). Specializing to
+  $(j,i)\mapsto(P_{i-1}-P_j,\,P_i-P_j)$ for consecutive prefix sums (where $P_i-P_{i-1}=\pi(i)$ is injective and
+  $P$ is strictly increasing, so $i$ and $j$ are recovered directly without recording $i-1-j$) yields the universal
+  $(n+1)\sqrt{n/8}<g(n),\godd(n)$ lower bound, while applying the lag-indexed map to the even- and odd-indexed prefix
+  sums $P_{2j},P_{2j+1}$ ($0\le j<b^k$) of a base-$b$ digit-additive permutation at recursion depth $k$ gives
+  $|A|\,|C|\ge b^{3k}$ for the lag-indexed difference-pair sets
+  $A=\{(d,P_{2(j+d)}-P_{2j}):0\le j,j+d<b^k\}$ and $C=\{(d,P_{2(j+d)+1}-P_{2j}):0\le j,j+d<b^k\}$~\cite{CompanionMin}, explaining why both meet at
+  the exponent $\tfrac32$.
+\end{enumerate}

@@ -1,0 +1,24 @@
+% B_small.tex -- Appendix B: Small values. Labels: app:small, small:tab:values.
+\section{Small values}\label{app:small}
+
+Table~\ref{small:tab:values} records the exact values of $g(n)$ and $\godd(n)$ for $1\le n\le 12$, computed by exhaustive depth-first enumeration of all $n!$ permutations of $\{1,\dots,n\}$ ($479{,}001{,}600$ permutations at $n=12$) using \progfile{small_values.c} without pruning or reversal symmetry. An independent Python enumerator reproduces both rows for all $1\le n\le 9$. No asymptotic conclusion is drawn from these small values.
+
+\begin{table}[ht]
+\centering
+\caption{Exact values of $g(n)$ and $\godd(n)$ for $1\le n\le 12$, obtained by exhaustive enumeration of all $n!$ permutations. The row $g(n)$ agrees with OEIS A390187 \cite{OEISA390187}.}\label{small:tab:values}
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+\toprule
+$n$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12\\
+\midrule
+$n(n+1)/2$ & 1 & 3 & 6 & 10 & 15 & 21 & 28 & 36 & 45 & 55 & 66 & 78\\
+$g(n)$     & 1 & 3 & 5 & 7 & 10 & 13 & 17 & 20 & 25 & 30 & 33 & 39\\
+$\godd(n)$ & 1 & 3 & 6 & 9 & 13 & 17 & 22 & 25 & 32 & 37 & 44 & 48\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Beyond $n=12$, OEIS A390187 \cite{OEISA390187} (submitted by D.~Leary, with the last three terms added by B.~Dobbelaere) records the further exact values of $g(n)$ for $13\le n\le 18$:
+\[
+  44,\quad 50,\quad 56,\quad 63,\quad 70,\quad 77.
+\]
+For the odd variant, computer searches (not exhaustive) give $\godd(13)\le 56$ and $\godd(14)\le 62$. Notice that $g(n)\le\godd(n)$ throughout $1\le n\le 12$, and both exceed the lower bound $(n+1)\sqrt{n/8}$ of Theorem~\ref{thm:minlower}, which equals $15.9\ldots$ at $n=12$.

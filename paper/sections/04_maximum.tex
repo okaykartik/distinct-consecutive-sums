@@ -1,0 +1,1053 @@
+% 04_maximum.tex -- Section 4: The maximum outside and inside fixed parity.
+% Preserved baseline labels: sec:max, thm:upper, count:eq:upper, lem:limsup, prop:fixedparity, prop:linearcert,
+% pa:method, pa:lem:square, pa:eq:quad, pa:eq:lin, pa:lem:transport, pa:eq:thetan, thm:corner, pa:eq:slack,
+% pa:ss:overlap, pa:eq:threeway, thm:overlap, open:prop:snake, sec:lower, lower:ss:family, ex:sixteen,
+% def:family, lower:tab:tau, lower:lem:perm, lower:ss:cert, thm:lower, lower:eq:fin, lem:liminf,
+% lower:ss:method, lower:lem:two, lower:eq:ij, lower:prop:count, lower:eq:count, lower:eq:mean,
+% lower:prop:small, lower:ss:ceilings, lem:rearr, prop:evenfirst, lower:ex:blocks, prop:twosided, rem:blind,
+% crit:prop:third, open:eq:three, open:prop:limit.
+% New labels: prop:fourway, prop:l2refuted, prop:qdefect, prop:qmoment, prop:pivspi2.
+\section{The maximum outside and inside fixed parity}\label{sec:max}
+
+The window count of Section~\ref{sec:count} (Corollary~\ref{cor:window}) shows that $\csup < \windowdec$, and
+Konieczny~\cite[Theorem~1.2]{Konieczny2015} proved that $\KonLowDec < \cinf \le \csup \le \KonUpExact < \KonUpDec$;
+in a recent preprint Chen~\cite{Chen2026} obtains $f(n) \le 0.4435834\,n^2 + 1100\,n$ and at least
+$0.309799\,n^2$ distinct run sums for $n = 3p$ with $p$ a large prime. Meanwhile, the parity-counting bound of
+Section~\ref{sec:decomposition} (Proposition~\ref{prop:profile}) stops at $\tfrac{7}{16}n^2 + O(n)$ on the
+fixed-parity class and cannot drop below $\tfrac{7}{16}n^2$ on any permutation. This section develops the upper
+and lower bounds for $f(n)$ outside fixed parity (Section~\ref{max:ss:upper}) and inside fixed parity
+(Section~\ref{sec:lower}), tightening the interval to
+\[
+  \cmaxlowdec \;<\; \cmaxlow \;\le\; \cinf \;\le\; \csup \;\le\; \cmaxup \;=\; \cmaxupdec .
+\]
+
+\subsection{Outside fixed parity: Fourier bounds, corner conservation, and overlap rigidity}\label{max:ss:upper}
+
+\begin{theorem}[\leanok]\label{thm:upper}
+There is a natural number $C$ such that for every $n\ge1$ and every permutation $\pi$ of $1,\dots,n$
+\begin{equation}\label{count:eq:upper}
+  10^{7}\,|\Sset(\pi)|\;\le\;4378500\,n^2+C\,n ,
+  \qquad\text{that is,}\qquad
+  |\Sset(\pi)|\;\le\;\cmaxup\,n^2+\frac{C}{10^{7}}\,n,\quad \cmaxup=\cmaxupdec .
+\end{equation}
+\end{theorem}
+
+\begin{proof}[Formal proof]
+Section~\ref{pa:method} reduces the theorem to a finite computation by three short lemmas, which are proved
+there. The computation (that the test function has values in $[0,1]$, that a box in $\mathbb{R}^6$ contains a
+vector attached to $\pi$ or to its reversal, that $367$ smaller boxes cover this box, and one inequality for
+each of them) has been carried out by computer only, inside the formal proof of the whole statement in Lean
+(Appendix~\ref{papp:formal}).
+\end{proof}
+
+The data of the proof, its \emph{certificate}, were produced by a branch-and-bound search in floating-point
+arithmetic, which is not part of the proof; the number $\tfrac{8757}{20000}$ is the target that was set
+for this search. The constant $C$ is chosen before $n$ and $\pi$, and the statement gives no value of it
+(Section~\ref{s2:ss:cert} of the supplement). The theorem implies the following bound for the upper limit.
+
+\begin{lemma}\label{lem:limsup}
+We have $\csup=\limsup_{n\to\infty}f(n)/n^2\le\cmaxup=\cmaxupdec$.
+\end{lemma}
+
+\begin{proof}
+Let $C$ be the constant of Theorem~\ref{thm:upper}. Applying \eqref{count:eq:upper} to a permutation with
+$|\Sset(\pi)|=f(n)$ and dividing by $10^{7}n^2$ gives $f(n)/n^2\le\tfrac{8757}{20000}+C/(10^{7}n)$ for every
+$n\ge1$, because $\tfrac{4378500}{10^7}=\tfrac{8757}{20000}$. The last term tends to $0$, because $C$ does not
+depend on $n$.
+\end{proof}
+
+The bound of Theorem~\ref{thm:upper} lies $\tfrac{7}{20000}$ above $\tfrac{7}{16}$, the value at which parity
+counting stops (Proposition~\ref{prop:profile}(b)); whether $\csup\le\tfrac{7}{16}$ is open. The next two
+propositions say what certificates of the same kind give for the permutations of fixed parity (and, by a
+shift-and-append transfer, for the dual fixed-parity class in $\pi+1$), and what no certificate of this kind
+can give for all permutations.
+
+\begin{proposition}[Fixed parity\,\leanok]\label{prop:fixedparity}
+There is a natural number $C'$ such that $10^{7}|\Sset(\pi)|\le4358500\,n^2+C'n$ for every $n\ge1$ and every
+permutation $\pi$ of $1,\dots,n$ of fixed parity.
+\end{proposition}
+
+\begin{proof}[Formal proof]
+This statement has a formal proof in Lean (Appendix~\ref{papp:formal}). The method is that of
+Section~\ref{pa:method}, with the test function of the paragraph \emph{Fixed parity} there; we have not written
+out the reduction for this test function, and the finite computation has been carried out by computer only.
+\end{proof}
+
+As in Lemma~\ref{lem:limsup}, the upper limit of the maximum of $|\Sset(\pi)|/n^2$ over the permutations of
+fixed parity is therefore at most $\cfpup=\cfpupdec$, which is $\tfrac{33}{20000}$ below $\tfrac{7}{16}$. The
+proposition bounds neither $f(n)$ nor $\csup$ (Question~\ref{q:fixedparity}), though appending~$1$ to $\pi+1$
+transfers the same bound $\cfpupdec\,n^2+O(n)$ to the dual fixed-parity class in the reading $\pi+1$
+(Proposition~\ref{prop:qdefect}(d)).
+
+Call a \emph{linear certificate} for $n$ a positive integer $D$ with integers
+$\kappa(d),\nu(d)$, $1\le d\le n(n+1)/2$, such that $\kappa(d)\ge0$ and $\kappa(d)+\nu(d)k\ge D$ for
+$1\le k\le n$. With $r_\pi(d)$ the number of runs of $\pi$ with sum $d$, put
+$U(\pi)=\sum_d\bigl(\kappa(d)+\nu(d)r_\pi(d)\bigr)$. Then $D\,|\Sset(\pi)|\le U(\pi)$ for every permutation
+$\pi$ of $1,\dots,n$: a number $d$ that is a run sum contributes at least $D$, because $1\le r_\pi(d)\le n$,
+and every other $d$ contributes $\kappa(d)\ge0$.
+
+\begin{proposition}[Linear certificates\,\leanok]\label{prop:linearcert}
+There is $n_0$ such that for every $n\ge n_0$ and every linear certificate for $n$ some permutation $\pi$ of
+$1,\dots,n$ has $10^{7}\,U(\pi)\ge4375029\,Dn^2$, and in particular $16\,U(\pi)>7Dn^2$.
+\end{proposition}
+
+\begin{proof}[Formal proof]
+One step is short. Let $\Pi$ be a finite set of permutations of $1,\dots,n$ and $\bar r(d)$ the average of
+$r_\pi(d)$ over $\pi\in\Pi$, so that $0\le\bar r(d)\le n$. For each $d$ the function $x\mapsto\kappa(d)+\nu(d)x$
+is affine, at least $0$ at $x=0$ and at least $D$ at $x=1$ and at $x=n$; hence it is at least $D\min(1,x)$ on
+$[0,n]$. So the average of $U(\pi)$ over $\Pi$, and therefore $U(\pi)$ for some $\pi\in\Pi$, is at least
+$D\sum_d\min(1,\bar r(d))$, whatever the certificate. The formal proof constructs such sets $\Pi$ for all large
+$n$ and bounds this sum from below by $0.4375029\,n^2$ (Appendix~\ref{papp:formal}). Of the construction we have
+no written proof.
+\end{proof}
+
+Proposition~\ref{prop:linearcert} concerns one certificate for each $n$, chosen before $\pi$; it does not show
+that $\csup\ge\tfrac{7}{16}$.
+
+\subsubsection{The method}\label{pa:method}
+
+This subsection describes the method of the formal proof of Theorem~\ref{thm:upper}. The two lemmas below,
+together with Lemma~\ref{pa:lem:test} of Section~\ref{sec:decomposition}, form its analytic part; the rest is
+a finite certificate, checked by $40$ evaluations in Lean's kernel. Here $\pi$ is a permutation of $1,\dots,n$,
+$T=n(n+1)/2$, and $P_0,\dots,P_n$ are the prefix sums of $\pi$.
+
+Recall from Lemma~\ref{pa:lem:test} and \eqref{pa:eq:slackid}--\eqref{pa:eq:U} that any test function
+$\lambda\colon\{1,\dots,T\}\to[0,1]$ gives $|\Sset(\pi)|\le U_\lambda(\pi)$ with exact nonnegative arithmetic
+slack $\sum_{s=1}^T(1-\lambda(s))(r_\pi(s)-1)^+ + \sum_{s\le T,\,r_\pi(s)=0}\lambda(s)$. Theorem~\ref{thm:upper}
+uses a cosine polynomial: fix $\Lambda(\vartheta)=\sum_{m=0}^{K}a_m\cos m\vartheta$ with $0\le\Lambda\le1$ on
+$\mathbb{R}$ and $L>0$, and put $\lambda(s)=\Lambda(s\theta)$ with $\theta=\cpi/(LT)$; then $s\theta=2\cpi x/L$
+with $x=s/(n^2+n)\in(0,\tfrac{1}{2}]$. For $m\ge1$ let
+\[
+  \zeta_m(k)=e^{im\theta(k-T/2)},\qquad G_m(\pi)=\sum_{j=0}^{n}\zeta_m(P_j),\qquad
+  I_m=\int_0^{1/2}\cos\frac{2\cpi mx}{L}\,dx=\frac{\sin(\cpi m/L)}{2\cpi m/L}.
+\]
+
+\begin{lemma}[Squares and reversal]\label{pa:lem:square}
+\textup{(a)} $2\sum_{i<j}\cos\bigl(m\theta(P_j-P_i)\bigr)=|G_m(\pi)|^2-(n+1)$, the sum over $0\le i<j\le n$.
+\textup{(b)} If $\pi'$ is the reversal of $\pi$, then $\Sset(\pi')=\Sset(\pi)$ and $G_m(\pi')=\overline{G_m(\pi)}$.
+\textup{(c)} There is a constant $C_1$, depending only on $\Lambda$ and $L$, such that
+\begin{equation}\label{pa:eq:quad}
+  U_\lambda(\pi)\;\le\;\beta n^2-\frac{1}{2}\sum_{m=1}^{K}a_m\,|G_m(\pi)|^2+C_1n,\qquad
+  \beta=\frac{1}{2}+\sum_{m=1}^{K}a_mI_m .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+(a) Write $\cos\bigl(m\theta(P_j-P_i)\bigr)=\operatorname{Re}\,\zeta_m(P_j)\overline{\zeta_m(P_i)}$ and expand
+$|G_m|^2$.
+(b) The prefix sums of $\pi'$ are $T-P_{n-j}$, and $\zeta_m(T-k)=\overline{\zeta_m(k)}$.
+(c) Insert $\lambda$ into \eqref{pa:eq:U} and use (a). The terms with $m=0$ are $a_0T-a_0T$, because there are
+$T$ pairs $i<j$. For $m\ge1$, $\sum_{s\le T}\cos(ms\theta)$ is a Riemann sum for
+$T\int_0^1\cos(\cpi m\tau/L)\,d\tau=2TI_m$, with error $O(m)$; and $2T=n^2+n$. The terms $\beta n$ and
+$\tfrac{1}{2}(n+1)\sum_{m\ge1}a_m$, the second of which comes from the term $n+1$ in (a), are part of $C_1n$.
+\end{proof}
+
+\emph{Linearisation.} Let $M^-$ be the set of $m$ with $a_m<0$, and let $x(\pi)\in\mathbb{R}^{2|M^-|}$ be the
+vector of the numbers $\operatorname{Re}G_m/n$, $\operatorname{Im}G_m/n$, $m\in M^-$. For $a_m\ge0$ and any
+$c\in\mathbb{C}$, $-|G_m|^2\le n^2|c|^2-2n\operatorname{Re}(\bar cG_m)$. For a real number $g$ with
+$nl\le g\le nu$ and any real $\mu$, $g^2\le n(l+u)g-n^2lu$ and $0\le\mu(nu^*-g)$, where $u^*=u$ if
+$\mu\ge0$ and $u^*=l$ otherwise. So for every box $Q$, every choice of points $c_m$ and multipliers $\mu$ there
+are a number $\gamma_Q$ and a real trigonometric polynomial $f_Q$ of degree at most $K$ such that, with
+$F_Q(k)=f_Q\bigl(\theta(k-T/2)\bigr)$,
+\begin{equation}\label{pa:eq:lin}
+  -\frac{1}{2}\sum_{m=1}^{K}a_m|G_m(\pi)|^2\;\le\;\gamma_Qn^2+n\sum_{j=0}^{n}F_Q(P_j)\qquad\text{whenever }x(\pi)\in Q .
+\end{equation}
+
+\begin{lemma}[A transport inequality]\label{pa:lem:transport}
+Let $F\colon\{0,\dots,T\}\to\mathbb{R}$ and let $\Phi\colon\mathbb{R}\to[0,\infty)$ be convex, non-decreasing and
+piecewise linear, with $\Phi=0$ on $(-\infty,t_0]$, and let $t_1\ge t_0$ with $F\le t_1$. Put
+$D_\Phi(x)=\int_{t_0}^{t_1}\bigl(1-x\Phi'(t)\bigr)^{+}\,dt$. Then
+\[
+  \sum_{i=0}^{n-1}F(P_i)\;\le\;nt_0+\frac{1}{n}\sum_{i=0}^{n-1}\pi(i+1)\,\Phi\bigl(F(P_i)\bigr)+n\int_0^1D_\Phi(x)\,dx .
+\]
+\end{lemma}
+
+\begin{proof}
+For $y\le t_1$ and $x\ge0$ we have $y\le t_0+x\Phi(y)+D_\Phi(x)$: if $y\le t_0$ this holds because $\Phi(y)=0$ and
+$D_\Phi(x)\ge0$, and otherwise
+$y-t_0-x\Phi(y)=\int_{t_0}^{y}(1-x\Phi')\,dt\le D_\Phi(x)$. Put $y=F(P_i)$ and $x=\pi(i+1)/n$ and sum over $i$.
+Since $\pi(1),\dots,\pi(n)$ are the numbers $1,\dots,n$, $\sum_iD_\Phi(\pi(i+1)/n)=\sum_{v=1}^{n}D_\Phi(v/n)$, and
+this is at most $n\int_0^1D_\Phi$ because $D_\Phi$ is non-increasing.
+\end{proof}
+
+The middle term is a Riemann sum, because the gaps $\pi(i+1)=P_{i+1}-P_i$ tile $[0,T)$: for
+$F(k)=f(\theta(k-T/2))$ with $f$ fixed it equals $\tfrac{n}{2}\int_0^1\Phi\bigl(f(\tfrac{\cpi}{L}(\tau-\tfrac{1}{2}))\bigr)d\tau+O(1)$.
+Hence $n\sum_{i<n}F(P_i)\le V(f,\Phi)\,n^2+O(n)$, where
+$V(f,\Phi)=t_0+\tfrac{1}{2}\int_0^1\Phi\bigl(f(\tfrac{\cpi}{L}(\tau-\tfrac{1}{2}))\bigr)d\tau+\int_0^1D_\Phi$.
+
+\emph{Assembly.} By \eqref{pa:eq:U}, \eqref{pa:eq:quad}, \eqref{pa:eq:lin} and Lemma~\ref{pa:lem:transport}
+(the term $j=n$ of \eqref{pa:eq:lin}, which the lemma does not contain, is $O(n)$),
+$|\Sset(\pi)|\le\bigl(\beta+\gamma_Q+V(f_Q,\Phi_Q)\bigr)n^2+O(n)$ whenever $x(\pi)\in Q$. The same lemma with
+$F=\pm\operatorname{Re}\zeta_m$ and $F=\operatorname{Im}\zeta_m$ bounds the coordinates of $x(\pi)$ from above; by
+Lemma~\ref{pa:lem:square}(b) the bounds for the reversal bound the imaginary parts from below, and one may
+assume $\operatorname{Im}G_{m}\ge0$ for one $m\in M^-$. So for large $n$, $x(\pi)$ lies in any box whose sides
+exceed these bounds, and a finite cover of such a box by boxes $Q$ gives
+$\csup\le\max_Q\bigl(\beta+\gamma_Q+V(f_Q,\Phi_Q)\bigr)$.
+
+\emph{The certificate.} The certificate fixes $K=12$, $L=157/200$ and thirteen coefficients $a_m$, of which
+$a_3,a_6,a_{10}$ are negative; so $M^-=\{3,6,10\}$ and $x(\pi)\in\mathbb{R}^6$. It contains a box in
+$\mathbb{R}^6$ in which, as in the preceding paragraph, $x(\pi)$ or the vector of the reversal lies; a tree of
+bisections whose $367$ leaves cover the box without gaps; and for each leaf $Q$ the points $c_m$, the
+multipliers and a function $\Phi_Q$. For each leaf Lean's kernel checks one inequality between integers, and the
+number $4378500$ occurs only on the right-hand side of these $367$ inequalities. The $40$ evaluations are two
+for the coefficients and the box, one for the cover, and $37$ for the leaves in groups of ten
+(Sections~\ref{s2:ss:cert} and~\ref{app:cert} of the supplement).
+
+\emph{The formal proof} has no real numbers. In place of $\theta=\cpi/(LT)$ it uses
+\begin{equation}\label{pa:eq:thetan}
+  \theta_n=4\arctan\frac{\tau}{\lfloor T/2^{18}\rfloor}\quad(T\ge2^{18}),\qquad \tau=3816632135\cdot10^{-15},
+\end{equation}
+for which $e^{i\theta_n/2}$ has rational coordinates. All its $O(n)$ terms are explicit. In the source of the
+proof the inequalities are used from a threshold $N_0\ge2^{19}(240\cdot3816632135+1)+2=480{,}243{,}462{,}911{,}295{,}490$
+on, and the constant that the proof produces is at least $10^{7}(N_0+1)>4.8\cdot10^{24}$; neither number is
+part of the statement of Theorem~\ref{thm:upper}, and the lower bound for the threshold is part of two of the
+Lean statements behind Theorem~\ref{thm:corner} (Section~\ref{app:formal} of the supplement).
+
+\emph{The reach of the method.} The function $\lambda$ depends on $n$ only, and in the formal proof its values are
+rational. So \eqref{pa:eq:U} is a linear certificate in the sense of Proposition~\ref{prop:linearcert}, with
+$\kappa(d)=D\lambda(d)$ and $\nu(d)=D(1-\lambda(d))$ for a common denominator $D$ and $U(\pi)=D\,U_\lambda(\pi)$, and
+all later steps bound $U_\lambda(\pi)$ from above. By that proposition, for every large $n$ some
+permutation has $U_\lambda(\pi)\ge0.4375029\,n^2$. So with one test function for all permutations, no choice of
+$\Lambda$, of a box and of a cover gives a constant below $0.4375029$; the constant of Theorem~\ref{thm:upper} is
+within $3.5\cdot10^{-4}$ of that.
+
+\emph{Fixed parity} (Proposition~\ref{prop:fixedparity}). The test function is
+$\lambda(s)=\Lambda^+(s\theta)+(-1)^s\Lambda^-(s\theta)$ with two cosine polynomials $\Lambda^+$ and $\Lambda^-$,
+which adds the squares of $G^-_m=\sum_j(-1)^{P_j}\zeta_m(P_j)$. For a
+permutation of fixed parity $G_m^-$ is, up to sign and $O(1)$, the sum of $\zeta_m(P_i)$ over the positions of
+the even entries; the hypothesis is used only here.
+
+\emph{Where the bound could be attained.} The certificates of Theorem~\ref{thm:upper} and of the fixed-parity
+bound together give more than Theorem~\ref{thm:upper}: they say where a permutation with more than
+$0.43745\,n^2$ distinct run sums would have to lie. Recall the numbers $e_0$, $e_1$ of
+Proposition~\ref{prop:profile} ($e_c$ is the number of even entries that stand directly after a prefix sum of
+parity $c$), and let $r_\pi(s)$ be the number of runs of $\pi$ with sum $s$.
+
+\begin{theorem}[\leanok]\label{thm:corner}
+For a permutation $\pi$ of $1,\dots,n$ let $G_m=\sum_{j=0}^{n}e^{im\theta_n(P_j-T/2)}$, $m=1,2$, with $\theta_n$ as in
+\eqref{pa:eq:thetan}. There are $N$ and $C$ such that for every $n\ge N$ and every permutation $\pi$ of
+$1,\dots,n$
+\begin{equation}\label{pa:eq:slack}
+  |\Sset(\pi)|+\frac{19}{20}\sum_{s\ge T/2}\bigl(r_\pi(s)-1\bigr)^{+}\;\le\;0.43785\,n^2+Cn ,
+\end{equation}
+and every such $\pi$ with $|\Sset(\pi)|>0.43745\,n^2+Cn$ has the following three properties.
+\begin{enumerate}
+\item[\textup{(i)}] $0.145\,n\le\operatorname{Re}G_1\le0.295\,n$, $|\operatorname{Im}G_1|\le0.117\,n$ and
+  $-0.597\,n\le\operatorname{Re}G_2\le-0.186\,n$.
+\item[\textup{(ii)}] $e_0>n/500$ and $e_1>n/500$.
+\item[\textup{(iii)}] $\sum_{s\ge T/2}\bigl(r_\pi(s)-1\bigr)^{+}<\tfrac{4}{9500}\,n^2+Cn$.
+\end{enumerate}
+Moreover, for every $n\ge1$, every permutation $\pi$ of $1,\dots,n$ with $e_c\le n/500$ for some $c$ has
+$|\Sset(\pi)|\le0.43735\,n^2+Cn$.
+\end{theorem}
+
+\begin{proof}[Formal proof]
+The three statements have formal proofs in Lean (Appendix~\ref{papp:formal}). The reduction to finite
+computations is short. Let $\lambda$ be the test function of Theorem~\ref{thm:upper}. By \eqref{pa:eq:slackid},
+$|\Sset(\pi)|+\sum_s(1-\lambda(s))(r_\pi(s)-1)^{+}\le U_\lambda(\pi)$, and every step of Section~\ref{pa:method}
+bounds $U_\lambda(\pi)$; so \eqref{pa:eq:slack} follows from $\lambda(s)\le\tfrac{1}{20}$ for $T/2\le s\le T$, and
+\textup{(iii)} follows from \eqref{pa:eq:slack}, because $\tfrac{20}{19}(0.43785-0.43745)=\tfrac{4}{9500}$. For
+\textup{(i)}, keep the squares that the linearisation drops:
+$-|G_m|^2=n^2|c|^2-2n\operatorname{Re}(\bar cG_m)-|G_m-nc|^2$, so on the leaf $Q$ that contains $x(\pi)$ one has
+$U_\lambda(\pi)+\tfrac{1}{2}\sum_{m\notin M^-}a_m|G_m(\pi)-n\,c_m(Q)|^2\le0.43785\,n^2+Cn$. If
+$U_\lambda(\pi)>0.43745\,n^2+Cn$, then $|G_m(\pi)-n\,c_m(Q)|^2<0.0008\,n^2/a_m$ for $m=1,2$, and the points
+$c_1(Q)$, $c_2(Q)$ of all $367$ leaves lie in rectangles smaller than those of \textup{(i)} by these radii.
+Property \textup{(ii)} is the contrapositive of the last statement, which rests on a second certificate of the
+kind of Proposition~\ref{prop:fixedparity}. The finite facts (the bound for $\lambda$ on the upper half, the
+position of the points $c_m(Q)$, the two certificates) have been checked by computer only.
+\end{proof}
+
+Inequality \eqref{pa:eq:slack} has no hypothesis on $\pi$. We call the set of permutations with properties
+\textup{(i)} and \textup{(ii)} the \emph{corner}: a permutation with more than $0.43745\,n^2+Cn$ distinct run
+sums lies in it. The theorem is consistent with the reach of the method: it uses two test functions, the second
+for the permutations with $e_c\le n/500$, and for the first it shows that $U_\lambda(\pi)$ can exceed
+$0.43745\,n^2+Cn$ only if \textup{(i)} holds. Property \textup{(i)} confines two Fourier coefficients of the
+prefix sums to a window. For large $n$ a uniformly random permutation is outside it
+($\operatorname{Re}G_1\approx0.45\,n$), and so is the increasing arrangement
+($\operatorname{Im}G_1\approx-0.38\,n$); inside it are, for example, the odd numbers in increasing order
+followed by the even numbers in decreasing order, and the arrangements with the smaller half of the numbers at
+the two ends, each part in random order. Globally, the total prefix-sum excess $\sum_{m=1}^{n-1}(P_m-T_m)$ over
+the increasing arrangement ($T_m=m(m+1)/2$) equals $\tfrac{1}{2}\sum_{i=1}^{n}(\pi(i)-i)^2$
+(Lemma~\ref{s2:lem:l2} in Section~\ref{supp:sec4} of the supplement, with its local prefix bound).
+
+An upper bound below $\tfrac{7}{16}$ for all permutations would follow from a lower bound $\varepsilon n^2-O(n)$,
+with a fixed $\varepsilon>\tfrac{7}{19000}$, for the sum in \textup{(iii)} on the permutations with \textup{(i)}
+and \textup{(ii)}; this implication has a formal proof for every rational $\varepsilon>\tfrac{7}{19000}$
+(Appendix~\ref{papp:formal}; Section~\ref{s2:ss:cert} of the supplement). We do not know whether such a lower
+bound holds, nor whether permutations with the three properties and so many sums exist. For the arrangements
+with the smaller half of the numbers at the two ends, in random order, which satisfy \textup{(i)} and \textup{(ii)}
+for large $n$, the sum in \textup{(iii)} is about $0.055\,n^2$ (counted at $n=2000$ and $n=4000$), more than a
+hundred times $\tfrac{4}{9500}n^2$.
+
+Retaining both missing sums in the lower fifth $[1,T/5]$, the improved kernel bound on the top $45\%$
+$[11T/20,T]$, and the first-harmonic quadratic Fourier penalty dropped in \eqref{pa:eq:lin} strengthens
+\eqref{pa:eq:slack} to an unclipped four-way conservation law and gives a direct transfer from additive
+collisions between short prefix and suffix wings.
+
+\begin{proposition}[Four-way conservation and tip-wing transfer\,\leanok]\label{prop:fourway}
+Let $T=n(n+1)/2$, let $H_{1/5}(\pi)=\#\{s\in[1,T/5]:r_\pi(s)=0\}$, let
+$R_{\ge 1/2}(\pi)=\sum_{s\ge T/2}(r_\pi(s)-1)^{+}$, let $R_{11/20}(\pi)=\sum_{s\ge 11T/20}(r_\pi(s)-1)^{+}$,
+and put
+\[
+  Q_1(\pi)\;=\;\frac{58923}{200000}\,\mathrm{dist}\bigl(\operatorname{Re}G_1(\pi),\;[0.182200\,n,\;0.257504\,n]\bigr)^2\;\ge\;0 ,
+\]
+with $G_1$ as in Theorem~\textup{\ref{thm:corner}}.
+\begin{enumerate}
+\item[\textup{(a)}] \textup{(Unclipped four-way conservation.)} There exist $N_{\mathrm{all}}, C_{\mathrm{all}}$
+  (with $N_{\mathrm{all}}$ at least the threshold of Section~\ref{pa:method}) such that for every $n\ge N_{\mathrm{all}}$
+  and every permutation $\pi$ of $1,\dots,n$,
+  \[
+    |\Sset(\pi)|+\frac{19}{20}\bigl(H_{1/5}(\pi)+R_{\ge 1/2}(\pi)\bigr)+Q_1(\pi)\;\le\;\cmaxup\,n^2+C_{\mathrm{all}}\,n ,
+  \]
+  and likewise with $\tfrac{499}{500}\,R_{11/20}(\pi)$ in place of $\tfrac{19}{20}\,R_{\ge 1/2}(\pi)$.
+\item[\textup{(b)}] \textup{(Tip-wing sumset transfer and radius cap.)} Let $m\ge1$ with $2m<n$, and put
+  $A=\{P_0,\dots,P_m\}$ and $B=\{T-P_{n-b}:0\le b\le m\}$. If $4\bigl(P_m+(T-P_{n-m})\bigr)\le T$, then every
+  collision in $A+B$ maps to an upper-quarter excess collision:
+  $(m+1)^2-|A+B|\le\sum_{s\ge 3T/4}(r_\pi(s)-1)^{+}\le R_{11/20}(\pi)$, so for $n\ge N_{\mathrm{all}}$,
+  \[
+    |\Sset(\pi)|+\frac{499}{500}\bigl((m+1)^2-|A+B|\bigr)+Q_1(\pi)\;\le\;\cmaxup\,n^2+C_{\mathrm{all}}\,n .
+  \]
+  Moreover, $4\bigl(P_m+(T-P_{n-m})\bigr)\le T$ with $2m\le n$ forces $16m^2+8m\le n(n+1)$ (hence $m/n<\tfrac{1}{4}$).
+\item[\textup{(c)}] \textup{(Greedy gap-thinning.)} Let $m_A+m_B\le n$, let $G\ge1$ be an integer, and let
+  $A=\{P_0,\dots,P_{m_A}\}$ and $B=\{T-P_{n-b}:0\le b\le m_B\}$. Passing greedily through $A$ and $B$ to subsets
+  $A'\subseteq A$ and $B'\subseteq B$ with consecutive gaps at least $G$ deletes at most $G-1$ points across
+  $A$ and $B$ combined, eliminates all differences $1\le d<G$ inside $A'-A'$ and $B'-B'$, and satisfies
+  $|A'||B'|-|A'+B'|\le (m_A+1)(m_B+1)-|A+B|$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Formal proof]
+All three parts have formal proofs in Lean (Appendix~\ref{papp:formal}). In (a), two degree-$12$ rational
+Bernstein certificates verify $\lambda(s)\ge\tfrac{19}{20}$ on $[1,T/5]$ and $1-\lambda(s)\ge\tfrac{499}{500}$ on
+$[11T/20,T]$; keeping the mode-$1$ quadratic term $\tfrac{1}{2}a_1|G_1(\pi)-n\,c_1(Q)|^2$ from the
+linearisation (where $a_1=58923/100000$ and $\operatorname{Re}c_1(Q)\in[0.182200,0.257504]$ across all $367$
+leaves) retains $Q_1(\pi)$ without clipping at $0.43745$. Specifically, the two printed four-way inequalities of~(a)
+combine Lean's master Fourier-slack inequality with the lower-fifth hole, upper-half collision, and top-$45\%$ excess
+bounds in the same module (Appendix~\ref{papp:formal}). In Section~\ref{sec:crit} (Theorem~\ref{thm:joint}),
+this unclipped quadratic penalty couples with the odd reading $2\pi+1$ to produce the continuous joint bound
+$|\Sset(\pi)|+|\Sodd(\pi)|\le \cjointdec\,n^2+O(n)$. In (b), for $a\le m$ and $b\le m$ the run $P_{n-b}-P_a$ equals
+$T-(P_a+T-P_{n-b})\ge\tfrac{3}{4}T$, giving the injection into $[3T/4,T]\subseteq[11T/20,T]$; the radius bound
+follows because the $2m$ entries $\pi(1),\dots,\pi(m),\pi(n-m+1),\dots,\pi(n)$ are distinct positive integers, so
+their sum is at least $2m(2m+1)/2$. Part (c) uses only the distinctness of consecutive steps across $A$ and $B$:
+each step of size $s\in\{1,\dots,G-1\}$ appears at most once across both wings, so at most $G-1$ points can fail
+to increase by at least $G$ over their predecessor.
+\end{proof}
+
+\subsubsection{Runs of odd and of even length}\label{pa:ss:overlap}
+
+In the sequence $2\pi+1$ every entry is odd, so a run's sum has the parity of its length
+(Lemma~\ref{lem:readings}(c)) and runs of odd and of even length cannot share a sum. For $\pi$ itself such
+cross-parity collisions can occur, and $I(\pi)$ below isolates them from repeats between runs whose lengths have
+the same parity. The repeats of Theorem~\ref{thm:corner}\textup{(iii)} are of three kinds. Let $r^{\mathrm o}_\pi(s)$
+and $r^{\mathrm e}_\pi(s)$ be the numbers of runs of odd and of even length with sum $s$, so that
+$r_\pi=r^{\mathrm o}_\pi+r^{\mathrm e}_\pi$; let $I(\pi)$ be the number of integers that are the sum of a run of
+odd length and also of a run of even length, and $I_{\mathrm{hi}}(\pi)$ the number of those that are at least
+$T/2$. For any integer shift $s\ge0$, write $I_{1,s}(\pi)=I(\pi+s)$ for the cross-parity overlap of the shifted
+reading $\pi+s$. Since $(x+y-1)^{+}=(x-1)^{+}+(y-1)^{+}$ for integers $x,y\ge0$ unless both are positive, in
+which case the right-hand side is smaller by one,
+\begin{equation}\label{pa:eq:threeway}
+  \sum_{s\ge T/2}\bigl(r_\pi(s)-1\bigr)^{+}=\sum_{s\ge T/2}\bigl(r^{\mathrm o}_\pi(s)-1\bigr)^{+}
+  +\sum_{s\ge T/2}\bigl(r^{\mathrm e}_\pi(s)-1\bigr)^{+}+I_{\mathrm{hi}}(\pi).
+\end{equation}
+Call the sum of the first two terms on the right $R_{\mathrm{hi}}(\pi)$: the repeats, in the upper half, among runs
+whose lengths have the same parity.
+
+For every $m\ge1$ and every divisor $g\ge1$ of $m$, define the even-$n$ divisor arrangement $\sigma_{m,g}$ of
+$1,\dots,2m$ by
+\[
+  \sigma_{m,g}(2k+1)=2g\lfloor k/g\rfloor+(k\bmod g)+1,\qquad
+  \sigma_{m,g}(2k+2)=2m+1-\sigma_{m,g}(2k+1)\qquad(0\le k<m),
+\]
+and define the odd-$n$ divisor arrangement $\sigma'_{m,g}$ of $1,\dots,2m+1$ from $\sigma_{m,g}$ by lifting
+each entry $x>m$ to $x+1$ and inserting $m+1$ after position $2\lfloor(m/g+1)/2\rfloor g$ (at $m=3$, $g=1$ this
+is $(1,7,3,5,4,6,2)$).
+
+\begin{theorem}[\leanokw]\label{thm:overlap}
+In the notation above, the following hold.
+\begin{enumerate}
+\item[\textup{(a)}] Let $\varepsilon>\tfrac{7}{19000}$ be rational. Suppose that $I_{\mathrm{hi}}(\pi)\ge\varepsilon n^2-O(n)$
+  for the permutations $\pi$ of $1,\dots,n$ that have properties \textup{(i)} and \textup{(ii)} of
+  Theorem~\textup{\ref{thm:corner}} and $R_{\mathrm{hi}}(\pi)<\tfrac{4}{9500}n^2$. Then there are positive integers $U$, $D$
+  with $16U<7D$ and a constant $C$ such that $D\,|\Sset(\pi)|\le Un^2+Cn$ for every permutation $\pi$ of
+  $1,\dots,n$ and every $n$.
+\item[\textup{(b)}] For $k\ge1$ let $\xi_k$ be the permutation of $1,\dots,24k+2$ that consists of the pairs
+  $(j,\,12k+1-j)$ for $j=1,\dots,3k$; then of the pairs $(12k+1+j,\,24k+2-j)$ for $j=0,3,\dots,6k$, for
+  $j=1,4,\dots,6k-2$ and for $j=2,5,\dots,6k-1$; then of the pairs $(6k+j,\,6k+1-j)$ for $j=1,\dots,3k$. For
+  $k\ge10000$ it has properties \textup{(i)} and \textup{(ii)}, and its runs of even length have at most
+  $17(n+2)$ different sums, so $I_{\mathrm{hi}}(\xi_k)\le17(n+2)$. Hence for no $\varepsilon>0$ does
+  $I_{\mathrm{hi}}(\pi)\ge\varepsilon n^2-O(n)$ hold for all permutations with properties \textup{(i)} and \textup{(ii)}.
+\item[\textup{(c)}] \textup{(All-$n$ overlap equivalence and divisor classification.)} For every $n\ge1$ and
+  every permutation $\pi$ of $1,\dots,n$, one has $I(\pi)=0$ if and only if $|\Sset(\pi)|=E(\pi)$. Moreover, for
+  $n\ge2$, $I(\pi)=0$ holds if and only if:
+  \begin{itemize}
+  \item for even $n=2m$ ($m\ge1$), $\pi$ or its reversal is $\sigma_{m,g}$ for some $g\mid m$, in which case
+    $|\Sset(\sigma_{m,g})|=m^2+4m-g-m/g$;
+  \item for odd $n=2m+1$ ($m\ge1$), $\pi$ or its reversal is $\sigma'_{m,g}$ for some $g\mid m$, in which case
+    $|\Sset(\sigma'_{m,g})|=m^2+4m+1+(g-1)\lfloor(m/g-1)/2\rfloor$.
+  \end{itemize}
+  Consequently, $I(\pi)=0$ implies $4|\Sset(\pi)|\le n^2+8n-8$ for every $n\ge2$ (and $4|\Sset(\pi)|\le n^2+8n$
+  for every $n\ge1$).
+\item[\textup{(d)}] \textup{(Exact shift unfreezing ramp.)} For $m=gq$ ($g,q\ge1$) and every integer shift
+  $s\ge0$,
+  \[
+    I_{1,s}(\sigma_{m,g})\;=\;E(\sigma_{m,g})-|\Sset(\sigma_{m,g}+s)|\;=\;
+    \begin{cases}
+      s(q-1), & 1\le s\le g-1,\\
+      0, & s=0\text{ or }s\ge g.
+    \end{cases}
+  \]
+\item[\textup{(e)}] If $|\Sset(\pi)|\ge\tfrac{7}{16}n^2$, then among the runs of $\pi$ with sum at least $T/2$ there
+  are at least $\tfrac{1}{32}(n^2-112n-100)$ whose sum has the parity of their length, and at least that many
+  whose sum has the other parity.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Formal and written proof]
+All five parts have formal proofs in Lean (Appendix~\ref{papp:formal}). Part~\textup{(a)} follows from
+Theorem~\ref{thm:corner} and \eqref{pa:eq:threeway}: a permutation without property \textup{(i)} or \textup{(ii)}
+has at most $0.43745\,n^2+Cn$ sums, and for the others the sum in \eqref{pa:eq:slack} is at least
+$\min(\varepsilon,\tfrac{4}{9500})\,n^2-O(n)$, where $\tfrac{4}{9500}>\tfrac{7}{19000}$ and
+$\tfrac{19}{20}\cdot\tfrac{7}{19000}=0.43785-\tfrac{7}{16}$. In \textup{(b)} the pairs of consecutive entries of
+$\xi_k$ have the sums $12k+1$ and $3(12k+1)$ when they start at an odd position and, with four exceptions,
+$12k+2$ and $3(12k+2)$ when they start at an even position; so the sums of the runs of even length lie in a
+bounded number of residue classes modulo $12k+1$ or $12k+2$. Part~\textup{(c)} for even $n$ also has a complete
+written proof in Section~\ref{s2:ss:overlap} of the supplement, and both the odd-$n$ classification and the
+all-$n$ equivalence $I(\pi)=0\iff|\Sset(\pi)|=E(\pi)$ are verified in Lean. Part~\textup{(d)} tracks the exact
+shift $s$ of the pair sums $2m+1+2s$ against the runs of odd length of $\sigma_{m,g}$.
+
+\emph{Proof of \textup{(e)}.} Put $W=\lceil T/2\rceil$ and let $U$ be the number of runs with sum at least $W$.
+At most $W-1$ run sums are below $W$, so $U\ge|\Sset(\pi)|-W+1\ge\tfrac{3}{16}n^2-\tfrac{1}{4}n+\tfrac{1}{2}$. Let $k$
+be the index with $P_k<W\le P_{k+1}$. If the run between $P_i$ and $P_j$, $i<j$, has sum at least $W$, then
+$i\le k<j$ or $(i,j)=(k+1,n)$: for $j\le k$ the sum is at most $P_k<W$, and for $i\ge k+1$ it is at most
+$T-P_{k+1}\le T-W\le W$. Put $x_j=(P_j+j)\bmod2$. The sum of the run has the parity of its length exactly when
+$x_i=x_j$, and $x_j\ne x_{j-1}$ exactly when $\pi(j)$ is even. In a sequence of zeros and ones of length $\ell$
+with $f$ changes of value the numbers of zeros and of ones differ by at most $\ell-f$: the $f+1$ blocks of equal
+values alternate, and $\lfloor(f+1)/2\rfloor$ disjoint pairs of neighbouring blocks contain a zero and a one each.
+Let $a,a'$ be the numbers of zeros and ones among $x_0,\dots,x_k$ and $b,b'$ those among $x_{k+1},\dots,x_n$. All
+even entries except possibly $\pi(k+1)$ are changes inside one of the two sequences, so
+$|a-a'|+|b-b'|\le n+2-\lfloor n/2\rfloor\le\tfrac{1}{2}(n+5)$ and $|a-a'|\,|b-b'|\le\tfrac{1}{16}(n+5)^2$. The
+runs counted by $U$ whose sum has the parity of their length number at most
+$ab+a'b'+1=\tfrac{1}{2}\bigl((a+a')(b+b')+(a-a')(b-b')\bigr)+1\le\tfrac{1}{8}(n+1)^2+\tfrac{1}{32}(n+5)^2+1$, and
+the others at most $ab'+a'b+1$, with the same bound. So each class has at least
+$U-\tfrac{1}{8}(n+1)^2-\tfrac{1}{32}(n+5)^2-1=\tfrac{1}{32}(n^2-26n-45)$ members.
+\end{proof}
+
+Notice that the formal bound $\tfrac{1}{32}(n^2-112n-100)$ in Theorem~\ref{thm:overlap}\textup{(e)} is
+strictly positive for every $n\ge113$ (while the written proof yields $\tfrac{1}{32}(n^2-26n-45)$). By
+contrast, a modulo-$15$ prefix-set counterexample---taking $P_{2r}\bmod 15\in\{0,1\}$ and
+$P_{2r+1}\bmod 15\in\{5,8\}$, whose within-parity and cross-parity difference residues modulo~$15$ are
+disjoint---shows that if the permutation consecutive-gap constraint $\{P_k-P_{k-1}:1\le k\le n\}=\{1,\dots,n\}$
+is dropped, $I=0$ remains achievable even at high sum counts, so any proof of the repaired overlap lower bound
+in Theorem~\ref{thm:overlap}\textup{(a)} must use the permutation gap set.
+
+Combining Theorem~\ref{thm:overlap}(c) and (d) with Lemma~\ref{lem:readings}(b) classifies all permutations of
+even length that remain free of cross-length collisions in every affine reading $A\pi+B$.
+
+\begin{proposition}[Universal affine freeze classification\,\leanok]\label{open:prop:snake}
+Let $n=2m\ge2$. The alternating arrangement $\sigma_{m,m}=(1,n,2,n-1,\dots,m,m+1)$ has $n-1$ distinct sums of
+even-length runs, distinct odd-length run sums, and $|\Sset(\sigma_{m,m})|=\tfrac{1}{4}n^2+\tfrac{3}{2}n-1$, and
+likewise $|\Sset(\sigma_{m,1})|=\tfrac{1}{4}n^2+\tfrac{3}{2}n-1$. Moreover, a permutation $\pi$ of $1,\dots,2m$
+satisfies $|\Sset(A\pi+B)|=E(\pi)$ for all integers $A\ge1$ and $B\ge0$ if and only if $\pi$ or its reversal is
+either $\sigma_{m,m}$ or $\sigma_{m,1}$.
+\end{proposition}
+
+\begin{proof}[Formal proof]
+For $A=1,B=0$, the equality $|\Sset(\pi)|=E(\pi)$ forces $I(\pi)=0$ and hence $\pi$ or its reversal to be
+$\sigma_{m,g}$ for some $g\mid m$ by Theorem~\ref{thm:overlap}(c). Testing $A=1,B=1$ excludes every intermediate
+divisor $1<g<m$ via Theorem~\ref{thm:overlap}(d), because $I_{1,1}(\sigma_{m,g})=m/g-1>0$. Conversely, both
+$\sigma_{m,m}$ and $\sigma_{m,1}$ satisfy $|\Sset(A\pi+B)|=E(\pi)$ for all $A\ge1$ and $B\ge0$ (verified in Lean,
+Appendix~\ref{papp:formal}).
+\end{proof}
+
+The family $\xi_k$ of Theorem~\ref{thm:overlap}(b) also refutes a natural $L^2$ alternative to
+Theorem~\ref{thm:overlap}(a): inside the corner, upper-half sum multiplicities cannot be uniformly bounded, so
+applying Cauchy--Schwarz to a bounded-multiplicity upper-half $L^2$ energy hypothesis is vacuous.
+
+\begin{proposition}[Unbounded upper-half multiplicity in the corner\,\leanok]\label{prop:l2refuted}
+For every $k\ge1$, the permutation $\xi_k$ of $1,\dots,24k+2$ from Theorem~\textup{\ref{thm:overlap}(b)} has
+total $T=(24k+3)(12k+1)$ and satisfies
+\[
+  r_{\xi_k}\bigl((21k+3)(12k+1)\bigr)\;\ge\;3k+1, \qquad\text{with}\quad (21k+3)(12k+1)\;\ge\;\frac{T}{2}.
+\]
+Consequently, for every integer $M\ge1$ and every rational $\varepsilon>0$, the hypothesis that every corner
+permutation $\pi$ of sufficiently large size has $r_\pi(s)\le M$ for all $s\ge T/2$ and
+$\sum_{s\ge T/2}\bigl(r_\pi(s)^2-r_\pi(s)\bigr)\ge M\varepsilon n^2-O(n)$ is false.
+\end{proposition}
+
+\begin{proof}
+The three blocks of adjacent pairs of $\xi_k$ have pair sums $12k+1$, $36k+3$, and $12k+1$ (consisting of $3k$,
+$6k+1$, and $3k$ pairs respectively), so the $3k+1$ runs of length $18k+2$ starting directly after $0,2,\dots,6k$
+entries each span $6k+1$ middle pairs and $3k$ outer pairs, giving sum $(21k+3)(12k+1)\ge T/2$. Taking $k$
+larger than $M$ and any size threshold (with $k\ge10000$ so $\xi_k$ lies in the corner by
+Theorem~\ref{thm:overlap}(b)) yields $r_{\xi_k}(s)\ge 3k+1>M$ at $s=(21k+3)(12k+1)\ge T/2$.
+\end{proof}
+
+We also record the sub-$\tfrac{7}{16}$ bounds that follow from modulo-$q$ residue accounting without Fourier
+certificates, together with the dual fixed-parity shift bound. For any integer $q\ge2$ and any permutation $\pi$
+of $1,\dots,n$, write $z_c=\#\{0\le k\le n: P_k\equiv c\pmod q\}$, let $K_0(\pi)=\lfloor n/q\rfloor$ be the number
+of entries divisible by $q$, let $K_{\mathrm{out}}(\pi)$ be the number of entries $\pi(i)$ with $q\mid\pi(i)$ and
+$q\nmid P_{i-1}$, let $M(\pi)=n-K_0(\pi)$ be the number of entries not divisible by $q$, and let $A_0(\pi)$ be
+the number of entries $\pi(i)$ with $q\nmid\pi(i)$, $q\nmid P_{i-1}$, and $q\mid P_i$. Define the
+\emph{modulo-$q$ pairing defect} by
+\[
+  D_q(\pi)\;=\;2K_{\mathrm{out}}(\pi)+\bigl(M(\pi)-2A_0(\pi)\bigr)\;\ge\;0.
+\]
+
+\begin{proposition}[Modulo-$q$ defect, near-missing residue class, and dual parity ceilings\,\leanok]\label{prop:qdefect}
+Let $q\ge2$ and let $\pi$ be a permutation of $1,\dots,n$ with $T=n(n+1)/2$.
+\begin{enumerate}
+\item[\textup{(a)}] \textup{(Modulo-$q$ counting and zero-defect factorization.)}
+  We have
+  \begin{align*}
+    |\Sset(\pi)|&\;\le\;\lfloor T/q\rfloor+\#\{\text{runs of }\pi\text{ with }q\nmid\text{sum}\}\\
+    &\;=\;\lfloor T/q\rfloor+\binom{n+1}{2}-\sum_{c=0}^{q-1}\binom{z_c}{2}.
+  \end{align*}
+  Moreover, $2z_0+D_q(\pi)=n+K_0(\pi)+2$, and $D_q(\pi)=0$ (equivalently $2z_0=n+\lfloor n/q\rfloor+2$) holds if
+  and only if $\pi$ partitions into single entries divisible by $q$ and adjacent pairs $(x,y)$ with $q\nmid x$,
+  $q\nmid y$, and $q\mid(x+y)$.
+\item[\textup{(b)}] \textup{(Sub-$\tfrac{7}{16}$ bounds under bounded pairing defect.)} If $n=qL$ and
+  $D_q(\pi)\le c_q n$ for $(q,c_q)\in\{(3,0.088),(4,0.136),(5,0.166),(7,0.201),(11,0.233)\}$, then
+  $|\Sset(\pi)|$ is bounded strictly below $\tfrac{7}{16}n^2+O(n)$:
+  \begin{align*}
+    |\Sset(\pi)|&\le\tfrac{327911}{750000}\,n^2+O(n)\quad(q=3), &
+    |\Sset(\pi)|&\le\tfrac{655751}{1500000}\,n^2+O(n)\quad(q=4),\\
+    |\Sset(\pi)|&\le\tfrac{699511}{1600000}\,n^2+O(n)\quad(q=5), &
+    |\Sset(\pi)|&\le\tfrac{48968117}{112000000}\,n^2+O(n)\quad(q=7),
+  \end{align*}
+  and $|\Sset(\pi)|\le\tfrac{384691031}{880000000}\,n^2+O(n)<0.43715\,n^2+O(n)$ for $q=11$; in each case at
+  least $0.402\,n$, $0.342\,n$, $0.302\,n$, $0.254\,n$, and $0.210\,n$ entries respectively form disjoint
+  adjacent pairs $(x,y)$ with $q\nmid x,y$, $q\mid(x+y)$, and prefix sums divisible by $q$ before and after
+  each pair.
+\item[\textup{(c)}] \textup{(Near-missing residue class modulo $3$.)} If $23\,z_c\le n$ for some residue
+  $c\in\{0,1,2\}$ (with $q=3$), then
+  $6348\,|\Sset(\pi)|\le2774\,n^2+5290\,n+2116$, so $|\Sset(\pi)|\le\tfrac{1387}{3174}\,n^2+O(n)<0.43699\,n^2+O(n)$.
+\item[\textup{(d)}] \textup{(Dual fixed-parity ceiling in $\pi+1$.)} There is a constant $C$ such that for every
+  $n\ge1$ and every permutation $\pi$ of $1,\dots,n$ whose prefix sums $P_{i-1}+(i-1)$ in $\pi+1$ directly before
+  all odd entries $\pi(i)$ have the same parity, $10^7\,|\Sset(\pi+1)|\le4358500\,n^2+Cn$, i.e.,
+  $|\Sset(\pi+1)|\le\cfpup\,n^2+O(n)=\cfpupdec\,n^2+O(n)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Formal proof]
+All four parts have formal proofs in Lean (Appendix~\ref{papp:formal}). Part~(a) tracks visits to $0\pmod q$ and
+counts multiples of $q$ in $[1,T]$. Part~(b) combines the quadratic residue-class variance ceiling
+$2q(q-1)|\Sset(\pi)|+(qz_0-(n+1))^2\le 2(q-1)T+(q-1)^2(n+1)^2$ with $2z_0+D_q=n+L+2$ and the pairing lower
+bound $2\cdot(\text{pure pairs})+3D_q\ge M$. Part~(c) specializes the same variance inequality at $q=3$ to a
+single near-missing residue class $c$ with $23\,z_c\le n$. Part~(d) appends $1$ at the end of $\pi+1$ to obtain a
+fixed-parity permutation of $1,\dots,n+1$ and applies Proposition~\ref{prop:fixedparity}.
+\end{proof}
+
+\subsection{Inside fixed parity: structured designs, ceilings, and affine collapse}\label{sec:lower}
+
+Within the fixed-parity class, the lower bound $\cinf\ge\cmaxlow>\cmaxlowdec$ comes from one explicit family of
+arrangements: first all even entries, in two blocks that rise towards the odd entries; then the odd entries in
+adjacent pairs of constant sum. We first describe the family and its certified lower bound, then establish upper
+ceilings for structured fixed-parity and $q$-residue families (including Konieczny's all-paired class, many-level
+profiles, and the exact loss split), and finally prove that under the parity-preserving shift $\pi\mapsto\pi+2$
+the champion family collapses by more than $0.01455\,n^2$ (omitted proofs: Supplement, Section~\ref{supp:sec4}).
+
+\subsubsection{An example and the family}\label{lower:ss:family}
+
+\begin{example}\label{ex:sixteen}
+Let $n=16$ and $\pi=(\,6,4,\;2,8,\;14,12,\;10,16,\;\;1,15,\;3,13,\;5,11,\;7,9\,)$.
+The even numbers come in four adjacent pairs, two of sum $10$ and then two of sum $26$; the odd numbers come in
+four adjacent pairs of sum $16$. Every second prefix sum lies on one of three arithmetic progressions,
+$0,10,20$, then $20,46,72$, then $72,88,104,120,136$; the other prefix sums are $6,12,34,56$ and the odd numbers
+$73,91,109,127$. Of the $\binom{17}{2}=136$ runs, the $52$ runs
+with exactly one end at one of the four odd prefix sums have odd sum, and they take $44$ values; the other $84$
+runs take $59$ even values. So $|\Sset(\pi)|=103$ (direct enumeration).
+\end{example}
+
+\begin{definition}[the family $\pi_n$]\label{def:family}
+For an integer $n\ge57600$ put
+\[
+  t=480\Bigl\lfloor\frac{n-57600}{5529600}\Bigr\rfloor+5,\qquad m=1440\,t,\qquad N=8m=11520\,t ,
+\]
+so that $t\equiv5\pmod{480}$ and $N\le n<N+5529600$. For $0\le j<8$ and $0\le v<360$ let
+$\tau(j,v)=(c,b,\delta,\omega)$ be the quadruple given by the row of Table~\ref{lower:tab:tau} that contains
+$(j,v)$ (there is exactly one); so $0\le c<8$, $0\le b<360$ and $\delta,\omega\in\{0,1\}$. Put $\rho_c=4c+3$ for $c\le3$ and
+$\rho_c=4c-15$ for $c\ge4$; these are the eight odd residues modulo $16$. The arrangement $\pi_n$ consists of $4m$
+adjacent pairs followed by a tail:
+\begin{enumerate}
+\item \emph{lower even block}: the pairs $\bigl(4(m-i)-2,\;4i+4\bigr)$ for $i=0,\dots,m-1$, each of sum $4m+2$;
+\item \emph{upper even block}: the pairs $\bigl(4m+4(m-i)-2,\;4m+4i+4\bigr)$ for $i=0,\dots,m-1$, each of sum $12m+2$;
+\item \emph{odd block}: $2m$ pairs of sum $N$, numbered $k=0,\dots,2m-1$. Write $k=8t\,v+8u+j$ with $0\le v<360$,
+  $0\le u<t$, $0\le j<8$, let $\tau(j,v)=(c,b,\delta,\omega)$, let $u'=u$ if $\delta=0$ and $u'=t-1-u$ if $\delta=1$,
+  and let $\lambda=16(bt+u')+\rho_c$. The $k$-th pair is $(\lambda,N-\lambda)$ if $\omega=0$ and $(N-\lambda,\lambda)$
+  if $\omega=1$;
+\item \emph{tail}: $N+1,N+2,\dots,n$ in increasing order.
+\end{enumerate}
+For $n<57600$, $\pi_n$ is the identity arrangement $1,2,\dots,n$.
+\end{definition}
+
+In words, the first $4m$ entries are the even numbers up to $N$ in two rising blocks, each in pairs of constant
+sum; the next $4m$ are the odd numbers below $N$ in pairs $\{\lambda,N-\lambda\}$ with $\lambda<N/2$. These
+$\lambda$ fall into eight \emph{classes} by their residue $\rho_c$ modulo $16$, and each class, in increasing
+order, is cut into $360$ \emph{cells} of $t$ consecutive members. The odd block consists of $360$ \emph{columns}
+of $8t$ pairs, and the pairs of a column are dealt in turn to eight \emph{tracks} $j=0,\dots,7$. In the column $v$
+the track $j$ takes the $\lambda$ of its $t$ pairs from the cell $b$ of the class $c$, in increasing order
+if $\delta=0$ and in decreasing order if $\delta=1$, and puts $\lambda$ first if $\omega=0$ and second if
+$\omega=1$. Along a row of the table the $\lambda$ of a track form one arithmetic progression of difference
+$\pm16$.
+
+\begin{table}[t]
+\centering
+\caption{The table $\tau$ of Definition~\ref{def:family}: for $v$ in the given range of columns,
+$\tau(j,v)=(c,b,\delta,\omega)$. There are $35$ rows; $\delta=1$ in the rows in which $b$ is a constant minus $v$.}
+\label{lower:tab:tau}
+\small
+\begin{tabular}{@{}cccccc@{\hspace{2.2em}}cccccc@{}}
+\toprule
+$j$ & $v$ & $c$ & $b$ & $\delta$ & $\omega$ & $j$ & $v$ & $c$ & $b$ & $\delta$ & $\omega$\\
+\midrule
+%%TAU-BEGIN
+$0$ & $0$--$59$ & $1$ & $359-v$ & $1$ & $0$ & $4$ & $0$--$59$ & $3$ & $359-v$ & $1$ & $0$\\
+$0$ & $60$--$119$ & $0$ & $v+60$ & $0$ & $1$ & $4$ & $60$--$119$ & $2$ & $v+60$ & $0$ & $1$\\
+$0$ & $120$--$239$ & $4$ & $v+120$ & $0$ & $0$ & $4$ & $120$--$239$ & $6$ & $v+120$ & $0$ & $0$\\
+$0$ & $240$ & $2$ & $479-v$ & $1$ & $0$ & $4$ & $240$--$299$ & $0$ & $v-60$ & $0$ & $1$\\
+$0$ & $241$--$299$ & $2$ & $v-61$ & $0$ & $1$ & $4$ & $300$--$359$ & $5$ & $419-v$ & $1$ & $1$\\
+$0$ & $300$--$359$ & $7$ & $419-v$ & $1$ & $1$ & & & & & & \\
+\addlinespace
+$1$ & $0$--$59$ & $3$ & $299-v$ & $1$ & $0$ & $5$ & $0$--$59$ & $1$ & $299-v$ & $1$ & $0$\\
+$1$ & $60$--$179$ & $7$ & $299-v$ & $1$ & $1$ & $5$ & $60$--$179$ & $5$ & $299-v$ & $1$ & $1$\\
+$1$ & $180$--$299$ & $5$ & $v+60$ & $0$ & $0$ & $5$ & $180$--$299$ & $7$ & $v+60$ & $0$ & $0$\\
+$1$ & $300$--$359$ & $6$ & $479-v$ & $1$ & $1$ & $5$ & $300$--$359$ & $4$ & $479-v$ & $1$ & $1$\\
+\addlinespace
+$2$ & $0$--$119$ & $2$ & $359-v$ & $1$ & $0$ & $6$ & $0$--$119$ & $0$ & $359-v$ & $1$ & $0$\\
+$2$ & $120$--$179$ & $6$ & $359-v$ & $1$ & $1$ & $6$ & $120$--$179$ & $4$ & $359-v$ & $1$ & $1$\\
+$2$ & $180$--$299$ & $0$ & $v-180$ & $0$ & $1$ & $6$ & $180$--$299$ & $2$ & $v-180$ & $0$ & $1$\\
+$2$ & $300$--$359$ & $3$ & $539-v$ & $1$ & $0$ & $6$ & $300$--$359$ & $1$ & $539-v$ & $1$ & $0$\\
+\addlinespace
+$3$ & $0$--$29$ & $7$ & $59-v$ & $1$ & $1$ & $7$ & $0$--$29$ & $5$ & $59-v$ & $1$ & $1$\\
+$3$ & $30$--$59$ & $5$ & $59-v$ & $1$ & $0$ & $7$ & $30$--$59$ & $7$ & $59-v$ & $1$ & $0$\\
+$3$ & $60$--$239$ & $1$ & $v-60$ & $0$ & $1$ & $7$ & $60$--$239$ & $3$ & $v-60$ & $0$ & $1$\\
+$3$ & $240$--$359$ & $6$ & $359-v$ & $1$ & $1$ & $7$ & $240$--$359$ & $4$ & $359-v$ & $1$ & $1$\\
+%%TAU-END
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemma}\label{lower:lem:perm}
+\textup{(a)} Every pair $(j,v)$ with $0\le j<8$, $0\le v<360$ lies in exactly one row of
+Table~\ref{lower:tab:tau}, and $(j,v)\mapsto(c,b)$ is a bijection of $\{0,\dots,7\}\times\{0,\dots,359\}$ onto
+itself.
+\textup{(b)} For every $n\ge1$, $\pi_n$ is a permutation of $\{1,\dots,n\}$. For $n\ge57600$ its first $4m$
+entries are the even numbers up to $N$, and the smaller entries $\lambda$ of the $2m$ pairs of its odd block are
+the odd numbers below $N/2$, each once.
+\end{lemma}
+
+The proof is in Section~\ref{supp:lower:family} of the supplement.
+
+\subsubsection{The lower bound}\label{lower:ss:cert}
+
+\begin{theorem}[\leanok]\label{thm:lower}
+For every integer $n\ge1$ there is a permutation $\pi$ of $\{1,\dots,n\}$ with
+\begin{equation}\label{lower:eq:fin}
+  358318080000\,|\Sset(\pi)|+10^{26}\,n\;\ge\;127142465567\,n^{2},
+\end{equation}
+that is, $|\Sset(\pi)|\ge\cmaxlow\,n^{2}-\dfrac{10^{26}}{358318080000}\,n$, where $\cmaxlow>\cmaxlowdec$.
+\end{theorem}
+
+\begin{proof}[Formal proof]
+This theorem has a formal proof in Lean (Appendix~\ref{papp:formal}). Its permutation is defined in Lean from
+the table of Definition~\ref{def:family}, and the proof bounds the number of its run sums from below.
+Section~\ref{lower:ss:method} gives the argument for the permutations $\pi_n$ as they are defined here.
+\end{proof}
+
+That the permutation of the Lean file is $\pi_n$ is not a formal statement: a program compared the two entry
+for entry at ten values of $n$ up to $11{,}116{,}800$ (Supplement, Section~\ref{cert:lower}).
+
+Inequality~\eqref{lower:eq:fin} is trivial for $n\le\cmaxlowvac$, which is about $7.9\cdot10^{14}$: for these $n$
+we have $127142465567\,n^{2}\le10^{26}n$. Its content is the lower limit, deduced in the next lemma.
+
+\begin{lemma}\label{lem:liminf}
+Let $a,b,K>0$. Suppose that for every $n\ge1$ some permutation $\pi$ of $\{1,\dots,n\}$ satisfies
+$b\,|\Sset(\pi)|+Kn\ge a\,n^{2}$. Then $\liminf_{n\to\infty}f(n)/n^{2}\ge a/b$. In particular, by
+Theorem~\textup{\ref{thm:lower}},
+\[
+  \cinf=\liminf_{n\to\infty}\frac{f(n)}{n^{2}}\;\ge\;\cmaxlow\;>\;\cmaxlowdec .
+\]
+\end{lemma}
+
+\begin{proof}
+For every $n\ge1$ we have $f(n)\ge|\Sset(\pi)|$, hence $f(n)/n^{2}\ge a/b-K/(bn)$, and $K/(bn)\to0$.
+The hypothesis holds for every $n$, so neither monotonicity of $f$ nor a subsequence is needed.
+\end{proof}
+
+The arrangement $\pi_n$ was found by a computer search among arrangements of this shape. Nothing suggests that
+$\cmaxlow$ is $\cinf$ or the largest constant for this shape, and it is not known whether it is the lower limit
+of $|\Sset(\pi_n)|/n^{2}$. Independently of the proof, direct enumeration at $n=N=57600$ gives
+$|\Sset(\pi_n)|=1{,}177{,}281{,}273=\cmaxlow\,n^{2}+0.628\ldots n$ (Supplement, Section~\ref{cert:lower}).
+The proof of Theorem~\ref{thm:lower} rests on a table of $5{,}141$ entries (Section~\ref{lower:ss:method});
+Question~\ref{q:lower} asks for a bound above Konieczny's with a short proof.
+
+\subsubsection{The method}\label{lower:ss:method}
+
+The argument of the formal proof of Theorem~\ref{thm:lower} reduces
+\eqref{lower:eq:fin} to finite properties \textup{(T0)}--\textup{(T5)} of a table, which
+is part of the Lean file of the theorem and is not printed (Appendix~\ref{papp:formal}; Supplement,
+Section~\ref{cert:lower}). The formal proof
+establishes them, in a slightly different form, by evaluation in the kernel of the proof assistant; a separate
+program evaluated them as printed in Section~\ref{supp:lower:method} of the supplement, which has the
+definitions in full and the proofs. Throughout, $n\ge57600$; $t,m,N$ are as
+in Definition~\ref{def:family}; $H=N/2=4m=5760\,t$; and $P_p$ is
+the sum of the first $p$ entries of $\pi_n$, so that $P_{p'}-P_p\in\Sset(\pi_n)$ for $0\le p<p'\le n$. Every
+integer $s$ with $0\le s<NH$ is $s=Hq+r$ for exactly one pair of integers $0\le q<N$, $0\le r<H$, and we think of
+$s$ as the point $(q,r)$.
+
+By Lemma~\ref{lower:lem:prog} of the supplement and Lemma~\ref{lower:lem:perm}(a), each of $P_0,\dots,P_{N-1}$ is
+a term of exactly one of $40$ arithmetic progressions: two in each even block, one for the even positions of the
+odd block, and one for each of the $35$ rows of Table~\ref{lower:tab:tau}. We write such a progression as
+$U_i=a_U+(\beta_UH+e_U)\,i$ for $0\le i<L_Ut$, where $U_i=P_{p_Ut+s_Ui+o_U}$ and $a_U=A_U\,tH+B_U\,t+C_U$,
+with integers that do not depend on $t$ (Table~\ref{lower:tab:prog}); always $\beta_U\ge1$ and
+$o_U\ge0$.
+From here on $i$ and $j$ are indices of two progressions $U$ and $V$. A \emph{witness} is a triple
+$w=(U,V,\sigma)$ of two of the $40$ progressions and an integer $\sigma$. For a witness put
+$\Delta=\beta_Ue_V-\beta_Ve_U$, $\gamma=A_V-A_U$, $d_1=B_V-B_U$ and $d_0=C_V-C_U$,
+so that $a_V-a_U=gH+d$ with $g=\gamma t$ and $d=d_1t+d_0$.
+
+\begin{lemma}[Two progressions]\label{lower:lem:two}
+Let $w=(U,V,\sigma)$ be a witness with $\Delta\ne0$. For integers $q,r$ put $q'=q-g-\sigma$, $r'=r-d+\sigma H$ and
+\begin{equation}\label{lower:eq:ij}
+  i=\frac{\beta_Vr'-e_Vq'}{\Delta},\qquad j=\frac{\beta_Ur'-e_Uq'}{\Delta}.
+\end{equation}
+Then $a_V+(\beta_VH+e_V)j-a_U-(\beta_UH+e_U)i=Hq+r$. So if $i$ and $j$ are integers with $0\le i<L_Ut$ and
+$0\le j<L_Vt$, and if the position of $U_i$ is smaller than that of $V_j$, then $Hq+r\in\Sset(\pi_n)$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{lower:eq:ij}, $\beta_Vj-\beta_Ui=q'$ and $e_Vj-e_Ui=r'$. Hence the difference is
+$gH+d+H(\beta_Vj-\beta_Ui)+(e_Vj-e_Ui)=H(g+q')+d+r'=Hq+r$. Under the further hypotheses it is $V_j-U_i$, a
+difference of two prefix sums in the right order.
+\end{proof}
+
+\emph{Residue classes, trapezoids and squares.} For a witness $w$ with $\Delta\ne0$ let $\mathcal C_w$ be the set
+of $(q,r)\in\Z^2$ for which $i$ and $j$ in \eqref{lower:eq:ij} are integers. If $w$ is \emph{admissible}
+(conditions (W1)--(W3), Section~\ref{supp:lower:method}), then $\mathcal C_w$ is a union of $480^{2}/|\Delta|$ residue classes
+modulo $480$, which depend only on $t$ modulo $480$ (Lemma~\ref{lower:lem:classes}).
+In the coordinates $x=45q/t$, $y=45r/t$ the points $(q,r)$ with $0\le q<N$, $0\le r<H$ lie in the rectangle
+$R=[0,518400]\times[0,259200]$ for every $t$. A \emph{trapezoid} is the convex hull $T\subset R$ of four points
+with integer coordinates, two on each of two vertical lines. A \emph{square} consists of $480\times480$ adjacent
+points, one of every residue class; it is \emph{inside $T$ at scale $t$} if its points $(45q,45r)$ lie in
+$tT$ with a margin of $1024$ in $q$ and in $r$. To $w$ belongs a convex set $Q_w$ of points $(x,y)$, in which the
+indices $i,j$ and the two positions of Lemma~\ref{lower:lem:two} are in range and in order to first order in $t$.
+If $w$ is admissible and $T\subset Q_w$, then $Hq+r\in\Sset(\pi_n)$ for all $(q,r)\in\mathcal C_w$ in a
+square inside $T$ at scale $t$ (Proposition~\ref{lower:prop:witness}; Lemma~\ref{lower:lem:margin} for the
+margin), and there are at least $\operatorname{area}(T)\,t^{2}/21600^{2}-250\,t$ such squares
+(Lemma~\ref{lower:lem:squares}).
+
+\emph{The table and the count.} The table consists of $541$ witnesses; $1{,}318$ lists $\mathcal L$ of witnesses,
+each with a number $\chi(\mathcal L)$; and $3{,}282$ trapezoids $T$, each with one of the lists, $\mathcal L_T$;
+we write $\chi_T=\chi(\mathcal L_T)$. Its properties, in full in Section~\ref{supp:lower:method}, are:
+\textup{(T0)} the entries are of these kinds; \textup{(T1)} every witness is admissible; \textup{(T2)} for
+$t\equiv5\pmod{480}$, $\chi(\mathcal L)$ is the number of residue classes modulo $480$ that lie in $\mathcal C_w$
+for at least one $w\in\mathcal L$; \textup{(T3)} the vertices of every $T$ lie in $Q_w$ for every
+$w\in\mathcal L_T$; \textup{(T4)} of two trapezoids over a common interval of $x$, one is nowhere above the other
+there; \textup{(T5)} $W:=\sum_T\chi_T\cdot2\operatorname{area}(T)=43940436099955200$.
+
+\begin{proposition}[The count]\label{lower:prop:count}
+Suppose \textup{(T0)}--\textup{(T5)}. Then for every $n\ge57600$
+\begin{equation}\label{lower:eq:count}
+  2\cdot21600^{2}\,|\Sset(\pi_n)|\;\ge\;W\,t^{2}-3282\cdot480^{2}\cdot\kappa_0\,t,\qquad
+  \kappa_0=2\cdot21600^{2}\cdot250=233280000000 .
+\end{equation}
+\end{proposition}
+
+\emph{The constant.} With $N=11520\,t$ and the passage from $N$ to $n$, \eqref{lower:eq:count} gives
+\eqref{lower:eq:fin} for $\pi=\pi_n$ and every $n$, with a linear term below $7.3\cdot10^{18}\,n$ in place of
+$10^{26}\,n$. The formal statement has the term $10^{26}\,n$ because its proof has a cruder form of
+Lemma~\ref{lower:lem:squares}. The constant is
+\begin{equation}\label{lower:eq:mean}
+  \cmaxlow\;=\;\frac{W}{2\cdot21600^{2}\cdot11520^{2}}
+  \;=\;\frac{1}{2}\sum_{T}\frac{\chi_T}{480^{2}}\cdot\frac{\operatorname{area}(T)}{\operatorname{area}(R)} :
+\end{equation}
+half the mean over $R$ of the proportion of residue classes that the table certifies, a point outside all
+trapezoids counting as $0$. The trapezoids cover $\tfrac{47}{48}$ of $R$; the mean is $0.70966\ldots$
+(Supplement, Section~\ref{supp:lower:method}). The
+next, weaker bound has a formal proof of the same structure, with $11$ progressions and a smaller table.
+
+\begin{proposition}[\leanok]\label{lower:prop:small}
+For every integer $n\ge1$ there is a permutation $\pi$ of $\{1,\dots,n\}$ with
+\[
+  3888000\,|\Sset(\pi)|+1.2\cdot10^{16}\,n\;\ge\;1371049\,n^{2}.
+\]
+\end{proposition}
+
+\begin{proof}[Formal proof]
+This bound has a formal proof in Lean (Appendix~\ref{papp:formal}). The certificate
+method of Section~\ref{lower:ss:method} applies to this arrangement on a modulo-$120$ tile grid
+($2\cdot120^{2}=28{,}800$ residue classes per tile, $11$ affine progressions of prefix sums) with $72$
+witnesses, $96$ profiles (lists) and $235$ trapezoids; we have not written out this reduction, and its finite
+part has been carried out by computer only (Supplement, Section~\ref{supp:lower:method}).
+\end{proof}
+
+The permutation of this formal proof is defined without a table, and coincides with the unreversed three-phase
+arrangement at $c_2=8m_0/9$. Put $t_0=\lfloor n/8640\rfloor$, $m_0=1080\,t_0$ and $N_0=8m_0=8640\,t_0$, with
+phase boundaries $c_1=m_0/2=540\,t_0$ and $c_2=8m_0/9=960\,t_0$. The arrangement consists of the two even blocks
+of Definition~\ref{def:family} with $m_0$ in place of $m$; then, for $i=0,\dots,m_0-1$, of the four odd numbers
+$x_i=4(m_0-i)-1$, $y_i=4m_0+4i+1$, $z_i=4i+1$, $w_i=8m_0-4i-1$
+in the order $(y_i,x_i,w_i,z_i)$ if $i<c_1$, $(w_i,z_i,y_i,x_i)$ if $c_1\le i<c_2$, and $(x_i,y_i,w_i,z_i)$ if
+$i\ge c_2$; and then of $N_0+1,\dots,n$ in increasing order. Its odd entries stand in adjacent pairs of sum
+$N_0$, as in $\pi_n$. By Lemma~\ref{lem:liminf}, $\cinf\ge\tfrac{1371049}{3888000}>0.3526$.
+
+\subsubsection{Ceilings by counting, exact loss accounting, and affine collapse}\label{lower:ss:ceilings}
+
+Before turning to the even-first fixed-parity class of Definition~\ref{def:family}, we note that pairing
+\emph{every} adjacent pair to the constant sum $n+1$ forces a much tighter ceiling. This is the class studied by
+Konieczny~\cite[Section~4, Proposition~4.2]{Konieczny2015}, where a uniformly random member achieves expected
+count $(\KonLowExact+o(1))n^2\approx\KonLowDec\,n^2$; the proposition below caps every permutation in that class
+at $\tfrac{1}{3}n^2+n$ (proof: Section~\ref{supp:crit:pairs} of the supplement), explaining why our record family
+pairs only the odd entries.
+
+\begin{proposition}[\leanokw]\label{crit:prop:third}
+Let $n=2m$. Every permutation $\pi$ of $1,\dots,n$ with $\pi(2k-1)+\pi(2k)=n+1$ for $1\le k\le m$ has
+$|\Sset(\pi)|\le n^2/3+n$.
+\end{proposition}
+
+Throughout the rest of this subsection $n=4h$ with $h\ge1$, and
+$\pi=(e_1,\dots,e_p,\allowbreak\;o_1,\dots,o_{2h},\allowbreak\;e'_1,\dots,e'_{p'})$ is a permutation of $\{1,\dots,n\}$ with $p+p'=2h$,
+where the $e_i$ and $e'_i$ are the even numbers in any order and the $o_i$ the odd numbers with
+$o_{2k+1}+o_{2k+2}=n$ for $0\le k<h$. If $p'=0$, the even entries \emph{come first}.
+Example~\ref{ex:sixteen} and the first $N$ entries of $\pi_n$, as an arrangement of $\{1,\dots,N\}$, are of this
+kind, with the even entries first. With $P_u$ the sum of
+the first $u$ entries, call $\ell(u)=P_u-P_p$ the \emph{location} of the position $u\in\{0,\dots,n\}$; the run of
+entries $u+1,\dots,v$ has sum $\ell(v)-\ell(u)$. The locations are
+\[
+  \underbrace{-d}_{p\ \text{front positions}}\;<\;0<\zeta_0<n<\zeta_1<2n<\dots<\zeta_{h-1}<hn\;<\;
+  \underbrace{hn+d}_{p'\ \text{back positions}} ,
+\]
+where $\zeta_k=kn+o_{2k+1}$ is odd, and $d$ is the sum of the entries between the position and the odd block:
+$d=e_{u+1}+\dots+e_p$ for the front position $u<p$, and $d=e'_1+\dots+e'_j$ for the $j$-th back position. These
+$2h$ numbers $d$ are the \emph{distances}. They satisfy $2\le d\le T_{\mathrm e}$, where $T_{\mathrm e}=2h(2h+1)=hn+2h$ is the sum of
+the even entries. For an integer $j$ let $L(j)=\#\{d:\ d\le nj\}$. All locations other than the $\zeta_k$ are
+even, so a run has odd sum exactly when exactly one of its two ends is some $\zeta_k$.
+By Lemma~\ref{lower:lem:count}, exactly $h(3h+1)$ runs have odd sum and the number
+of even values in $\Sset(\pi)$ is at most $2h^{2}+h+pp'+\sum_{d}\#\{t:\ 0\le t<h,\ nt<d\}$. The next lemma is the exact form of the
+rearrangement inequality and is classical.
+
+\begin{lemma}[\leanokw]\label{lem:rearr}
+Let $e_1,\dots,e_k$ be real numbers and $e^*_1\le\dots\le e^*_k$ the same numbers in increasing order. Then
+\[
+  \sum_{t=1}^{k}t\,e^*_t-\sum_{t=1}^{k}t\,e_t\;=\;W(e):=\sum_{i<j,\ e_i>e_j}(e_i-e_j).
+\]
+\end{lemma}
+
+\begin{proof}
+If $e_t>e_{t+1}$ for some $t$, exchange these two entries. Then $\sum t\,e_t$ grows by $e_t-e_{t+1}$ and $W$ falls
+by $e_t-e_{t+1}$, because the exchanged pair is the only pair whose relative order changes; so $\sum t\,e_t+W(e)$
+is unchanged. Each exchange removes one pair $i<j$ with $e_i>e_j$, so after finitely many exchanges the order is
+increasing, and there $W=0$.
+\end{proof}
+
+\begin{proposition}[\leanok]\label{prop:evenfirst}
+Let $n=4h$ and let $\pi$ consist of the even numbers $e_1,\dots,e_{2h}$ in any order, followed by the odd numbers
+in adjacent pairs of sum $n$. Then
+\[
+  |\Sset(\pi)|\;\le\;\frac{19}{48}\,n^{2}-\frac{W(e)}{n}+n+\frac{1}{6} .
+\]
+\end{proposition}
+
+\begin{proof}
+Here $p=2h$ and $p'=0$. By the proof of Lemma~\ref{lower:lem:count}(b) in the supplement, the run from the front position at
+distance $d$ to the location $kn$ has a sum larger than $T_{\mathrm e}$ only if $n(h-k)<d-2h$; the number of
+integers $t\ge0$ with $nt<d-2h$ is less than $(d-2h)/n+1=d/n+\tfrac{1}{2}$. So
+$|\Sset(\pi)|\le h(3h+1)+2h^{2}+h+h+\frac{1}{n}\sum_d d$. The entry $e_s$ is counted
+in the distances of the positions $0,\dots,s-1$, so $\sum_d d=\sum_s s\,e_s$, and by Lemma~\ref{lem:rearr}, with
+$e^*_s=2s$,
+\[
+  \sum_{s=1}^{2h}s\,e_s=\sum_{s=1}^{2h}2s^{2}-W(e)=\frac{n^{3}}{12}+\frac{n^{2}}{4}+\frac{n}{6}-W(e).
+\]
+Finally $5h^{2}+3h=\frac{5}{16}n^{2}+\frac{3}{4}n$ and $\frac{5}{16}+\frac{1}{12}=\frac{19}{48}$.
+\end{proof}
+
+\begin{example}\label{lower:ex:blocks}
+Let $K$ divide $h$, put $k=2h/K$, and let the even entries come first in $K$ blocks, the $q$-th block
+$(0\le q<K)$ being the even numbers in $(2qk,2(q+1)k]$ in the order $2qk+(2k-2,\;4,\;2k-6,\;8,\;\dots,\;2,\;2k)$, as
+in the even blocks of Definition~\ref{def:family}. No pair $e_i>e_j$ with $i<j$ joins two blocks, and for one block
+Lemma~\ref{lem:rearr} gives
+$W=\sum_{t=1}^{k}2t^{2}-\sum_{s=0}^{k/2-1}\bigl((2s+1)(2k-2-4s)+(2s+2)(4s+4)\bigr)=(k^{3}-4k)/6$. So
+$W(e)=\frac{n^{3}}{48K^{2}}-\frac{n}{3}$ and
+$|\Sset(\pi)|\le\bigl(\frac{19}{48}-\frac{1}{48K^{2}}\bigr)n^{2}+n+\frac{1}{2}$. For $K=1$ this gives the flat
+ceiling $\tfrac{3}{8}n^2+O(n)$, and for $K=2$ it gives $\tfrac{25}{64}n^2+O(n)$. The first $N$ entries of $\pi_n$
+are the case $K=2$, and at most $(n-N)n<5529600\,n$ runs of $\pi_n$ meet its tail. So the formal proof of
+Theorem~\ref{thm:lower}, whose permutation is $\pi_n$, and Proposition~\ref{prop:evenfirst} enclose this one family:
+\[
+  \cmaxlowdec\;<\;\liminf_{n\to\infty}\frac{|\Sset(\pi_n)|}{n^{2}}\;\le\;\limsup_{n\to\infty}\frac{|\Sset(\pi_n)|}{n^{2}}
+  \;\le\;\frac{25}{64}=0.390625 .
+\]
+\end{example}
+
+Proposition~\ref{prop:evenfirst} generalizes directly from parity ($q=2$) to any modulus $q\ge2$ when all
+multiples of $q$ stand first and the remaining entries form adjacent neutral pairs modulo $q$ summing to $n$.
+
+\begin{proposition}[Modulo-$q$ first-moment and universal ceilings\,\leanok]\label{prop:qmoment}
+Let $q\ge2$, $L\ge1$, and $K\ge0$ satisfy $2K=(q-1)L$, and put $n=qL$. Let $\pi$ be a permutation of
+$1,\dots,n$ whose first $L$ entries $\pi(1),\dots,\pi(L)$ are the multiples of $q$ (in any order) and whose
+remaining $2K$ entries form $K$ adjacent pairs summing to $n$: $\pi(L+2j-1)+\pi(L+2j)=n$ for $1\le j\le K$. Then
+\[
+  8n\,|\Sset(\pi)|\;\le\;(3q^2+q-4)qL^3+4(q+1)qL^2+8\sum_{i=1}^{L}i\,\pi(i).
+\]
+Consequently, maximizing $\sum_{i=1}^{L}i\,\pi(i)$ over all orderings of the multiples of $q$ gives the universal
+ceiling
+\[
+  24\,|\Sset(\pi)|\;\le\;(9q^2+3q-4)L^2+(12q+24)L+4,
+  \qquad\text{so}\qquad
+  |\Sset(\pi)|\;\le\;\Bigl(\frac{3q+1}{8q}-\frac{1}{6q^2}\Bigr)n^2+O_q(n),
+\]
+which yields $\tfrac{19}{48}n^2+O(n)$ at $q=2$, $\tfrac{43}{108}n^2+O(n)$ at $q=3$, $\tfrac{59}{150}n^2+O(n)$ at
+$q=5$, $\tfrac{229}{588}n^2+O(n)$ at $q=7$, and $\tfrac{559}{1452}n^2+O(n)$ at $q=11$.
+\end{proposition}
+
+\begin{proof}[Formal proof]
+Both inequalities have formal proofs in Lean (Appendix~\ref{papp:formal}). The run sums of $\pi$ split into
+non-multiples of $q$ (counted via Proposition~\ref{prop:qdefect}(a)), multiples of $q$ up to $(K+1)n$, and the
+long multiples of $q$ from the first block into the paired block above $(K+1)n$, bounded by the first moment
+$\sum_{i=1}^L i\,\pi(i)$ exactly as in Proposition~\ref{prop:evenfirst}. Rearranging the $L$ multiples of $q$ in
+increasing order bounds $\sum_{i=1}^L i\,\pi(i)$ by $qL(L+1)(2L+1)/6$, giving the universal ceiling.
+\end{proof}
+
+Returning to $q=2$ ($n=4h$) with even entries allowed on both sides of the paired odd block, we have the following
+two-sided ceiling.
+
+\begin{proposition}[\leanokw]\label{prop:twosided}
+In the setting of this subsection let $0\le a_1<b_1\le a_2<b_2\le\dots\le a_r<b_r\le h$ be integers, $r\ge0$, and put
+$\Lambda_\pi(s)=\frac{1}{n}\#\{d:\ d\le sn^{2}\}$ for $s\ge0$ and $x^{+}=\max(x,0)$. Then
+\begin{align*}
+ \textup{(a)}\quad |\Sset(\pi)|&\le 7h^{2}+2h+pp'-\sum_{j=1}^{h-1}L(j)
+  -\sum_{i=1}^{r}\Bigl(\sum_{a_i<j<b_i}\bigl(L(j)-2j\bigr)-2a_i\Bigr),\\
+ \textup{(b)}\quad |\Sset(\pi)|&\le n^{2}\Bigl(\frac{7}{16}+\frac{pp'}{n^{2}}-\int_0^{1/4}\Lambda_\pi(s)\,ds
+  -\sum_{i=1}^{r}\int_{a_i/n}^{b_i/n}\bigl(\Lambda_\pi(s)-2s\bigr)\,ds\Bigr)+\frac{(r+2)\,n}{2},\\
+ \textup{(c)}\quad |\Sset(\pi)|&\le n^{2}B(\pi)+\frac{n^{2}}{4M}+\frac{(M+4)\,n}{2}\quad\text{for every integer }M\ge1,
+\end{align*}
+where $B(\pi)=\dfrac{7}{16}+\dfrac{pp'}{n^{2}}-\displaystyle\int_0^{1/4}\Lambda_\pi(s)\,ds
+-\int_0^{1/4}\bigl(\Lambda_\pi(s)-2s\bigr)^{+}ds$.
+\end{proposition}
+
+The proof is in Section~\ref{supp:lower:ceilings} of the supplement. The formal version has only a statement of
+the kind of (a) for at most one window $(a_i,b_i)$ at each end of $[0,h]$ (Supplement,
+Section~\ref{app:formal}). By (c), $\limsup|\Sset(\pi)|/n^{2}\le\limsup B(\pi)$ along any
+sequence of such arrangements.
+The same bound can be read downward from $\tfrac{7}{16}$ or upward from $\tfrac{5}{16}$. Since $\int_0^{1/4}2s\,ds=\tfrac{1}{16}$ and
+$\Lambda-2s=(\Lambda-2s)^{+}-(2s-\Lambda)^{+}$,
+\begin{align*}
+ B(\pi)&=\frac{3}{8}+\frac{pp'}{n^{2}}+\int_0^{1/4}\bigl(2s-\Lambda_\pi(s)\bigr)^{+}ds-2\int_0^{1/4}\bigl(\Lambda_\pi(s)-2s\bigr)^{+}ds\\
+       &=\frac{5}{16}+\frac{pp'}{n^{2}}+\int_0^{1/4}\Bigl(\frac{1}{2}-\Lambda_\pi(s)\Bigr)ds-\int_0^{1/4}\bigl(\Lambda_\pi(s)-2s\bigr)^{+}ds .
+\end{align*}
+Here $2s$ is, up to $O(1/n)$, the function $\Lambda$ of the arrangement of Example~\ref{lower:ex:blocks} with $K=1$
+(one block in front of the odd block), for which the bound is $\tfrac{3}{8}$. Read downward, the bound is $\tfrac{3}{8}=\tfrac{7}{16}-\tfrac{1}{16}$, plus $pp'/n^2$, plus the area
+where the even entries stand farther from the odd block than in that arrangement, minus twice the area where they
+stand nearer. Read upward, it is $\tfrac{5}{16}$ (in units of $n^2$: $\tfrac{3}{16}$ for the runs with odd sum and
+$\tfrac{1}{8}$ for the even integers up to the sum of the even entries), plus $pp'/n^2$, plus the area between
+$\tfrac{1}{2}$ and $\Lambda_\pi$, minus once the area where they stand nearer. For the $K$ blocks of
+Example~\ref{lower:ex:blocks} the area where the even entries stand farther is
+$\tfrac{1}{48}-\tfrac{1}{48K^{2}}+O(1/n)$, and the area where they stand nearer is $0$.
+
+\begin{remark}[What the count cannot see, and exact loss accounting]\label{rem:blind}
+For any even-first arrangement ($p'=0$), write $N_{\mathrm{odd}}$ for the number of odd-sum runs, $T_{\mathrm e}$ for
+the sum of the even entries, and $N_{\mathrm{long}}$ for the number of even-sum runs with sum above $T_{\mathrm e}$,
+and put $\mathrm{cap}_n=N_{\mathrm{odd}}+T_{\mathrm e}/2+N_{\mathrm{long}}$. Then $|\Sset(\pi)|$ satisfies the exact
+loss-accounting identity
+\[
+  |\Sset(\pi)|\;=\;\mathrm{cap}_n-C_{\mathrm{odd}}-H-C_{\mathrm{long}},
+\]
+where $C_{\mathrm{odd}}=N_{\mathrm{odd}}-\#\{\text{distinct odd sums}\}$ (matching $\ell_{\mathrm{odd}}(\pi)$ of
+Question~\ref{q:fixedparity}), $H$ is the number of even integers in $[2,T_{\mathrm e}]$ not attained as a run sum,
+and $C_{\mathrm{long}}=N_{\mathrm{long}}-\#\{\text{distinct even sums above }T_{\mathrm e}\}$. The proofs of this
+subsection compare the number of runs with the number of integers of the right parity and register a repeated sum
+only where a bracket in Proposition~\ref{prop:twosided}(a) is positive. For $\pi_n$ at $n=57600$, $L(j)\le2j$ for
+all $j$, so Proposition~\ref{prop:twosided}(a) gives $\mathrm{cap}_n=1{,}296{,}057{,}598$, which exceeds
+$|\Sset(\pi_n)|=1{,}177{,}281{,}273$ by $118{,}776{,}325=0.03580\,n^2$. This exact shortfall splits into
+$C_{\mathrm{odd}}=105{,}100{,}295$ ($0.03168\,n^2$, odd collisions), $H=13{,}676{,}030$ ($0.00412\,n^2$, even-side
+holes), and $C_{\mathrm{long}}=0$ (Supplement, Section~\ref{supp:lower:ceilings}). We do not prove that an
+arrangement with the even entries first and the odd entries in pairs of sum $n$ must repeat $cn^2$ of its odd sums
+for some $c>0$ (Question~\ref{q:fixedparity}).
+\end{remark}
+
+\emph{Many levels: the bounds $C_K$ and the limit $C_\infty$.} Appendix~\ref{papp:levels} evaluates the continuum
+ceiling $B(\pi)$ of Proposition~\ref{prop:twosided} on layouts $J\subseteq\{1,\dots,K\}$ of $K$ equal levels
+(Definition~\ref{proofs:def:layout}), giving maxima $C_K=\max_J C(J)$. For $K\le3$ the maximum is attained with
+$J=\emptyset$ ($C_1=\tfrac{3}{8}$, $C_2=\tfrac{25}{64}$, $C_3=\tfrac{85}{216}$), while for $4\le K\le8$ a single
+level stands behind the odd block and $C_K<\tfrac{13}{32}$; from $K=9$ on ($C_9=\tfrac{527}{1296}>\tfrac{13}{32}$),
+two or more levels stand behind the block and $C_K$ exceeds $\tfrac{13}{32}$ (Table~\ref{tab:levels} and
+Figure~\ref{fig:ceilings}). For $J=\emptyset$ the $K$ levels are the $K$ blocks of Example~\ref{lower:ex:blocks}.
+
+Passing to continuous levels, let a \emph{profile} $\varpi\colon[0,1]\to[0,1]$ specify the share $\varpi(x)$ of
+level $x$ placed behind the odd block, and let $\mathcal C(\varpi)$ be the corresponding continuum functional
+(Section~\ref{s6:ss:manylevels} of the supplement), so that $C_K\le\sup_\varpi\mathcal C(\varpi)$ for every $K$.
+Vanishing of the first variation of $\mathcal C$ forces any shared level to split in the ratio $1:1$ below a level
+$a$ and $1:2$ between $a$ and a highest level $\theta$, with the two crossings of $\Lambda-2s$ at $a$ and at a
+level $r$ in front satisfying the three relations
+\begin{equation}\label{open:eq:three}
+  2\theta^2+4a^2-3a=0,\qquad r^2-r+\frac{\theta}{3}+\frac{a}{6}=0,\qquad r=\frac{5}{3}\theta+\frac{5}{6}a-\theta^2 .
+\end{equation}
+The first relation is the ellipse $2\theta^2+4\bigl(a-\tfrac{3}{8}\bigr)^2=\tfrac{9}{16}$, parametrized by an
+angle $\varphi$ via $\theta=\tfrac{3}{4\sqrt2}\sin\varphi$ and $a=\tfrac{3}{4}\sin^2\tfrac{\varphi}{2}$.
+
+\begin{proposition}\label{open:prop:limit}
+\begin{enumerate}
+\item[\textup{(a)}] The solutions of \eqref{open:eq:three} other than $\theta=a=r=0$ satisfy $F(\theta)=0$, where
+  \[
+    F(\theta)=288\theta^7-1920\theta^6+5216\theta^5-6888\theta^4+3864\theta^3-108\theta^2-393\theta+42 ,
+  \]
+  and exactly one of them has $0<a<\theta$: $\theta=0.4747095\ldots$, $a=0.2078161\ldots$,
+  $r=0.7390135\ldots$, with $\varphi=63.5239\ldots^\circ$. The polynomial $F$ is irreducible over $\mathbb{Q}$ with
+  Galois group $S_7$, so this $\theta$ is not expressible by radicals.
+\item[\textup{(b)}] For these $\theta$ and $a$ put $C_\infty=\mathcal C(\varpi^*)=0.4075776592\ldots$, where
+  $\varpi^*$ equals $\tfrac{1}{2}$ on $[0,a]$, $\tfrac{1}{3}$ on $(a,\theta]$, and $0$ on $(\theta,1]$, and let
+  $J_K$ consist of the levels $j\le\lfloor aK\rfloor$ of one parity and of every third level from
+  $\lfloor aK\rfloor+1$ to $\lfloor\theta K\rfloor$. Then $C(J_K)=C_\infty+O(1/K)$, and hence
+  $\liminf_{K\to\infty}C_K\ge C_\infty>\tfrac{13}{32}$.
+\item[\textup{(c)}] $C_\infty$ is an algebraic number of degree $7$, a generator of $\mathbb{Q}(\theta)$; it is
+  the root near $0.4076$ of the irreducible polynomial
+  \begin{align*}
+    &1014454095446016\,c^7-2934298034307072\,c^6+3636865244594176\,c^5-2503825897816064\,c^4\\
+    &\quad{}+1034088327970816\,c^3-256204676844544\,c^2+35258866286180\,c-2079205172563 .
+  \end{align*}
+\item[\textup{(d)}] At $\varpi^*$ the first variation of $\mathcal C$ is at most $0$ in every direction that
+  leads to a profile.
+\end{enumerate}
+\end{proposition}
+
+The proof is in Section~\ref{s6:ss:manylevels} of the supplement. We have not proved that $\varpi^*$ globally
+maximises $\mathcal C$, which is not a concave functional; if it does, then $C_K\le C_\infty$ for every $K$ and
+$\lim_{K\to\infty}C_K=\sup_K C_K=C_\infty$.
+
+Finally, although the champion family $\pi_n$ achieves $|\Sset(\pi_n)|>\cmaxlowdec\,n^2$ in the unshifted reading
+$\pi_n$, shifting every entry by $+2$ (which preserves all parities) collapses $|\Sset(\pi_n+2)|$ by more than
+$0.01455\,n^2$.
+
+\begin{proposition}[Same-parity shift collapse of the champion family\,\leanokw]\label{prop:pivspi2}
+Let $\pi_n$ be the permutation of Definition~\textup{\ref{def:family}}. For every $n=11520t$ with
+$t\equiv5\pmod{480}$ ($t\ge5$),
+\begin{gather*}
+  144\,|\Sset(\pi_n+2)|\;\le\;49\,n^2+12000\,n,
+  \qquad\text{so}\\
+  |\Sset(\pi_n+2)|\;\le\;\frac{49}{144}\,n^2+\frac{250}{3}\,n\;<\;0.34028\,n^2+84\,n,
+\end{gather*}
+and the same upper bound holds for $|\Sset(A\pi_n+2A)|$ for every integer $A\ge1$. Combining this with
+Theorem~\textup{\ref{thm:lower}} (and the fact that $\pi_n$ is its permutation) gives an unconditional quadratic
+separation on $\pi_n$ itself between the two same-parity readings $\pi_n$ and $\pi_n+2$:
+\[
+\begin{aligned}
+  |\Sset(\pi_n)|-|\Sset(\pi_n+2)|&\;\ge\;\Bigl(\cmaxlow-\frac{49}{144}\Bigr)n^2-O(n)\\
+  &\;=\;\frac{5214785567}{358318080000}\,n^2-O(n)\;>\;0.01455\,n^2-O(n).
+\end{aligned}
+\]
+For arbitrary $n\ge57600$, the bounded tail of $n-N<5529600$ entries adds at most $O(n)$ further sums, so the
+same $\frac{49}{144}n^2+O(n)$ ceiling and $>0.01455\,n^2-O(n)$ drop hold for all $n\ge57600$.
+\end{proposition}
+
+\begin{proof}[Paper identification and formal proof]
+For $n=N=11520t=8m$ with $t\equiv5\pmod{480}$ ($t\ge5$), the tail in Definition~\ref{def:family} is empty and
+$m=1440t\ge1$: the lower even block consists of the pairs $(4m-2-4i,\,4+4i)$ ($0\le i<m$), the upper even block
+consists of the pairs $(8m-2-4i,\,4m+4+4i)$ ($0\le i<m$), and the odd block consists of $2m$ adjacent pairs of
+constant sum $8m$. These are precisely the hypotheses of the formal theorem in Lean for descending-pair
+two-block even-first arrangements under $v\mapsto v+2$ (Appendix~\ref{papp:formal}), which yields
+$144\,|\Sset(\pi_n+2)|\le49\,n^2+12000\,n$ (and likewise for $A\pi_n+2A$ since $A\pi_n+2A=A(\pi_n+2)$).
+Algebraically, in the shifted reading $\pi_n+2$ the pair sums of the three blocks become $4m+6$, $12m+6$, and
+$8m+4$, aligning $4m+1$ prefix sums (odd positions of the lower even block and even positions of the upper even
+and odd blocks) on a single arithmetic progression of step $4m+2$ modulo $4m+2$, collapsing $\tfrac{1}{8}n^2+O(n)$
+cross-runs onto at most $n$ sums. Because Lean formalizes the $49/144$ collapse on a standalone copy of the
+definitions and Theorem~\ref{thm:lower} is proved on its own copy for $\pi_n$, the identification of
+Definition~\ref{def:family} with those hypotheses is completed here on paper (accounting for the mark~\leanokw).
+\end{proof}

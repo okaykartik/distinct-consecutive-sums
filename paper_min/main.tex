@@ -1,0 +1,42 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs,longtable,array,url,graphicx,upgreek}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue,pdftitle={Permutations with few distinct consecutive sums},pdfauthor={Kartik Jitendar Addanki}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\input{macros}
+\providecommand{\leanpath}[1]{\begingroup\def\UrlBreaks{\do\_\do\/\do\.}\path{#1}\endgroup}% a Lean name that may be broken
+\providecommand{\progfile}[1]{\begingroup\def\UrlBreaks{\do\_\do\/\do\.}\path{#1}\endgroup}% a file name that may be broken
+\providecommand{\printax}{\texttt{\#print axioms}}% the Lean command that lists the axioms a theorem depends on
+\emergencystretch=2em
+\begin{document}
+\title{Permutations with few distinct consecutive sums}
+\author{Kartik Jitendar Addanki}
+\email{kartik.addanki@gmail.com}
+\date{22 December 2026}
+\subjclass[2020]{Primary 05A05; Secondary 11B75, 11B13, 68V20}
+\keywords{permutations, consecutive sums, difference sets, sumsets, distinct consecutive differences, formal proof}
+\input{sections/00_abstract}
+\maketitle
+\input{sections/01_introduction}
+\input{sections/02_setting}
+\input{sections/03_body}
+\input{sections/04_questions}
+\section*{Acknowledgments}
+The author received no external funding for this work and declares no competing interests.
+\section*{Data and code availability}
+\input{sections/05_availability}
+\appendix
+\input{sections/A_formal}
+\input{sections/B_small}
+\bibliographystyle{amsplain}
+\bibliography{refs}
+\end{document}

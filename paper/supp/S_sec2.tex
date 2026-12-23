@@ -1,0 +1,192 @@
+% supp/S_sec2.tex -- Supplement to Section 2 of the paper (prefix sums, affine readings, and the triad).
+% Labels defined here: s2:ss:readings, s2:ss:window, count:eq:loss, s2:ss:triangular, prop:triangular,
+% s6:ss:readings.
+% Proofs of statements of the paper given here: prop:window, cor:window, cor:altwindow (error estimate),
+% prop:smallspread(a).
+
+This section contains the second and third reductions of Remark~\ref{rem:allreadings}; the proofs of
+Proposition~\ref{prop:window}, Corollary~\ref{cor:window}, Corollary~\ref{cor:altwindow} (two-set window bound),
+and Proposition~\ref{prop:smallspread}\textup{(a)}; the proposition that for $n\ge4$ not all run sums of a
+permutation are distinct; and the formal statements and exact counts behind the residue-class and shift
+properties in Subsection~\ref{open:ss:scale}. The notation is that of Section~\ref{sec:count}.
+
+\subsection{The readings \texorpdfstring{$A\pi+B$}{A pi + B}}\label{s2:ss:readings}
+
+This is the second reduction of Remark~\ref{rem:allreadings} in full. Let $\pi$ be a permutation of $1,\dots,n$.
+The entries of $A\pi+(B+A)$ are the terms of the progression $A+B,\,2A+B,\dots,(n+1)A+B$ without the first.
+Putting the first term at the end keeps all run sums and adds at most $n+1$ new ones. Thus the largest number
+of distinct run sums for the pair $(A,B+A)$ and $n$ is at most that for $(A,B)$ and $n+1$, and the smallest for
+$(A,B)$ and $n+1$ exceeds that for $(A,B+A)$ and $n$ by at most $n+1$. The convention $B\ge0$ omits the
+progressions that begin below their common difference, such as $1,3,5,\dots$; this reduction compares them with
+the readings kept.
+
+In the third reduction, if $A$ is odd and $B$ is even, the runs with an odd sum are those of $\pi$; if $A$ and
+$B$ are odd, the parities of the entries are those of the $\pi(i)$ exchanged. For $A\ge2$ the total of $A\pi+B$
+is at least $n(n+1)$, so half of it is at least the number $n(n+1)/2$ of runs; this is why parity counting
+(Lemma~\ref{lem:parity}) gives a bound only for $A=1$. Sorted by $A$ and then by the least $B\ge0$ of each
+residue class prime to $A$, the first readings are $\pi$; then $2\pi+1$; then $3\pi+1$ and $3\pi+2$; then
+$4\pi+1$ and $4\pi+3$.
+
+\subsection{The window count and small-spread compression}\label{s2:ss:window}
+
+% proof-of: prop:window
+\begin{proof}[Proof of Proposition~\ref{prop:window}]
+For each integer $t$ with $-u+1\le t\le N$ let $c_t$ be the number of elements of $Q$ in the window
+$\{t,t+1,\dots,t+u-1\}$. There are $N+u$ windows and each element of $Q$ lies in exactly $u$ of them, so
+$\sum_tc_t=mu$ and, by the Cauchy--Schwarz inequality, $\sum_tc_t^2\ge m^2u^2/(N+u)$. Therefore
+$\sum_t\binom{c_t}{2}\ge\frac{m^2u^2}{2(N+u)}-\frac{mu}{2}$.
+For $d\ge1$ let $r(d)$ be the number of pairs $q<q'$ of elements of $Q$ with $q'-q=d$. Such a pair lies in $u-d$
+windows if $d<u$ and in none otherwise. Since $r(d)\le1+(r(d)-1)^{+}$, where $x^{+}=\max(x,0)$, and $u-d\le u-1$,
+\[
+  \sum_t\binom{c_t}{2}=\sum_{d=1}^{u-1}(u-d)\,r(d)\;\le\;\frac{u(u-1)}{2}+(u-1)\sum_{d\ge1}\bigl(r(d)-1\bigr)^{+}.
+\]
+Finally $\sum_{d}(r(d)-1)^{+}=\binom m2-D$, because $\sum_dr(d)=\binom m2$ and $D$ is the number of $d$ with
+$r(d)\ge1$.
+\end{proof}
+
+% proof-of: cor:window
+\begin{proof}[Proof of Corollary~\ref{cor:window}]
+Write $\ell=\binom m2-D$. Dividing the inequality of Proposition~\ref{prop:window} by $u-1$ and using
+$1\le u/(u-1)\le2$ gives, for every $u\ge2$,
+\begin{equation}\label{count:eq:loss}
+  \ell\;\ge\;\frac u2\Bigl(\frac{m^2}{N+u}-1\Bigr)-m.
+\end{equation}
+\textup{(a)} Here $N=n(n+1)/2$. For $n\le2$ the claimed right-hand side is negative. For $n\ge3$ put
+$\tau=(\sqrt2-1)/2$ and $u=\lceil\tau n^2\rceil\ge2$. Then
+$N+u\le(\tfrac12+\tau)n^2+\tfrac n2+1=\tfrac{1}{\sqrt2}n^2+\tfrac n2+1$, so
+$\sqrt2\,(N+u)\le n^2+\tfrac{n}{\sqrt2}+\sqrt2\le(n+1)^2=m^2$, and \eqref{count:eq:loss} gives
+$\ell\ge\tfrac{u}{2}(\sqrt2-1)-(n+1)\ge\tfrac{\tau}{2}(\sqrt2-1)n^2-n-1$, where
+$\tfrac\tau2(\sqrt2-1)=\tfrac14(\sqrt2-1)^2=\tfrac14(3-2\sqrt2)$. Subtracting from $\binom{n+1}{2}$ gives the
+bound for $f(n)$, and $\tfrac12-\tfrac14(3-2\sqrt2)=\tfrac{\sqrt2}2-\tfrac14=0.45710\ldots<\windowdec$.
+
+\textup{(b)} If $A=2$ then $B$ is odd and $N+1-(n+1)^2=(B-1)n\ge0$, with equality exactly for $B=1$. If
+$A\ge3$ then $N+1-(n+1)^2=(A-2)\tfrac{n(n+1)}2+(B-1)n\ge\tfrac{n(n-1)}{2}\ge0$, and equality would force $A=3$,
+$B=0$, which are not coprime. Finally, if $m^2\le N+1$ then $m^2\le N+u$, so the right-hand side of
+Proposition~\ref{prop:window} is at most $\tfrac{u^2}2-\tfrac{mu}2-\tfrac{u(u-1)}2=\tfrac{u(1-m)}2\le0$.
+\end{proof}
+
+% proof-of: cor:altwindow
+\begin{proof}[Details of Corollary~\ref{cor:altwindow}]
+With $X_0$, $X_1$, $N'$, and $u=\lceil(\sqrt2-1)n^2/4\rceil$ as in the proof of Corollary~\ref{cor:altwindow}
+($n\ge4$, so $u\ge2$; for $1\le n\le3$, $|\Sset(2\pi+B)|\le\binom{n+1}{2}\le(\tfrac18+\tfrac{\sqrt2}{4})n^2+O_B(n)$ holds trivially), let $c_t^{(0)}$ and $c_t^{(1)}$ count the elements of $X_0$ and $X_1$ in
+$\{t,\dots,t+u-1\}$ for $-u+1\le t\le N'$. Let $r_0(d)$ and $r_1(d)$ be the numbers of pairs in $X_0$ and $X_1$
+with difference $d\ge1$, and let $D_{\mathrm{ev}}$ be the number of distinct even-length run sums of $2\pi+B$.
+Then $\ell_{\mathrm{ev}}:=\binom{|X_0|}{2}+\binom{|X_1|}{2}-D_{\mathrm{ev}}=\sum_{d\ge1}\bigl(r_0(d)+r_1(d)-1\bigr)^{+}$.
+Summing the Cauchy--Schwarz lower bound over $X_0$ and $X_1$ gives
+\[
+  \sum_{t=-u+1}^{N'}\Bigl(\binom{c_t^{(0)}}{2}+\binom{c_t^{(1)}}{2}\Bigr)
+  \;\ge\;\frac{(|X_0|^2+|X_1|^2)u^2}{2(N'+u)}-\frac{(n+1)u}{2},
+\]
+while expanding by differences and using $r_0(d)+r_1(d)\le 1+\bigl(r_0(d)+r_1(d)-1\bigr)^{+}$ bounds the same
+sum above by $\tfrac{u(u-1)}{2}+(u-1)\ell_{\mathrm{ev}}$. Dividing by $u-1$ yields
+$\ell_{\mathrm{ev}}\ge\tfrac{u}{2}\bigl(\tfrac{(n+1)^2/2}{N'+u}-1\bigr)-(n+1)$. Since $\tfrac{\sqrt2}{4}n^2\le N'+u\le\tfrac{\sqrt2}{4}n^2+\tfrac{B+1}{4}n+1$ (for $n\ge3$ and $B\ge1$), we have
+$\bigl|\sqrt2-\tfrac{(n+1)^2/2}{N'+u}\bigr|\le\frac{|\sqrt2(N'+u)-(n+1)^2/2|}{\sqrt2\,n^2/4}\le\frac{(\sqrt2(B+1)/4+1)n+\sqrt2}{\sqrt2\,n^2/4}=O_B(1/n)$, so
+$\ell_{\mathrm{ev}}\ge\tfrac{\sqrt2-1}{2}u-O_B(n)\ge\tfrac{3-2\sqrt2}{8}n^2-O_B(n)$. Subtracting from
+$\binom{n+1}{2}$ gives $|\Sset(2\pi+B)|\le\bigl(\tfrac18+\tfrac{\sqrt2}{4}\bigr)n^2+O_B(n)$.
+\end{proof}
+
+% proof-of: prop:smallspread(a)
+\begin{proof}[Proof of Proposition~\ref{prop:smallspread}\textup{(a)}]
+Put $N=n+1$ and $y_k=\tfrac12 z_k^c=P_k-\tfrac{c}{2}k$ for $0\le k\le n$, so that $y_0,\dots,y_n$ lie in a
+closed interval $[\lambda,\lambda+K]$ of length $K=\tfrac12W_c(\pi)$. For each lag $1\le\ell\le n$, the
+differences $y_{i+\ell}-y_i=(P_{i+\ell}-P_i)-\tfrac{c}{2}\ell$ ($0\le i\le n-\ell$) all lie in
+$-\tfrac{c}{2}\ell+\Z$, and take $D_\ell$ distinct values; thus $\sum_{\ell=1}^{n}(N-\ell-D_\ell)=\binom{n+1}{2}-E(\pi)$.
+Let $u\ge2$ and $v=2h\ge2$ (so $h=v/2\ge1$ is an integer). For each integer $a$ with $-u<a\le n$ and each real
+$b$ with $\lambda-h<b\le\lambda+K$, let $c(a,b)$ be the number of indices $k$ with $a\le k<a+u$ and
+$b\le y_k<b+h$. Since $\sum_a\int c(a,b)\,db=Nuh$ over $N+u-1=n+u$ integers $a$ and an interval of $b$ of
+length $K+h=\tfrac12(W_c(\pi)+v)$, the Cauchy--Schwarz inequality gives
+\[
+  \sum_a\int c(a,b)^2\,db\;\ge\;\frac{N^2u^2h^2}{(n+u)(K+h)}=\frac{u^2v\,(n+1)^2}{2(n+u)\bigl(W_c(\pi)+v\bigr)}\cdot 2h.
+\]
+On the other hand, as in the proof of Lemma~\ref{proofs:lem:window} (Section~\ref{app:proofs}),
+\[
+  \sum_a\int c(a,b)^2\,db\;=\;Nuh+2\sum_{\ell=1}^{u-1}(u-\ell)\sum_{i=0}^{n-\ell}\bigl(h-|y_{i+\ell}-y_i|\bigr)^{+}.
+\]
+For each lag $1\le\ell\le u-1$, choosing one pair $(i,i+\ell)$ for each of the $D_\ell$ distinct differences
+contributes at most $\sum_{d\in-\frac{c}{2}\ell+\Z}(h-|d|)^+=h^2$ to the inner sum, and each of the remaining
+$N-\ell-D_\ell$ pairs contributes at most $h$. Bounding $u-\ell\le u-1$ on the remaining pairs gives
+\[
+  \sum_a\int c(a,b)^2\,db\;\le\;(n+1)uh+u(u-1)h^2+2(u-1)h\Bigl(\binom{n+1}{2}-E(\pi)\Bigr).
+\]
+Comparing the lower and upper bounds and dividing by $2h=v$ yields Proposition~\ref{prop:smallspread}\textup{(a)}.
+\end{proof}
+
+\subsection{Not all sums are distinct}\label{s2:ss:triangular}
+
+For $n\le3$ all run sums of a permutation of $1,\dots,n$ can be distinct: $(1)$, $(1,2)$, $(1,3,2)$. From $n=4$
+on they cannot, and the reason is visible in the runs of length one.
+
+\begin{proposition}\label{prop:triangular}
+For $n\ge4$ every permutation of $1,\dots,n$ has two different runs with the same sum; that is,
+$f(n)\le\frac{n(n+1)}2-1$.
+\end{proposition}
+
+\begin{proof}
+Suppose that all run sums of $\pi$ are distinct. The runs of length one have the sums $1,\dots,n$. So every run
+of length at least two has sum at least $n+1$, and at most one of them has sum exactly $n+1$~$(\ast)$.
+
+Let $x$ be a neighbour of the entry $1$. The run formed by $1$ and $x$ has sum $1+x\le n+1$, so $x=n$ by
+$(\ast)$. Hence the entry $1$ has only one neighbour: it stands at an end, next to $n$, and these two entries
+form the run of sum $n+1$. Let $y$ be a neighbour of the entry $2$; then $y\ne1$, because the only neighbour of
+$1$ is $n\ne2$. By $(\ast)$, $2+y\ge n+1$, so $y\in\{n-1,n\}$, and $y=n-1$ would give a second run of sum $n+1$.
+So $y=n$: the entry $2$ also stands at an end, next to $n$. Therefore $\pi$ is $(1,n,2)$ or its reverse, and
+$n=3$.
+\end{proof}
+
+Equality holds for $n=4$ (Example~\ref{count:ex:four}) and for no other $n\le10$ (Table~\ref{count:tab:fp} in
+Section~\ref{supp:sec3} of the supplement). For the values $2\pi(i)+1$ the argument has nothing to hold on to,
+because the runs of length one take only the odd values $3,\dots,2n+1$; there all run sums can be distinct for
+every $n\le20$ (Table~\ref{tab:perfect}).
+
+\subsection{Readings: shift sensitivity and residues}\label{s6:ss:readings}
+
+This subsection gives the formal statements and the counts behind the shift-sensitivity remarks in
+Remark~\ref{rem:allreadings} and the residue-class reductions of Subsection~\ref{open:ss:scale}. All Lean
+theorem names and line references for these statements are listed in Appendix~\ref{papp:formal} and
+Section~\ref{app:formal} of the supplement.
+
+\emph{A permutation that separates $2\pi+1$ from $2\pi+3$.} For $h\ge1$ let $\varsigma_h$ be the permutation of
+$1,\dots,24h$ that consists of the pairs $(2j+1,\,12h-2-2j)$ for $0\le j<6h-1$; then of the pairs
+$(12h+3+6j,\,24h-6j)$ and then $(12h+5+6j,\,24h-2-6j)$, each for $0\le j<2h$; then of the pairs
+$(12h+7+6j,\,24h-4-6j)$ for $0\le j<2h-1$; and then of the entries $12h-1$, $12h$, $12h+1$, $12h+2$. In the
+reading $2\pi+3$, the pairs of the first group have sum $24h+4$ and those of the other three groups have sum
+$3(24h+4)$ (so the pair sums stand in the ratio $1:3$, while in $2\pi+1$ they are $24h$ and $72h+8$; the second
+group consists of the multiples of $3$ above $12h$). With $n=24h$ and $\pi=\varsigma_h$, formal proofs in Lean
+establish
+\begin{gather*}
+  144\,|\Sset(2\pi+3)|\le31n^2+3222n,\qquad 33n^2\le144\,|\Sset(2\pi+1)|+792n,\\
+  72\,|\Sset(2\pi+3)|+n^2\le72\,|\Sset(2\pi+1)|+2007n.
+\end{gather*}
+At $h=50$ ($n=1200$), the exact counts are $455{,}955$ in $2\pi+1$ and $315{,}577$ in $2\pi+3$, and in $2\pi+3$
+the $360{,}000$ runs of even length take only $5{,}274$ distinct sums.
+
+\emph{Trapped residues.} The uniqueness of the residue $v^*$ of Lemma~\ref{open:lem:residues}\textup{(b)}, the
+fact that all runs inside a block of trapped entries have sums divisible by $q$, and the bound
+$|\Sset(a)|\le\lfloor T/q\rfloor+\#\{\text{runs whose sum is not divisible by }q\}$ for a sequence $a$ of
+positive integers with sum $T$ are formally verified in Lean. For the reading $\pi+1$ the prime $2$ traps the
+odd entries, and the fixed-parity bound of Section~\ref{sec:max} holds with parities exchanged: if every odd
+entry of $\pi$ stands directly after a prefix sum of $\pi(i)+1$ of one fixed parity, then
+$10^7|\Sset(\pi+1)|\le4358500\,n^2+Cn$ for a universal constant $C$.
+
+\emph{Alternating parity.} If $A\equiv2\pmod4$, $B$ is odd, and consecutive entries of $\pi$ have opposite
+parities, then no run of $A\pi+B$ has a sum congruent to $2$ modulo $4$ (formally verified in Lean for all
+such pairs $(A,B)$); as the runs of odd length have odd sums, those of even length have sums divisible by $4$.
+
+\emph{The reading $\pi+2$.} Let $n=8h$, and let $\pi$ consist of the even entries up to $n/2$ in the pairs
+$(n/2-2-4j,\,4+4j)$ ($0\le j<h$), followed by the even entries above $n/2$ in the pairs
+$(n-2-4j,\,n/2+4+4j)$ ($0\le j<h$), followed by the odd entries in any sequence of adjacent pairs of sum $n$.
+Formal proofs in Lean show that $144\,|\Sset(\pi+2)|\le49n^2+12000n$, and more generally the same bound holds
+for $|\Sset(A\pi+2A)|$ for every $A\ge1$. The mechanism is a resonance at $B=2A$: in $\pi+2$, the pair sums of
+the two even blocks and the odd block are $n/2+6$, $3n/2+6=3(n/2+2)$, and $n+4=2(n/2+2)$. Although
+$n/2+6\equiv 4\not\equiv 0\pmod{n/2+2}$, the odd positions of the first even block satisfy
+$P_{2j+1}=j(n/2+2)+n/2\equiv -2\pmod{n/2+2}$ (two-step shifts of step $n/2+2$), and the first block ends at
+$P_{n/4}=h(n/2+6)\equiv n/2\equiv -2\pmod{n/2+2}$; together with the even positions of the second even block and the
+odd block, $n/2+1$ prefix sums align modulo $n/2+2$ and collapse $\tfrac18n^2+O(n)$ runs onto at most $n$ distinct
+sums.
+
+\emph{Splitting and pairing.} The two operations of Lemma~\ref{open:lem:residues}\textup{(c),(d)} can be
+iterated. Splitting by residues modulo $q$ replaces $A$ by $qA$ in every class except the trapped one, so after
+$k$ steps the classes that were never trapped have density $\varrho/q^k$ on $n/q^k$ entries. Pairing keeps $A$
+and doubles $B$: the runs whose length is divisible by $2^k$ and which start at a position congruent to $1$
+modulo $2^k$ are the runs of the sums of the blocks of $2^k$ entries in the reading $(A,2^kB)$ (likewise
+formally verified in Lean).

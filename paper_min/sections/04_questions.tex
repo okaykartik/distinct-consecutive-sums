@@ -1,0 +1,22 @@
+% 04_questions.tex -- Open questions for the minimum companion paper. Labels: sec:questions, q:exponent.
+\section{Open questions}\label{sec:questions}
+
+Corollary~\ref{cor:everyn} confines the asymptotic growth rate of both $g(n)$ and $\godd(n)$ to the interval $[\tfrac32,\theta]$, with $\theta=\log_{16}132.8647<\minexp$. Several basic problems remain open.
+
+\begin{question}\label{q:exponent}
+Does the limit $\lim_{n\to\infty}\log g(n)/\log n$ exist, and is it equal to $\tfrac32$? More strongly, is $g(n)=n^{3/2+o(1)}$ (or even $O(n^{3/2})$)? The same questions apply to $\godd(n)$.
+\end{question}
+
+Proposition~\ref{prop:cube} shows that no digit-additive construction built from a single base-$b$ pattern can beat exponent $\tfrac32$, because the tables satisfy $|T_1|\,|T_3|\ge b^3$ and $|T_2|\,|T_3|\ge b^3$. Even within this family, our best base-$16$ pattern achieves $\theta<\minexp$, and it is unknown whether larger bases or multi-pattern tensor constructions approach $\tfrac32$.
+
+\begin{question}\label{q:logs}
+Can the $(\log n)^3$ factor in Corollary~\ref{cor:everyn} be removed, giving $g(n)=O(n^{\theta})$ and $\godd(n)=O(n^{\theta})$ for every $n\ge 1$? Equivalently, can one interpolate between the dyadic/power sizes $2\cdot b^k$ without incurring the polylogarithmic remainder loss in the variable-block-size construction?
+\end{question}
+
+\begin{question}\label{q:fixedparity}
+Within the fixed-parity class (Definition~\ref{def:S}), the variable-block-size construction with step $2$ yields $O\bigl(n^{\theta}(\log n)^3\bigr)$ distinct sums for all $n\ge 64$ satisfying $n\equiv 0,1\pmod 4$ (Appendix~\ref{app:formal}). Does the same bound hold for $n\equiv 2,3\pmod 4$, and does the fixed-parity minimum share the same limiting exponent as $g(n)$?
+\end{question}
+
+\begin{question}\label{q:diffsum}
+In Konieczny's Question~6 \cite{Konieczny2015}, for which exponents $\delta\in[2-\theta,\,\tfrac12)$ does there exist $c_\delta>0$ such that $|B-B|\ge c_\delta\,|B|^{2-\delta}$ for every finite set $B\subset\mathbb{N}$ with distinct consecutive differences? Likewise, for sets $A$ with consecutive differences $1,\dots,n$ (or $3,5,\dots,2n+1$), what is the minimum possible order of $|A+A|$ between the $\Omega(n^{3/2})$ lower bound of Solymosi \cite{Solymosi2005} and the $O(n^{\sumexpthree})$ upper bound of Proposition~\ref{prop:sumrecursion}?
+\end{question}

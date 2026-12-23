@@ -1,0 +1,764 @@
+% A_formalisation.tex -- Section "Formalisation" of the supplement: the formal proofs.
+% Preserved labels: app:formal, tab:lean, tab:handlean. The short table papp:tab:lean is in the paper (P_formal.tex).
+% Local macro: a Lean file or theorem name that may break at an underscore, a dot or a slash (used only where
+% \leanname would not fit in a table column or in a line).
+\providecommand{\leanpath}[1]{\begingroup\def\UrlBreaks{\do\_\do\/\do\.}\path{#1}\endgroup}
+\providecommand{\printax}{\texttt{\#print axioms}}% the Lean command that lists the axioms a theorem depends on
+\section{Formalisation}\label{app:formal}
+
+This section describes the formal proofs. They are written in Lean~4~\cite{Lean4}, version \leanname{v4.37.0}; the
+section ``Data and code availability'' of the paper says where the files are published, and the line numbers of
+Table~\ref{tab:lean} refer to the version named there. No external library is imported, in particular not
+Mathlib~\cite{Mathlib}. The files that contain the cited theorems compile, together with the files they import; they
+contain no \leanname{sorry}, \leanname{native_decide} or \leanname{axiom} declaration, and their theorems listed in
+Table~\ref{tab:lean} depend on no axioms other than \leanname{propext}, \leanname{Classical.choice} and
+\leanname{Quot.sound}, the standard axioms of Lean's logic (propositional extensionality, the axiom of choice,
+soundness of quotients). The proofs are checked by Lean's kernel.
+Appendix~\ref{papp:formal} of the paper has a short table of the Lean theorems, without lines and axioms.
+
+\subsection*{The definitions as formalised}
+With the exceptions noted under ``Further copies of the definitions'' below, all compiled statements of
+Table~\ref{tab:lean} use the five definitions \leanname{rangeSum}, \leanname{segSum},
+\leanname{allConsecSums}, \leanname{distinctSumCount} and \leanname{IsPerm} of its first row,
+in the namespace \leanname{E34OE}. They differ from Definition~\ref{def:S} as follows. None of the translations is
+itself a Lean lemma.
+
+\emph{Indexing from $0$.} A sequence is a function $\pi$ from the natural numbers to the natural numbers, of which
+only the values $\pi(0),\dots,\pi(n-1)$ are used. The paper's $\pi(i)$, $1\le i\le n$, is Lean's $\pi(i-1)$.
+\leanname{IsPerm}, applied to $n$ and $\pi$, is the conjunction of three clauses: $1\le\pi(i)\le n$ for $i<n$; $\pi(i)=\pi(j)$ implies $i=j$
+for $i,j<n$; and each $y$ with $1\le y\le n$ equals $\pi(i)$ for some $i<n$. This is ``$\pi$ is a permutation of
+$1,\dots,n$''. \leanname{rangeSum}, applied to $\pi$, $u$ and $k$, is $\pi(u)+\dots+\pi(u+k-1)$; with $u=0$ it is the prefix sum
+$P_k$ of the paper.
+
+\emph{The count is the length of a list.} \leanname{allConsecSums} is the list, with repetitions, of the numbers
+\leanname{segSum}$(\pi,u,u+d)$ for $0\le u<n$ and $0\le d<n-u$: the sums of the runs that start at position $u$ and have
+length $d+1$. It has $n(n+1)/2$ members. \leanname{distinctSumCount} is the length of this list after repeated
+members are removed (\leanname{List.eraseDups}). This number is $|\Sset(\pi)|$. No type of finite sets is used, and
+no Lean lemma states the equality with a cardinality.
+
+\emph{Truncated subtraction.} Subtraction of natural numbers in Lean returns $0$ when the result would be negative.
+\leanname{segSum}$(\pi,u,v)$ is defined as \leanname{rangeSum}$(\pi,u,v+1-u)$; in the list above $v=u+d$, so
+$v+1-u=d+1$ and nothing is truncated. Truncation matters in one cited statement, discussed after
+Table~\ref{tab:lean}.
+
+\emph{Other values.} There is no separate definition for the values $2\pi(i)+1$ or $A\pi(i)+B$: Lean applies
+\leanname{distinctSumCount} to the sequence $i\mapsto 2\pi(i)+1$, respectively $i\mapsto A\pi(i)+B$, where $\pi$
+satisfies \leanname{IsPerm}. This is $|\Sodd(\pi)|$, respectively the number of distinct run sums of the values
+$A\pi(i)+B$. In \leanname{TwoAxisAndAffineViews}, \leanname{affineDistinctCount} is the same number by definition.
+
+\emph{No real numbers.} Every inequality is between natural numbers (in a few places integers), with denominators
+cleared. For example Theorem~\ref{thm:upper} is, in Lean,
+$10^7\cdot|\Sset(\pi)|\le 4378500\,n^2+Cn$ for some $C$ and all $n$, $\pi$; and $4378500/10^7=8757/20000$.
+
+\emph{Further copies of the definitions.} The file of Theorem~\ref{thm:lower} imports nothing. It declares its own
+\leanname{rangeSum}, \leanname{segSum}, \leanname{IsPerm}, \leanname{allConsecSums} and \leanname{distinctSumCount}
+(and, among them, one further definition, \leanname{prefSum}) in the namespace
+\leanname{Erdos34LowerT8G360}. The five definitions of this file and those of the first row of Table~\ref{tab:lean}
+have the same text, up to line breaks and repeated spaces. No Lean statement says that the two copies agree. So
+Theorems~\ref{thm:upper} and~\ref{thm:lower} are, formally, about two constants with the same defining text.
+The file of Proposition~\ref{lower:prop:small} also imports nothing and has a third copy of the five definitions,
+in the namespace \leanname{Erdos34Lower}.
+A fourth copy appears in \leanname{StaircaseJacobianCollapse} (which imports nothing, in namespace \leanname{E34StairJac}):
+it declares a two-clause \leanname{IsPerm} (lines~53--55, omitting the surjectivity clause of \leanname{E34OE.IsPerm}),
+together with \leanname{rangeSum} (:70), \leanname{allRunSums} (:75), \leanname{distinctSumCountSeq} (:80) and
+\leanname{affineDistinctCount} (:84). The theorem \leanname{oe_isPerm_of_stairJac} (\leanname{ShiftDualityAndFilters:141})
+proves that \leanname{E34StairJac.IsPerm} implies \leanname{E34OE.IsPerm} (and the converse is immediate), whereas no
+Lean lemma relates the two definitions of \leanname{affineDistinctCount}.
+Four further groups of statements do not use \leanname{E34OE.distinctSumCount} or \leanname{E34OE.IsPerm} directly:
+in \leanname{ColourCap} (which imports nothing), \leanname{link_gives_cross}, \leanname{cross_gives_link_EO} and
+\leanname{cross_gives_link_OE} use \leanname{ColourCap.pre} (:57) for prefix sums, while \leanname{ColourPolytope}
+(namespace \leanname{E34CP}, importing \leanname{ColourBound}) works with lists \leanname{vs} satisfying \leanname{vs.Perm (List.range' 1 n)} and prefix-sum residue sequences;
+in \leanname{CyclicChainRigidTerm}, \leanname{cyclicChain_evenLaw_instances} (\leanname{EvenLawAllCuts}) counts
+distinct run sums of even length via \leanname{evenDistinct} (:981), defined on the list of entries through
+\leanname{runSums} (:919) and \leanname{E34RigidTerm.distinctCount} (and \leanname{runSums_cutList} at :967 identifies
+these run sums with \leanname{rangeSum} on the cut);
+in the sparse-ruler modules (\leanname{StableLeech}, \leanname{FourierCeiling170}, \leanname{RelaxTransfer170},
+\leanname{RelaxBarrier170}, \leanname{RelaxBarrier170M1920}, \leanname{RelaxWitness170}), rulers and integer weightings
+are represented as \leanname{List Nat} with difference multiplicities \leanname{diffMult} and \leanname{posDiffCount}
+(and \leanpath{distinctSumCount_eq_posDiffCount_prefix} at \leanpath{StableLeech:1337} identifies
+\leanname{E34OE.distinctSumCount} with \leanname{posDiffCount} on prefix sums);
+and the files compiled separately (\leanname{PaperLemmas}, \leanname{OddPerfectWitnesses}, \leanname{CancellingRootAlgebra})
+either state integer inequalities, use their own list definitions, or work on \leanname{Int}-valued recurrence sequences.
+Minimum-side definitions (including \leanname{DigitRecurrence.Pseq}) and their formalisation tables are given in~\cite{CompanionMin}.
+Similarly ``$p$ is prime'' is declared in \leanname{BundleA} (\leanname{PrimeNat}: no divisor $d$ with $2\le d<p$), in
+\leanname{OpenChainCore} (no divisor $d$ with $2\le d$ and $d^2\le p$), and in \leanname{LocalSlidingFejer}
+(\leanname{IsPrimeNat}: $2\le p$ and every $d\mid p$ is $1$ or $p$); each defines the primes, and no Lean statement relates them.
+
+\subsection*{Lean names}
+In Table~\ref{tab:lean} the second column gives the file (without its ending), the line of the
+declaration, and the name. In the last column ``std'' means: \printax{} returns \leanname{propext},
+\leanname{Classical.choice}, \leanname{Quot.sound} and nothing else.\footnote{The names
+\leanname{kstep_closed_form}, \leanpath{erdos34_lower_bound_1371049_3888000}, the names of \leanname{CurvedShapeReduction} and of \leanname{CrossWingAntiTiling}, \leanname{perfect_13}, \dots, \leanname{perfect_20}, \leanpath{near_perfect_21}, \leanname{CancellingRootAlgebra}, \leanname{ColourPolytope}, \leanname{RelaxTransfer170}, \leanname{RelaxBarrier170}, \leanname{RelaxWitness170}, \leanname{ShapeBlindness}, and the theorems of
+\leanname{PaperLemmas}, were compiled separately from the main finite-$n$ target; \leanname{RelaxBarrier170M1920} ($M=1920$, single-threaded \leanname{Elab.async false}) was not replayed in the cloud Lean container and is verified cell-by-cell in exact integer arithmetic by \texttt{data/verify\_relax170\_witnesses.py}.}
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.35in}>{\raggedright\arraybackslash}p{3.45in}>{\raggedright\arraybackslash}p{0.85in}@{}}
+\caption{The Lean file, line and name of each formal statement, and the axioms on which it depends.}\label{tab:lean}\\
+\toprule
+Result & Lean name & Axioms\\
+\midrule
+\endfirsthead
+\toprule
+Result & Lean name & Axioms\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Definition~\ref{def:S} &
+\leanpath{OEUpper:29} \leanpath{rangeSum}; \leanpath{:33} \leanpath{segSum}; \leanpath{:35}
+\leanpath{allConsecSums}; \leanpath{:39} \leanpath{distinctSumCount}; \leanpath{:41} \leanpath{IsPerm}\newline
+\leanpath{TwoAxisAndAffineViews:568} \leanpath{affineDistinctCount} & definitions\\\addlinespace
+Lemma~\ref{lem:readings} &
+\leanpath{TwoAxisAndAffineViews:591} \leanpath{affine_segSum}\newline
+\leanpath{TwoAxisAndAffineViews:731} \leanpath{affine_le_sameLen}\newline
+\leanpath{TwoAxisAndAffineViews:745}\newline \leanpath{affine_eq_sameLen_of_coprime_gt}\newline
+\leanpath{AllAffineOneOverNineAConjecture:133}\newline \leanpath{affine_run_collision_iff_step_mul}\newline
+\leanpath{AllAffineOneOverNineAConjecture:712}\newline \leanpath{affineAtLen_nodup}\newline
+\leanpath{TwoGrids:49} \leanpath{odd_run_parity}\newline
+\leanpath{GoodRunCount:208} \leanpath{parity_value} & std\\\addlinespace
+Lemma~\ref{open:lem:band} &
+\leanpath{OpenChainAllViews:440} \leanpath{prefixSpread_affine_eq_sameLen}\newline
+\leanpath{AllAffineOneOverNineAConjecture:599}\newline \leanpath{prefixSpread_K0_freeze_sharp} & std\\\addlinespace
+Run sums of the identity (Section~\ref{supp:intro:identity}) &
+\leanpath{BundleA:828} \leanpath{id_run_sums_iff} & std\\\addlinespace
+Lemma~\ref{pa:lem:test} &
+\leanpath{CurvedShapeReduction:659} \leanpath{indicator_to_kernel_exact}\newline
+\leanpath{:490} \leanpath{arithSlack_nonneg} & std\\\addlinespace
+Lemma~\ref{lem:parity} &
+\leanpath{OEUpper:172} \leanpath{general_bound}\newline
+\leanpath{Layouts:115} \leanpath{oddRuns_master} & std\\\addlinespace
+Remark~\ref{rem:residue}, Lemma~\ref{lem:qvar}, Propositions~\ref{prop:qdefect} and~\ref{prop:qmoment}, and residue-class ceilings (Sections~\ref{supp:sec2}, \ref{supp:sec3}) &
+\leanpath{QColourAtomicDefect:298} \leanpath{defect_add_two_cls0}\newline
+\leanpath{:932} \leanpath{zero_defect_iff_atomic}; \leanpath{:965} \leanpath{general_bound_q}\newline
+\leanpath{:1017} \leanpath{all_colours_variance_bound}\newline
+\leanpath{:1387} \leanpath{mod3_near_missing_colour_23}\newline
+\leanpath{:2076} \leanpath{chirality_lt_seven_sixteenths}\newline
+\leanpath{:2436} \leanpath{relaxation_dichotomy_q}\newline
+\leanpath{:2565}--\leanpath{:2609} \leanpath{relaxation_q3}--\leanpath{relaxation_q11}\newline
+\leanpath{CrossWingAntiTiling:2364} \leanpath{multi_colour_variance_exact}\newline
+\leanpath{:2392} \leanpath{multi_colour_variance_below_7_16}\newline
+\leanpath{:2414} \leanpath{mod3_near_missing_below_7_16}\newline
+\leanpath{QColourMoment:629} \leanpath{diffRunsQ_master}\newline
+\leanpath{:904} \leanpath{q_colour_first_moment_bound}\newline
+\leanpath{:1346} \leanpath{q_colour_universal_cap} & std\\\addlinespace
+Theorem~\ref{thm:polytope} (circulation polytopes $Q_2,\dots,Q_5$ and facets) &
+\leanpath{ColourPolytope:761} \leanpath{realize_residue_seq}; \leanpath{:1061} \leanpath{attained_of_dvd}\newline
+\leanpath{:1252} \leanpath{no_attain_even_mov_nonzero_sum}\newline
+\leanpath{:1673} \leanpath{no_attain_odd_mov_nonzero_sum}; \leanpath{:2188} \leanpath{empirical_in_Q}\newline
+\leanpath{:2625} \leanpath{hierholzer_circuit}; \leanpath{:3020} \leanpath{realize_admissible_approx}\newline
+\leanpath{:3236} \leanpath{diff_set_facet}; \leanpath{:3428} \leanpath{thm_strict}\newline
+\leanpath{:3449} \leanpath{star_rigidity_facet}; \leanpath{:3630} \leanpath{prop_rigid_iff}\newline
+\leanpath{:3836} \leanpath{perm_diff_set_bound}; \leanpath{:4020} \leanpath{thm_three_exact}\newline
+\leanpath{:4213} \leanpath{Q2_exact_iff}; \leanpath{:4247} \leanpath{Q3_exact_iff}\newline
+\leanpath{:4534} \leanpath{Q4_exact_iff}; \leanpath{:4571} \leanpath{Q5_facets_necessary}\newline
+\leanpath{:4601} \leanpath{Q5_four_orbit_vertices_achievable} & std\\\addlinespace
+Proposition~\ref{prop:profile} &
+\leanpath{FixedParity:56} \leanpath{fixed_parity_upper}\newline
+\leanpath{QColourAtomicDefect:2369} \leanpath{mod2_all_perms_unified} & std\\\addlinespace
+Theorem~\ref{thm:upper} &
+\leanpath{AllUpperEndToEnd:67} \leanpath{all_upper_bound}\newline
+\leanpath{FourierEndToEnd:4530} \leanpath{all_end_to_end} & std\\\addlinespace
+Proposition~\ref{prop:fixedparity} &
+\leanpath{FiveThreeUpperEndToEnd:3553} \leanpath{five_three_upper_bound}\newline
+\leanpath{FourierEndToEnd:4621} \leanpath{five_three_end_to_end} & std\\\addlinespace
+Proposition~\ref{prop:linearcert} &
+\leanpath{DiscreteMetaBarrier:5930} \leanpath{no_linear_cert_below_7_16}\newline
+\leanpath{DiscreteMetaBarrier:383} \leanpath{LinearCert} & std\\\addlinespace
+Theorem~\ref{thm:lower} &
+\leanpath{erdos34_lower_127142465567_358318080000:17863}\newline
+\leanpath{erdos34_lower_bound_127142465567_358318080000} & std\\\addlinespace
+Proposition~\ref{lower:prop:small} &
+\leanpath{erdos34_lower_1371049_3888000:3230}\newline
+\leanpath{erdos34_lower_bound_1371049_3888000} & std\\\addlinespace
+Lemma~\ref{lem:rearr} &
+\leanpath{EvenFirstInversionCap:174} \leanpath{pre_tot_inversion}\newline
+\leanpath{FlatStepsEnvelope:42} \leanpath{preTot_perm} & std\\\addlinespace
+Proposition~\ref{prop:evenfirst}, and the sentence on equal rising blocks after it &
+\leanpath{EvenFirstInversionCap:204} \leanpath{eo_flat_19_48_inv}\newline
+\leanpath{EvenFirstInversionCap:474} \leanpath{even_first_cap}\newline
+\leanpath{FlatStepsEnvelope:330} \leanpath{cs_eq_iff}\newline
+\leanpath{FlatStepsEnvelope:359} \leanpath{flat_steps_cap}\newline
+\leanpath{FlatStepsEnvelope:374} \leanpath{flat_steps_envelope}\newline
+\leanpath{QColourMoment:246} \leanpath{eo_flat_prefix_area_bound} & std\\\addlinespace
+Proposition~\ref{prop:twosided} &
+\leanpath{TwoSidedCap:695} \leanpath{two_sided_cap} & std\\\addlinespace
+Section~\ref{sec:min} (maximum-to-minimum bridge) &
+\leanpath{DigitAdditiveDefect:3565} \leanpath{five_three_no_quadratic_floor}\newline
+\leanpath{:715} \leanpath{digitLane_zero_defect_and_divisors}\newline
+\leanpath{QColourAtomicDefect:932} \leanpath{zero_defect_iff_atomic}\newline
+\leanpath{VarLaneParity:223} \leanpath{digitLane_fixedParityZero_of_even}\newline
+\leanpath{ShapeBlindness:1445} \leanpath{snake_one_swap_drop} & std\\\addlinespace
+Table~\ref{tab:perfect}, $13\le n\le 20$ and $n=21$ ($230$ sums) &
+\leanpath{OddPerfectWitnesses} (see below): \leanpath{perfect_13}, \dots, \leanpath{perfect_20}, and
+\leanpath{near_perfect_21}
+& no axioms\\\addlinespace
+Theorem~\ref{thm:stability} &
+\leanpath{OddFlatShapeReduction:1515} \leanpath{odd_flat_shape_stability}\newline
+\leanpath{CompressedDriftAntiSidon:2689} \leanpath{permDrift2} & std\\\addlinespace
+Proposition~\ref{prop:straight} &
+\leanpath{OddDesignAndJointCeilings:181} \leanpath{flat_erdos34_upper_all_n} & std\\\addlinespace
+Proposition~\ref{prop:smallspread}, Theorem~\ref{thm:smallspreadproof}, and mesoscopic traps (Proposition~\ref{prop:mesotrap}) &
+\leanpath{SlidingBlockFejer:1107} \leanpath{sharp_drift_lt_2n_all_affine_ceiling}\newline
+\leanpath{SlidingBlockFejer:1126} \leanpath{sharp_costas_lt_n_ceiling}\newline
+\leanpath{:1054} \leanpath{qstrand_uniform_all_affine_ceiling}\newline
+\leanpath{:1922} \leanpath{zero_sameLen_forces_drift_ge_2n}\newline
+\leanpath{:1965} \leanpath{odd_sharp_mesoscopic_flat_trap}\newline
+\leanpath{LocalSlidingFejer:1071} \leanpath{good_windows_linear_scale_all_affine_ceiling}\newline
+\leanpath{:1495} \leanpath{odd_ubiquitous_mesoscopic_trap}\newline
+\leanpath{EpanechnikovAntiSidon:1097} \leanpath{sidon_1d_variance_9_125_floor}\newline
+\leanpath{:1369} \leanpath{sidon_1d_mad_2_9_floor}\newline
+\leanpath{:2443} \leanpath{epanechnikov_global_all_affine_ceiling}\newline
+\leanpath{:2706} \leanpath{tent_global_all_affine_ceiling}\newline
+\leanpath{:3279} \leanpath{epanechnikov_profile_sharp_9_125}\newline
+\leanpath{:3370} \leanpath{tent_profile_sharp_2_9}\newline
+\leanpath{CompressedDriftAntiSidon:2850} \leanpath{minimal_drift_sameLen_ceiling} & std\\\addlinespace
+Theorem~\ref{thm:pairs}, Corollary~\ref{cor:threeeighths} &
+\leanpath{BundleA:1983} \leanpath{odd_welch_pairs_exact}\newline
+\leanpath{BundleA:2442} \leanpath{odd_welch_all_n_extension}\newline
+\leanpath{BundleA:1649} \leanpath{const_L_block_sum_cap}\newline
+\leanpath{DelayChainAndPolarLaws:1004} \leanpath{welchIdx_isPerm} & std\\\addlinespace
+Proposition~\ref{crit:prop:third} &
+\leanpath{PairedSplitBounds:205} \leanpath{const_pair_one_third} & std\\\addlinespace
+Theorem~\ref{thm:evenlaw}, Theorem~\ref{thm:delaychain}, and polar laws &
+\leanpath{CyclicChainRigidTerm:476} \leanpath{CancellingPrimRoot}\newline
+\leanpath{CyclicChainRigidTerm:546} \leanpath{stairLevel_spec}\newline
+\leanpath{:575} \leanpath{stairLevel_bounds}; \leanpath{:603} \leanpath{stairLevel_half}\newline
+\leanpath{:625} \leanpath{cyclicChain_strand_shift}\newline
+\leanpath{:651} \leanpath{cyclicChain_rigid_pair_iff}\newline
+\leanpath{:749} \leanpath{cyclicChain_EE_inj}; \leanpath{:782} \leanpath{cyclicChain_OO_inj}\newline
+\leanpath{:843} \leanpath{cyclicChain_EO_partner}\newline
+\leanpath{:1286} \leanpath{closedForm_general}\newline
+\leanpath{CyclicChainRigidTerm:2257} \leanpath{cyclicChain_evenLaw_instances}\newline
+\leanpath{:1623} \leanpath{EvenLawAllCuts}\newline
+\leanpath{CyclicDelayChain:577}\newline \leanpath{cyclicDelayChain_cut_affine_eq_sameLen}\newline
+\leanpath{DelayWelchAffineChains:718}\newline \leanpath{delaySawtooth_affine_eq_sameLen}\newline
+\leanpath{:1576} \leanpath{delayWelch_quadratic_lower_bound}\newline
+\leanpath{CancellingRootAlgebra:174} \leanpath{odd_pinned_sum}; \leanpath{:257} \leanpath{no_short_vector_d2}\newline
+\leanpath{:381} \leanpath{chain_odd_pinned_sum}\newline
+\leanpath{DelayChainAndPolarLaws:121} \leanpath{polar_mult_exact_identity}\newline
+\leanpath{:241} \leanpath{polar_mult_cauchy_schwarz_bound}\newline
+\leanpath{:521} \leanpath{delayChain_isPerm}; \leanpath{:792} \leanpath{delayChain_spread_bound}\newline
+\leanpath{:851} \leanpath{delayChain_affine_eq_sameLen_ge}\newline
+\leanpath{:1146} \leanpath{delayChain_welch_interior_EE_zero_coll}\newline
+\leanpath{:1205} \leanpath{delayChain_welch_interior_OO_zero_coll}\newline
+\leanpath{:1267} \leanpath{delayChain_welch_interior_EO_zero_coll_nonresonant}\newline
+\leanpath{:1311} \leanpath{delayChain_welch_EO_resonant_len_unique}\newline
+\leanpath{:1333} \leanpath{delayChain_welch_interior_OE_zero_coll_nonresonant}\newline
+\leanpath{:1377} \leanpath{delayChain_welch_OE_resonant_len_unique}\newline
+\leanpath{GoodRunCount:80} \leanpath{count_closed_form}\newline
+\leanpath{GoodRunCount:222} \leanpath{run_counts_even} & std\\\addlinespace
+Proposition~\ref{prop:primeap} (prime AP perfection and cross-length collisions; Section~\ref{sec:crit}) &
+\leanpath{LocalSlidingFejer:1265} \leanpath{primeAP_isPerm}; \leanpath{:1361} \leanpath{primeAP_zero_sameLen}\newline
+\leanpath{LocalCrossLengthAndPrimeAP:2518} \leanpath{primeAP_no_perfect_ge_23}\newline
+\leanpath{:2679} \leanpath{primeAP_perfect_iff_le_19}\newline
+\leanpath{:2721} \leanpath{primeAP_all_slopes_coll_growth}\newline
+\leanpath{:2835} \leanpath{primeAP_min_coll_tends_to_infinity}\newline
+\leanpath{CrossLengthOddCollisions:616} \leanpath{totalColl_ge_sameLen_add_crossStep2}\newline
+\leanpath{:1146} \leanpath{crossStep2_quotient_moment_floor}\newline
+\leanpath{:1853} \leanpath{odd_crossStep2_bucket_forces_even_coll}\newline
+\leanpath{:1945} \leanpath{odd_three_regime_below_half}\newline
+\leanpath{:2884} \leanpath{primeAP_dirichlet_qblock_odd_below_half} & std\\\addlinespace
+Theorem~\ref{thm:oddchain} &
+\leanpath{UnconditionalSeparation:2590}\newline \leanpath{unconditional_odd_strictly_above_erdos34}\newline
+\leanpath{UnconditionalSeparation:2455}\newline \leanpath{odd_open_chain_interval_lower_bound}\newline
+\leanpath{UnconditionalSeparation:2359}\newline \leanpath{odd_open_chain_prime_power_lower_bound}\newline
+\leanpath{OpenChainCore:3380} \leanpath{open_chain_proposition}\newline
+\leanpath{OpenChainCore:183} \leanpath{IsQualifyingPrime}\newline
+\leanpath{OpenChainCore:310} \leanpath{qualifying_10007} & std\\\addlinespace
+The identity behind Proposition~\ref{proofs:prop:levels} (not its hypotheses) &
+\leanpath{KStepClosedForm:314} \leanpath{kstep_closed_form} & std\\\addlinespace
+Theorem~\ref{thm:corner} and Proposition~\ref{prop:fourway} (four-way conservation and wings) &
+\leanpath{CurvedShapeReduction:5505} \leanpath{above_7_16_forced_into_curved_non53_corner}\newline
+\leanpath{CurvedShapeReduction:5457} \leanpath{near_five_three_below_7_16}\newline
+\leanpath{CrossWingAntiTiling:94} \leanpath{unconditional_upperHalf_excess_slack_bound}\newline
+\leanpath{:769} \leanpath{crossBand_anti_tiling_exact}\newline
+\leanpath{:2392} \leanpath{multi_colour_variance_below_7_16}\newline
+\leanpath{CurvedShapeReduction:5584} \leanpath{curved_anti_tiling_implies_below_7_16}\newline
+\leanpath{CurvedShapeReduction:5653} \leanpath{curved_anti_tiling_implies_below_7_16_general}\newline
+\leanpath{UnifyingErdos34Bound:940} \leanpath{allUpper_three_band_le_slack}\newline
+\leanpath{:1027} \leanpath{allUpper_holes_and_collisions_le_slack}\newline
+\leanpath{:1046} \leanpath{allUpper_top45_excess_le_slack}\newline
+\leanpath{:1198} \leanpath{unifying_master_bound_with_shape_tax}\newline
+\leanpath{:1312} \leanpath{unifying_four_way_conservation_bound}\newline
+\leanpath{:4845} \leanpath{wing_AB_collisions_transfer_to_erdos34}\newline
+\leanpath{Top45ParabolicWingBridge:139} \leanpath{topQuarter_wing_radius_cap}\newline
+\leanpath{:1293} \leanpath{thinned_short_diff_bound} & std\\\addlinespace
+Theorem~\ref{thm:overlap}, Proposition~\ref{open:prop:snake}, Proposition~\ref{prop:l2refuted}, and identity~\eqref{pa:eq:threeway} &
+\leanpath{OddEvenOverlapAndJointCeiling:248}\newline \leanpath{upperHalfExcess_eq_three_way}\newline
+\leanpath{:1923} \leanpath{repaired_oddEvenOverlap_implies_below_7_16_general}\newline
+\leanpath{:2220} \leanpath{piKiller}; \leanpath{:2252} \leanpath{piKiller_isPerm}\newline
+\leanpath{:2444} \leanpath{piKiller_parityDefect_ge}; \leanpath{:2579} \leanpath{gap_blind_mod15_I_zero}\newline
+\leanpath{:2615} \leanpath{piKiller_evenLen_linear}; \leanpath{:3388} \leanpath{piKiller_curvedMacroShape}\newline
+\leanpath{:3997} \leanpath{naive_oddEvenOverlap_bolt_false}\newline
+\leanpath{:4036} \leanpath{divisorSnake}; \leanpath{:4095} \leanpath{divisorSnake_isPerm}\newline
+\leanpath{:4229} \leanpath{divisorSnake_oddEvenOverlap_zero}\newline
+\leanpath{:4447} \leanpath{zero_oddEvenOverlap_is_divisorSnake}\newline
+\leanpath{:4969} \leanpath{divisorSnake_exact_counts}; \leanpath{:5466} \leanpath{zero_oddEvenOverlap_upper_quarter}\newline
+\leanpath{:5516} \leanpath{odd_n_non_constPairSum_I_zero_witness}\newline
+\leanpath{:1240} \leanpath{high_S_forces_mod2_coexistence}\newline
+\leanpath{OddDivisorSnakeAndShiftRamp:649} \leanpath{oddDivisorSnake}\newline
+\leanpath{:701} \leanpath{oddDivisorSnake_isPerm}\newline
+\leanpath{:2102} \leanpath{oddDivisorSnake_oddEvenOverlap_zero}\newline
+\leanpath{:2187} \leanpath{oddDivisorSnake_exact_counts}\newline
+\leanpath{:3421} \leanpath{zero_oddEvenOverlap_odd_is_oddDivisorSnake}\newline
+\leanpath{:3988} \leanpath{all_n_oddEvenOverlap_zero_iff_eq_sameLen}\newline
+\leanpath{:4003} \leanpath{odd_n_zero_oddEvenOverlap_upper_quarter}\newline
+\leanpath{:4043} \leanpath{all_n_zero_oddEvenOverlap_upper_quarter}\newline
+\leanpath{:4245} \leanpath{divisorSnake_affine_oddEvenOverlap_shift}\newline
+\leanpath{:4578} \leanpath{divisorSnake_shift_ramp}\newline
+\leanpath{:4775} \leanpath{universal_affine_freeze_iff_snake_or_snakeOddEven}\newline
+\leanpath{BoundedL2EnergyRefuted:157} \leanpath{piKiller_runMult_ge}\newline
+\leanpath{:178} \leanpath{piKiller_repeated_sum_upper_half}\newline
+\leanpath{:187} \leanpath{not_curvedShapeBoundedL2Energy}\newline
+\leanpath{:203} \leanpath{bounded_L2_energy_hypothesis_never_holds} & std\\\addlinespace
+Theorem~\ref{thm:joint} &
+\leanpath{OddEvenOverlapAndJointCeiling:7151}\newline \leanpath{erdos34_plus_odd_joint_lt_15_16}\newline
+\leanpath{:6697} \leanpath{curvedMacroShape_forces_odd_below_half}\newline
+\leanpath{UnifyingErdos34Bound:3845} \leanpath{erdos34_plus_odd_joint_continuous_093677}\newline
+\leanpath{CurvedShapeReduction:2810} \leanpath{outside_curved_shape_below_7_16} & std\\\addlinespace
+Lemma~\ref{open:lem:residues}, Proposition~\ref{prop:oddascprime}, Theorem~\ref{thm:altodd}, Proposition~\ref{prop:pivspi2}, affine readings, residue locking/trapping, shifts, and links (Sections~\ref{sec:count}, \ref{sec:decomp}, \ref{sec:max}, \ref{sec:crit}; Supplement, Sections~\ref{supp:sec2}, \ref{supp:sec3}) &
+\leanpath{Mod3CollapseAndCornerAudit:263}\newline \leanpath{modq_zeroTrap_unique_residue}\newline
+\leanpath{:316} \leanpath{mod_zero_channel_cap}; \leanpath{:359} \leanpath{qColour_zeroTrap_block_ceiling}\newline
+\leanpath{:224} \leanpath{even_A_odd_B_zero_oddEvenOverlap}\newline
+\leanpath{:893} \leanpath{oddFirstCollapsePerm}; \leanpath{:1565} \leanpath{oddFirstCollapse_2v3_upper}\newline
+\leanpath{:1919} \leanpath{oddFirstCollapse_2v1_lower}\newline
+\leanpath{:2629} \leanpath{intraParity_2v1_vs_2v3_asymptotic_gap}\newline
+\leanpath{OddEvenOverlapAndJointCeiling:7231}\newline \leanpath{alt_parity_mod4_collapse_all_views}\newline
+\leanpath{:7321} \leanpath{oAscEAsc_isPerm}; \leanpath{:7347} \leanpath{oAscEAsc_zero_sameLen_of_prime}\newline
+\leanpath{Erdos34Mathlib/OddEvenOverlapMathlib:787}\newline \leanpath{oAscEAsc_zero_sameLen_iff_prime}$^{\ddagger}$\newline
+\leanpath{UnifyingErdos34Bound:4049} \leanpath{alt_parity_2vB_below_047285}\newline
+\leanpath{:4403} \leanpath{alt_parity_odd_below_047285}\newline
+\leanpath{ShiftDualityAndFilters:141} \leanpath{oe_isPerm_of_stairJac}\newline
+\leanpath{:328} \leanpath{dual_five_three_vplus1_below_7_16}\newline
+\leanpath{StaircaseJacobianCollapse:452} \leanpath{IsDescE2OFlat}\newline
+\leanpath{:640} \leanpath{descE2OFlat_GH_collapse_B_eq_2A}\newline
+\leanpath{:1074} \leanpath{descE2OFlat_vplus2_49_144_ceiling}\newline
+\leanpath{:1490} \leanpath{descE2OFlat_B_eq_2A_49_144_ceiling}\newline
+\leanpath{:1500} \leanpath{staircase_vplus2_strictly_below_flats_and_t4g24}\newline
+\leanpath{SelfSimilarAffineShapes:377} \leanpath{leftPairSeq_affine_renorm}\newline
+\leanpath{:390} \leanpath{rightPairSeq_affine_renorm}; \leanpath{:414} \leanpath{iterLeftPairSeq_affine_renorm}\newline
+\leanpath{ColourCap:99} \leanpath{link_gives_cross}; \leanpath{:122} \leanpath{cross_gives_link_EO}; \leanpath{:133}
+\leanpath{cross_gives_link_OE} & std\\\addlinespace
+Sparse-ruler $\#170$ calibration (Section~\ref{open:ss:rulers}, Section~\ref{s7:ss:170}; $M=960$ kernel-checked) &
+\leanpath{StableLeech:472} \leanpath{bochner_diffMult_identity}\newline
+\leanpath{:1268} \leanpath{stable_leech_bound}; \leanpath{:1281} \leanpath{leech_1956_erdos170_bound}\newline
+\leanpath{:1337} \leanpath{distinctSumCount_eq_posDiffCount_prefix}\newline
+\leanpath{:1413} \leanpath{gap_blind_erdos34_perm_ceiling}\newline
+\leanpath{FourierCeiling170:84} \leanpath{tiling_forces_ap}; \leanpath{:261} \leanpath{class_zero_waste}\newline
+\leanpath{:489} \leanpath{wichmann_class_zero_waste}; \leanpath{:530} \leanpath{wichmann_complete_5}\newline
+\leanpath{:1052} \leanpath{multi_leech_bound}\newline
+\leanpath{RelaxTransfer170:404} \leanpath{transfer}\newline
+\leanpath{RelaxBarrier170:145} \leanpath{relax_value_170}; \leanpath{:153} \leanpath{relax_ceiling_960_all}\newline
+\leanpath{:173} \leanpath{relax_barrier_170}; \leanpath{:187} \leanpath{relax_ceiling_960}\newline
+\leanpath{RelaxWitness170:46} \leanpath{relax_ceiling_79}; \dots; \leanpath{:193} \leanpath{relax_ceiling_600}\newline
+\leanpath{:220} \leanpath{relax_ceiling_C79}; \leanpath{:244} \leanpath{relax_ceiling_C153} & std\\\addlinespace
+Sparse-ruler $\#170$ $M=1920$ witness (Section~\ref{open:ss:rulers}, Section~\ref{s7:ss:170}) &
+\leanpath{RelaxBarrier170M1920:643} \leanpath{relax_value_170_m1920}\newline
+\leanpath{:651} \leanpath{relax_ceiling_1920_all} & not replayed in cloud (Python-verified)\\\addlinespace
+Arithmetic of Lemmas~\ref{lem:limsup}, \ref{lem:liminf} and Corollary~\ref{cor:oddlimsup} &
+\leanpath{PaperLemmas} (see below) & see below\\
+\end{longtable}}
+
+The five summary theorems of Section~\ref{sec:intro} (Theorems~\ref{thm:main:max}, \ref{thm:main:overlap},
+\ref{thm:main:triadpoly}, \ref{thm:main:crit}, and~\ref{thm:main:min}) aggregate the individual statements tabulated above.
+The formalisation table for the minimum theorems quoted in Section~\ref{sec:min} ($g(n)$ bounds, digit-additive
+constructions, and sumsets and difference sets) is in Appendix~A of~\cite{CompanionMin}.
+Two small Lean files of Table~\ref{tab:lean} import nothing. The file \leanname{PaperLemmas} has the integer
+inequalities and comparisons of constants behind Lemmas~\ref{lem:limsup} and~\ref{lem:liminf} and
+Corollary~\ref{cor:oddlimsup} (and also the integer inequalities for the minimum-side exponents and sumsets treated
+in~\cite{CompanionMin}), and two
+pointwise facts about the linear certificates of Proposition~\ref{prop:linearcert}, but no limit and none of the statements of
+Table~\ref{tab:lean}; its numerical theorems use no axiom, its inequalities with variables only \leanname{propext},
+and the two pointwise facts the three standard axioms. The file \leanname{OddPerfectWitnesses} shows by evaluation in the
+kernel, with its own definitions, that for each $n$ from $13$ to $20$ one explicit arrangement of $1,\dots,n$ has all
+$n(n+1)/2$ run sums of the values $2\pi(i)+1$ distinct, and that one explicit arrangement of $1,\dots,21$ has exactly
+$230$ distinct sums among its $231$ runs (it does not show that $231$ is impossible, and it has no statement about the
+counts in Table~\ref{tab:perfect}).
+
+\subsection*{The formal statements}
+The statements of the results that have only a formal proof are, in Lean, as follows. {\emergencystretch=4em In each statement the count is
+\leanname{distinctSumCount}, where \leanname{affineDistinctCount}~$A$~$B$~$n$~$\pi$ is defined as \leanname{distinctSumCount} on $i\mapsto A\pi(i)+B$ \textup{(}except for the fourth copy in \leanname{StaircaseJacobianCollapse}\textup{)}.\par}
+\begin{itemize}
+\item Theorem~\ref{thm:upper}: there is a natural number $C$ such that for all $n$ and all $\pi$ satisfying
+  \leanname{IsPerm}, $10^7\cdot|\Sset(\pi)|\le 4378500\,n^2+Cn$. The statement names no value of $C$.
+\item Proposition~\ref{prop:fixedparity}: there is $C$ such that for all $n$, all $c\in\{0,1\}$ and all
+  permutations $\pi$ in which, at every position holding an even entry, the number of odd entries at earlier
+  positions has parity $1-c$: $10^7\cdot|\Sset(\pi)|\le 4358500\,n^2+Cn$. One $C$ serves both values of $c$.
+\item Proposition~\ref{prop:linearcert}: a linear certificate for $n$ (\leanname{LinearCert}) is a natural number
+  $D>0$ with two functions $\alpha,\beta$ from the natural numbers to the integers such that, for all $d$ with
+  $1\le d\le n(n+1)/2$ and all $k\le n$, $\alpha(d)\ge0$ if $k=0$ and $\alpha(d)+\beta(d)k\ge D$ if $k\ge1$; these
+  are the $\kappa$ and $\nu$ of the paper. Its value $U(\pi)$ is $\sum_{d=1}^{n(n+1)/2}\bigl(\alpha(d)+\beta(d)r_\pi(d)\bigr)$.
+  The statement: there is $n_0$ such that for all $n\ge n_0$ and every linear certificate for $n$ there is $\pi$
+  satisfying \leanname{IsPerm} with $4375029\,D\,n^2\le10^7\,U(\pi)$ and $7\,D\,n^2<16\,U(\pi)$.
+\item Theorem~\ref{thm:corner}: three statements, in the following quantities, all rational. Let $T=n(n+1)/2$ and
+  $B=\lfloor T/2^{18}\rfloor$. Let $z=\psi(\tau/B)$ if $B>0$ and $z=1$ otherwise, where
+  $\tau=3816632135/10^{15}$ and $\psi(t)=\bigl(\tfrac{1-t^2}{1+t^2},\tfrac{2t}{1+t^2}\bigr)$ is a point of the unit
+  circle with rational coordinates. Lean's \leanname{certGpRe} and \leanname{certGpIm} are the real and the
+  imaginary part of $\sum_{j=0}^{n}z^{m(2P_j-T)}$. Since $\psi(t)=e^{2i\arctan t}$, this sum is the $G_m$ of the
+  theorem. The window \leanname{CurvedMacroShape} is the conjunction of the five inequalities of \textup{(i)};
+  \leanname{parityDefect} is $e_c$, the number of even entries that stand directly after a prefix sum of parity
+  $c$; and \leanname{upperHalfExcessCollisions} is $X(\pi)=\sum_{T/2\le s\le T}\max(r_\pi(s)-1,0)$.
+  Put $N^{*}=2^{19}(240\cdot3816632135+1)+2$.
+  \textup{(1)}~There are $N_1\ge N^{*}$ and $C_1$ such that for all $n\ge N_1$ and all $\pi$ satisfying \leanname{IsPerm},
+  $2\cdot10^8\,|\Sset(\pi)|+19\cdot10^7\,X(\pi)\le87570000\,n^2+C_1n$.
+  \textup{(2)}~There are $N_2\ge N^{*}$ and $C_2$ such that for all $n\ge N_2$ and all such $\pi$, either
+  $10^7\,|\Sset(\pi)|\le4374500\,n^2+C_2n$, or the window holds, $n<500\,e_c$ for $c=0$ and $c=1$, and
+  $19\cdot10^7\,X(\pi)<80000\,n^2+20\,C_2n$.
+  \textup{(3)}~There is $C_3$ such that for all $n$, all $c\in\{0,1\}$ and all such $\pi$ with $500\,e_c\le n$,
+  $10^7\,|\Sset(\pi)|\le4373500\,n^2+C_3n$.
+  The $N$ of the printed theorem is $\max(N_1,N_2)$, and its $C$ is the largest of $C_1/(2\cdot10^8)$,
+  $C_2/10^7$, $20\,C_2/(19\cdot10^7)$ and $C_3/10^7$. The implication stated after the theorem
+  (\leanpath{curved_anti_tiling_implies_below_7_16_general}) is: let $\varepsilon_1,\varepsilon_2$ be natural
+  numbers with $\varepsilon_2>0$ and $7\varepsilon_2<19000\,\varepsilon_1$; if there are $N_b$, $C_b$ such that
+  $\varepsilon_1n^2\le\varepsilon_2X(\pi)+C_bn$ for all $n\ge N_b$ and all $\pi$ for which the window holds and
+  $n<500\,e_c$ for both $c$, then there are natural numbers $U$, $D$, $C$ with $D>0$, $16\,U<7\,D$ and
+  $D\,|\Sset(\pi)|\le Un^2+Cn$ for all $n$ and all $\pi$ satisfying \leanname{IsPerm}.
+\item Four-way conservation and continuous joint ceiling (\leanname{UnifyingErdos34Bound}, \allowbreak\leanname{Top45ParabolicWingBridge}):
+  \leanpath{unifying_four_way_conservation_bound} states that there are $N_{\mathrm{all}}, C_{\mathrm{all}}$ such that for all $n\ge N_{\mathrm{all}}$ and all $\pi$ satisfying \leanname{IsPerm},
+  $|\Sset(\pi)| + \tfrac{19}{20}(\text{lower-fifth holes} + X(\pi)) + \text{shape penalty} \le \cmaxupdec\,n^2 + C_{\mathrm{all}}n$;
+  \leanpath{wing_AB_collisions_transfer_to_erdos34} transfers endpoint-wing collisions at weight $\tfrac{499}{500}$ when $4(P_m + T - P_{n-m}) \le T$;
+  and \leanpath{alt_parity_2vB_below_047285} proves for all $n$, odd $B$, and strictly parity-alternating $\pi$ that $16\cdot10^6\,|\Sset(2\pi+B)|\le 7565533\,n^2 + (1565533(B+1)+16\cdot10^6)n + 84\cdot10^9$.
+\item Theorem~\ref{thm:overlap}: the lists of the sums of the runs of odd and of even length are
+  \leanname{oddLenRuns} and \leanname{evenLenRuns}; the first two sums on the right of \eqref{pa:eq:threeway} are
+  \leanname{upperHalfOddColl} and \leanname{upperHalfEvenColl}, with sum $R_{\mathrm{hi}}(\pi)$; and $I_{\mathrm{hi}}(\pi)$ is
+  \leanname{upperHalfOddEvenOverlap}. Identity \eqref{pa:eq:threeway} is
+  \leanname{upperHalfExcess_eq_three_way}, for every sequence.
+  \textup{(a)}~Let $\varepsilon_1,\varepsilon_2$ be natural numbers with $\varepsilon_2>0$ and
+  $7\varepsilon_2<19000\,\varepsilon_1$. If there are $N_b$, $C_b$ such that
+  $\varepsilon_1n^2\le\varepsilon_2I_{\mathrm{hi}}(\pi)+C_bn$ for all $n\ge N_b$ and all $\pi$ satisfying \leanname{IsPerm} for
+  which the window holds, $n<500\,e_c$ for both $c$, and $9500\,R_{\mathrm{hi}}(\pi)<4n^2$, then there are natural numbers
+  $U$, $D$, $C$ with $D>0$, $16\,U<7\,D$ and $D\,|\Sset(\pi)|\le Un^2+Cn$ for all $n$ and all $\pi$ satisfying
+  \leanname{IsPerm}.
+  \textup{(b)}~The sequence \leanname{piKiller}~$k$ is $\xi_k$ with the positions counted from $0$. For
+  $k\ge1$ it satisfies \leanname{IsPerm} for $n=24k+2$, it has $24k+2<500\,e_c$ for both $c$, and
+  \leanname{evenLenRuns} has at most $17(24k+4)$ different elements; for $k\ge10000$ the window holds. For natural
+  numbers $\varepsilon_1>0$ and $\varepsilon_2$ there are no $N_b$, $C_b$ such that
+  $\varepsilon_1n^2\le\varepsilon_2I_{\mathrm{hi}}(\pi)+C_bn$ for all $n\ge N_b$ and all $\pi$ satisfying \leanname{IsPerm} for
+  which the window holds and $n<500\,e_c$ for both $c$. Moreover, \leanpath{bounded_L2_energy_hypothesis_never_holds}
+  rules out any uniform bounded-$L^2$-energy hypothesis in the corner via $\xi_k$.
+  \textup{(c)}~Let $m\ge1$ and let $\pi$ satisfy \leanname{IsPerm} for $n=2m$. If no element of
+  \leanname{oddLenRuns} is an element of \leanname{evenLenRuns}, then there is a divisor $g\ge1$ of $m$ such that
+  $\pi$ or its reversal agrees with \leanname{divisorSnake}~$m$~$g$, the $\sigma_{m,g}$ of the theorem, at the
+  positions $0,\dots,2m-1$; and then $|\Sset(\pi)|\le m^2+4m-2$. Conversely, for every divisor $g\ge1$ of $m$ the
+  sequence $\sigma_{m,g}$ satisfies \leanname{IsPerm}, no element of its \leanname{oddLenRuns} is an element of its
+  \leanname{evenLenRuns}, these lists have $m(m+1)$ and $3m-g-m/g$ different elements, and
+  $|\Sset(\sigma_{m,g})|=m^2+4m-g-m/g$; Lean omits as a separate statement that the reversal of $\sigma_{m,g}$ also
+  has $I=0$ (used only locally inside the proof of \leanpath{zero_oddEvenOverlap_is_divisorSnake}). The sequence
+  $(1,7,3,5,4,6,2)$ satisfies \leanname{IsPerm} for $n=7$, has the same property, and has $22$ distinct run sums.
+  \textup{(e)}~Let $n\ge1$, let $\pi$ satisfy \leanname{IsPerm} and $7n^2\le16\,|\Sset(\pi)|$, and put
+  $W=\lfloor(T+1)/2\rfloor$. Then $n^2\le32\,u+112n+100$ both for the number $u$ of runs with sum at least $W$
+  whose sum and length have the same parity, and for the number of those whose sum and length have different
+  parities.
+
+  \emph{Odd-$n$ and all-$n$ overlap classification} (\leanname{OddDivisorSnakeAndShiftRamp}): for $m\ge1$ and a
+  divisor $g\ge1$ of $m$, put $q=m/g$, $c=\lfloor(q+1)/2\rfloor g$ and $c'=m-c$. The sequence
+  \leanname{oddDivisorSnake}~$m$~$g$ ($\sigma'_{m,g}$, counted from $0$) lifts
+  \leanname{divisorSnake}~$m$~$g$ across $\{1,\dots,m\}\cup\{m+2,\dots,2m+1\}$
+  via $x\mapsto x$ ($x\le m$) and $x\mapsto x+1$ ($x>m$), inserting $m+1$ at position $2c$ (counted from $0$).
+  It satisfies \leanname{IsPerm} for $n=2m+1$ (\leanpath{oddDivisorSnake_isPerm}) and has
+  \leanname{oddEvenOverlap}~$n$~$(\cdot)=0$ (\leanpath{oddDivisorSnake_oddEvenOverlap_zero}; as for $\sigma_{m,g}$,
+  Lean omits a separate reversal statement), with
+  $c^2+c'^2+2m+c'+1+(g-1)\lfloor(q-1)/2\rfloor$ distinct elements in \leanname{oddLenRuns}, $2cc'+m+c$ in
+  \leanname{evenLenRuns}, and $|\Sset|=m^2+4m+1+(g-1)\lfloor(q-1)/2\rfloor$ (\leanpath{oddDivisorSnake_exact_counts}).
+  Conversely, for every $m\ge1$ and every $\pi$ satisfying \leanname{IsPerm} for $2m+1$ with
+  \leanname{oddEvenOverlap}~$(2m+1)$~$\pi=0$, there exists a divisor $g\ge1$ of $m$ such that $\pi$ or
+  \leanname{revPerm}~$(2m+1)$~$\pi$ agrees with \leanname{oddDivisorSnake}~$m$~$g$ on $0,\dots,2m$
+  (see \leanpath{zero_oddEvenOverlap_odd_is_oddDivisorSnake}); moreover,
+  \leanpath{odd_n_zero_oddEvenOverlap_upper_quarter} gives $2\,|\Sset(\pi)|\le 2m^2+9m+1$ and
+  $4\,|\Sset(\pi)|\le(2m+1)^2+7(2m+1)-6$. For every $n$ and every $\pi$ satisfying \leanname{IsPerm}~$n$,
+  \leanpath{all_n_oddEvenOverlap_zero_iff_eq_sameLen} proves \leanname{oddEvenOverlap}~$n$~$\pi=0$ if and only if
+  $|\Sset(\pi)|$ equals \leanname{sameLenCount}~$n$~$\pi$, while
+  \leanpath{all_n_zero_oddEvenOverlap_upper_quarter} gives $4\,|\Sset(\pi)|\le n^2+8n$ (and
+  $4\,|\Sset(\pi)|\le n^2+8n-8$ for $n\ge2$). Finally, \leanpath{divisorSnake_shift_ramp} (part~\textup{(d)},
+  via \leanpath{divisorSnake_affine_oddEvenOverlap_shift}) gives the exact shift ramp
+  and \leanpath{universal_affine_freeze_iff_snake_or_snakeOddEven} characterizes universal affine freeze.
+\item Theorem~\ref{thm:joint}: there is $C$ such that for all $n$ and all $\pi$ satisfying \leanname{IsPerm},
+  $10^7\bigl(|\Sset(\pi)|+|\Sodd(\pi)|\bigr)\le9374500\,n^2+Cn$; here $|\Sodd(\pi)|$ is
+  \leanname{affineDistinctCount}~$2$~$1$, and \leanpath{erdos34_plus_odd_joint_continuous_093677} tightens this to
+  $10^5\bigl(|\Sset(\pi)|+|\Sodd(\pi)|\bigr)\le9367700\,n^2+Cn$. There is $C'$ such that for all $n$ and all such $\pi$ for which the window
+  holds, $10^4\,|\Sodd(\pi)|\le4994\,n^2+C'n$ (this clause also has a written proof in Section~\ref{supp:crit:stability}); and
+  there is $C''$ such that for all $n$ and all such $\pi$ for which
+  the window does not hold, $10^7\,|\Sset(\pi)|\le4374500\,n^2+C''n$. For $n<724$ the window is the one defined
+  with $z=1$.
+\item Theorem~\ref{thm:lower}: for every $n$ there is $\pi$ satisfying \leanname{IsPerm} and
+  $358318080000\cdot|\Sset(\pi)|+10^{26}n\ge 127142465567\,n^2$. Here \leanname{IsPerm} and the count are the
+  second copy of the definitions.
+\item Proposition~\ref{lower:prop:small}: for every $n$ there is $\pi$ satisfying \leanname{IsPerm} and
+  $3888000\cdot|\Sset(\pi)|+12\cdot10^{15}\,n\ge1371049\,n^2$. The file has its own copy of the definitions, with
+  the same text.
+\item Section~\ref{sec:min} (maximum-to-minimum bridge): the minimum theorems themselves ($g(n)$ lower and upper
+  bounds, base-$3$ and base-$16$ constructions, and difference sets and sumsets) are transcribed in~\cite{CompanionMin}.
+  The bridge statements linking the fixed-parity and residue-class structure of the maximum problem to subquadratic
+  minimum constructions are: \leanpath{five_three_no_quadratic_floor} (for every $k\ge1$, $h=5\cdot10^{k-1}$, there
+  exists $\pi$ satisfying \leanname{IsPerm}~$(4h)$ and \leanname{FixedParityZero}~$(4h)$ with
+  \leanname{clsQ}~$2$~$\pi$~$0$~$(4h+1)=3h+1$ and $|\Sset(\pi)|\le(61^k-1)/2+(61^k-1)/2+64^k+4h$);
+  \leanpath{digitLane_zero_defect_and_divisors} (for $B\ge1$, $M\ge2$, and valid upper bijections $V,Y$,
+  \leanname{digitLaneSeq}~$B$~$M$~$V$~$Y$ has \leanname{pairDefect}~$M$~$(2BM)=0$, and for every divisor $d\ge2$ of
+  $M$, \leanname{pairDefect}~$d$~$(2BM)=0$, a decomposition into valid \leanname{AtomQ}~$d$ blocks, and
+  $8d\,|\Sset(\cdot)|\le(3d+1)(2BM)^2+4d(2BM)$); \leanpath{zero_defect_iff_atomic} (for $q\ge1$, $n$ and $\pi$,
+  $2\,\leanname{clsQ}~q~\pi~0~(n+1)=n+\leanname{keepTotal}~q~n~\pi+2$ if and only if the slice of $\pi$ on
+  $0,\dots,n-1$ flattens from a list of valid \leanname{AtomQ}~$q$ blocks);
+  \leanpath{digitLane_fixedParityZero_of_even} (for even $M\ge2$ and valid $V,Y$, \leanname{digitLaneSeq}~$B$~$M$~$V$~$Y$
+  satisfies \leanname{FixedParityZero}~$(2BM)$); and \leanpath{snake_one_swap_drop} (for every $r\ge5$ and $n=12r$,
+  \leanname{snakeSeq}~$(6r)$ and its single transposition \leanname{snakeOneSwap}~$r$ satisfy \leanname{IsPerm}~$n$,
+  \leanname{HasFlatMacroShape}~$n$~$3$~(\leanname{snakeOneSwap}~$r$),
+  $4\,|\Sset(\text{\leanname{snakeSeq}}(6r))|\ge n^2+2n$, and $9\,|\Sset(\text{\leanname{snakeOneSwap}}(r))|\le 2n^2+36n+54$).
+\item Theorem~\ref{thm:oddchain}: there is $K_0$ such that for all $k\ge K_0$ and all $n$ with
+  $2\cdot10007^k\le n$ and $1000\,n\le 1001\cdot2\cdot10007^k$ there is a permutation $\pi'$ of $1,\dots,n$ with
+  $10^7\cdot|\Sodd(\pi')|>10^7\cdot|\Sset(\pi)|+10^4n^2$ for every permutation $\pi$ of $1,\dots,n$. The statement
+  names no value of $K_0$.
+\item \begingroup\sloppy Sparse-ruler $\#170$ calibration (\leanname{StableLeech}, \leanname{FourierCeiling170}, \leanname{RelaxTransfer170}, \leanname{RelaxBarrier170}, and \leanname{RelaxBarrier170M1920}):
+  \leanpath{class_zero_waste} proves $\text{posDiffCount}\;A\;N + \text{pairsDiv}\;A\;q \le \text{totalPairs}\;A + N/q$;
+  \leanpath{wichmann_complete_5} checks completeness of $W(5,10)$ at $N=373$;
+  \leanpath{leech_1956_erdos170_bound} proves $2434467\,N \le 10^6 |A|^2 + 2\cdot10^{10}$ for complete rulers;
+  \leanpath{multi_leech_bound} proves $2434467\,T\,N \le 10^6 |A|^2 + 2\cdot10^{10}\,T$ for weighted lists hitting every lag $\ge T$ times;
+  \leanpath{relax_value_170} ($M=960$, $10^7 Q^2 \le 24380484\cdot 960\,T$, kernel-checked and verified by \printax{} as \textnormal{std}) lifts via \leanpath{transfer} to all multiples $K=rM$; and \leanpath{relax_value_170_m1920} ($M=1920$, $10^7 Q^2 \le 24374127\cdot 1920\,T$, \leanname{RelaxBarrier170M1920}) is verified cell-by-cell in exact integer arithmetic by \texttt{data/verify\_relax170\_witnesses.py} (not replayed in the cloud Lean container).\par\endgroup
+\end{itemize}
+
+\emph{Truncated subtraction in the statement behind Theorem~\ref{thm:oddchain}.} The lower bound along
+$n\ge 2q^k$ (\leanpath{odd_open_chain_prime_power_lower_bound}) has, for a parameter $D\ge1$, the coefficient
+$(127D-17)(q-1)-144D$ and the number $\varphi=(q-1)q^{k-1}$, with every subtraction truncated at zero. For $D\ge1$
+and $q\ge3$ we have $127D\ge17$ and $(127D-17)(q-1)\ge 254D-34\ge144D$, so the coefficient is the integer one
+expects; and $k-1$ is not truncated once $k\ge1$, which may be assumed because $K_0$ is existential (replace it by
+$\max(K_0,1)$). A \emph{qualifying prime} is defined in Lean by: $q$ is prime and $q\ge3$; $(q-2)^{q-1}$ leaves
+remainder $1$ modulo $q$; $(q-2)^d$ does not, for $1\le d<q-1$; and $(q^2-2)^{q-1}$ does not leave remainder $1$
+modulo $q^2$. Since $q-2\equiv-2$ modulo $q$ and $q^2-2\equiv-2$ modulo $q^2$, this says that $-2$ is a primitive
+root modulo $q$ and that $(-2)^{q-1}\not\equiv1$ modulo $q^2$. \leanname{qualifying_10007} states it for $q=10007$.
+
+\subsection*{Written proofs and Lean statements}
+Table~\ref{tab:handlean} takes each result of Sections~\ref{sec:count} to~\ref{sec:open}, or of the supplement to
+them, that has a written proof and says what Lean has: the \emph{same} statement, a \emph{weaker} one, a \emph{part}, a
+\emph{variant with other constants}, or \emph{nothing} (the minimum results quoted in Section~\ref{sec:min} are
+proved and compared with their formal statements in~\cite{CompanionMin}).
+Where the Lean statement is given by a formula, hypotheses that Lean adds are stated.
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.95in}>{\raggedright\arraybackslash}p{0.6in}>{\raggedright\arraybackslash}p{4.25in}@{}}
+\caption{Written proofs and the corresponding Lean statements.}\label{tab:handlean}\\
+\toprule
+Result & Lean has & What Lean states (names and lines in Table~\ref{tab:lean})\\
+\midrule
+\endfirsthead
+\toprule
+Result & Lean has & What Lean states (names and lines in Table~\ref{tab:lean})\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Lemma~\ref{lem:readings} & part &
+\leanpath{TwoAxisAndAffineViews:591} (\leanpath{affine_segSum}) proves the affine run-sum formula;
+\leanpath{AllAffineOneOverNineAConjecture:133} (\leanpath{affine_run_collision_iff_step_mul}) proves the full
+``if and only if'' step-multiple criterion of part~\textup{(a)} for coprime $A>0$, $B\ge0$;
+\leanpath{TwoAxisAndAffineViews:731,745} and \leanpath{AllAffineOneOverNineAConjecture:712}
+(\leanpath{affine_le_sameLen}, \leanpath{affine_eq_sameLen_of_coprime_gt}, \leanpath{affineAtLen_nodup}) prove
+fixed-length injectivity, $|\Sset(Aa+B)|\le E(a)$, and equality for $A>n$ in part~\textup{(b)} (the full
+characterization of equality with no cross-length collisions has the written proof); and
+\leanpath{TwoGrids:49} (\leanpath{odd_run_parity}) together with \leanpath{GoodRunCount:208}
+(\leanpath{parity_value}) verifies part~\textup{(c)}.\\\addlinespace
+Proposition~\ref{prop:window}, Corollary~\ref{cor:window} & nothing & No Lean file states the window count.\\\addlinespace
+Proposition~\ref{prop:triangular} & nothing & No Lean file states $f(n)\le n(n+1)/2-1$.\\\addlinespace
+Corollary~\ref{cor:altwindow} & variant with other constants &
+Written proof (via the two-set window count) gives $(\tfrac18 + \tfrac{\sqrt{2}}{4})n^2 + O_B(n) \approx 0.4786\,n^2$;
+Lean (\leanpath{alt_parity_odd_below_047285}, \leanpath{alt_parity_2vB_below_047285}) uses two-set Bochner positivity
+to certify $\caltodddec\,n^2 + O_B(n)$ for all $n$ and all odd $B$.\\\addlinespace
+Theorem~\ref{thm:altodd} & same &
+\leanpath{alt_parity_2vB_below_047285} proves the exact finite-$n$ ceiling
+$16{,}000{,}000\,|\Sset_{2,B}(\pi)|\le 7{,}565{,}533\,n^2+(1{,}565{,}533(B+1)+16{,}000{,}000)n+84{,}000{,}000{,}000$
+for every $n\ge1$, odd $B\ge1$, and strictly parity-alternating $\pi$.\\\addlinespace
+Proposition~\ref{prop:oddascprime} & part (Core); same (Mathlib$^{\ddagger}$) &
+For $n=2m$ ($m\ge2$), Init-only Core Lean (\leanpath{OddEvenOverlapAndJointCeiling:7347},
+\leanpath{oAscEAsc_zero_sameLen_of_prime}) proves the prime direction
+$E(O_{\mathrm{asc}} \parallel E_{\mathrm{asc}}) = m(2m+1) = \binom{n+1}{2}$ whenever $2m-1$ is prime (note that this
+lives in \leanname{OddEvenOverlapAndJointCeiling}, not \leanname{BundleA}). In the repository's companion
+five-module Mathlib~4 subpackage (\leanpath{lean_mathlib/Erdos34Mathlib/OddEvenOverlapMathlib:787}),
+\leanpath{oAscEAsc_zero_sameLen_iff_prime}$^{\ddagger}$ proves the full ``if and only if'' equivalence with
+\leanpath{Nat.Prime (2 * m - 1)}, including the composite converse (audited in source with zero \leanname{sorry},
+\leanname{native_decide}, or custom axioms, but not re-compiled in the Init-only cloud batch, which is why
+Proposition~\ref{prop:oddascprime} retains \leanokw{} relative to the Core Lean baseline).\\\addlinespace
+Lemma~\ref{open:lem:residues} & part &
+Lean verifies the unique trapped residue $v^*$ and modular sum divisibility inside trapped blocks (\leanpath{modq_zeroTrap_unique_residue}, \leanpath{qColour_zeroTrap_block_ceiling}); the general residue progression structure and iterated splitting have written proofs.\\\addlinespace
+Lemma~\ref{open:lem:band} & weaker &
+Lean (\leanpath{OpenChainAllViews:440}, \leanpath{prefixSpread_affine_eq_sameLen}) verifies the $B$-free threshold
+$2W_c(\pi)<\Delta c$, and \leanpath{AllAffineOneOverNineAConjecture:599} (\leanpath{prefixSpread_K0_freeze_sharp},
+cloud-kernel-verified, \textnormal{std}) proves the exact $+2B$ threshold $2(D_{\max}-D_{\min})<AC+2B$ for all
+coprime $A>0$, $B\ge0$, and nonnegative integer slope $C\in\mathbb{N}$. Only non-integer real detrending slopes
+$c\in\mathbb{R}\setminus\mathbb{N}$ remain written-only.\\\addlinespace
+Lemma~\ref{pa:lem:test} & part &
+Lean (\leanpath{indicator_to_kernel_exact}) verifies \eqref{pa:eq:slackid} and \eqref{pa:eq:U} for permutations
+(\leanname{IsPerm}) and rational weights $\Lambda\colon\mathbb{N}\to\mathbb{Q}$, while \leanpath{arithSlack_nonneg}
+proves non-negativity of the slack for arbitrary sequences with $0\le\Lambda(s)\le 1$; the written proof covers
+arbitrary sequences of positive integers and real weights $\lambda\colon\{1,\dots,T\}\to[0,1]$.\\\addlinespace
+Lemma~\ref{lem:parity} & same &
+In two statements. For a sequence of positive integers: $|\Sset|\le\lfloor P_n/2\rfloor+{}$(number of runs with odd
+sum). For every sequence: the number of runs with odd sum is $z_0z_1$, where $z_0$, $z_1$ count the even and the odd
+numbers among $P_0,\dots,P_n$. For a permutation $P_n=n(n+1)/2$.\\\addlinespace
+Theorem~\ref{thm:polytope} & part &
+\leanname{ColourPolytope} works with list permutations \leanname{vs.Perm (List.range' 1 n)} (bridged to difference
+sets by \leanpath{perm_diff_set_bound} rather than \leanname{E34OE.IsPerm}) and verifies residue-sequence
+realization (\leanpath{realize_residue_seq}), quantitative containment $Q_q\subseteq P_q$
+(\leanpath{realize_admissible_approx}), single-class attainment and $q\nmid n$ obstructions
+(\leanpath{attained_of_dvd}, \leanpath{no_attain_even_mov_nonzero_sum}, \leanpath{no_attain_odd_mov_nonzero_sum}),
+empirical flow containment (\leanpath{empirical_in_Q}), constructive Hierholzer Eulerian circuits
+(\leanpath{hierholzer_circuit}), difference-set and star-rigidity facets (\leanpath{diff_set_facet},
+\leanpath{star_rigidity_facet}, \leanpath{thm_strict}), maximal-face rigidity for $q\ge2$ (\leanpath{prop_rigid_iff}),
+exact polytope characterizations for $Q_2, Q_3, Q_4$ (\leanpath{Q2_exact_iff}, \leanpath{Q3_exact_iff},
+\leanpath{thm_three_exact}, \leanpath{Q4_exact_iff}), and necessary facets and four-orbit vertices of $Q_5$
+(\leanpath{Q5_facets_necessary}, \leanpath{Q5_four_orbit_vertices_achievable}); the topological limit passage
+$P_q=Q_q$ and $Q_4$ facet irredundancy ($16$-vertex enumeration) have written proofs.\\\addlinespace
+Proposition~\ref{prop:profile} & weaker &
+For the fixed-parity class (as in the list above): $16\,|\Sset(\pi)|\le 7n^2+26n+81$. The right-hand side exceeds the
+trivial bound $8n(n+1)$ for $n\le21$, so the inequality is trivial for $n\le21$ and not from $n=22$ on. For $n=4h$ there is in addition a
+statement of the profile (\leanpath{mod2_all_perms_unified}): it fixes the number of even prefix sums through a
+count that Lean calls \leanname{keepOut}, and gives $16\,|\Sset(\pi)|\le 7n^2+8n$ when that count is zero.
+We do not prove the relation between this count and $e_0$, $e_1$. The converse (the parity bound
+is at least $7n^2/16$ for every permutation) is not in Lean.\\\addlinespace
+Theorem~\ref{thm:overlap} & weaker &
+Parts~\textup{(a)} and~\textup{(b)} have formal proofs only (see above). For~\textup{(c)}, Lean proves the
+``only if'' direction (\leanpath{zero_oddEvenOverlap_is_divisorSnake}), and for $\sigma_{m,g}$ itself proves
+$I(\sigma_{m,g})=0$ and the exact counts (\leanpath{divisorSnake_oddEvenOverlap_zero},
+\leanpath{divisorSnake_exact_counts}, \leanpath{zero_oddEvenOverlap_upper_quarter}), omitting as a separate public
+statement that the reversal of $\sigma_{m,g}$ has $I=0$. In addition, \leanname{OddDivisorSnakeAndShiftRamp} proves the
+corresponding odd-$n$ classification (\leanpath{oddDivisorSnake}, \leanpath{oddDivisorSnake_oddEvenOverlap_zero},
+\leanpath{zero_oddEvenOverlap_odd_is_oddDivisorSnake},
+\leanpath{oddDivisorSnake_exact_counts}, \leanpath{odd_n_zero_oddEvenOverlap_upper_quarter}; reversal invariance
+for both $\sigma_{m,g}$ and $\sigma'_{m,g}$ is proved internally by the \leanname{private} lemmas
+\leanpath{sameLenCount_rev}, \leanpath{affineDistinctCount_rev}, and \leanpath{oddEvenOverlap_rev_zero} at
+\leanpath{OddDivisorSnakeAndShiftRamp:268}--\leanpath{:328}, though not exported separately), the all-$n$
+equivalence $I(\pi)=0\iff|\Sset(\pi)|=E(\pi)$ (\leanpath{all_n_oddEvenOverlap_zero_iff_eq_sameLen}), the shift ramp
+of~\textup{(d)} (\leanpath{divisorSnake_shift_ramp}, \leanpath{divisorSnake_affine_oddEvenOverlap_shift}), and
+universal affine freeze (\leanpath{universal_affine_freeze_iff_snake_or_snakeOddEven}).
+For~\textup{(e)}, \leanpath{high_S_forces_mod2_coexistence} gives the bound with $(n^2-112n-100)/32$, whereas the
+written proof gives $(n^2-26n-45)/32$.\\\addlinespace
+Proposition~\ref{prop:l2refuted} & same &
+\leanpath{piKiller_runMult_ge} and \leanpath{piKiller_repeated_sum_upper_half} verify $r_{\xi_k}((21k+3)(12k+1))\ge 3k+1$
+in the upper half $s\ge T/2$ for all $k\ge1$, and \leanpath{not_curvedShapeBoundedL2Energy} refutes the uniform
+bounded-$L^2$-energy corner hypothesis for every $M\ge1$ and rational $\varepsilon>0$.\\\addlinespace
+Lemma~\ref{lem:rearr} & weaker &
+In prefix-sum form, for natural numbers: for the even entries in any order at positions $0,\dots,m-1$, the sum of the prefix sums equals
+its value for the increasing order plus $W$, where $W$ is the sum of $e_i-e_j$ over the pairs $i<j$ with
+$e_i>e_j$.\\\addlinespace
+Proposition~\ref{prop:evenfirst} & same &
+For $n=4h$, the even entries at positions $0,\dots,2h-1$ in any order and the odd entries after them in adjacent
+pairs of sum $n$: $48n\,|\Sset(\pi)|+48W\le 19n^3+48n^2+8n$, that is
+$|\Sset(\pi)|\le\frac{19}{48}n^2-\frac Wn+n+\frac16$. A second statement (\leanpath{even_first_cap}) allows any order of the
+odd part, with a parameter $E$ bounding the excess of the sums of its first $2k$ entries over $kn$, and gives
+$\frac{19}{48}n^2-\frac Wn+\frac E2+\frac54n+\frac5{12}$. The first statement is the inequality of the
+proposition; the second has other hypotheses on the odd part and another linear term.\\\addlinespace
+Proposition~\ref{prop:twosided} & weaker &
+The case of two windows only, for $n=4h$ and the odd part in adjacent pairs of sum $n$, written with two
+parameters $q+q'\le h$ and sums over the distances of the even positions (\leanpath{two_sided_cap}). The form in the
+counting function $L(j)$, arbitrary disjoint windows and the integral form have only the written proof. For
+the even entries first, in consecutive blocks rising towards the odd part, Lean has
+$48n\,|\Sset(\pi)|+8\sum k^3\le 19n^3+60n^2+24n+24nE+24n\eta$, the sum over the block sizes $k$, with $E$ as in the
+previous row and a tolerance $\eta$ for the order inside a block (\leanpath{flat_steps_cap}), together with the
+Cauchy--Schwarz envelope $48n^2|\Sset(\pi)|+16(\sum k^2)^2\le n(19n^3+60n^2+24n+24nE+24n\eta)$
+(\leanpath{flat_steps_envelope}) and its equality characterization (\leanpath{cs_eq_iff}).\\\addlinespace
+Proposition~\ref{proofs:prop:levels} & part &
+\leanpath{kstep_closed_form} verifies the algebraic closed-form identity for $\mathcal{N}(J)$ under hypotheses~\textup{(H1)}--\textup{(H2)}; verifying~\textup{(H1)}--\textup{(H2)} for specific layouts and treating exceptions have written proofs.\\\addlinespace
+Proposition~\ref{prop:pivspi2} & part &
+For every $h\ge1$ and every permutation in \leanname{IsDescE2OFlat}, \leanpath{descE2OFlat_vplus2_49_144_ceiling} proves
+$144\,|\Sset(\pi+2)|\le 49n^2+12000n$ ($n=8h$), and \leanpath{descE2OFlat_B_eq_2A_49_144_ceiling} extends this to all $A\pi+2A$ with $1\le A$; the paper identifies $\pi_n$ of Definition~\ref{def:family} on $n=11520t$ with \leanname{IsDescE2OFlat} and handles the bounded tail.\\\addlinespace
+Proposition~\ref{prop:sidon} & nothing &
+The equivalence is not in Lean. For $13\le n\le20$ one arrangement with all sums distinct, and at $n=21$ one
+arrangement with $230$ distinct sums (\leanpath{near_perfect_21}), are checked in the file
+\leanname{OddPerfectWitnesses.lean} described above.\\\addlinespace
+Theorem~\ref{thm:stability} & weaker constant &
+For $\varepsilon=p/q$ with $0<p$ and $4p\le q$, and a permutation such that for some $k\le n$ the prefix sum of
+the values $2\pi(i)+1$ differs from $k(n+2)$ by at least $\varepsilon(n^2+2n)$:
+$10q^4\,|\Sodd(\pi)|\le(5q^4-2p^4)n^2+13q^4n$, that is
+$|\Sodd(\pi)|\le(\frac12-\frac15\varepsilon^4)n^2+\frac{13}{10}n$: the constant $\frac15$ where the written proof has
+$\frac12$.\\\addlinespace
+Proposition~\ref{prop:straight} & weaker &
+For natural numbers $p$, $q\ge1$ and every sequence $\pi$ with $q\,|z_k|\le p\,(n^2+2n)$ for all $k\le n$:
+$8q\,|\Sset(\pi)|\le(3q+8p)n^2+(6q+16p)n+11q$ (\leanpath{flat_erdos34_upper_all_n}). With $\varepsilon=p/q$ this is
+$|\Sset(\pi)|\le(\tfrac38+\varepsilon)n^2+(\tfrac34+2\varepsilon)n+\tfrac{11}8$ whenever $\max_k|z_k|\le\varepsilon(n^2+2n)$,
+where the proposition, with $W(\pi)\le2\max_k|z_k|$, gives the linear term $(\tfrac12+2\varepsilon)n+\tfrac18$.\\\addlinespace
+Theorem~\ref{thm:joint} & same &
+For all $n$ and $\pi$ satisfying \leanname{IsPerm}: $10^7(|\Sset(\pi)|+|\Sodd(\pi)|)\le 9374500\,n^2+Cn$
+(\leanpath{erdos34_plus_odd_joint_lt_15_16}) and the tighter $10^5(|\Sset(\pi)|+|\Sodd(\pi)|)\le 9367700\,n^2+Cn$
+(\leanpath{erdos34_plus_odd_joint_continuous_093677}); under the window \leanname{CurvedMacroShape},
+$10^4|\Sodd(\pi)|\le 4994\,n^2+C'n$ (\leanpath{curvedMacroShape_forces_odd_below_half}, which now also has a written
+proof in Section~\ref{supp:crit:stability}); and outside that window, $10^7|\Sset(\pi)|\le 4374500\,n^2+C''n$
+(\leanpath{outside_curved_shape_below_7_16}).\\\addlinespace
+Proposition~\ref{prop:smallspread} (proof: Theorem~\ref{thm:smallspreadproof}) & variant with other constants &
+For $n\ge800$ and a sequence for which the numbers $2P_k-k(n+1)$, $0\le k\le n$, lie in an
+interval of length at most $n$, the number of distinct pairs (length, sum) is at most $(249n^2+250n)/500$
+(\leanpath{minimal_drift_sameLen_ceiling}). With the threshold of the proposition: for natural numbers
+$0<r\le2s$ and a sequence for which these numbers lie in an interval of length $H$ with $sH\le(2s-r)n$,
+$1000s^3E(\pi)\le(500s^3-2r^3)n^2+1700s^3n+1200s^3$ (\leanpath{sharp_drift_lt_2n_all_affine_ceiling}). With
+$\varepsilon=r/(2s)$ the hypothesis is $H\le2(1-\varepsilon)n$ and the bound is
+$(\tfrac12-\tfrac{2}{125}\varepsilon^3)n^2+\tfrac{17}{10}n+\tfrac65$, where the proposition has
+$W\le2(1-\varepsilon)(n+1)$ and $\tfrac12n(n+1)-\tfrac1{64}\varepsilon^3(n+1)^2+\tfrac12(n+2)$.
+For integer sequences $y_0,\dots,y_n\in[0,K]$ with $2sK\le(2s-r)n$ (that is, $K\le(1-\varepsilon)n$),
+\leanpath{sharp_costas_lt_n_ceiling} gives the same bound for the number of distinct pairs (length, difference) of
+$y$, corresponding to Theorem~\ref{thm:smallspreadproof}\textup{(a)}. Further sliding-window Fej\'er and Epanechnikov
+bounds (Proposition~\ref{prop:mesotrap}) are in \leanname{SlidingBlockFejer}, \leanname{LocalSlidingFejer} and
+\leanname{EpanechnikovAntiSidon}.\\\addlinespace
+Theorem~\ref{thm:pairs}, Corollary~\ref{cor:threeeighths} & part &
+The example, with the same count: for a prime $p\ge3$ and a primitive root $g$ (both as hypotheses), the sequence
+$y_1,\,n+1-y_1,\,y_2,\,n+1-y_2,\dots$ with $y_k=g^k\bmod p$ and $n=2(p-1)$ satisfies \leanname{IsPerm} and
+$2\,|\Sodd(\pi)|=3(p-1)p$, which is $3n^2/8+3n/4$; and \leanpath{BundleA:2442}
+(\leanpath{odd_welch_all_n_extension}) extends this to every $n\ge2(p-1)$ by appending the remaining entries
+in increasing order. The upper bound, for
+every sequence of length $Lm$ whose $m$ aligned blocks of length $L$ have equal sums:
+$2\,|\Sset|+m(m-1)\le Lm(Lm+1)$, which for $L=2$ is $|\Sset|\le 3m(m+1)/2$. The criterion (equality exactly when the differences
+are distinct at every lag) and the limit step of Corollary~\ref{cor:threeeighths}, which uses the existence of primitive roots and a fact about gaps
+between primes, have only the written proof.\\\addlinespace
+Proposition~\ref{crit:prop:third} & weaker &
+$12\,|\Sset(\pi)|\le 4n^2+15n+8$, where the paper has $n^2/3+n$.\\\addlinespace
+Proposition~\ref{prop:primeap} & same &
+\leanpath{primeAP_perfect_iff_le_19} proves that the arithmetic-progression permutation modulo a prime $p$ has all $\binom{p+1}{2}$ run sums distinct in $2\pi+1$ if and only if $p\le 19$, and \leanpath{primeAP_min_coll_tends_to_infinity} proves unbounded collision growth across all slopes $d$.\\\addlinespace
+Theorem~\ref{thm:evenlaw} & part &
+For \emph{every} odd prime $p$, primitive root $g$, and cancelling delay $d<p-1$ with $g^{d+1}+g^d\equiv2\pmod{p}$
+(\leanpath{CancellingPrimRoot} at \leanpath{CyclicChainRigidTerm:476}), \leanname{CyclicChainRigidTerm} proves
+the staircase specification, range, and half-period complement (\leanpath{stairLevel_spec}~\leanpath{:546},
+\leanpath{stairLevel_bounds}~\leanpath{:575}, \leanpath{stairLevel_half}~\leanpath{:603}), the strand-shift and
+rigid-pair equivalence of part~\textup{(a)} (\leanpath{cyclicChain_strand_shift}~\leanpath{:625},
+\leanpath{cyclicChain_rigid_pair_iff}~\leanpath{:651}), same-strand injectivity and unique opposite-strand
+partnering of part~\textup{(b)} (\leanpath{cyclicChain_EE_inj}~\leanpath{:749},
+\leanpath{cyclicChain_OO_inj}~\leanpath{:782}, \leanpath{cyclicChain_EO_partner}~\leanpath{:843}), and the
+even-cut closed form on \leanname{rigidCountCut} (\leanpath{closedForm_general}~\leanpath{:1286}). In addition,
+part~(c) is checked directly at every cut for the nine primes $p\le61$ of Definition~\ref{def:chain} ($5$, $7$, $13$, $23$, $29$,
+$37$, $47$, $53$, and $61$) and $14$ further arrangements with delays $2$ or $3$
+(\leanpath{cyclicChain_evenLaw_instances}~\leanpath{:2257}). Only the final list-deduplication bridge from
+\leanname{rigidCountCut} to \leanname{evenDistinct (cutList ...)} for general $p$ ($p\le61$ checked by
+\leanname{decide}), min-cut attainment $e\in\{0,1\}$, and distinct even lengths in $2\pi+1$ remain written-only.\\\addlinespace
+Theorem~\ref{thm:delaychain} & part &
+\leanname{DelayChainAndPolarLaws} and \leanname{CancellingRootAlgebra} verify the polar pairing identities, cancelling-root strand algebra, Welch unique-resonance laws, and $A\ge2d+2$ delay-$d$ antipodal freeze of part~\textup{(a)}; \leanpath{CyclicDelayChain:577} (\leanpath{cyclicDelayChain_cut_affine_eq_sameLen}) proves the $A\ge2d+2$ freeze at every cut, and \leanpath{DelayWelchAffineChains:718,1576} (\leanpath{delaySawtooth_affine_eq_sameLen}, \leanpath{delayWelch_quadratic_lower_bound}) proves the generalized sawtooth freeze and quadratic lower bound. For part~\textup{(b)}, \leanname{CyclicChainRigidTerm:476}--\leanpath{:1286} proves the staircase, strand-shift, rigid-pair, \leanname{EE}/\leanname{OO} injectivity, \leanname{EO} partner, and \leanname{rigidCountCut} closed-form laws for \emph{all} odd primes $p$ and cancelling delays $d<p-1$, leaving only the general-$p$ list-deduplication bridge from \leanname{rigidCountCut} to \leanname{evenDistinct (cutList ...)} ($p\le61$ checked by \leanname{decide}), min-cut attainment $e\in\{0,1\}$, and distinct even lengths in $2\pi+1$ written-only. (Separately, \leanpath{GoodRunCount:80,222} verifies the good-run count closed form \leanpath{count_closed_form} and the even/odd run-count identity \leanpath{run_counts_even}.)\\\addlinespace
+Sparse-ruler $\#170$ calibration (Section~\ref{open:ss:rulers}, Section~\ref{s7:ss:170}) & same (Lean for $M=960$; exact Python for $M=1920$) &
+All finite inequalities stated in Section~\ref{s7:ss:170} through $M=960$ (\leanpath{class_zero_waste}, \leanpath{wichmann_class_zero_waste}, \leanpath{wichmann_complete_5}, \leanpath{leech_1956_erdos170_bound}, \leanpath{multi_leech_bound}, \leanpath{transfer}, \leanpath{relax_value_170}, \leanpath{relax_ceiling_960_all}, \leanpath{relax_barrier_170}, \leanpath{relax_ceiling_960}) are proved in Lean and verified by \printax{} (\textnormal{std}); the $M=1920$ witness (\leanpath{relax_value_170_m1920}, \leanpath{relax_ceiling_1920_all} in \leanname{RelaxBarrier170M1920}) was not replayed in the cloud Lean build and is verified cell-by-cell in exact integer arithmetic by \texttt{data/verify\_relax170\_witnesses.py}.\\
+\end{longtable}}
+
+\subsection*{Companion Mathlib~4 subpackage}
+Alongside the Init-only Core Lean~4 development tabulated above, the repository contains a companion five-module
+Mathlib~4 subpackage under \leanpath{lean_mathlib/Erdos34Mathlib/} ($5{,}780$ lines in total):
+\begin{itemize}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item \leanpath{OddEvenOverlapMathlib.lean} ($1{,}011$ lines),
+\item \leanpath{UnifyingContinuumAndWings.lean} ($206$ lines),
+\item \leanpath{ParabolicWingRigidityMathlib.lean} ($2{,}086$ lines),
+\item \leanpath{AsymmetricParabolicWingMathlib.lean} ($2{,}130$ lines),
+\item \leanpath{AffinePoissonAndPolar.lean} ($347$ lines).
+\end{itemize}
+Source inspection confirms zero
+\leanname{sorry}, zero \leanname{native_decide}, and zero custom \leanname{axiom} declarations. In particular,
+\leanpath{OddEvenOverlapMathlib.lean:787} (\leanpath{oAscEAsc_zero_sameLen_iff_prime}$^{\ddagger}$) proves the full
+``if and only if'' equivalence with \leanpath{Nat.Prime (2 * m - 1)} for Proposition~\ref{prop:oddascprime},
+including the composite converse. Because this subpackage depends on Mathlib~4, it was audited in source rather
+than compiled in the Init-only cloud kernel batch, and the \leanokw{}/\leanok{} markers of the paper remain tied
+strictly to the Init-only Core Lean baseline.
+
+\subsection*{What is not formal}
+No passage to a limit is formal, since the bounds in Lean are inequalities between natural numbers (in a few places
+integers); this concerns Lemmas~\ref{lem:limsup} and~\ref{lem:liminf} and Corollaries~\ref{cor:window},
+\ref{cor:threeeighths} and~\ref{cor:oddlimsup}. The quantities $\cinf$, $\csup$ and the corresponding ones for the values $2\pi(i)+1$ occur in no Lean file,
+and sentences about limits in the comments of the Lean files are not theorems.
+
+A result for which Table~\ref{tab:handlean} says \emph{nothing} has only its written proof, and in the other rows
+the same holds for everything beyond the Lean statement described there. Nothing quoted from the literature is
+formalised, nor, apart from the arrangements for $13\le n\le20$ and $n=21$ mentioned above, are the small values and
+counts of Section~\ref{app:small}. The identification of the Lean definitions with those of the paper, described
+above, is not formal either. Nor is the way in which the certificates were found: Lean checks the certificate that
+is written in the file, and the programs that produced it are outside Lean (Section~\ref{app:cert}).

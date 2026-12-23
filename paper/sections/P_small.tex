@@ -1,0 +1,27 @@
+% P_small.tex -- Appendix of the paper: small values. Labels: papp:small, small:tab:values.
+% The details are in C_small_values.tex, which is Section app:small of the supplement.
+\section{Small values}\label{papp:small}
+
+Table~\ref{small:tab:values} gives the four extremal functions for $1\le n\le12$. For each of these $n$ all $n!$
+permutations of $1,\dots,n$ were enumerated ($479{,}001{,}600$ for $n=12$), and the largest and the smallest number of
+distinct run sums were recorded, once for the values $\pi(i)$ and once for the values $2\pi(i)+1$. No statement
+about a lower or an upper limit is drawn from these values. Section~\ref{app:small} of the supplement describes the
+enumeration, quotes the further terms of the two cited sequences, and gives the counts and the arrangements for
+Table~\ref{tab:perfect}, among them the search at $n=21$.
+
+\begin{table}[ht]
+\centering
+\caption{Exact values for $1\le n\le12$, by enumeration of all $n!$ permutations. The rows $f$ and $g$ agree with the cited sequences
+\cite{OEISA389241,OEISA390187}.}\label{small:tab:values}
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+\toprule
+$n$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12\\
+\midrule
+$n(n+1)/2$ & 1 & 3 & 6 & 10 & 15 & 21 & 28 & 36 & 45 & 55 & 66 & 78\\
+$f(n)$     & 1 & 3 & 6 & 9 & 13 & 19 & 25 & 32 & 39 & 47 & 56 & 66\\
+$g(n)$     & 1 & 3 & 5 & 7 & 10 & 13 & 17 & 20 & 25 & 30 & 33 & 39\\
+$\fodd(n)$ & 1 & 3 & 6 & 10 & 15 & 21 & 28 & 36 & 45 & 55 & 66 & 78\\
+$\godd(n)$ & 1 & 3 & 6 & 9 & 13 & 17 & 22 & 25 & 32 & 37 & 44 & 48\\
+\bottomrule
+\end{tabular}
+\end{table}

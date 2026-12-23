@@ -1,0 +1,111 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{CompanionMax}
+Kartik~Jitendar Addanki, \emph{Distinct consecutive sums of permutations},
+  2026, Preprint, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.25547642}.
+
+\bibitem{BGS2017}
+Antal Balog, Andrew Granville, and J{\'o}zsef Solymosi, \emph{Gaps between
+  fractional parts, and additive combinatorics}, The Quarterly Journal of
+  Mathematics \textbf{68} (2017), no.~1, 1--11,
+  \url{https://doi.org/10.1093/qmath/hav012}; arXiv:1410.8404.
+
+\bibitem{BernshteynTait2019}
+Anton Bernshteyn and Michael Tait, \emph{Improved lower bound for difference
+  bases}, Journal of Number Theory \textbf{205} (2019), 50--58,
+  \url{https://doi.org/10.1016/j.jnt.2019.05.002}; arXiv:1901.09411v2.
+
+\bibitem{ErdosProblems34}
+T.~F. Bloom, \emph{Erd{\H{o}}s {P}roblem \#34},
+  \url{https://www.erdosproblems.com/34}, Web page, accessed 22 December 2026.
+
+\bibitem{CushmanDemeterWu2026}
+Adam Cushman, Ciprian Demeter, and Shukun Wu, \emph{Near optimal three-fold
+  additive energy bound for points on convex curves}, arXiv:2608.12316, 2026,
+  Third version, 24 August 2026.
+
+\bibitem{Lean4}
+Leonardo de~Moura and Sebastian Ullrich, \emph{The {L}ean 4 theorem prover and
+  programming language}, Automated Deduction -- CADE 28 (Andr{\'e} Platzer and
+  Geoff Sutcliffe, eds.), Lecture Notes in Computer Science, vol. 12699,
+  Springer, Cham, 2021, pp.~625--635,
+  \url{https://doi.org/10.1007/978-3-030-79876-5_37}.
+
+\bibitem{Erdos1977}
+Paul Erd{\H{o}}s, \emph{Problems and results on combinatorial number theory
+  {III}}, Number Theory Day (Proceedings of the conference held at Rockefeller
+  University, New York, 1976) (M.~B. Nathanson, ed.), Lecture Notes in
+  Mathematics, vol. 626, Springer-Verlag, Berlin, 1977, pp.~43--72,
+  \url{https://doi.org/10.1007/BFb0063064}.
+
+\bibitem{ErdosGraham1980}
+Paul Erd{\H{o}}s and Ronald~L. Graham, \emph{Old and new problems and results
+  in combinatorial number theory}, Monographies de L'Enseignement
+  Math{\'e}matique, vol.~28, L'Enseignement Math{\'e}matique, Universit{\'e} de
+  Gen{\`e}ve, Geneva, 1980, 128~pp.
+
+\bibitem{Hegyvari1986}
+Norbert Hegyv{\'a}ri, \emph{On consecutive sums in sequences}, Acta Mathematica
+  Hungarica \textbf{48} (1986), no.~1--2, 193--200,
+  \url{https://doi.org/10.1007/BF01949064}.
+
+\bibitem{Konieczny2015}
+Jakub Konieczny, \emph{On consecutive sums in permutations}, Journal of
+  Combinatorics \textbf{12} (2021), no.~3, 413--477,
+  \url{https://doi.org/10.4310/JOC.2021.v12.n3.a3}; arXiv:1504.07156v5.
+
+\bibitem{KorskyForum2026}
+Samuel Korsky, \emph{Proof claim for {E}rd{\H{o}}s problem 34}, Erd{\H{o}}s
+  Problems forum,
+  \url{https://www.erdosproblems.com/forum/thread/34/proof-claims}, 2026, Forum
+  posting of 15 September 2026, unrefereed, with a linked manuscript
+  (S.~Korsky, \emph{Permutations with few distinct consecutive sums}, 6~pp.).
+
+\bibitem{OEISA390187}
+Daniel Leary, \emph{Sequence {A390187}: Minimum number of distinct consecutive
+  sums of a permutation of $[n]$}, The On-Line Encyclopedia of Integer
+  Sequences, \url{https://oeis.org/A390187}, 2025, Entry dated 28 October 2025;
+  terms for $0\le n\le 18$, the last three added by B.~Dobbelaere on 10
+  November 2025.
+
+\bibitem{Leech1956}
+John Leech, \emph{On the representation of $1, 2, \dots, n$ by differences},
+  Journal of the London Mathematical Society \textbf{s1-31} (1956), no.~2,
+  160--169, \url{https://doi.org/10.1112/jlms/s1-31.2.160}.
+
+\bibitem{RedeiRenyi1949}
+L{\'a}szl{\'o} R{\'e}dei and Alfr{\'e}d R{\'e}nyi, \emph{On the representation
+  of the numbers $1, 2, \dots, {N}$ by means of differences}, Matematicheskii
+  Sbornik (N.S.) \textbf{24(66)} (1949), 385--389, In Russian.
+
+\bibitem{RSSS2020}
+Imre Ruzsa, George Shakan, J{\'o}zsef Solymosi, and Endre Szemer{\'e}di,
+  \emph{On distinct consecutive differences}, Combinatorial and Additive Number
+  Theory {IV} (Melvyn~B. Nathanson, ed.), Springer Proceedings in Mathematics
+  \& Statistics, vol. 347, Springer, Cham, 2021, pp.~425--434,
+  \url{https://doi.org/10.1007/978-3-030-67996-5_24}; arXiv:1910.02159v2.
+
+\bibitem{RuzsaSolymosi2022}
+Imre Ruzsa and J{\'o}zsef Solymosi, \emph{Sumsets of semiconvex sets}, Canadian
+  Mathematical Bulletin \textbf{65} (2022), no.~1, 84--94,
+  \url{https://doi.org/10.4153/S0008439521000096}; arXiv:2008.08021v2.
+
+\bibitem{SchoenShkredov2011}
+Tomasz Schoen and Ilya~D. Shkredov, \emph{On sumsets of convex sets},
+  Combinatorics, Probability and Computing \textbf{20} (2011), no.~5, 793--798,
+  \url{https://doi.org/10.1017/S0963548311000277}; arXiv:1105.3542.
+
+\bibitem{Solymosi2005}
+J{\'o}zsef Solymosi, \emph{On distinct consecutive differences},
+  arXiv:math/0503069, 2005, Preprint, first version, 3 March 2005, 7~pp.;
+  superseded by the paper of Ruzsa, Shakan, Solymosi and Szemer{\'e}di with the
+  same title.
+
+\end{thebibliography}

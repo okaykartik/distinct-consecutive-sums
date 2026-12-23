@@ -1,0 +1,25 @@
+K	C_K	decimal	13/32-C_K	maximising layouts (levels behind; up to exchanging the sides)	how
+1	3/8	0.375000000000	1/32	{}	exact over all 2^K layouts
+2	25/64	0.390625000000	1/64	{}	exact over all 2^K layouts
+3	85/216	0.393518518519	11/864	{}; {1}; {2}	exact over all 2^K layouts
+4	103/256	0.402343750000	1/256	{1}; {2}	exact over all 2^K layouts
+5	649/1600	0.405625000000	1/1600	{2}	exact over all 2^K layouts
+6	10529/25920	0.406211419753	1/25920	{2}	exact over all 2^K layouts
+7	8913/21952	0.406022230321	5/21952	{2}	exact over all 2^K layouts
+8	1817/4480	0.405580357143	3/4480	{2}	exact over all 2^K layouts
+9	527/1296	0.406635802469	-1/2592	{1,4}; {2,4}	exact over all 2^K layouts
+10	4071/10000	0.407100000000	-17/20000	{1,4}; {2,4}	exact over all 2^K layouts
+11	13007/31944	0.407181317305	-119/127776	{1,4}; {2,4}	exact over all 2^K layouts
+12	433303/1064448	0.407068264490	-871/1064448	{2,4}	exact over all 2^K layouts
+13	42905/105456	0.406852146867	-127/210912	{2,4}	float pass over all 2^K layouts, exact on those within 1e-9 of the best
+14	100553/246960	0.407163103337	-451/493920	{1,4,6}; {2,4,6}	float pass over all 2^K layouts, exact on those within 1e-9 of the best
+15	164977/405000	0.407350617284	-1783/1620000	{1,4,6}; {2,4,6}	float pass over all 2^K layouts, exact on those within 1e-9 of the best
+16	146843/360448	0.407390247692	-411/360448	{1,4,6}; {2,4,6}	float pass over all 2^K layouts, exact on those within 1e-9 of the best
+17	1921189/4716480	0.407335343307	-5119/4716480	{1,4,6}; {1,4,7}; {2,4,6}; {2,4,7}	float pass over all 2^K layouts, exact on those within 1e-9 of the best
+18	2716919/6671808	0.407223799006	-6497/6671808	{1,4,7}; {2,4,7}	float pass over all 2^K layouts, exact on those within 1e-9 of the best
+19	447019/1097440	0.407328874471	-37/34295	{1,3,6,8}; {1,3,6,9}; {1,4,6,8}; {1,4,6,9}; {2,3,6,8}; {2,3,6,9}; {2,4,6,8}; {2,4,6,9}	float pass over all 2^K layouts, exact on those within 1e-9 of the best
+20	1290781/3168000	0.407443497475	-3781/3168000	{1,3,6,9}; {1,4,6,9}; {2,3,6,9}; {2,4,6,9}	float pass over all 2^K layouts, exact on those within 1e-9 of the best
+21	905671/2222640	0.407475344635	-5447/4445280	{1,3,6,9}; {1,4,6,9}; {2,3,6,9}; {2,4,6,9}	float pass over all 2^K layouts, exact on those within 1e-9 of the best
+22	381789/937024	0.407448475172	-1123/937024	{1,3,6,9}; {1,4,6,9}; {2,3,6,9}; {2,4,6,9}	float pass over all 2^K layouts, exact on those within 1e-9 of the best
+23	713749/1752048	0.407379820644	-3959/3504096	{1,4,6,9}; {2,4,6,9}	float pass over all 2^K layouts, exact on those within 1e-9 of the best
+24	101377/248832	0.407411426183	-289/248832	{1,3,5,8,11}; {1,3,6,8,11}; {1,4,5,8,11}; {1,4,6,8,11}; {2,3,5,8,11}; {2,3,6,8,11}; {2,4,5,8,11}; {2,4,6,8,11}	float pass over all 2^K layouts, exact on those within 1e-9 of the best

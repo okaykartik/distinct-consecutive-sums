@@ -1,0 +1,222 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{CompanionMin}
+Kartik~Jitendar Addanki, \emph{Permutations with few distinct consecutive
+  sums}, 2026, Preprint, Zenodo, 2026,
+  \url{https://doi.org/10.5281/zenodo.25547817}.
+
+\bibitem{OEISA389241}
+Boris Alexeev, \emph{Sequence {A389241}: Maximum number of distinct consecutive
+  sums of a permutation of $[n]$}, The On-Line Encyclopedia of Integer
+  Sequences, \url{https://oeis.org/A389241}, 2025, Entry dated 26 September
+  2025; terms for $0\le n\le 15$.
+
+\bibitem{AlexeevAristotle2026}
+{Aristotle} and Boris Alexeev, \emph{Lean formalization of a solution to
+  {E}rd{\H{o}}s {P}roblem 34},
+  \url{https://raw.githubusercontent.com/plby/lean-proofs/main/src/v4.29.1/ErdosProblems/Erdos34.lean},
+  2026, Authors as named in the source; announced by B.~Alexeev on the
+  Erd{\H{o}}s Problems forum on 5 February 2026; accessed 22 December 2026.
+
+\bibitem{Beker2024}
+Adrian Beker, \emph{On a problem of {E}rd{\H{o}}s and {G}raham about
+  consecutive sums in strictly increasing sequences}, Bulletin of the London
+  Mathematical Society \textbf{56} (2024), no.~8, 2749--2759,
+  \url{https://doi.org/10.1112/blms.13098}; arXiv:2311.10087.
+
+\bibitem{BernshteynTait2019}
+Anton Bernshteyn and Michael Tait, \emph{Improved lower bound for difference
+  bases}, Journal of Number Theory \textbf{205} (2019), 50--58,
+  \url{https://doi.org/10.1016/j.jnt.2019.05.002}.
+
+\bibitem{ErdosProblems34}
+T.~F. Bloom, \emph{Erd{\H{o}}s {P}roblem \#34},
+  \url{https://www.erdosproblems.com/34}, Web page, accessed 22 December 2026.
+
+\bibitem{CarterOBryantTao2026}
+Daniel Carter, Kevin O'Bryant, and Terence Tao, \emph{On the diameter and
+  distribution of {S}idon sets}, Preprint, arXiv:2610.36207v2 [math.CO], 2026.
+
+\bibitem{Chen2026}
+Haoyu Chen, \emph{Explicit upper and lower bounds for distinct consecutive sums
+  in permutations}, 2026, Preprint, Zenodo, 12 October 2026,
+  \url{https://doi.org/10.5281/zenodo.23322918}.
+
+\bibitem{ShenaiChen2026}
+Shenai Chen, \emph{An improved lower bound for the minimum-autocorrelation
+  constant}, arXiv:2610.18888v1, 2026.
+
+\bibitem{Cilleruelo2000}
+J.~Cilleruelo, \emph{Gaps in dense {S}idon sets}, Integers \textbf{0} (2000),
+  \#A11.
+
+\bibitem{CushmanDemeterWu2026}
+Adam Cushman, Ciprian Demeter, and Shukun Wu, \emph{Near optimal three-fold
+  additive energy bound for points on convex curves}, arXiv:2608.12316, 2026,
+  Third version, 24 August 2026.
+
+\bibitem{Lean4}
+Leonardo de~Moura and Sebastian Ullrich, \emph{The {L}ean 4 theorem prover and
+  programming language}, Automated Deduction -- CADE 28 (Andr{\'e} Platzer and
+  Geoff Sutcliffe, eds.), Lecture Notes in Computer Science, vol. 12699,
+  Springer, Cham, 2021, pp.~625--635,
+  \url{https://doi.org/10.1007/978-3-030-79876-5_37}.
+
+\bibitem{Drakakis2011}
+K.~Drakakis, \emph{Open problems in {C}ostas arrays}, arXiv:1102.5727v1, 2011,
+  28 February 2011.
+
+\bibitem{Erdos1944}
+Paul Erd{\H{o}}s, \emph{Addendum. {O}n a problem of {S}idon in additive number
+  theory and on some related problems}, Journal of the London Mathematical
+  Society \textbf{19} (1944), 208.
+
+\bibitem{Erdos1977}
+\bysame, \emph{Problems and results on combinatorial number theory {III}},
+  Number Theory Day (Proceedings of the conference held at Rockefeller
+  University, New York, 1976) (M.~B. Nathanson, ed.), Lecture Notes in
+  Mathematics, vol. 626, Springer-Verlag, Berlin, 1977, pp.~43--72,
+  \url{https://doi.org/10.1007/BFb0063064}.
+
+\bibitem{ErdosGraham1980}
+Paul Erd{\H{o}}s and Ronald~L. Graham, \emph{Old and new problems and results
+  in combinatorial number theory}, Monographies de L'Enseignement
+  Math{\'e}matique, vol.~28, L'Enseignement Math{\'e}matique, Universit{\'e} de
+  Gen{\`e}ve, Geneva, 1980, 128~pp.
+
+\bibitem{ErdosTuran1941}
+Paul Erd{\H{o}}s and Paul Tur{\'a}n, \emph{On a problem of {S}idon in additive
+  number theory, and on some related problems}, Journal of the London
+  Mathematical Society \textbf{16} (1941), no.~4, 212--215,
+  \url{https://doi.org/10.1112/jlms/s1-16.4.212}.
+
+\bibitem{Ford2008}
+Kevin Ford, \emph{The distribution of integers with a divisor in a given
+  interval}, Annals of Mathematics (2) \textbf{168} (2008), no.~2, 367--433,
+  \url{https://doi.org/10.4007/annals.2008.168.367}.
+
+\bibitem{Ford2021}
+\bysame, \emph{Rough integers with a divisor in a given interval}, Journal of
+  the Australian Mathematical Society \textbf{111} (2021), no.~1, 17--36,
+  \url{https://doi.org/10.1017/S144678871900051X}.
+
+\bibitem{Freud1983}
+R.~Freud, \emph{On sums of subsequent terms of permutations}, Acta Mathematica
+  Hungarica \textbf{41} (1983), no.~1--2, 177--185,
+  \url{https://doi.org/10.1007/BF01994076}.
+
+\bibitem{GolombTaylor1984}
+Solomon~W. Golomb and Herbert Taylor, \emph{Constructions and properties of
+  {C}ostas arrays}, Proceedings of the IEEE \textbf{72} (1984), no.~9,
+  1143--1163, \url{https://doi.org/10.1109/PROC.1984.12994}.
+
+\bibitem{Hegyvari1986}
+Norbert Hegyv{\'a}ri, \emph{On consecutive sums in sequences}, Acta Mathematica
+  Hungarica \textbf{48} (1986), no.~1--2, 193--200,
+  \url{https://doi.org/10.1007/BF01949064}.
+
+\bibitem{HegyvariPachTang2026}
+Norbert Hegyv{\'a}ri, P{\'e}ter~P{\'a}l Pach, and Quanyu Tang,
+  \emph{Consecutive sums and reconstructing problems}, Preprint,
+  arXiv:2611.30462v1 [math.CO], 2026, Submitted 23 November 2026, 13~pp.
+
+\bibitem{Hooley1967}
+Christopher Hooley, \emph{On {A}rtin's conjecture}, Journal f{\"u}r die reine
+  und angewandte Mathematik \textbf{225} (1967), 209--220,
+  \url{https://doi.org/10.1515/crll.1967.225.209}.
+
+\bibitem{Konieczny2015}
+Jakub Konieczny, \emph{On consecutive sums in permutations}, Journal of
+  Combinatorics \textbf{12} (2021), no.~3, 413--477,
+  \url{https://doi.org/10.4310/JOC.2021.v12.n3.a3}; arXiv:1504.07156v5.
+
+\bibitem{KorskyForum2026}
+Samuel Korsky, \emph{Proof claim for {E}rd{\H{o}}s problem 34}, Erd{\H{o}}s
+  Problems forum,
+  \url{https://www.erdosproblems.com/forum/thread/34/proof-claims}, 2026, Forum
+  posting of 15 September 2026, unrefereed, with a linked manuscript
+  (S.~Korsky, \emph{Permutations with few distinct consecutive sums}, 6~pp.).
+
+\bibitem{OEISA390187}
+Daniel Leary, \emph{Sequence {A390187}: Minimum number of distinct consecutive
+  sums of a permutation of $[n]$}, The On-Line Encyclopedia of Integer
+  Sequences, \url{https://oeis.org/A390187}, 2025, Entry dated 28 October 2025;
+  terms for $0\le n\le 18$, the last three added by B.~Dobbelaere on 10
+  November 2025.
+
+\bibitem{Leech1956}
+John Leech, \emph{On the representation of $1, 2, \dots, n$ by differences},
+  Journal of the London Mathematical Society \textbf{31} (1956), no.~2,
+  160--169, \url{https://doi.org/10.1112/jlms/s1-31.2.160}.
+
+\bibitem{OBryant2022}
+Kevin O'Bryant, \emph{On the size of finite {S}idon sets}, arXiv:2207.07800v2,
+  2022, 25 July 2022.
+
+\bibitem{OEISA169942}
+{OEIS Foundation Inc.}, \emph{Sequence {A169942}: Number of {G}olomb rulers of
+  length $n$}, The On-Line Encyclopedia of Integer Sequences,
+  \url{https://oeis.org/A169942}, 2010, Entry by N.~J.~A.~Sloane, 1 August
+  2010.
+
+\bibitem{OEISA234813}
+\bysame, \emph{Sequence {A234813}: Number of distinct integers of the form
+  $i+(i+1)+\dots+j$, for $1\le i\le j\le n$}, The On-Line Encyclopedia of
+  Integer Sequences, \url{https://oeis.org/A234813}, 2014, Entry by J.~Shallit,
+  19 April 2014.
+
+\bibitem{RSSS2020}
+Imre Ruzsa, George Shakan, J{\'o}zsef Solymosi, and Endre Szemer{\'e}di,
+  \emph{On distinct consecutive differences}, Combinatorial and Additive Number
+  Theory {IV} (Melvyn~B. Nathanson, ed.), Springer Proceedings in Mathematics
+  \& Statistics, vol. 347, Springer, Cham, 2021, pp.~425--434,
+  \url{https://doi.org/10.1007/978-3-030-67996-5_24}; arXiv:1910.02159v2.
+
+\bibitem{RuzsaSolymosi2022}
+Imre Ruzsa and J{\'o}zsef Solymosi, \emph{Sumsets of semiconvex sets}, Canadian
+  Mathematical Bulletin \textbf{65} (2022), no.~1, 84--94,
+  \url{https://doi.org/10.4153/S0008439521000096}; arXiv:2008.08021v2.
+
+\bibitem{SchoenShkredov2011}
+Tomasz Schoen and Ilya~D. Shkredov, \emph{On sumsets of convex sets},
+  Combinatorics, Probability and Computing \textbf{20} (2011), no.~5, 793--798,
+  \url{https://doi.org/10.1017/S0963548311000277}; arXiv:1105.3542.
+
+\bibitem{Singer1938}
+James Singer, \emph{A theorem in finite projective geometry and some
+  applications to number theory}, Transactions of the American Mathematical
+  Society \textbf{43} (1938), no.~3, 377--385,
+  \url{https://doi.org/10.1090/S0002-9947-1938-1501951-4}.
+
+\bibitem{Solymosi2005}
+J{\'o}zsef Solymosi, \emph{On distinct consecutive differences},
+  arXiv:math/0503069, 2005, Preprint, first version, 3 March 2005, 7~pp.;
+  superseded by the paper of Ruzsa, Shakan, Solymosi and Szemer{\'e}di with the
+  same title.
+
+\bibitem{FormalConjectures34}
+{The Formal Conjectures Authors}, \emph{Erd{\H{o}}s {P}roblem 34, formal
+  statement},
+  \url{https://raw.githubusercontent.com/google-deepmind/formal-conjectures/main/FormalConjectures/ErdosProblems/34.lean},
+  2026, Statement \texttt{erdos\_34}, tagged ``research solved'', with a link
+  to a formal proof; accessed 22 December 2026.
+
+\bibitem{Mathlib}
+{The mathlib Community}, \emph{The {L}ean mathematical library}, Proceedings of
+  the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs
+  (New York), ACM, 2020, pp.~367--381,
+  \url{https://doi.org/10.1145/3372885.3373824}.
+
+\bibitem{Wichmann1963}
+B.~Wichmann, \emph{A note on restricted difference bases}, Journal of the
+  London Mathematical Society \textbf{38} (1963), no.~1, 465--466,
+  \url{https://doi.org/10.1112/jlms/s1-38.1.465}.
+
+\end{thebibliography}

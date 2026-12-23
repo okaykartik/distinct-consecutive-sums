@@ -1,0 +1,215 @@
+% P_formal.tex -- Appendix of the paper: the formal statements in short.
+% Preserved labels: papp:formal, papp:tab:lean.
+% The full tables (tab:lean with lines and axioms, tab:handlean) are in A_formalisation.tex, Section app:formal of
+% the supplement.
+\providecommand{\leanpath}[1]{\begingroup\def\UrlBreaks{\do\_\do\/\do\.}\path{#1}\endgroup}% breakable Lean name
+\section{Formal statements}\label{papp:formal}
+
+The formal proofs are written in Lean~4 \cite{Lean4}, version \leanname{v4.37.0}, and import no external library.
+The files contain no \leanname{sorry}, \leanname{native_decide} or \leanname{axiom} declaration, and the proofs are
+checked by Lean's kernel. For a theorem \leanname{T} the command \texttt{\#print axioms T} lists the axioms on which
+it depends; every compiled theorem of Table~\ref{papp:tab:lean} \textup{(}those without a dagger$^{\dagger}$\textup{)} depends on no axiom other than \leanname{propext},
+\leanname{Classical.choice} and \leanname{Quot.sound}, the three standard axioms of Lean's logic. Every
+inequality in a formal statement is between natural numbers or integers, with denominators cleared, and no passage
+to a limit is formal.
+
+{\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.42in}>{\raggedright\arraybackslash}p{2.48in}>{\raggedright\arraybackslash}p{2.10in}@{}}
+\caption{The statements with a formal proof: Lean theorem and file (file names without the ending
+\leanname{.lean}). An asterisk and a dagger are explained below the table.}\label{papp:tab:lean}\\
+\toprule
+Statement & Lean theorem & File\\
+\midrule
+\endfirsthead
+\toprule
+Statement & Lean theorem & File\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Definition~\ref{def:S} & \leanpath{IsPerm}, \leanpath{distinctSumCount} (definitions), \leanpath{affineDistinctCount} &
+  \leanpath{OEUpper}, \leanpath{TwoAxisAndAffineViews}\\
+Lemma~\ref{lem:readings}$^{*}$ & \leanpath{affine_segSum}, \leanpath{affine_le_sameLen}, \leanpath{affine_eq_sameLen_of_coprime_gt},
+  \leanpath{affine_run_collision_iff_step_mul}, \leanpath{affineAtLen_nodup}, \leanpath{odd_run_parity}, \leanpath{parity_value} &
+  \leanpath{TwoAxisAndAffineViews}, \leanpath{AllAffineOneOverNineAConjecture}, \leanpath{TwoGrids}, \leanpath{GoodRunCount}\\
+Lemma~\ref{open:lem:band}$^{*}$ (drift freeze) & \leanpath{prefixSpread_affine_eq_sameLen}, \leanpath{prefixSpread_K0_freeze_sharp} &
+  \leanpath{OpenChainAllViews}, \leanpath{AllAffineOneOverNineAConjecture}\\
+The run sums of $1,2,\dots,n$ (Supplement, Section~\ref{supp:intro:identity}) & \leanpath{id_run_sums_iff} & \leanpath{BundleA}\\
+Lemma~\ref{open:lem:residues}$^{*}$, affine readings, residue locking/trapping, and shift separation (Sections~\ref{sec:count}, \ref{supp:sec2}) &
+  \leanpath{modq_zeroTrap_unique_residue}, \leanpath{qColour_zeroTrap_block_ceiling},
+  \leanpath{mod_zero_channel_cap}, \leanpath{intraParity_2v1_vs_2v3_asymptotic_gap},
+  \leanpath{leftPairSeq_affine_renorm}, \leanpath{rightPairSeq_affine_renorm},
+  \leanpath{iterLeftPairSeq_affine_renorm} &
+  \leanpath{Mod3CollapseAndCornerAudit}, \leanpath{SelfSimilarAffineShapes}\\
+Alternating-parity mod-$4$ collapse and $\caltodddec\,n^2$ ceiling (Corollary~\ref{cor:altwindow}$^{*}$, Theorem~\ref{thm:altodd}; Sections~\ref{sec:count}, \ref{sec:crit}) &
+  \leanpath{alt_parity_mod4_collapse_all_views}, \leanpath{alt_parity_2vB_below_047285},
+  \leanpath{alt_parity_odd_below_047285} &
+  \leanpath{OddEvenOverlapAndJointCeiling}, \leanpath{UnifyingErdos34Bound}\\
+Proposition~\ref{prop:oddascprime}$^{*}$ ($O_{\mathrm{asc}} \parallel E_{\mathrm{asc}}$, Section~\ref{sec:count}) &
+  \leanpath{oAscEAsc_isPerm}, \leanpath{oAscEAsc_zero_sameLen_of_prime}, \leanpath{oAscEAsc_zero_sameLen_iff_prime}$^{\ddagger}$ &
+  \leanpath{OddEvenOverlapAndJointCeiling}, \leanpath{Erdos34Mathlib/OddEvenOverlapMathlib}$^{\ddagger}$\\
+Lemma~\ref{pa:lem:test}$^{*}$ & \leanpath{indicator_to_kernel_exact}, \leanpath{arithSlack_nonneg} &
+  \leanpath{CurvedShapeReduction}\\
+Lemma~\ref{lem:parity} & \leanpath{general_bound}, \leanpath{oddRuns_master} &
+  \leanpath{OEUpper}, \leanpath{Layouts}\\
+Residue-class counting and links (Section~\ref{sec:decomp}; Supplement, Section~\ref{supp:sec3}) &
+  \leanpath{general_bound_q}, \leanpath{chirality_lt_seven_sixteenths}, \leanpath{relaxation_dichotomy_q},
+  \leanpath{diffRunsQ_master}, \leanpath{q_colour_universal_cap}, \leanpath{link_gives_cross},
+  \leanpath{cross_gives_link_EO}, \leanpath{cross_gives_link_OE} &
+  \leanpath{QColourAtomicDefect}, \leanpath{QColourMoment}, \leanpath{ColourCap}\\
+Lemma~\ref{lem:qvar} & \leanpath{all_colours_variance_bound}, \leanpath{multi_colour_variance_exact},
+  \leanpath{multi_colour_variance_below_7_16} &
+  \leanpath{QColourAtomicDefect}, \leanpath{CrossWingAntiTiling}\\
+Theorem~\ref{thm:polytope}$^{*}$ (circulation polytopes $Q_2,\dots,Q_5$ and facets) &
+  \leanpath{realize_residue_seq}, \leanpath{attained_of_dvd}, \leanpath{no_attain_even_mov_nonzero_sum},
+  \leanpath{no_attain_odd_mov_nonzero_sum}, \leanpath{empirical_in_Q}, \leanpath{hierholzer_circuit},
+  \leanpath{realize_admissible_approx}, \leanpath{diff_set_facet}, \leanpath{star_rigidity_facet},
+  \leanpath{thm_strict}, \leanpath{prop_rigid_iff}, \leanpath{perm_diff_set_bound}, \leanpath{thm_three_exact},
+  \leanpath{Q2_exact_iff}, \leanpath{Q3_exact_iff}, \leanpath{Q4_exact_iff}, \leanpath{Q5_facets_necessary},
+  \leanpath{Q5_four_orbit_vertices_achievable} &
+  \leanpath{ColourPolytope}\\
+Proposition~\ref{prop:profile}$^{*}$ & \leanpath{fixed_parity_upper}, \leanpath{mod2_all_perms_unified} &
+  \leanpath{FixedParity}, \leanpath{QColourAtomicDefect}\\
+Theorem~\ref{thm:upper} & \leanpath{all_upper_bound} & \leanpath{AllUpperEndToEnd}\\
+Proposition~\ref{prop:fixedparity} & \leanpath{five_three_upper_bound} & \leanpath{FiveThreeUpperEndToEnd}\\
+Proposition~\ref{prop:linearcert} & \leanpath{no_linear_cert_below_7_16} & \leanpath{DiscreteMetaBarrier}\\
+Theorem~\ref{thm:corner} and Proposition~\ref{prop:fourway} (four-way conservation and wings) &
+  \leanpath{unconditional_upperHalf_excess_slack_bound}, \leanpath{above_7_16_forced_into_curved_non53_corner},
+  \leanpath{near_five_three_below_7_16}, \leanpath{curved_anti_tiling_implies_below_7_16_general},
+  \leanpath{unifying_four_way_conservation_bound}, \leanpath{allUpper_three_band_le_slack},
+  \leanpath{allUpper_holes_and_collisions_le_slack}, \leanpath{allUpper_top45_excess_le_slack},
+  \leanpath{unifying_master_bound_with_shape_tax}, \leanpath{wing_AB_collisions_transfer_to_erdos34},
+  \leanpath{topQuarter_wing_radius_cap}, \leanpath{thinned_short_diff_bound},
+  \leanpath{crossBand_anti_tiling_exact}, \leanpath{multi_colour_variance_below_7_16} &
+  \leanpath{CrossWingAntiTiling}, \leanpath{CurvedShapeReduction}, \leanpath{UnifyingErdos34Bound},
+  \leanpath{Top45ParabolicWingBridge}\\
+Theorem~\ref{thm:overlap}$^{*}$ (all-$n$ overlap and divisor classification) &
+  \leanpath{upperHalfExcess_eq_three_way}, \leanpath{repaired_oddEvenOverlap_implies_below_7_16_general},
+  \leanpath{piKiller_isPerm}, \leanpath{piKiller_curvedMacroShape}, \leanpath{piKiller_parityDefect_ge},
+  \leanpath{piKiller_evenLen_linear}, \leanpath{naive_oddEvenOverlap_bolt_false},
+  \leanpath{gap_blind_mod15_I_zero},
+  \leanpath{zero_oddEvenOverlap_is_divisorSnake}, \leanpath{divisorSnake_oddEvenOverlap_zero},
+  \leanpath{divisorSnake_exact_counts}, \leanpath{high_S_forces_mod2_coexistence},
+  \leanpath{oddDivisorSnake_isPerm}, \leanpath{oddDivisorSnake_oddEvenOverlap_zero},
+  \leanpath{oddDivisorSnake_exact_counts}, \leanpath{zero_oddEvenOverlap_odd_is_oddDivisorSnake},
+  \leanpath{all_n_oddEvenOverlap_zero_iff_eq_sameLen}, \leanpath{odd_n_zero_oddEvenOverlap_upper_quarter},
+  \leanpath{all_n_zero_oddEvenOverlap_upper_quarter}, \leanpath{divisorSnake_affine_oddEvenOverlap_shift},
+  \leanpath{divisorSnake_shift_ramp} &
+  \leanpath{OddEvenOverlapAndJointCeiling}, \leanpath{OddDivisorSnakeAndShiftRamp}\\
+Proposition~\ref{open:prop:snake} and Proposition~\ref{prop:l2refuted} &
+  \leanpath{universal_affine_freeze_iff_snake_or_snakeOddEven}, \leanpath{divisorSnake_exact_counts},
+  \leanpath{piKiller_runMult_ge}, \leanpath{piKiller_repeated_sum_upper_half},
+  \leanpath{bounded_L2_energy_hypothesis_never_holds} &
+  \leanpath{OddEvenOverlapAndJointCeiling}, \leanpath{OddDivisorSnakeAndShiftRamp},
+  \leanpath{BoundedL2EnergyRefuted}\\
+Proposition~\ref{prop:qdefect} &
+  \leanpath{general_bound_q}, \leanpath{defect_add_two_cls0}, \leanpath{zero_defect_iff_atomic},
+  \leanpath{relaxation_dichotomy_q}, \leanpath{relaxation_q3}--\leanpath{relaxation_q11},
+  \leanpath{mod3_near_missing_colour_23}, \leanpath{mod3_near_missing_below_7_16},
+  \leanpath{dual_five_three_vplus1_below_7_16} &
+  \leanpath{QColourAtomicDefect}, \leanpath{CrossWingAntiTiling}, \leanpath{ShiftDualityAndFilters}\\
+Theorem~\ref{thm:lower} & \leanpath{erdos34_lower_bound_127142465567_358318080000} &
+  \leanpath{erdos34_lower_127142465567_358318080000}\\
+Proposition~\ref{lower:prop:small} & \leanpath{erdos34_lower_bound_1371049_3888000} &
+  \leanpath{erdos34_lower_1371049_3888000}\\
+Lemma~\ref{lem:rearr}$^{*}$ & \leanpath{pre_tot_inversion}, \leanpath{preTot_perm} &
+  \leanpath{EvenFirstInversionCap}, \leanpath{FlatStepsEnvelope}\\
+Proposition~\ref{prop:evenfirst} & \leanpath{eo_flat_19_48_inv}, \leanpath{even_first_cap},
+  \leanpath{flat_steps_cap}, \leanpath{cs_eq_iff}, \leanpath{flat_steps_envelope}, \leanpath{eo_flat_prefix_area_bound} &
+  \leanpath{EvenFirstInversionCap}, \leanpath{FlatStepsEnvelope}, \leanpath{QColourMoment}\\
+Proposition~\ref{prop:qmoment} & \leanpath{q_colour_first_moment_bound}, \leanpath{q_colour_universal_cap} &
+  \leanpath{QColourMoment}\\
+Proposition~\ref{prop:twosided}$^{*}$ & \leanpath{two_sided_cap} & \leanpath{TwoSidedCap}\\
+Proposition~\ref{prop:pivspi2}$^{*}$ (same-parity $\pi$ vs.\ $\pi+2$ collapse and shift duality; Sections~\ref{sec:count}, \ref{sec:lower}) &
+  \leanpath{descE2OFlat_GH_collapse_B_eq_2A}, \leanpath{descE2OFlat_vplus2_49_144_ceiling},
+  \leanpath{descE2OFlat_B_eq_2A_49_144_ceiling}, \leanpath{staircase_vplus2_strictly_below_flats_and_t4g24},
+  \leanpath{dual_five_three_vplus1_below_7_16}, \leanpath{oe_isPerm_of_stairJac} &
+  \leanpath{StaircaseJacobianCollapse}, \leanpath{ShiftDualityAndFilters}\\
+Section~\ref{sec:min} (maximum-to-minimum bridge) & \leanpath{five_three_no_quadratic_floor},
+  \leanpath{digitLane_zero_defect_and_divisors}, \leanpath{zero_defect_iff_atomic},
+  \leanpath{digitLane_fixedParityZero_of_even}, \leanpath{snake_one_swap_drop} &
+  \leanpath{DigitAdditiveDefect}, \leanpath{QColourAtomicDefect}, \leanpath{VarLaneParity}, \leanpath{ShapeBlindness}\\
+Table~\ref{tab:perfect}: $13\le n\le20$ and $n=21$ ($230$ sums) &
+  \leanpath{perfect_13}, \dots, \leanpath{perfect_20}, \leanpath{near_perfect_21} &
+  \leanpath{OddPerfectWitnesses}\\
+Theorem~\ref{thm:stability}$^{*}$ & \leanpath{odd_flat_shape_stability} & \leanpath{OddFlatShapeReduction}\\
+Proposition~\ref{prop:straight}$^{*}$ & \leanpath{flat_erdos34_upper_all_n} & \leanpath{OddDesignAndJointCeilings}\\
+Theorem~\ref{thm:joint} & \leanpath{erdos34_plus_odd_joint_lt_15_16},
+  \leanpath{erdos34_plus_odd_joint_continuous_093677},
+  \leanpath{curvedMacroShape_forces_odd_below_half}, \leanpath{outside_curved_shape_below_7_16} &
+  \leanpath{OddEvenOverlapAndJointCeiling}, \leanpath{UnifyingErdos34Bound}, \leanpath{CurvedShapeReduction}\\
+Proposition~\ref{prop:smallspread}$^{*}$ and mesoscopic traps (Proposition~\ref{prop:mesotrap}) &
+  \leanpath{minimal_drift_sameLen_ceiling}, \leanpath{sharp_drift_lt_2n_all_affine_ceiling},
+  \leanpath{sharp_costas_lt_n_ceiling}, \leanpath{qstrand_uniform_all_affine_ceiling},
+  \leanpath{zero_sameLen_forces_drift_ge_2n}, \leanpath{odd_sharp_mesoscopic_flat_trap},
+  \leanpath{good_windows_linear_scale_all_affine_ceiling}, \leanpath{odd_ubiquitous_mesoscopic_trap},
+  \leanpath{sidon_1d_variance_9_125_floor}, \leanpath{sidon_1d_mad_2_9_floor},
+  \leanpath{epanechnikov_global_all_affine_ceiling}, \leanpath{tent_global_all_affine_ceiling},
+  \leanpath{epanechnikov_profile_sharp_9_125}, \leanpath{tent_profile_sharp_2_9} &
+  \leanpath{CompressedDriftAntiSidon}, \leanpath{SlidingBlockFejer},
+  \leanpath{LocalSlidingFejer}, \leanpath{EpanechnikovAntiSidon}\\
+Theorem~\ref{thm:pairs}$^{*}$, Corollary~\ref{cor:threeeighths}$^{*}$ & \leanpath{odd_welch_pairs_exact}, \leanpath{odd_welch_all_n_extension},
+  \leanpath{const_L_block_sum_cap}, \leanpath{welchIdx_isPerm} &
+  \leanpath{BundleA}, \leanpath{DelayChainAndPolarLaws}\\
+Proposition~\ref{crit:prop:third}$^{*}$ & \leanpath{const_pair_one_third} & \leanpath{PairedSplitBounds}\\
+Theorem~\ref{thm:evenlaw}$^{*}$, Theorem~\ref{thm:delaychain}$^{*}$, and polar laws &
+  \leanpath{stairLevel_spec}, \leanpath{stairLevel_bounds}, \leanpath{stairLevel_half},
+  \leanpath{cyclicChain_strand_shift}, \leanpath{cyclicChain_rigid_pair_iff},
+  \leanpath{cyclicChain_EE_inj}, \leanpath{cyclicChain_OO_inj}, \leanpath{cyclicChain_EO_partner},
+  \leanpath{closedForm_general}, \leanpath{cyclicChain_evenLaw_instances},
+  \leanpath{cyclicDelayChain_cut_affine_eq_sameLen},
+  \leanpath{delaySawtooth_affine_eq_sameLen}, \leanpath{delayWelch_quadratic_lower_bound},
+  \leanpath{odd_pinned_sum}, \leanpath{no_short_vector_d2},
+  \leanpath{chain_odd_pinned_sum}, \leanpath{polar_mult_exact_identity}, \leanpath{polar_mult_cauchy_schwarz_bound},
+  \leanpath{delayChain_isPerm}, \leanpath{delayChain_spread_bound}, \leanpath{delayChain_affine_eq_sameLen_ge},
+  \leanpath{delayChain_welch_interior_EE_zero_coll}, \leanpath{delayChain_welch_interior_OO_zero_coll},
+  \leanpath{delayChain_welch_interior_EO_zero_coll_nonresonant}, \leanpath{delayChain_welch_EO_resonant_len_unique},
+  \leanpath{delayChain_welch_interior_OE_zero_coll_nonresonant}, \leanpath{delayChain_welch_OE_resonant_len_unique},
+  \leanpath{count_closed_form}, \leanpath{run_counts_even} &
+  \leanpath{CyclicChainRigidTerm}, \leanpath{CyclicDelayChain}, \leanpath{DelayWelchAffineChains},
+  \leanpath{CancellingRootAlgebra}, \leanpath{DelayChainAndPolarLaws}, \leanpath{GoodRunCount}\\
+Proposition~\ref{prop:primeap} (prime AP perfection and cross-length collisions; Section~\ref{sec:crit}) &
+  \leanpath{primeAP_isPerm}, \leanpath{primeAP_zero_sameLen}, \leanpath{primeAP_no_perfect_ge_23},
+  \leanpath{primeAP_perfect_iff_le_19}, \leanpath{primeAP_all_slopes_coll_growth},
+  \leanpath{primeAP_min_coll_tends_to_infinity}, \leanpath{totalColl_ge_sameLen_add_crossStep2},
+  \leanpath{crossStep2_quotient_moment_floor}, \leanpath{odd_crossStep2_bucket_forces_even_coll},
+  \leanpath{odd_three_regime_below_half}, \leanpath{primeAP_dirichlet_qblock_odd_below_half} &
+  \leanpath{LocalSlidingFejer}, \leanpath{LocalCrossLengthAndPrimeAP}, \leanpath{CrossLengthOddCollisions}\\
+Theorem~\ref{thm:oddchain} & \leanpath{odd_open_chain_prime_power_lower_bound},
+  \leanpath{qualifying_10007}, \leanpath{unconditional_odd_strictly_above_erdos34} &
+  \leanpath{UnconditionalSeparation}, \leanpath{OpenChainCore}\\
+Proposition~\ref{proofs:prop:levels}$^{*}$ & \leanpath{kstep_closed_form} & \leanpath{KStepClosedForm}\\
+Sparse-ruler $\#170$ calibration (Section~\ref{open:ss:rulers}, Supplement Section~\ref{s7:ss:170}) &
+  \leanpath{bochner_diffMult_identity}, \leanpath{stable_leech_bound},
+  \leanpath{leech_1956_erdos170_bound}, \leanpath{gap_blind_erdos34_perm_ceiling},
+  \leanpath{tiling_forces_ap}, \leanpath{class_zero_waste}, \leanpath{wichmann_class_zero_waste},
+  \leanpath{wichmann_complete_5}, \leanpath{multi_leech_bound}, \leanpath{transfer},
+  \leanpath{relax_value_170}, \leanpath{relax_ceiling_960_all}, \leanpath{relax_barrier_170},
+  \leanpath{relax_ceiling_960}, \leanpath{relax_value_170_m1920}$^{\dagger}$, \leanpath{relax_ceiling_1920_all}$^{\dagger}$,
+  \leanpath{relax_ceiling_79}, \dots, \leanpath{relax_ceiling_600}, \leanpath{relax_ceiling_C79},
+  \leanpath{relax_ceiling_C153} &
+  \leanpath{StableLeech}, \leanpath{FourierCeiling170}, \leanpath{RelaxTransfer170},
+  \leanpath{RelaxBarrier170}, \leanpath{RelaxBarrier170M1920}$^{\dagger}$, \leanpath{RelaxWitness170}\\
+Arithmetic of Lemmas~\ref{lem:limsup}, \ref{lem:liminf} and Corollary~\ref{cor:oddlimsup} &
+  the inequalities between integers and the comparisons of constants & \leanpath{PaperLemmas}\\
+\end{longtable}}
+
+An asterisk marks a statement whose formal version is weaker than the printed one or covers only a part of it.
+A dagger$^{\dagger}$ marks the $M=1920$ certificate file \leanname{RelaxBarrier170M1920} \textup{(}single-threaded
+\leanname{Elab.async false}\textup{)}, which was not replayed in the cloud Lean container and is verified
+cell-by-cell in exact integer arithmetic by \texttt{data/verify\_relax170\_witnesses.py}; the $M=960$ certificate
+\leanname{RelaxBarrier170} is both kernel-checked and verified by \texttt{\#print axioms} \textup{(}Section~\ref{app:formal}\textup{)}.
+A double dagger$^{\ddagger}$ marks \leanpath{oAscEAsc_zero_sameLen_iff_prime} in the repository's companion
+five-module Mathlib~4 subpackage \leanpath{lean_mathlib/Erdos34Mathlib/} \textup{(}audited in source with zero
+\leanname{sorry}, \leanname{native_decide}, or custom axioms, but not re-compiled in the library-free cloud kernel
+batch; Proposition~\ref{prop:oddascprime} therefore retains its asterisk relative to the Init-only core baseline\textup{)}.
+The five summary theorems of Section~\ref{sec:intro} (Theorems~\ref{thm:main:max}$^{*}$,
+\ref{thm:main:overlap}$^{*}$, \ref{thm:main:triadpoly}$^{*}$, \ref{thm:main:crit}$^{*}$, and~\ref{thm:main:min}$^{*}$)
+aggregate the individual statements tabulated here. The
+last row lists inequalities between integers and comparisons of constants that written proofs use; the statements
+named in it carry no mark on this account.
+The formalisation table for the minimum theorems quoted in Section~\ref{sec:min} ($g(n)$ bounds, digit-additive
+constructions, and sumsets and difference sets) is in~\cite{CompanionMin}.
+Section~\ref{app:formal} of the supplement compares the printed and the formal statements, row by row. That section also gives the definitions as
+formalised and, in full, the formal statements of the results that have only a formal proof.

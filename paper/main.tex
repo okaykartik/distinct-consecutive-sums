@@ -1,0 +1,45 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs,longtable,array,url,graphicx,upgreek}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{xr-hyper}
+\usepackage[colorlinks=true,allcolors=blue,pdftitle={Distinct consecutive sums of permutations},pdfauthor={Kartik Jitendar Addanki}]{hyperref}
+\externaldocument[][nocite]{supplement}
+\makeatletter\@for\tocx:=-1,0,1,2,3,4,5\do{\expandafter\let\csname r@tocindent\tocx\endcsname\relax}\makeatother% amsart keeps these labels for itself; drop the imported ones
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\input{macros}
+\emergencystretch=2em
+\begin{document}
+\title{Distinct consecutive sums of permutations}
+\author{Kartik Jitendar Addanki}
+\email{kartik.addanki@gmail.com}
+\date{22 December 2026}
+\subjclass[2020]{Primary 05A05; Secondary 11B75, 11B13, 68V20}
+\keywords{permutations, consecutive sums, Sidon sets, difference sets, Erd\H{o}s problem 34, formal proof}
+\input{sections/00_abstract}
+\maketitle
+\input{sections/01_introduction}
+\input{sections/02_triad}
+\input{sections/03_decomposition}
+\input{sections/04_maximum}
+\input{sections/05_critical}
+\input{sections/06_minimum}
+\input{sections/07_open}
+\section*{Acknowledgments}
+The author received no external funding for this work and declares no competing interests.
+\section*{Data and code availability}
+\input{sections/07_availability}
+\input{sections/08_ai_tools}
+\appendix
+\input{sections/P_appendix}
+\bibliographystyle{amsplain}
+\bibliography{refs}
+\end{document}

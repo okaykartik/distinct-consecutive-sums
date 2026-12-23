@@ -1,0 +1,237 @@
+% 01_introduction.tex. Labels defined here: sec:intro, fig:prefix,
+% intro:ss:background, intro:ss:results, thm:main:max, thm:main:overlap,
+% thm:main:triadpoly, thm:main:crit, thm:main:min, intro:ss:roadmap.
+\section{Introduction}\label{sec:intro}
+
+Let $\pi$ be a permutation of $\{1,\dots,n\}$, written as the sequence $\pi(1),\dots,\pi(n)$. A \emph{run} is a
+contiguous block of entries $\pi(u+1),\dots,\pi(v)$ with $0\le u<v\le n$, and its sum is a \emph{consecutive sum}
+(or \emph{run sum}). Let $\Sset(\pi)$ be the set of distinct consecutive sums of $\pi$ (Definition~\ref{def:S}), and
+write
+\[
+  f(n)=\max_{\pi}|\Sset(\pi)|,\qquad g(n)=\min_{\pi}|\Sset(\pi)|,
+\]
+both taken over all permutations $\pi$ of $\{1,\dots,n\}$, together with the asymptotic lower and upper limits
+$\cinf=\liminf_{n\to\infty}f(n)/n^2$ and $\csup=\limsup_{n\to\infty}f(n)/n^2$. Since there are $n(n+1)/2$ runs,
+$|\Sset(\pi)|\le n(n+1)/2$. In terms of the prefix sums $P_k=\pi(1)+\dots+\pi(k)$, we have
+$0=P_0<P_1<\dots<P_n=n(n+1)/2$ and
+\[
+  \Sset(\pi)=\{P_v-P_u:\ 0\le u<v\le n\},
+\]
+so $\Sset(\pi)$ is the positive difference set of $n+1$ integers whose consecutive gaps are $1,2,\dots,n$ in some
+order~\cite[p.~71]{Erdos1977}, \cite[p.~193]{Hegyvari1986}, \cite[Section~6.5]{Konieczny2015},
+\cite[Section~2]{Beker2024} (Figure~\ref{fig:prefix}).
+
+\begin{figure}[ht]
+\centering
+\includegraphics{figures/fig_prefix_runs.pdf}
+\caption{The permutation $\pi=(2,4,1,3)$ of Example~\ref{count:ex:four}. Upper line: its prefix sums $P_k$, five
+points among the integers $0,\dots,10$; a run is a segment between two of the points, and its sum is the length of
+the segment. The two marked runs, $(4)$ and $(1,3)$, have the same sum, so the ten runs have nine distinct sums and
+$f(4)=9$. Lower line, on the same scale: the prefix sums $Q_k=2P_k+k$ of the values $2\pi(i)+1$, five points among
+$25=5^2$ integers. The same two runs now have the sums $9$ and $10$, and all ten sums are distinct.}
+\label{fig:prefix}
+\end{figure}
+
+More generally, for coprime integers $A\ge1$ and $B\ge0$, we consider the affine sequence $A\pi(i)+B$ and its set
+$\Sset(A\pi+B)$ of distinct consecutive sums, with $f_{A,B}(n)=\max_\pi|\Sset(A\pi+B)|$. The special case $A=2$,
+$B=1$ replaces $\pi(i)$ by the consecutive odd integers $2\pi(i)+1\in\{3,5,\dots,2n+1\}$; we write
+$\Sodd(\pi)=\Sset(2\pi+1)$, $\fodd(n)=f_{2,1}(n)$, and $\godd(n)=\min_\pi|\Sodd(\pi)|$. We start these odd values
+at $3$ rather than $1$ because the resulting $n+1$ prefix sums $Q_k=2P_k+k$ lie in $\{0,\dots,(n+1)^2-1\}$, an
+interval of length exactly $(n+1)^2$, placing them right at the critical Sidon density where the Erd\H{o}s--Tur\'an
+window count stops forcing a quadratic loss; to the best of our knowledge, this paper introduces the odd
+consecutive-sum variant.
+
+\subsection{Background and related work}\label{intro:ss:background}
+
+Erd\H{o}s Problem~\#34~\cite{ErdosProblems34} asks whether $f(n)=o(n^2)$; Erd\H{o}s~\cite[p.~71]{Erdos1977} (noting
+the 1976 origin of the question with Harzheim) and Erd\H{o}s and Graham~\cite[p.~58]{ErdosGraham1980} posed the
+problem, and Hegyv\'ari~\cite{Hegyvari1986} and Konieczny~\cite{Konieczny2015} proved that $f(n)$ is of order $n^2$.
+Specifically, Hegyv\'ari's lower bound for the longest sequence in $\{1,\dots,n\}$ with all consecutive sums
+distinct~\cite[Theorem~1]{Hegyvari1986} yields $f(n)\ge(\tfrac1{18}+o(1))n^2$~\cite[Section~1.5]{Konieczny2015}
+(compare Freud~\cite{Freud1983} on sums of two consecutive entries), while
+Konieczny~\cite[Proposition~1.1, Theorem~1.2]{Konieczny2015} proved $f(n)\ge n^2/4$ and the asymptotic bounds
+$\KonLowDec<\KonLowExact\le\cinf\le\csup\le\KonUpExact<\KonUpDec$. Konieczny~\cite{Konieczny2015} also showed that
+for a uniformly random permutation $|\Sset(\pi)|/n^2$ converges in probability to $(1+e^{-2})/4<0.2839$, and asked
+whether $f(n)/n^2$ converges~\cite[Question~2]{Konieczny2015}, which remains open. In recent work, Chen~\cite{Chen2026}
+obtained $f(n)\le0.4435834\,n^2+1100\,n$ and $f(3p)\ge0.309799\,n^2$ for large primes $p$; Alexeev and
+Aristotle~\cite{AlexeevAristotle2026} (see also~\cite{FormalConjectures34}) formalized $f(n)\ge n^2/4$ in Lean~4;
+Hegyv\'ari, Pach, and Tang~\cite{HegyvariPachTang2026} studied increasing sequences with distinct consecutive sums
+and reconstruction problems (complementing Beker~\cite{Beker2024}); and OEIS entries~\cite{OEISA389241,OEISA390187}
+record exact values of $f(n)$ for $n\le15$ and $g(n)$ for $n\le18$.
+
+On the minimum side, the consecutive sums of the identity permutation $\mathrm{id}_n=(1,2,\dots,n)$ are exactly the
+products $de$ with $d$ positive odd, $e\ge1$, and $d+2e\le2n+1$ (Supplement, Section~\ref{supp:intro:identity}),
+linking $\Sset(\mathrm{id}_n)$ to the multiplication-table divisor distribution~\cite{Ford2008,Ford2021,OEISA234813}
+and giving $o(n^2)$ yet $n^{2-o(1)}$ sums~\cite[equation~(5)]{Konieczny2015}. Solymosi's theorem on sets with
+distinct consecutive differences~\cite{Solymosi2005,RSSS2020}, applied to permutations by
+Konieczny~\cite[Proposition~6.1]{Konieczny2015}, yields $g(n)=\Omega(n^{3/2})$, while Korsky~\cite{KorskyForum2026}
+announced the first power saving $g(2\cdot6^k)\le31^k+35^k+2\cdot6^k$ (exponent $\log_6 35<1.9843$), disproving
+Konieczny's Questions~3 and~4. The companion paper~\cite{CompanionMin} sharpens both bounds to
+$(n+1)\sqrt{n/8}<g(n),\godd(n)$ for all $n\ge1$ and $g(n),\godd(n)\le C\,n^{\minexp}(\log n)^3$ for sufficiently
+large $n$, and constructs prefix-sum sets $A$ with consecutive differences $1,\dots,n$ satisfying
+$|A-A|<11\,n^{\minexp}$ (answering~\cite[Question~6]{Konieczny2015} negatively for $\delta<0.2365$) and
+$|A+A|<2\,n^{\sumexpthree}$ along $n=2\cdot 3^k$, connecting with convex-sumset bounds of Schoen and
+Shkredov~\cite{SchoenShkredov2011}, Ruzsa and Solymosi~\cite{RuzsaSolymosi2022}, and Cushman, Demeter, and
+Wu~\cite{CushmanDemeterWu2026}. Finally, Sidon sets and sparse or modular
+rulers~\cite{ErdosTuran1941,Erdos1944,Leech1956,Wichmann1963,BernshteynTait2019,ShenaiChen2026} provide essential
+touchpoints for the critical-density regime $2\pi+1$ in Section~\ref{sec:crit} and for the Erd\H{o}s~\#170
+relaxation calibration in Section~\ref{sec:open}.
+
+\emph{Verification and exploratory tools.} A statement marked \leanok\ has a formal proof in Lean~4~\cite{Lean4}
+(Appendix~\ref{papp:formal}), while \leanokw\ indicates that Lean~4 verifies its finite-$n$ core or a partial or
+weaker form, with the remaining reduction or limit passage proved on paper (catalogued row by row in Supplement
+Section~\ref{app:formal}). Every formal theorem is an inequality or identity over natural numbers or integers; no
+passage to a limit or exponent is formalized. Separate Rust and C programs (Supplement Section~\ref{app:cert}) were
+used to explore constructions and tabulate small-$n$ counts; no bound proved in this paper depends on them, and the
+table reduction in Section~\ref{sec:max} relies on finite properties verified independently in Lean.
+
+\subsection{Main results}\label{intro:ss:results}
+
+Our first main theorem narrows the asymptotic window for $f(n)/n^2$ on both sides, establishes a tighter ceiling on
+the fixed-parity class (permutations in which every even entry is preceded by an even number of odd entries, or
+every even entry is preceded by an odd number of odd entries), and rules out proving a bound below $\tfrac7{16}$ by
+a single linear multiplicity certificate.
+
+\begin{theorem}[Maximum window and barriers\,\leanokw]\label{thm:main:max}
+The lower and upper limits $\cinf=\liminf_{n\to\infty}f(n)/n^2$ and $\csup=\limsup_{n\to\infty}f(n)/n^2$ satisfy
+\[
+  \cmaxlowdec\;<\;\cmaxlow\;\le\;\cinf\;\le\;\csup\;\le\;\cmaxup\;=\;\cmaxupdec
+\]
+\textup{(Theorems~\ref{thm:lower} and~\ref{thm:upper} in Section~\ref{sec:max})}. For every fixed-parity permutation
+$\pi$ of $\{1,\dots,n\}$,
+\[
+  |\Sset(\pi)|\;\le\;\cfpup\,n^2+O(n)\;=\;\cfpupdec\,n^2+O(n)
+\]
+\textup{(Proposition~\ref{prop:fixedparity}\,\leanok)}. Conversely, no single linear multiplicity certificate of the
+form used in Section~\ref{sec:max} can establish an asymptotic upper bound below $0.4375029$ \textup{(strictly
+above $\tfrac7{16}$; Proposition~\ref{prop:linearcert}\,\leanok)}.
+\end{theorem}
+
+The next theorem resolves the exact relationship between $|\Sset(\pi)|$ and the number $E(\pi)$ of distinct pairs
+$(\text{length},\text{sum})$ of consecutive runs for all $n$, together with its universal affine extension. Write
+$I(\pi)$ for the number of integers occurring as both an odd-length and an even-length consecutive sum of $\pi$.
+
+\begin{theorem}[All-$n$ parity-overlap equivalence and universal affine freeze\,\leanokw]\label{thm:main:overlap}
+For every $n\ge1$ and every permutation $\pi$ of $\{1,\dots,n\}$, equality $|\Sset(\pi)|=E(\pi)$ holds if and only
+if $I(\pi)=0$ \textup{(Theorem~\ref{thm:overlap} in Section~\ref{sec:max})}. Whenever $I(\pi)=0$, we have
+$4|\Sset(\pi)|\le n^2+8n-8$ for all $n\ge2$ \textup{(and $4|\Sset(\pi)|\le n^2+8n$ for all $n\ge1$)}; for $n\ge2$,
+$I(\pi)=0$ holds if and only if $\pi$ or its reversal belongs to an explicit divisor-indexed family:
+$\sigma_{m,g}$ \textup{($g\mid m$)} when $n=2m$, and $\sigma'_{m,g}$ \textup{($g\mid m$)} when $n=2m+1$. Moreover, for
+$n=2m$ \textup{($m\ge1$)}, the universal affine freeze identity $|\Sset(A\pi+B)|=E(\pi)$ holds simultaneously for
+all integers $A\ge1$ and $B\ge0$ if and only if $\pi$ or its reversal is $\sigma_{m,m}$ or $\sigma_{m,1}$.
+\end{theorem}
+
+To organize all affine readings $A\pi+B$ ($\gcd(A,B)=1$), we track three invariants of $\pi$: one-dimensional density,
+residue-class frequencies modulo $q$, and centred drift spread $W_c(\pi)=\max_k(2P_k-kc)-\min_k(2P_k-kc)$ for a
+real centre $c$. Call $\pi$ \emph{drift-frozen} for $(A,B)$ at centre $c$ if $2W_c(\pi)<Ac+2B$, which forces
+$|\Sset(A\pi+B)|=E(\pi)$ and, for $2n>A$, $W_c(\pi)\le\tfrac{A}{2}n+O_{A,B}(1)$. Also let $P_q\subset\mathbb{R}^q$ denote the
+asymptotic polytope of residue-class prefix-sum frequency vectors $(z_0/(n+1),\dots,z_{q-1}/(n+1))$ realized by permutations,
+and $Q_q$ the closed balanced digraph flow polytope modulo $q$.
+
+\begin{theorem}[Drift-freeze phase transitions and residue-class circulation polytopes\,\leanokw]\label{thm:main:triadpoly}
+\leavevmode
+\begin{enumerate}
+\item[\textup{(a)}] \emph{Drift-freeze phase transitions \textup{(Section~\ref{sec:count})}.} For coprime integers
+  $A\ge1$, $B\ge0$, the drift-frozen condition $2W_c(\pi)<Ac+2B$ interacts with the two-dimensional compression
+  threshold $W_c(\pi)\le 2n+O(1)$ across $A=1,2,3,4$ as follows:
+  \begin{itemize}
+  \item at $A=1,B=0$, no permutation with $n\ge3$ is drift-frozen;
+  \item at $A=2$ \textup{($B$ odd, $n\ge4$)}, every drift-frozen permutation has $W_c(\pi)\le n+O_B(1)$ and
+    $|\Sset(2\pi+B)|=E(\pi)\le(\tfrac12-\tfrac7{1600})n^2+O_B(n)$ \textup{(same-length loss $\ge\tfrac7{1600}n^2-O_B(n)$)};
+  \item at $A=3$ \textup{(fixed $B$)}, every drift-frozen permutation has $W_c(\pi)\le\tfrac32n+O_{3,B}(1)$ and
+    $|\Sset(3\pi+B)|=E(\pi)\le(\tfrac12-\tfrac{11}{29952})n^2+O_B(n)$ \textup{(same-length loss $\ge\tfrac{11}{29952}n^2-O_B(n)$)};
+  \item at $A=4$, the drift-freeze bound meets the compression threshold $W_c(\pi)\le 2n+O_{4,B}(1)$ without
+    forcing a quadratic same-length loss, while for $A\ge5$ a positive-width window
+    $2n\le W_c(\pi)<\tfrac{A}{2}n+O_{A,B}(1)$ opens.
+  \end{itemize}
+  \textup{(Lean~4 verifies the drift-freeze lemma and the $c=n+1$ compression bound with constant
+  $(2-\omega)^3/500$; the sharper constants $\tfrac7{1600}$, $\tfrac{11}{29952}$, and the phase-transition synthesis
+  are proved on paper.)}
+\item[\textup{(b)}] \emph{Circulation polytopes \textup{(Section~\ref{sec:decomp})}.} For every integer $q\ge2$,
+  $P_q=Q_q$, with exact facet and vertex characterizations for $q=2,3,4$ \textup{(while for $q=5$, $25$ valid linear
+  inequalities and $40$ achieved extreme points of $Q_5$ are formally verified in Lean, without claiming facet
+  completeness)}.
+\end{enumerate}
+\end{theorem}
+
+Our fourth theorem establishes a sharp joint constraint between $\Sset(\pi)$ and $\Sodd(\pi)$, an unconditional ceiling
+on parity-alternating permutations in every odd-shift reading $2\pi+B$, and both unconditional and conditional
+separations showing that $\fodd$ strictly exceeds $f$ asymptotically.
+
+\begin{theorem}[Critical density $2\pi+1$: joint ceiling, alternating-parity cap, and separation\,\leanokw]\label{thm:main:crit}
+Let $\Sodd(\pi)=\Sset(2\pi+1)$ and $\fodd(n)=\max_\pi|\Sodd(\pi)|$.
+\begin{enumerate}
+\item[\textup{(a)}] \emph{Continuous joint ceiling \textup{(\leanok)}.} There exists a constant $C$ such that every
+  permutation $\pi$ of $\{1,\dots,n\}$ satisfies
+  \[
+    |\Sset(\pi)|+|\Sodd(\pi)|\;\le\;\cjoint\,n^2+Cn\;=\;\cjointdec\,n^2+Cn
+  \]
+  \textup{(Theorem~\ref{thm:joint}, Section~\ref{sec:crit})}.
+\item[\textup{(b)}] \emph{Alternating-parity ceiling \textup{(\leanok)}.} For every $n\ge1$, every odd integer
+  $B\ge1$, and every strictly parity-alternating permutation $\pi$ of $\{1,\dots,n\}$ \textup{(meaning
+  $\pi(i)+\pi(i+1)$ is odd for all $1\le i<n$)},
+  \[
+    |\Sset(2\pi+B)|\;\le\;\caltodd\,n^2+O_B(n)\;<\;\caltodddec\,n^2+O_B(n)
+  \]
+  \textup{(Theorem~\ref{thm:altodd}, Section~\ref{sec:crit})}.
+\item[\textup{(c)}] \emph{Asymptotic separation.} Unconditionally, $\liminf_{n\to\infty}\fodd(n)/n^2\ge\tfrac38$
+  \textup{(Corollary~\ref{cor:threeeighths})} and
+  \[
+    \limsup_{n\to\infty}\frac{\fodd(n)}{n^2}\;\ge\;\coddlow\;>\;\coddlowdec\;>\;\cmaxupdec\;=\;\cmaxup\;\ge\;\limsup_{n\to\infty}\frac{f(n)}{n^2}
+  \]
+  \textup{(Theorem~\ref{thm:oddchain}\,\leanok\ and Corollary~\ref{cor:oddlimsup}, Section~\ref{sec:crit})}.
+  If $-2$ is a primitive root modulo infinitely many primes, then
+  $\limsup_{n\to\infty}\fodd(n)/n^2\ge\tfrac{127}{288}$ \textup{(Corollary~\ref{cor:oddlawlimsup}\textup{(a)})}.
+  Assume Hypothesis~\textup{(H)}: for every $\varepsilon>0$ there exists $X_0(\varepsilon)$ such that
+  every interval $[x,(1+\varepsilon)x]$ with $x\ge X_0(\varepsilon)$ contains a prime $p$ for which $-2$ is a
+  primitive root modulo $p$ \textup{(implied by the Generalized Riemann Hypothesis for the Dedekind zeta functions
+  of the Kummer fields $\mathbb{Q}(\zeta_k,(-2)^{1/k})$ for squarefree $k\ge1$ via Hooley~\cite{Hooley1967})}; then
+  \[
+    \liminf_{n\to\infty}\frac{\fodd(n)}{n^2}\;\ge\;\frac{127}{288}\;>\;\coddlow\;>\;\coddlowdec\;>\;\cmaxupdec
+  \]
+  \textup{(Theorems~\ref{thm:oddlaw} and~\ref{thm:oddchain}, Corollaries~\ref{cor:oddlawlimsup}\textup{(b)}
+  and~\ref{cor:oddlimsup}, Section~\ref{sec:crit})}.
+\end{enumerate}
+\end{theorem}
+
+Finally, the fixed-parity and residue-class structures that govern the upper end of the maximum problem collapse
+completely at the lower end, providing the structural bridge to the subquadratic minimum $g(n)$.
+
+\begin{theorem}[Maximum-to-minimum bridge\,\leanokw]\label{thm:main:min}
+Inside the fixed-parity class \textup{(Section~\ref{sec:min})}, the minimum of $|\Sset(\pi)|$ has no positive
+quadratic floor: for every $k\ge1$ and $n=2\cdot10^k$, there exists a fixed-parity permutation $\pi$ of
+$\{1,\dots,n\}$ with $|\Sset(\pi)|\le 61^k+64^k+n-1=O(n^{1.8062})$ \textup{(\leanok)}, and digit-additive
+constructions with block multiplier $M\ge2$ attain exact zero-defect equality $D_d(\pi)=0$ simultaneously for
+every divisor $d\mid M$ with $d\ge2$ \textup{(\leanok)}. Refining these fixed-parity digit-additive blocks in
+base~$16$ yields $O(n^{\minexp}(\log n)^3)$, bridging directly to the companion paper~\cite{CompanionMin}, which
+proves and formalizes $(n+1)\sqrt{n/8}<g(n),\godd(n)\le C\,n^{\minexp}(\log n)^3$ for all sufficiently large $n$.
+\end{theorem}
+
+\subsection{Proof architecture and organisation}\label{intro:ss:roadmap}
+
+The paper follows a single logical spine from the affine reading framework through the maximum and critical-density
+problems to the minimum bridge and open problems:
+\begin{itemize}
+\item Section~\ref{sec:count} introduces prefix sums and affine readings $A\pi+B$ and develops the triad of
+  one-dimensional density, prime residue arithmetic, and centred drift spread, culminating in the drift-freeze
+  phase transitions of Theorem~\ref{thm:main:triadpoly}\,(a).
+\item Section~\ref{sec:decomp} establishes the residue-class decomposition, the $L^1$ shortfall and parity-floor
+  identities, the exact link identity uniting fixed-parity Erd\H{o}s~\#34 with the cyclic $-2$ chain, and the circulation
+  polytope equality $P_q=Q_q$ of Theorem~\ref{thm:main:triadpoly}\,(b).
+\item Section~\ref{sec:max} proves the maximum-problem bounds outside and inside fixed parity---including the
+  Fourier--transport upper bounds, the linear-certificate barrier, the corner and $L^2$ rigidity inequalities, the
+  all-$n$ overlap and universal affine freeze classifications (Theorems~\ref{thm:main:max}
+  and~\ref{thm:main:overlap}), the $K$-level class ceilings, the explicit record family, and the proved same-parity
+  collapse between $\pi_n$ and $\pi_n+2$.
+\item Section~\ref{sec:crit} treats the critical density $2\pi+1$ and sparse readings $A\ge3$, proving the joint
+  ceiling, alternating-parity cap, Welch-pair lower bound, cyclic $-2$ chain laws, and unconditional prime-power
+  separation of Theorem~\ref{thm:main:crit}, together with prime arithmetic progressions.
+\item Section~\ref{sec:min} details the four structural bridges connecting the maximum theory to the subquadratic
+  minimum results of Theorem~\ref{thm:main:min} and the companion paper~\cite{CompanionMin}.
+\item Section~\ref{sec:open} collects the main open problems, two conjectural extremal values, and the calibration
+  against the Erd\H{o}s~\#170 sparse-ruler relaxation.
+\end{itemize}
+Appendices~\ref{papp:formal}--\ref{papp:small} record the formal Lean~4 statements in brief, the $K$-level counting
+summary, and small-$n$ values; full technical proofs, certificate specifications, extended formalisation tables,
+and the odd-length analysis of the cyclic chain appear in the supplement (whose sections, equations, and tables
+carry the prefix~S, such as Sections~\ref{supp:intro}--\ref{supp:sec7} and~\ref{app:formal}--\ref{app:odd}).

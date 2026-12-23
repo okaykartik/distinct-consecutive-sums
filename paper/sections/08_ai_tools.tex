@@ -1,0 +1,12 @@
+\section*{Methodology, tools, and use of AI}
+AI systems were used throughout this work (December~2026) in the following roles:
+\begin{itemize}
+\item \textbf{Anthropic Claude Fable~5.2} (and earlier Anthropic Claude agents in the research archive): searching for constructions and certificates, drafting mathematical proofs, and writing Lean~4 formalisations and verification programs.
+\item \textbf{Google Gemini~4 Neon} (via Google Antigravity): mathematical proof development, step-by-step proof checking, Lean-to-paper transcription checks, and repairing written derivations.
+\item \textbf{Google Gemini~4 Carbon} (via Google Antigravity): structuring, drafting, editing, and assembling the manuscript and supplement.
+\end{itemize}
+How outputs were verified, and what was not verified formally:
+the formal statements listed in Appendix~\ref{papp:formal} and Supplement Table~\ref{tab:lean} are checked directly by the Lean~4 (\texttt{v4.37.0}) kernel without \texttt{sorry}, \texttt{native\_decide}, or custom axioms;
+finite certificates, bounds, and small-$n$ tables are checked by standalone exact-integer and exact-rational Python and C scripts listed in Supplement Section~\ref{app:cert};
+and written proofs, limit passages, literature citations, and the single-implementation exhaustive search at $n=21$ rely on human reading by the author rather than Lean or automated checking (AI checks are never treated as refereeing, auditing, or independent verification).
+The author chose the problems, directed the work, checked the statements and arguments, and takes full responsibility for all content. AI systems are not authors.

@@ -1,0 +1,424 @@
+% B_certificates.tex -- Section "Certificates and programs" of the supplement.
+% Preserved labels: app:cert, cert:upper, cert:lower, cert:odd, cert:base16, cert:content, cert:tab:content,
+% cert:programs, cert:tab:files, cert:tab:data.
+\providecommand{\progfile}[1]{\begingroup\def\UrlBreaks{\do\_\do\/\do\.}\path{#1}\endgroup}% breakable file name
+\section{Certificates and programs}\label{app:cert}
+
+The paper has three main results whose only proofs are formal proofs in Lean: Theorem~\ref{thm:upper} (with
+Proposition~\ref{prop:fixedparity}), Theorem~\ref{thm:lower} and Theorem~\ref{thm:oddchain}; the formal base-$16$
+minimum bound quoted in Section~\ref{sec:min} is treated in~\cite{CompanionMin} and summarised briefly in
+Section~\ref{cert:base16}. The other results with a formal proof only are treated with them:
+Proposition~\ref{prop:linearcert} and Theorem~\ref{thm:corner} at the end of Section~\ref{cert:upper}, and
+Proposition~\ref{lower:prop:small} in Section~\ref{cert:lower}. For each of the main certificates this section says what kind of object the certificate is and how large
+it is, how it was found, what Lean checks, what is assumed outside Lean, which checks outside Lean exist,
+and from which $n$ on the finite inequality is not trivial. The last subsection
+describes the programs. File and theorem names of the Lean development are those of
+Section~\ref{app:formal}.
+
+\emph{What is assumed in all four cases.} (1) The kernel of Lean~4.37.0; the theorems
+named below depend on the axioms \leanname{propext}, \leanname{Classical.choice}, \leanname{Quot.sound} and on no
+other. The compiled proofs were not replayed by a second proof checker. (2) That the two definitions on which every
+statement rests, \leanname{IsPerm} and \leanname{distinctSumCount}, say ``$\pi$ is a permutation of
+$\{1,\dots,n\}$'' and ``$|\Sset(\pi)|$'' (Section~\ref{app:formal} describes them). (3) The short written lemma that passes from the finite inequality to a
+$\liminf$, a $\limsup$ or an exponent. The proofs do not depend on the correctness of the programs that searched
+for a certificate or wrote one as Lean data: with a wrong certificate the Lean file does not compile.
+
+\subsection{The upper bound and the bound for the fixed-parity class}\label{cert:upper}
+\emph{The statement in Lean} is \leanname{all_upper_bound}: there is $C$ such that
+$10^{7}\,|\Sset(\pi)|\le 4378500\,n^{2}+Cn$ for every $n$ and every permutation $\pi$ of $\{1,\dots,n\}$.
+
+\emph{The certificate} is a finite cover with one inequality for each piece. It consists of: a table of rational
+approximations of trigonometric values with error bounds, and polynomial identities showing that an auxiliary
+function takes values in $[0,1]$; a box in $\mathbb{R}^{6}$ with data showing that six numbers attached to $\pi$
+(the real and imaginary parts of three normalised trigonometric sums over the prefix sums) lie in this box for
+every large $n$, for $\pi$ or for its reversal; a binary tree with $733$ nodes and $367$ leaves that cuts the box
+into $367$ smaller boxes; and for each leaf integer multipliers and a grid (between $64$ and $4096$ cells;
+$774{,}976$ cells in all) from which one inequality of the form above, for the permutations whose six numbers lie
+in that leaf, is verified. As Lean data it is the file \leanname{AllUpperHeader}, the
+four files \leanname{AllUpperPart1} to \leanname{AllUpperPart4} and the file \leanname{AllUpperEndToEnd}.
+
+\emph{Found by} a floating-point branch-and-bound program in C, which splits boxes until a numerical
+bound falls below a target and writes the tree and the multipliers to a file. The cosine polynomial
+with $13$ integer coefficients that it starts from is written into its source. A second program (Python, exact
+integer arithmetic) evaluates every inequality again, chooses the grid for each leaf, and writes the Lean files.
+
+\emph{What Lean checks.} Everything. One theorem, \leanname{all_end_to_end}, proved once and independent of the
+data, states: for every header, list of root data, tree and list of groups of leaves on which four explicit
+computations succeed, the inequality holds with the coefficient of $n^{2}$ named in the header. Its proof is the
+content of four files and of five smaller files that they
+import, without real numbers and without an external library. The kernel then evaluates the four computations
+on the data: $40$ evaluations ($2$ for header and root data, $37$ for the groups of leaves, $1$ for the cover).
+
+\emph{Checks outside Lean.} (a) The second program, before it writes anything, asserts every leaf inequality in
+exact integers: all $367$ leaves pass
+(largest leaf value $0.4378495$ against the target $0.43785$), and the program writes six files identical byte for byte to the
+six Lean files above. This is a second evaluation of the same inequalities, in another language, by a program
+that follows the Lean checker step by step; it is not written
+independently of the Lean checker. (b) A floating-point program re-evaluates the leaves and
+returns $0.4377742$.
+
+\emph{The fixed-parity class} (Proposition~\ref{prop:fixedparity}; theorem \allowbreak\leanname{five_three_upper_bound}:
+$10^{7}|\Sset(\pi)|\le 4358500\,n^{2}+Cn$ for the permutations in which all even entries are preceded by an odd
+number of odd entries, or all by an even number). The certificate is of the same kind: a tree with $559$ nodes and
+$280$ leaves, in one file \leanname{FiveThreeUpperEndToEnd}, checked through
+\leanname{five_three_end_to_end} by $31$ kernel evaluations. It was found by a second floating-point program
+and written by the same second program as above, which passes its exact assertions on all $280$ leaves and reproduces the
+Lean file byte for byte. As in~(a), this evaluation follows the Lean checker step by step.
+
+\emph{Reproduction.} The options with which the second program reproduces the Lean files are
+\begin{center}\footnotesize
+\texttt{-{}-mode all -{}-u-num 4378500 -{}-kS 6 -{}-kN 12 -{}-max-lvl 6 -{}-chunk-size 10 -{}-split-parts 4},\\
+\texttt{-{}-mode 53 -{}-u-num 4358500 -{}-chunk-size 10}.
+\end{center}
+The program's default options stop with an error on the
+certificate of the upper bound.
+
+\emph{Proposition~\ref{prop:linearcert} and Theorem~\ref{thm:corner}.} The certificate of
+Proposition~\ref{prop:linearcert} is a step function on $1024$ equal intervals, given by $1024$ natural numbers
+with sum $10^{8}$ (file \leanname{FloorAbove7_16}). A general theorem (\leanname{discrete_linear_cert_barrier}),
+proved in Lean for every step function that passes a finite test, gives for every positive tolerance and every
+large $n$, for every linear certificate for $n$, a permutation $\pi$ with $U(\pi)/(Dn^{2})$ at least a number
+determined by the step function, less the tolerance. For this step function the number is $0.43750295\ldots$,
+and the kernel evaluates the inequality that gives $0.4375029$. Theorem~\ref{thm:corner} has no certificate of
+its own: its three Lean theorems are derived from the certificates of Theorem~\ref{thm:upper} and of
+Proposition~\ref{prop:fixedparity}, with five further evaluations in the kernel: three on the data that the
+first certificate has before its tree (a polynomial inequality on the upper half of the range, the rows of the
+trigonometric table, one error bound), one over its $367$ leaves (bounds for three coordinates of the data of
+each leaf), and one over the $280$ leaves of the second (a bound for a weighted sum of data of each leaf).
+
+\subsection{The lower bound}\label{cert:lower}
+\emph{The statement in Lean} is the theorem
+\begin{center}\leanname{erdos34_lower_bound_127142465567_358318080000}:\end{center}
+for every $n$ there is a permutation $\pi$ of $\{1,\dots,n\}$ with
+$358318080000\,|\Sset(\pi)|+10^{26}n\ge 127142465567\,n^{2}$.
+
+\emph{The certificate} is one Lean file that imports nothing and has its own copy
+of the two definitions. It contains: the permutation for every $n$, defined from a table of $2{,}880$ cells
+(Definition~\ref{def:family}; Table~\ref{lower:tab:tau} prints the cells in $35$ rows); the proof that it is a
+permutation; the $40$ progressions of prefix sums of Lemma~\ref{lower:lem:prog}; and the table of
+Section~\ref{lower:ss:method}: $541$ witnesses, each of them two progressions and an integer; $1{,}318$ lists of
+witnesses, each with a count of residue classes modulo $480$; and $3{,}282$ trapezoids, each with one of the
+lists. The kernel evaluates the properties (T0)--(T5) of Section~\ref{supp:lower:method}, in a slightly different
+form; the sum in (T5) is $43940436099955200=345600\cdot 127142465567$. The construction proper has the sizes
+$11520\,t$ with $t\equiv 5\pmod{480}$. For any other $n\ge 57{,}600$ the permutation is the construction of the
+largest such size not exceeding $n$, followed by the remaining entries in increasing order, and for $n<57{,}600$
+it is the identity. The linear term $10^{26}n$ of the formal statement comes from the count of squares in a
+trapezoid, for which the formal proof has a crude constant; with Lemma~\ref{lower:lem:squares} it is below
+$7.3\cdot10^{18}n$ (Section~\ref{lower:ss:method}). The Lean file for Proposition~\ref{lower:prop:small} has the
+same structure, with $11$ progressions, $72$ witnesses, $96$ lists, $235$ trapezoids and squares of side $120$.
+
+\emph{Found by} search programs for arrangements of this family. The program that wrote the tables of
+the Lean file is not available. The only justification of the tables is that the kernel accepts them.
+
+\emph{What Lean checks.} Everything: the final theorem has no hypothesis.
+
+\emph{Checks outside Lean.} (a) A program reads the table out of the Lean file and evaluates the properties
+(T0)--(T5) in the form printed in Section~\ref{supp:lower:method}. It also checks that the $35$ rows of
+Table~\ref{lower:tab:tau} give the $2{,}880$ cells of the Lean file; that the
+arrangement built from Definition~\ref{def:family} equals a transcription of the Lean definition entry for entry at
+ten values of $n$ up to $11{,}116{,}800$; that the formulas of Lemma~\ref{lower:lem:prog} hold at every index for
+$n=57{,}600$, $5{,}587{,}200$ and $5{,}600{,}000$; that Lemma~\ref{lower:lem:squares} holds for every trapezoid of
+the table at six values of $t$; and, at $n=5{,}587{,}200$, that for $88{,}637$ sampled pairs of a point well
+inside a trapezoid and a witness of its list the two indices are in range, the positions are in order and the
+difference of the two prefix sums is $Hq+r$. For Proposition~\ref{lower:prop:small} it checks that the
+arrangement described in Section~\ref{lower:ss:method} equals a transcription of the Lean definition at eight
+values of $n$ and recomputes the sum of the certificate. The program is independent of the Lean
+proof but not of the table, and it does not count $|\Sset(\pi)|$. (b) A direct count: at $n=57{,}600$ the
+permutation has $|\Sset(\pi)|=1{,}177{,}281{,}273$ of $1{,}658{,}908{,}800$ runs, which is
+$\cmaxlow n^{2}+0.6288\ldots n$. This was computed with three counting programs (one of them
+the exact counter of Section~\ref{cert:programs}); in two of the counts the permutation was built by a transcription of the
+Lean definition, and in the third from Definition~\ref{def:family} with Table~\ref{lower:tab:tau} as printed. It is one size, far below the range in which the Lean
+inequality is not trivial.
+
+\subsection{The lower bound for the values \texorpdfstring{$2\pi(i)+1$}{2 pi(i)+1}}\label{cert:odd}
+\emph{The statements in Lean} are three.
+\begin{itemize}
+\item \leanname{odd_open_chain_prime_power_lower_bound}: for every prime $q$ such that $-2$ is a primitive root
+  modulo $q$ and $(-2)^{q-1}\not\equiv 1 \pmod{q^{2}}$, and every $D\ge 1$, there is $K_{0}$ such that for every
+  $k\ge K_{0}$ and every $n\ge 2q^{k}$ some permutation $\pi$ of $\{1,\dots,n\}$ satisfies, with
+  $\varphi=(q-1)q^{k-1}$,
+  \[
+    \bigl((127D-17)(q-1)-144D\bigr)\,\varphi^{2}\;\le\;72D(q-1)\,|\Sodd(\pi)|+576D(q-1)\,\varphi .
+  \]
+\item \leanname{qualifying_10007}: the prime $q=10007$ has these two properties.
+\item \leanname{unconditional_odd_strictly_above_erdos34}: the comparison with $f(n)$ on the intervals
+  $2\cdot 10007^{k}\le n\le 1.001\cdot 2\cdot 10007^{k}$; it uses \leanname{all_upper_bound}.
+\end{itemize}
+Theorem~\ref{thm:oddchain} and Corollary~\ref{cor:oddlimsup} are derived from them in the text.
+
+\emph{The certificate.} There is no table and no search output. The proof is a general argument (the file
+\leanname{UnconditionalSeparation}, on top of three further files), and the only finite computation is the one about $10007$. At $n=2q^{k}$, where $\varphi=n(q-1)/(2q)$, and with $D\to\infty$, the
+coefficient of $n^{2}$ in this lower bound is $(q-1)(127q-271)/(288q^{2})$. The number $\coddlow$ is its value at
+$q=10007$. It reflects the choice of this prime and nothing else: the expression increases with $q$. The
+comparison with $\cmaxup$ depends, in addition, on the certificate of
+Section~\ref{cert:upper}.
+
+\emph{What Lean checks.} Everything.
+
+\emph{Checks outside Lean.} A script checks the three facts about $10007$, tests the construction
+and several counting lemmas at the moduli $5^{2},5^{3},7^{2},13^{2}$, and recomputes the comparison of rationals.
+It takes the constant of Theorem~\ref{thm:upper} as
+given and does not test the passage to large $k$. Directly: $10007$ is prime;
+$10006=2\cdot 5003$ and $(-2)^{2},(-2)^{5003}\not\equiv 1\pmod{10007}$; $(-2)^{10006}\not\equiv 1\pmod{10007^{2}}$;
+and $(q-1)(127q-271)/(288q^{2})$ at $q=10007$ equals $3178450927/7210083528$ in lowest terms, which exceeds
+$8757/20000$ by $0.00298\ldots$
+
+\subsection{The base-16 bound for the minimum}\label{cert:base16}
+\emph{The statement in Lean} (quoted in Section~\ref{sec:min} from~\cite{CompanionMin}) is the theorem
+\leanname{base16_overlap_automaton_bound}: for every $k\ge 1$, an explicit sequence is a permutation $\pi$ of
+$\{1,\dots,2\cdot 16^{k}\}$ and
+\[
+  10^{4k}\,|\Sset(\pi)|\;\le\;1299831^{k}+1328647^{k}+2\cdot 1326500^{k}+2\cdot 16^{k}\cdot 10^{4k}
+  \;\le\;4\cdot 1328647^{k}+2\cdot 16^{k}\cdot 10^{4k}.
+\]
+
+\emph{The certificate} consists of a digit pattern in base $16$ together with, for each of the three kinds of
+difference of prefix sums, a table of digit pairs ($151$, $135$ and $141$ pairs), a two-by-two integer matrix and
+an integer weight vector certifying the growth rates $129.9831$, $132.8647$ and $132.6500$. Lean checks the general
+construction in \leanname{DigitAdditiveDefect} and \leanname{DigitAutomatonBounds}, and the base-$16$ certificate
+together with its every-$n$ extensions (theorems \leanname{base16_every_n_bound} and
+\leanname{all_n_affine_subquadratic_bound}) in \leanname{DigitMonoidAndMinLanes}, \leanname{VarLaneCount} and
+\leanname{AllNMinBounds}. The full construction, the search program and the independent script checks
+(Table~\ref{cert:tab:files}) are detailed in~\cite{CompanionMin}.
+
+\subsection{From which \texorpdfstring{$n$}{n} on each inequality is not trivial}\label{cert:content}
+An inequality with a large linear term can hold for trivial reasons. Table~\ref{cert:tab:content} gives, for each
+finite inequality, the range of $n$ in which it follows from $n\le|\Sset(\pi)|\le n(n+1)/2$. The thresholds are
+computed in exact integer arithmetic; what the table says about the size of the constants inside the formal proofs
+is not proved here.
+
+{\footnotesize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.3in}>{\raggedright\arraybackslash}p{4.55in}@{}}
+\caption{Ranges of $n$ in which the finite inequalities of the formal statements are trivial.}\label{cert:tab:content}\\
+\toprule
+Inequality & Range in which it is trivial\\
+\midrule
+\endfirsthead
+\toprule
+Inequality & Range in which it is trivial\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Theorem~\ref{thm:upper} & The statement gives no value of $C$, so no range can be read off it. The inequality is
+stronger than $|\Sset(\pi)|\le n(n+1)/2$ exactly when $621500\,n>C-5\cdot 10^{6}$. The number $C$ of the proof occurs
+in no Lean statement. The constants of the proof indicate that it is at least
+$10^{7}(N_0+1)\ge10^{7}\cdot 480{,}243{,}462{,}911{,}295{,}491$, with the $N_0$ of Section~\ref{pa:method} (this is read
+from the source and is not a formal statement); with such a $C$ the inequality is trivial for
+$n\le 7{,}727{,}167{,}544{,}831{,}785{,}848\approx 7.7\cdot 10^{18}$.\\\addlinespace
+Fixed-parity class, $4358500\,n^{2}+Cn$ & The same: no value of $C$ in the statement, and the inequality is not trivial exactly when
+$641500\,n>C-5\cdot 10^{6}$. We have no estimate for this $C$. The bound of Proposition~\ref{prop:profile} for the
+same class is proved in the text and needs no certificate.\\\addlinespace
+Theorem~\ref{thm:lower} & For $n\le\cmaxlowvac$ the right-hand side is at most $10^{26}n$ and the inequality
+holds for every permutation ($\lfloor 10^{26}/127142465567\rfloor=\cmaxlowvac$). It gives more than
+$\KonLowDec\,n^{2}$ only from $n=4{,}110{,}108{,}343{,}837{,}516\approx 4.1\cdot 10^{15}$ on.\\\addlinespace
+Theorem~\ref{thm:oddchain} & The number $K_{0}$ is in no statement, and the statement allows it to depend on $q$ and $D$. In the proof of the
+comparison with $f(n)$ it appears to be at least
+$462{,}322{,}493{,}402{,}305{,}536{,}000$ plus the constant $C$ of Theorem~\ref{thm:upper} (we do not prove this).
+In the formal source the proof takes $D=2000$, and the threshold of each of its two bounds for odd lengths is then
+$24\,(6000D(2H)^{6}G^{6}+4PG+100)+36$ with $G=600D$, $P=2000D$ and $H=1024\cdot P\cdot G\cdot 600D$, an integer of
+$178$ digits, about $2.3\cdot10^{177}$ (file \leanname{UnconditionalSeparation.lean}; it is
+part of no statement). The sizes are $n\ge 2\cdot 10007^{K_{0}}$. No explicit $n$ is covered.\\\addlinespace
+Minimum bounds quoted in Section~\ref{sec:min} & Treated in~\cite{CompanionMin} (the base-$16$ bound at
+$n=2\cdot 16^{k}$ is non-trivial from $k=2$, $n=512$ on).\\
+\end{longtable}}
+
+\subsection{The programs}\label{cert:programs}
+Tables~\ref{cert:tab:files} and~\ref{cert:tab:data} list the programs used for the certificates, the counts and the figures of the paper and of this supplement:
+six programs or groups of programs for the certificates and the larger counts, and a seventh group of short programs
+for the exact computations of the text and for the figures. None of them is used in a proof. Each is described
+here by what it does.
+
+\emph{(1) An exact evaluator of periodic block arrangements.} A periodic block arrangement with scale $m$ is a
+concatenation of blocks; a block is given by $r$ integer triples $(a_{j},b_{j},c_{j})$ and consists of the $rm$
+entries $a_{j}m+b_{j}+c_{j}i$, listed for $i=0,\dots,m-1$ and, for each $i$, for $j=1,\dots,r$. For example, the
+arrangement $1,n,2,n-1,\dots$ of Theorem~\ref{thm:overlap}\textup{(c)} with $n=2m$ is one block with the triples $(0,1,1)$ and
+$(2,0,-1)$. A block is \emph{balanced} if $\sum_{j=1}^{r}c_{j}=0$ (so every period of the block has the same sum, independent of $i$); every block of the periodic block arrangements evaluated here is balanced (verified directly on all $45$ saved block-design files and on the blocks of Definition~\ref{def:family}). For such a balanced arrangement the runs fall into finitely many families on which the run sum is an affine
+function of two indices, and the program (Rust, no external library, no floating-point number
+in a printed constant) returns an exact rational $a$, a sum over residue classes of areas of unions of polygons
+with rational vertices. Its central statement is that, under the balanced-block hypothesis $\sum_{j=1}^{r}c_{j}=0$ in each block, $|\Sset(\pi)|=a\,n^{2}+O(n)$ along the scales $m$ of a fixed
+residue class modulo a suitable modulus $Q$. This statement is not in Lean, and it is proved in full in Proposition~\ref{proofs:prop:periodic} of Section~\ref{proofs:ss:periodic} (using elementary two-dimensional boundary-strip and lattice-point estimates).
+For six arrangements, direct counts at sizes between $96$ and $31{,}872$ in
+the matching class gave $|\Sset(\pi)|-a\,n^{2}$ between $0.39\,n$ and $1.9\,n$; for three other arrangements of this kind
+$a$ equals the leading constant of a Lean file of the kind of Section~\ref{cert:lower} for the same permutation,
+$13074379/36864000$, $58845341/165888000$ and $492163/1393920$
+(these Lean files are not part of the development of Section~\ref{app:formal}; each compiles on its own without
+error).
+A constant is valid for the scales congruent to the evaluated one
+modulo the full period of the arrangement. The program does not compute this period: the first scale and the
+step are given to it, and with its default step the class of scales that it prints can be too large. Coordinates
+are integers of $128$ bits and the areas are summed exactly; an earlier version wrapped without notice at an
+arrangement with $2048$ residue blocks, far beyond the sizes used here, and the program now sums exactly or stops. We
+repeated fourteen evaluations, among them the three with a Lean constant and the one named next, with the
+compiler's checks for integer overflow switched on; the outputs are identical. The arrangement of Theorem~\ref{thm:lower} was not evaluated by it; for the
+smallest arrangement of the same family the result is $254267329/716636160$.
+
+\emph{(2) The certificate pipeline for the upper bound}: the floating-point search, the exact second program and
+the Lean theorem of Section~\ref{cert:upper}. A third program evaluates the leaves in floating point with an added guard.
+
+\emph{(3) The certificates for the lower bound}: one Lean file for each arrangement, as in
+Section~\ref{cert:lower}, each with its own checker and its own soundness lemma for that one permutation. There
+is no theorem that covers all arrangements of a class at once.
+
+\emph{(4) The search for digit patterns} (Python, exact rational arithmetic). For a digit pattern it
+builds the tables of digit pairs and their transition matrices, computes the exact growth rates, and finds a
+rational weight vector that certifies a growth rate below a given rational. The patterns in its table, for the
+bases $3$ to $20$, were found by exhaustive search for bases up to $7$ and by randomised local search above. For the base-16 pattern it gives the rate $132.8645\ldots$, exponent
+$1.76345303\ldots$; the Lean statement uses the rational $132.8647$.
+
+\emph{(5) The exhaustive search behind Table~\ref{tab:perfect}} (C). A depth-first search over the
+arrangements of $3,5,\dots,2n+1$ that extends an arrangement by one entry as long as all run sums are distinct.
+Every value $3,5,\dots,2n+1$ counts as a run sum from the start, and only arrangements whose opening entry is
+smaller than the closing one are searched. The program has two search routines, which differ only in how the
+forbidden next entries are computed (words of $64$ bits, or one loop for each candidate). They walk the same tree
+with the same pruning and report identical numbers of nodes.
+For $n\le 11$ a separately written depth-first count gives
+$1,2,6,16,54,186,536,1108,1940,2946,3628$ arrangements, the program's numbers (both orientations are counted, so these are
+twice the entries of Table~\ref{tab:perfect} for $n\ge 2$). For $n=16$ the program finds $330$ arrangements after
+$1{,}537{,}613{,}822$ nodes (the counts and numbers of nodes for $8\le n\le 20$ are in
+Table~\ref{small:tab:counts}). The
+counts for $17\le n\le 20$ ($104$, $28$, $16$, $2$) come from a single run of the program. Separately from completeness, each of the $10{,}270$ listed arrangements with $n\le 20$ (one for each
+pair of reversals) has all run sums distinct, and for $13\le n\le 20$ one arrangement for each
+$n$ is checked by the Lean kernel in a small file compiled on its own (Section~\ref{app:formal}).
+For $n=21$ the program, run once with each of the two routines, reports no arrangement after
+$1{,}755{,}883{,}774{,}091$ nodes.
+There is no Lean statement for $n=21$. There is an arrangement with $230$ distinct sums among its $231$ runs at $n=21$
+(Section~\ref{app:small}).
+
+\emph{(6) An exact counter of run values} (C). For a permutation and integers $A\ge 1$, $B\ge 0$ it
+counts the distinct run sums of the values $A\pi(i)+B$ and, for each modulus $q\le 1000$ and each residue class,
+the integers of $[1,T]$ that are not run sums, where $T$ is the sum of all values. The range $[1,T]$ is cut into
+windows; in each window the pairs $i<j$ with $P_{j}-P_{i}$ in the window are found by two pointers moving along
+the increasing prefix sums, so the memory is one window of bits for each thread, whatever $n$ is. It was tested
+against a separately written count that stores all run sums in a set: all $5{,}913$ permutations with $n\le 7$ for
+$(A,B)=(1,0),(2,1),(3,2)$, and twelve random permutations with $50\le n\le 1500$ for $(A,B)=(1,0),(2,1)$ in
+three modes of the program. The number of distinct run sums agreed in all $17{,}811$ evaluations, and the counts
+by residue class agreed wherever they were compared ($q\le 12$ for the random permutations, $q\le 7$ for every
+97th of the others).
+
+{\footnotesize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.3in}>{\raggedright\arraybackslash}p{3.55in}@{}}
+\caption{The programs and scripts named in this section.}\label{cert:tab:files}\\
+\toprule
+Program & File\\
+\midrule
+\endfirsthead
+\toprule
+Program & File\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Search for the cover, upper bound & \progfile{secant_cert/e34_gen_certs_cd.c}; output
+\progfile{cert_C_6d_3neg.json}\\
+Search for the cover, fixed-parity class & \progfile{secant_cert/e34_gen_parity_certs.c}; output
+\progfile{cert_P2_53_4d_2neg.json}\\
+Exact second program (writes Lean data) & \progfile{secant_cert/gen_end2end_lean.py}\\
+Floating-point re-evaluation & \progfile{secant_cert/verify_erdos34_certs.py}\\
+Check of the lower-bound tables & \progfile{checks/erdos34_lower_t8g360_check.py}\\
+Check for Theorem~\ref{thm:oddchain} & \progfile{checks/unconditional_separation_check.py}\\
+Check of the base-16 certificate & \progfile{checks/digit_monoid_and_min_lanes_check.py}; needs
+\progfile{digit_automaton_search.py}, \progfile{min_digit.py}, \progfile{digit_recurrence.py}\\
+Prime-AP affine reading and exact-arithmetic checks (Sections~\ref{sec:count}, \ref{sec:lower}, \ref{sec:crit}) &
+\progfile{data/prime_ap_readings.py} (stdlib-only \texttt{python3 -I}, runtime $\approx 20\text{ s}$)\\
+Check of the $\#170$ relaxation witnesses ($M = 960, 1920$; Sections~\ref{open:ss:rulers}, \ref{s7:ss:170}) &
+\progfile{data/verify_relax170_witnesses.py} (stdlib-only \texttt{python3 -I}, runtime $\approx 3.3\text{ s}$)\\
+(1) Exact evaluator & \progfile{rust_cells/} (needs the files of \progfile{search/} to build)\\
+(4) Search for digit patterns & \progfile{synthesis/digit_automaton_search.py}\\
+(5) Exhaustive search & \progfile{synthesis/odd_perfect.c}, log \progfile{synthesis/odd_perfect.log},
+list \progfile{sequences/odd_perfect.txt}; check of the list: \progfile{data/verify_odd_perfect.py}\\
+(6) Exact counter & \progfile{warp_modluck/warp_engine.c}\\
+\end{longtable}}
+
+\emph{(7) The programs behind the exact computations of the text.} The exact computations of the paper
+and of this supplement are made by the short programs of Table~\ref{cert:tab:data}.
+
+{\footnotesize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.9in}>{\raggedright\arraybackslash}p{2.95in}@{}}
+\caption{Exact computations of the text, with program and log.}\label{cert:tab:data}\\
+\toprule
+Statement & Program; log\\
+\midrule
+\endfirsthead
+\toprule
+Statement & Program; log\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Table~\ref{count:tab:fp}; Propositions~\ref{prop:triangular} and~\ref{prop:profile} and Lemma~\ref{lem:parity}
+on all permutations with $n\le10$ & \progfile{verify_sec2_enum.c}; \progfile{verify_sec2_enum.log}\\\addlinespace
+Proposition~\ref{prop:window} on random sets; constants and first $n$ of Corollary~\ref{cor:window} &
+\progfile{verify_sec2_window.py}; \progfile{verify_sec2_window.log}\\\addlinespace
+Section~\ref{sec:lower} and Section~\ref{supp:sec4}: Example~\ref{ex:sixteen}; Definition~\ref{def:family} against the Lean definition at
+$n=57600$, $57601$, $60000$; the count $1{,}177{,}281{,}273$; the numbers of Remark~\ref{rem:blind}; tests of the
+lemmas and propositions on random arrangements & \progfile{verify_sec3.py} (with \progfile{count_sums.c});
+\progfile{verify_sec3.log}\\\addlinespace
+Section~\ref{lower:ss:method} and Section~\ref{supp:lower:method}: check (a) of Section~\ref{cert:lower} (Table~\ref{lower:tab:tau},
+Lemmas~\ref{lower:lem:perm} to~\ref{lower:lem:squares}, the properties (T0)--(T5), the arithmetic of the constant,
+the arrangement of Proposition~\ref{lower:prop:small}) & \progfile{lower_method/run_all.sh} (five programs); their
+logs\\\addlinespace
+The count $1{,}177{,}281{,}273$ from Definition~\ref{def:family} as printed & \progfile{lower_method/build_from_tex.py},
+\progfile{lower_method/count.c}\\\addlinespace
+Section~\ref{sec:min} and~\cite{CompanionMin}: exact computations for the minimum bounds and sumsets &
+\progfile{verify_sec4.py}, \progfile{min_sets/run_all.sh}; their logs\\\addlinespace
+Section~\ref{sec:crit} and Section~\ref{supp:sec5}: tests of the lemma, theorems and propositions; every cut of the chains of $27$ primes;
+the numbers of Remark~\ref{crit:rem:arith}, among them $14{,}188{,}500$ and $14{,}195{,}078$ &
+\progfile{verify_sec5.py}; \progfile{verify_sec5.log}\\\addlinespace
+Prime arithmetic progressions ($p=5623, d=2171$ across nine readings; all $160$ primes $23\le p\le 997$ in $6\pi+17$; exact \texttt{Fraction} checks for drift-freeze, continuous joint, alternating-parity, and $\pi$ vs.\ $\pi+2$ separation) &
+\progfile{data/prime_ap_readings.py}; \progfile{data/prime_ap_readings.log}\\\addlinespace
+Sections~\ref{open:ss:rulers} and~\ref{s7:ss:170}: independent exact-integer verification of the $\#170$ relaxation cell and boundary inequalities ($M=960, 1920$) and SHA-256 checksums &
+\progfile{data/verify_relax170_witnesses.py}; \progfile{data/verify_relax170_witnesses.log}\\\addlinespace
+Remark~\ref{odd:rem:size}: the pairs of runs of odd length with equal sums, seven primes &
+\progfile{chain_odd_lengths.py}; \progfile{chain_odd_lengths.log}\\\addlinespace
+Table~\ref{tab:perfect}: check of the $10{,}270$ listed arrangements & \progfile{verify_odd_perfect.py}\\\addlinespace
+Section~\ref{sec:open} and Section~\ref{supp:sec7}: the $172$ primes below $3000$ and the balance $1.14\sqrt p$; the chain against
+$\tfrac{127}{288}n^2$ ($95$ primes; every cut below $200$) & \progfile{verify_sec6.py};
+\progfile{verify_sec6.log}\\\addlinespace
+Question~\ref{q:fixedparity}: the data at $n=57600$ & \progfile{odd_mechanism.c}, \progfile{odd_multiplicity.c};
+\progfile{odd_mechanism_57600.log}, \progfile{odd_multiplicity_57600.log}\\\addlinespace
+Question~\ref{q:fixedparity}: the arrangement with $n=1280$ and $\ell_{\mathrm{odd}}=50{,}982$ &
+\progfile{odd_loss_n1280.py}, \progfile{arrangements/fixed_parity_searched_n1280.perm}; its log\\\addlinespace
+Table~\ref{small:tab:values} and the counts of Section~\ref{app:small}, $n\le12$ & \progfile{small_values.c};
+\progfile{small_values_1_10.txt}, \progfile{small_values_11_12.txt}\\\addlinespace
+Table~\ref{tab:levels}, all $2^{K}$ layouts for $K\le12$; the identity of Section~\ref{supp:sec3} on
+random sequences & \progfile{all_layouts.py}; \progfile{all_layouts.log}\\\addlinespace
+Proposition~\ref{proofs:prop:levels} against exact integration, $K\le14$ & \progfile{check_level_formula.py},
+\progfile{check_level_formula_hypotheses.py}; \progfile{check_level_formula.log}\\\addlinespace
+Counts of run sums of the values $A\pi(i)+B$ for the arrangements of Section~\ref{sec:crit} & \progfile{readings_table.py};
+\progfile{readings_table.log}\\\addlinespace
+The examples after Theorem~\ref{thm:corner} (the window of \textup{(i)}, with $\theta$ and with $\theta_n$, for
+$n$ up to $100000$; $e_0$, $e_1$; the sum in \textup{(iii)}) &
+\progfile{corner_examples.py}, \progfile{corner_examples_theta_n.py}; their logs\\\addlinespace
+Section~\ref{sec:max} and Section~\ref{supp:sec4}: the spreads, the count of Theorem~\ref{thm:overlap}\textup{(c)};
+the spread $\tfrac32n-1$ of the chain at every cut & \progfile{two_chains_in_readings.py}, \progfile{chain_spread.py};
+their logs\\\addlinespace
+Appendix~\ref{papp:levels}: random permutations in five readings, their pairs (length, sum), the part of the box
+they fill; the first row of Table~\ref{tab:random} with other numbers of cells &
+\progfile{random_in_readings.py}, \progfile{random_row_and_box.py}, \progfile{random_row_cells.py}; their
+logs\\\addlinespace
+Remark~\ref{rem:allreadings}: the largest and smallest counts for $\pi$, $\pi+1$, $\pi+2$ and $n\le9$; the
+arrangement with two blocks in these three readings & \progfile{shifted_small_n.py},
+\progfile{shifted_readings.py}; their logs\\\addlinespace
+Proposition~\ref{open:prop:limit} and Section~\ref{s6:ss:manylevels}: the three relations, the two polynomials
+and their irreducibility, the value of the functional at the stationary profile (symbolically, and by numerical
+integration to $36$ digits), the first variation, the bounds of the layouts $J_K$ for $K$ up to $1920$, other
+points of the ellipse; the search for a larger value of the functional; the Galois group; the bound of one
+layout for each $K$ from $9$ to $500$ &
+\progfile{many_levels_derivation.py}, \progfile{many_levels_maximum.py}, \progfile{chart_geometry.py},
+\progfile{many_levels_limit.py}, \progfile{many_levels_limit_far.py},
+\progfile{levels_above_13_32.py}; their logs\\\addlinespace
+Theorem~\ref{thm:overlap} and Sections~\ref{supp:sec2}--\ref{supp:sec4}: the permutations $\xi_k$, $\sigma_{m,g}$ and
+$\varsigma_h$ at small sizes, all permutations with $I(\pi)=0$ for $n\le9$, the window of $\xi_k$ at
+$k=10000$; link counts &
+\progfile{odd_even_overlap.py}, \progfile{links_between_classes.py}; their logs\\\addlinespace
+Tables~\ref{tab:random} and~\ref{tab:readings}; the three arrangements with $n=1152$ and their odd block &
+\progfile{random_levels.py}, \progfile{levels_in_readings.py}; their logs; the files of the folder
+\progfile{arrangements/}\\\addlinespace
+The arrangement that is not shown in Figure~\ref{fig:chart}, at nine sizes &
+\progfile{dashed_curve_one_arrangement.py}; its log; \progfile{arrangements/cells_t8_g12/}\\
+\end{longtable}}
+
+\emph{What is not available.} A checker of the two upper-bound certificates written without reference to the Lean one;
+the program that wrote the tables of the lower-bound file; a second, independently written search for $n=21$; and,
+for the evaluator, a computed period (the balanced-block limiting-density proof is Proposition~\ref{proofs:prop:periodic} of Section~\ref{proofs:ss:periodic}).

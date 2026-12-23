@@ -1,0 +1,48 @@
+% 02_setting.tex -- Setting, definitions, and affine readings. Labels: sec:setting, def:S, lem:readings.
+\section{Setting and basic definitions}\label{sec:setting}
+
+Throughout this paper, permutations are indexed from~$1$, and $0\in\mathbb{N}$ unless stated otherwise. All logarithms are base~$e$ unless a subscript specifies another base.
+
+\begin{definition}[Consecutive sums, $g(n)$, $\godd(n)$, and fixed parity]\label{def:S}
+For a finite sequence $v=(v_1,\dots,v_n)$ of integers, define its \emph{prefix sums} by $P_0=0$ and $P_m=\sum_{k=1}^m v_k$ for $1\le m\le n$. A \emph{run} of $v$ is a pair of indices $(i,j)$ with $0\le i<j\le n$; its \emph{length} is $j-i$ and its \emph{sum} is $P_j-P_i=\sum_{k=i+1}^j v_k$. Let $E(v)$ denote the number of distinct pairs $(j-i,\;P_j-P_i)$ among all $n(n+1)/2$ runs of $v$.
+
+For a permutation $\pi\in\mathfrak{S}_n$ of $\{1,\dots,n\}$, define
+\[
+  \Sset(\pi) \;=\; \Bigl\{\sum_{k=i+1}^j \pi(k) : 0\le i<j\le n\Bigr\},
+  \qquad
+  \Sodd(\pi) \;=\; \Bigl\{\sum_{k=i+1}^j \bigl(2\pi(k)+1\bigr) : 0\le i<j\le n\Bigr\},
+\]
+so that $\Sodd(\pi)$ is the set of consecutive sums of the odd-valued sequence $(2\pi(i)+1)_{1\le i\le n}$ taking values $3,5,\dots,2n+1$. Define
+\[
+  g(n) \;=\; \min_{\pi\in\mathfrak{S}_n}|\Sset(\pi)|,
+  \qquad
+  \godd(n) \;=\; \min_{\pi\in\mathfrak{S}_n}|\Sodd(\pi)|.
+\]
+The shift to values $3,5,\dots,2n+1$ in $\Sodd(\pi)$ arises from the natural affine reading $2\pi(i)+1$ of $\{1,\dots,n\}$ studied in \cite{CompanionMax}; replacing $2\pi(i)+1$ by $2\pi(i)-1$ corresponds to values $1,3,\dots,2n-1$.
+
+A permutation $\pi\in\mathfrak{S}_n$ belongs to the \emph{fixed-parity class} if every even entry $\pi(k)$ satisfies $P_{k-1}\equiv 0\pmod 2$ (equivalently, every even entry preserves $P_k\equiv 0\pmod 2$ while every odd entry alternates the parity of $P_k$).
+\end{definition}
+
+For general affine readings $(a\pi(i)+c)_{1\le i\le n}$, the number of distinct consecutive sums is bounded above by the number of distinct $(\text{length},\text{sum})$ pairs of $\pi$.
+
+\begin{lemma}[Affine readings\,\leanokw]\label{lem:readings}
+Let $\pi\in\mathfrak{S}_n$ and let $a\ge 1$ and $c$ be integers. Put
+\[
+  \Sset_{a,c}(\pi) \;=\; \Bigl\{\sum_{k=i+1}^j \bigl(a\pi(k)+c\bigr) : 0\le i<j\le n\Bigr\}.
+\]
+Then $|\Sset_{a,c}(\pi)|\le E(\pi)$. In particular, $|\Sset(\pi)|\le E(\pi)$ and $|\Sodd(\pi)|\le E(\pi)$. Moreover, if $c\ne 0$, $\gcd(a,c)=1$, and $a>n$, then $|\Sset_{a,c}(\pi)|=E(\pi)$.
+\end{lemma}
+
+\begin{proof}
+For every run $(i,j)$ with $0\le i<j\le n$,
+\[
+  \sum_{k=i+1}^j \bigl(a\pi(k)+c\bigr) \;=\; a\,(P_j-P_i) + c\,(j-i).
+\]
+Thus the sum of the run in $(a\pi(k)+c)$ is uniquely determined by the pair $(j-i,\;P_j-P_i)$, whence $|\Sset_{a,c}(\pi)|\le E(\pi)$. Setting $(a,c)=(1,0)$ and $(a,c)=(2,1)$ yields $|\Sset(\pi)|\le E(\pi)$ and $|\Sodd(\pi)|\le E(\pi)$.
+
+Now suppose $c\ne 0$, $\gcd(a,c)=1$, and $a>n$. If two runs $(i,j)$ and $(i',j')$ yield the same affine sum, then
+\[
+  a\bigl((P_j-P_i)-(P_{j'}-P_{i'})\bigr) \;=\; c\bigl((j'-i')-(j-i)\bigr).
+\]
+Since $\gcd(a,c)=1$, the integer $a$ divides $(j'-i')-(j-i)$. Because $1\le j-i,\, j'-i'\le n$, we have $|(j'-i')-(j-i)|\le n-1<n<a$, forcing $j'-i'=j-i$ and hence $P_j-P_i=P_{j'}-P_{i'}$. Therefore distinct $(\text{length},\text{sum})$ pairs map to distinct sums in $\Sset_{a,c}(\pi)$, giving $|\Sset_{a,c}(\pi)|=E(\pi)$.
+\end{proof}

@@ -1,0 +1,614 @@
+% supp/S_sec5.tex -- Section S5 of the supplement: the proofs, examples and remarks of Section 5 of the paper
+% (sections/05_critical.tex) that are not printed there. Labels defined here: crit:lem:split, crit:ex:five,
+% crit:ex:seven, crit:eq:oddcond, s6:ss:chain, and labels with the prefix "supp:crit:".
+The notation is that of Section~\ref{sec:crit}: $\pi$ is a permutation of $1,\dots,n$, $P_k=\pi(1)+\dots+\pi(k)$,
+$Q_k=2P_k+k$, $z_k=2P_k-k(n+1)$, and $W(\pi)=\max_kz_k-\min_kz_k$ is the spread. In this section and in
+Section~\ref{app:proofs}, $W$ is always the spread and $z_k$ this deviation; they are not the quantity $W(e)$ of
+Lemma~\ref{lem:rearr} nor the counts $z_0,z_1$ of Lemma~\ref{lem:parity}. The subsections follow the order of
+Section~\ref{sec:crit}.
+
+\subsection{Density}\label{supp:crit:density}
+
+\emph{The boundary case.} When $n$ is a prime power, no argument that uses only the number of points and the
+length of the interval can force a repeated difference among $n+1$ integers in an interval of $(n+1)^2$ integers:
+for every prime power $q$ there is a Sidon set of $q+1$ integers in an interval of $q^2+q+1<(q+1)^2$ integers
+(Singer~\cite{Singer1938}). For every $n$ such an argument cannot force a loss of order $n^2$
+(Remark~\ref{rem:notproved}). For small $n$ a set with the gaps $3,5,\dots,2n+1$ can be a Sidon set: the identity
+permutation works for $n\le5$ (the differences of $0,3,8,15,24,35$ are distinct; for $n=6$, $3+5+7+9=11+13$),
+and Table~\ref{tab:perfect} shows that $\fodd(n)=n(n+1)/2$ for every $n\le20$. For each of the $10{,}270$
+arrangements counted in that table the run sums were computed and are pairwise distinct (Section~\ref{app:small}).
+
+\emph{Hegyv\'ari's theorem.} That a sequence has all run sums distinct exactly when its prefix sums form a Sidon
+set is the first step of Hegyv\'ari's paper \cite{Hegyvari1986}. His Theorem~1 says that the largest number $k$
+of integers $a_1,\dots,a_k$ in $\{1,\dots,N\}$, in any order, with all run sums distinct satisfies
+$(\tfrac13+o(1))N\le k\le(\tfrac23+o(1))N$. An arrangement of $3,5,\dots,2n+1$ with all run sums distinct is
+such a sequence with $N=2n+1$ and $k=n=(N-1)/2$, between the two bounds; so his theorem neither provides nor
+excludes one.
+
+\subsection{Stability at the critical density}\label{supp:crit:stability}
+
+This subsection proves Theorem~\ref{thm:stability}. For a set $A$ of $N$ integers,
+$R(A)=\binom N2-\#\{a'-a:\ a<a'\ \text{in}\ A\}$ is the number of repeated differences, as in
+Section~\ref{crit:ss:shape}, and $A(x)=\#\{a\in A:\ a<x\}$.
+
+\begin{lemma}[Window count with a split]\label{crit:lem:split}
+Let $A\subset[0,M]$ be a set of $N$ integers and let $L\ge1$ and $0\le x\le M+1$ be integers such that
+$\Delta:=A(x)-N(x+L-1)/(M+L)\ge0$. Put $\alpha=x+L-1$ and $\beta=M-x+1$, so $\alpha+\beta=M+L$. Whenever
+$\alpha>0$ and $\beta>0$,
+\[
+  \Bigl(N^2+\frac{(M+L)^2}{\alpha\beta}\,\Delta^2\Bigr)L\;\le\;(M+L)\bigl(N+L-1+2R(A)\bigr),
+\]
+and in all cases \textup{(}since $4\alpha\beta\le(M+L)^2$\textup{)} one has
+$(N^2+4\Delta^2)\,L\le(M+L)\bigl(N+L-1+2R(A)\bigr)$.
+\end{lemma}
+
+\begin{proof}
+For the $M+L$ integers $b$ with $-L<b\le M$ let $\nu(b)=|A\cap[b,b+L)|$. Each element of $A$ lies in $L$ of these
+windows, so $\sum_b\nu(b)=NL$, and counting ordered pairs in a common window gives
+\[
+  \sum_b\nu(b)^2=NL+2\sum_{a<a'}\bigl(L-(a'-a)\bigr)^{+}\;\le\;NL+L(L-1)+2L\,R(A):
+\]
+one pair for each difference $d<L$ that occurs contributes $L-d$, in total at most $L(L-1)/2$, and each of the
+other pairs, at most $R(A)$ in number, contributes at most $L$. Now split the windows into the $\alpha=x+L-1$
+windows with $b<x$ and the $\beta=M-x+1$ windows with $b\ge x$, and let $\mu=\sum_{b<x}\nu(b)$. Every $a<x$ lies
+in $L$ windows, all with $b\le a<x$, so $\mu\ge L\,A(x)$. By the Cauchy--Schwarz inequality on each part, with
+$\alpha+\beta=M+L$ and $\alpha,\beta>0$,
+\begin{align*}
+  \sum_b\nu(b)^2
+  &\;\ge\;\frac{\mu^2}{\alpha}+\frac{(NL-\mu)^2}{\beta}
+   \;=\;\frac{(NL)^2}{M+L}+\frac{M+L}{\alpha\beta}\Bigl(\mu-\frac{NL\alpha}{M+L}\Bigr)^2\\
+  &\;\ge\;\frac{1}{M+L}\Bigl(N^2+\frac{(M+L)^2}{\alpha\beta}\,\Delta^2\Bigr)L^2
+   \;\ge\;\frac{(N^2+4\Delta^2)L^2}{M+L},
+\end{align*}
+because $\mu-NL\alpha/(M+L)\ge L\Delta\ge0$ and $\alpha\beta\le(M+L)^2/4$. (If $\alpha=0$ or $\beta=0$ then
+$\Delta=0$ and the second inequality is the Cauchy--Schwarz inequality for all windows.) Compare the two bounds.
+\end{proof}
+
+With $x=M+1$, where $\Delta=0$ for every $L$, this is the count of Erd\H{o}s and
+Tur\'an~\cite{ErdosTuran1941} (compare~\cite[Lemma~2.1]{Cilleruelo2000}), in a form slightly weaker than
+Proposition~\ref{prop:window} (which has $2R(A)(L-1)/L$ in place of $2R(A)$). For Sidon sets ($R(A)=0$),
+retaining the split factor $\frac{(M+L)^2}{\alpha\beta}$ corresponds to the distribution estimates of
+Cilleruelo~\cite[Lemmas~2.3, 2.4]{Cilleruelo2000} and Carter, O'Bryant, and
+Tao~\cite[(12)]{CarterOBryantTao2026}.
+
+% proof-of: thm:stability
+\begin{proof}[Proof of Theorem~\ref{thm:stability}]
+The reflection $a\mapsto M-a$ preserves $R(A)$ and turns $a_k-k(n+2)$ into its negative, at the index $n-k$; so
+we may assume $a_k\le k(n+2)-\varepsilon M$. Put $x=a_k+1$, so $A(x)=k+1$. Since $Nk(n+2)/M=k+k/n\le k+1$, for
+every $L\ge1$
+\[
+  \frac{N(x+L-1)}{M+L}\le\frac{Na_k}{M}+\frac{NL}{M}\le k+1-N\Bigl(\varepsilon-\frac LM\Bigr),
+  \qquad\text{so}\qquad \Delta\ge N\Bigl(\varepsilon-\frac LM\Bigr).
+\]
+Take $L=\lfloor\varepsilon^2N^2\rfloor$. If $L=0$ or $N\le3$ then $\varepsilon^4N^2<N$ and there is nothing to
+prove. Otherwise $L/M\le\varepsilon^2N^2/(N^2-1)\le\tfrac{16}{15}\varepsilon^2\le\tfrac4{15}\varepsilon$, hence
+$\Delta\ge\tfrac{11}{15}\varepsilon N$ and $4\Delta^2\ge\tfrac{484}{225}\varepsilon^2N^2$. By
+Lemma~\ref{crit:lem:split}, with $M+L<N^2(1+\varepsilon^2)$ and $1+\varepsilon^2\le\tfrac{17}{16}$,
+\[
+  2R(A)>L\Bigl(\frac{1+\frac{484}{225}\varepsilon^2}{1+\varepsilon^2}-1\Bigr)-N+1
+  \;\ge\;\tfrac{259}{225}\cdot\tfrac{16}{17}\,\varepsilon^2L-N+1
+  \;>\;\varepsilon^2(\varepsilon^2N^2-1)-N+1\;>\;\varepsilon^4N^2-N .
+\]
+For the last statement take $a_k=Q_k$: then $a_k-k(n+2)=z_k$ and $|\Sodd(\pi)|=\binom N2-R(A)$ by
+Proposition~\ref{prop:sidon}.
+\end{proof}
+
+The theorem is about any $N$ integers in an interval of $N^2$ integers. It is qualitative: as
+$|z_k|\le k(n-k)\le n^2/4$ the hypothesis needs $\varepsilon<\tfrac14$, and the conclusion is below the trivial
+bound $n(n+1)/2$ only for $n+1>\varepsilon^{-4}$. In the limit it says that arrangements $\pi_n$ with
+$|\Sodd(\pi_n)|=(\tfrac12-o(1))n^2$ have $\max_k|z_k|=o(n^2)$; it gives no bound for $\limsup\fodd(n)/n^2$.
+That Sidon sets of nearly maximal size are evenly distributed in their interval is classical; here the defect is
+in the number of repeated differences, not in the size of the set.
+
+% proof-of: thm:joint
+\begin{proof}[Proof of the bounds in Theorem~\ref{thm:joint}]
+We first prove the elementary bound $|\Sodd(\pi)|\le0.4994\,n^2+Cn$ under corner~\textup{(i)} of
+Theorem~\ref{thm:corner} ($0.145\,n\le\operatorname{Re}G_1\le0.295\,n$, for $n\ge724$), where
+$G_1=\sum_{j=0}^{n}e^{i\theta_n(P_j-T/2)}$, $T=n(n+1)/2$, $q=\lfloor T/2^{18}\rfloor$,
+$\theta_n=4\arctan(\tau/q)$, and $\tau=3816632135\cdot10^{-15}$ as in \eqref{pa:eq:thetan}. For $724\le n<10^5$
+we have $|\Sodd(\pi)|\le\binom{n+1}{2}\le0.4994\,n^2+61\,n$, since $0.0006\,n+0.5<61$. Assume therefore that
+$n\ge10^5$, so that $T\ge5\,000\,050\,000$ and $q\ge19073$.
+
+Put $N=n^2+2n=(n+1)^2-1$, $w=\lfloor N/32\rfloor$, $B_{\mathrm{len}}=N+w$, $\beta=\theta_n/2=2\arctan(\tau/q)$,
+$Q_j=2P_j+j\in[0,N]$, and $L_{\mathrm{odd}}=\binom{n+1}{2}-|\Sodd(\pi)|$.
+
+\emph{Step 1 (window variance).} On $I=\{-w+1,\dots,N\}$, which has $|I|=N+w=B_{\mathrm{len}}$ elements, put
+$c(t)=\#\{0\le j\le n:\ t\le Q_j<t+w\}$. Each $Q_j$ belongs to $w$ windows, so $\sum_{t\in I}c(t)=(n+1)w$ and
+the mean is $\bar c=(n+1)w/B_{\mathrm{len}}$. Let $r_{\mathrm{odd}}(d)$ be the number of runs of $2\pi+1$ with
+sum $d$, so that $\sum_{d\ge1}(r_{\mathrm{odd}}(d)-1)^+=L_{\mathrm{odd}}$. A pair $Q_i<Q_j$ with difference
+$d=Q_j-Q_i<w$ lies in $w-d$ windows, and in none if $d\ge w$. Using $r_{\mathrm{odd}}(d)\le1+(r_{\mathrm{odd}}(d)-1)^+$
+and $w-d\le w$,
+\[
+  \sum_{t\in I}c(t)^2
+  =\sum_{t\in I}c(t)+2\sum_{d=1}^{w-1}(w-d)\,r_{\mathrm{odd}}(d)
+  \le(n+1)w+w(w-1)+2w\,L_{\mathrm{odd}}.
+\]
+Subtracting $B_{\mathrm{len}}\bar c^2=\frac{(n+1)^2w^2}{N+w}=\frac{(N+1)w^2}{N+w}$ and using
+$w(w-1)-\frac{(N+1)w^2}{N+w}=-w+\frac{w^2(w-1)}{N+w}$ gives $V:=\sum_{t\in I}(c(t)-\bar c)^2\le2w\,L_{\mathrm{odd}}+nw+\frac{w^2(w-1)}{B_{\mathrm{len}}}$, hence
+\[
+  L_{\mathrm{odd}}\;\ge\;\frac{V}{2w}-\frac{w(w-1)}{2B_{\mathrm{len}}}-\frac{n}{2}.
+\]
+
+\emph{Step 2 (centred Cauchy--Schwarz).} For $t\in I$ set
+$\varphi(t)=\cos\bigl(\beta(t+\frac{w-1}{2}-\frac{N}{2})\bigr)$. Each $Q_j$ lies in the windows
+$t=Q_j-w+1+u$ for $0\le u\le w-1$; pairing $u$ with $w-1-u$ cancels the sine terms and gives
+\begin{align*}
+  \sum_{t\in I}c(t)\varphi(t)&=D R,\\
+  D:=\sum_{u=0}^{w-1}\cos\Bigl(\beta\Bigl(u-\frac{w-1}{2}\Bigr)\Bigr)&=\frac{\sin(\beta w/2)}{\sin(\beta/2)},\qquad
+  R:=\sum_{j=0}^{n}\cos\Bigl(\beta\Bigl(Q_j-\frac{N}{2}\Bigr)\Bigr).
+\end{align*}
+Notice that $0<D\le w$ because $0<\beta w/2<\cpi$. As $t$ runs over $I$,
+$t+\frac{w-1}{2}-\frac{N}{2}$ runs symmetrically over $\{-\frac{B_{\mathrm{len}}-1}{2},\dots,\frac{B_{\mathrm{len}}-1}{2}\}$,
+so
+\[
+  S_1:=\sum_{t\in I}\varphi(t)=\frac{\sin(\beta B_{\mathrm{len}}/2)}{\sin(\beta/2)},\qquad
+  S_2:=\sum_{t\in I}\varphi(t)^2=\frac{B_{\mathrm{len}}}{2}+\frac{\sin(\beta B_{\mathrm{len}})}{2\sin\beta}.
+\]
+With $\bar\varphi=S_1/B_{\mathrm{len}}$ we have $\sum_{t\in I}(c(t)-\bar c)(\varphi(t)-\bar\varphi)=DR-\bar c S_1$
+and $\sum_{t\in I}(\varphi(t)-\bar\varphi)^2=S_2-S_1^2/B_{\mathrm{len}}>0$ (since $\varphi$ is not constant on $I$).
+By the Cauchy--Schwarz inequality,
+\[
+  V\;\ge\;\frac{B_{\mathrm{len}}\,(\bar c S_1-DR)^2}{B_{\mathrm{len}}S_2-S_1^2}.
+\]
+
+\emph{Step 3 (linking $R$ to $\operatorname{Re}G_1$ and Taylor bounds).} Since
+$Q_j-N/2=2(P_j-T/2)+(j-n/2)$ and $\theta_n=2\beta$, the bound $|\cos x-\cos y|\le|x-y|$ gives
+\[
+  |R-\operatorname{Re}G_1|\;\le\;\beta\sum_{j=0}^{n}\Bigl|j-\frac{n}{2}\Bigr|\;\le\;\beta\,\frac{(n+1)^2}{4}.
+\]
+Writing $\alpha:=2^{19}\tau=2.0010144\ldots$, we have $T/2^{18}-1<q\le T/2^{18}$, so
+$\beta=2\arctan(\tau/q)<2\tau/q<\alpha/(T-2^{18})=2\alpha/(n^2+n-2^{19})$, whence
+$\beta(n+1)^2/4<3$ for all $n\ge10^5$. Under condition~\textup{(i)} ($0.145\,n\le\operatorname{Re}G_1\le0.295\,n$),
+this implies $0<R\le0.295\,n+3$ and $DR\le w(0.295\,n+3)$.
+
+Next, since $x-x^3/3<\arctan x<x$ for $x>0$ and $\frac{33}{32}(2T)<\frac{33}{32}N-1\le B_{\mathrm{len}}\le\frac{33}{32}(2T+n)$
+for $n\ge10^5$, the angle $a_n:=\beta B_{\mathrm{len}}/2$ satisfies
+\[
+  2.063<\frac{33}{32}\alpha\Bigl(1-\frac{\tau^2}{3\cdot19073^2}\Bigr)<a_n<\frac{33}{32}\alpha\cdot\frac{n^2+2n}{n^2+n-2^{19}}<2.064,
+\]
+so $a_n\in(2.063,2.064)\subset(\cpi/2,\cpi)$. Because $0<\sin u<u$ for $u\in(0,\cpi)$ and
+$\sin a_n>0>\sin(2a_n)$, we obtain $S_1/B_{\mathrm{len}}>(\sin a_n)/a_n$ and
+$S_2/B_{\mathrm{len}}<\tfrac12\bigl(1+(\sin 2a_n)/(2a_n)\bigr)$. Alternating Taylor bounds on $[\cpi/2,\cpi]$
+give $\sin a_n\ge\sin(2.064)>0.879$, whence $S_1/B_{\mathrm{len}}>0.879/2.064>0.4258$, and
+$\cos a_n\le\cos(2.063)<-0.472$, whence $S_2/B_{\mathrm{len}}<\tfrac12\bigl(1-\frac{2(0.879)(0.472)}{2\cdot2.064}\bigr)<0.3995$.
+
+\emph{Step 4 (assembly).} Since $\bar c S_1=(n+1)w\,(S_1/B_{\mathrm{len}})$, for $n\ge10^5$ we have
+\[
+  \bar c S_1-DR>0.4258\,(n+1)w-w(0.295\,n+3)=(0.1308\,n-2.5742)w\ge0.1307\,nw,
+\]
+and $B_{\mathrm{len}}S_2-S_1^2<(0.3995-0.4258^2)B_{\mathrm{len}}^2<0.2182\,B_{\mathrm{len}}^2$. Inserting these
+into Step~2 and using $w/B_{\mathrm{len}}\ge(N/32-1)/(33N/32)=\frac1{33}-O(n^{-2})$ together with
+$\frac{w(w-1)}{2B_{\mathrm{len}}}<\frac{(N/32)^2}{2(N+N/32)}=\frac{N}{2112}=\frac{n^2}{2112}+O(n)$ in Step~1 gives
+\[
+  L_{\mathrm{odd}}\;\ge\;\Bigl(\frac{0.1307^2}{66\cdot0.2182}-\frac1{2112}\Bigr)n^2-O(n)\;>\;0.000712\,n^2-O(n)\;>\;0.0006\,n^2-O(n).
+\]
+Therefore $|\Sodd(\pi)|=\binom{n+1}{2}-L_{\mathrm{odd}}\le0.4994\,n^2+Cn$ for a suitable constant $C$. Together
+with $|\Sset(\pi)|\le0.43745\,n^2+Cn$ outside corner~\textup{(i)}, this gives the step-function ceiling
+$0.93745\,n^2+Cn$.
+
+\emph{Completion-of-squares coupling for $\cjoint$.} To sharpen $0.93745$ to $\cjoint=\cjointdec$, replace the
+step-function corner split by the continuous four-way shape penalty of Proposition~\ref{prop:fourway}: writing
+$G=\operatorname{Re}G_1$, Proposition~\ref{prop:fourway} gives
+$|\Sset(\pi)|+P_c\operatorname{dist}(G,[0.1822n,0.257504n])^2\le0.43785\,n^2+O(n)$ with
+$P_c=\tfrac{58923}{200000}$. On the $2\pi+1$ side, for $0\le G\le0.425\,n-O(1)$, the same centered window
+variance of Steps~1--4 retains the quadratic excess $Q_c(0.425\,n-G-O(1))^2$ with $Q_c=\tfrac{137}{2000}$,
+yielding $|\Sodd(\pi)|+Q_c(0.425\,n-G-O(1))^2\le\tfrac{1057}{2112}n^2+O(n)$ (note
+$0.43785+\tfrac{1057}{2112}=0.938323\dots$). When $G\le0$ or $G\ge0.425\,n-O(1)$, the box distance on the
+$\Sset(\pi)$ side is at least $0.182\,n$ or $0.16745\,n$, so adding $|\Sodd(\pi)|\le\binom{n+1}{2}$ already
+gives at most $0.92959\,n^2+O(n)$; when $0\le G\le0.257504\,n+O(1)$, the odd-side excess alone gives
+$0.425\,n-G-O(1)\ge0.16745\,n$ and $|\Sset(\pi)|+|\Sodd(\pi)|\le\cjoint\,n^2+O(n)$. In the remaining overlap
+$0.257504\,n+O(1)\le G\le0.425\,n-O(1)$, put $u=G-0.257504\,n-O(1)\ge0$ and $v=0.425\,n-G-O(1)\ge0$, so
+$u+v\ge\delta_1 n-O(1)$ with $\delta_1=0.16745$. Completing the square,
+$(P_c+Q_c)(P_c u^2+Q_c v^2)=P_c Q_c(u+v)^2+(P_c u-Q_c v)^2\ge P_c Q_c(u+v)^2$, gives
+\begin{align*}
+  |\Sset(\pi)|+|\Sodd(\pi)|&\;\le\;\Bigl(\frac{43785}{100000}+\frac{1057}{2112}-\frac{P_c Q_c}{P_c+Q_c}\,\delta_1^2\Bigr)n^2+O(n)\\
+  &\;=\;0.93676511\dots\,n^2+O(n)\;<\;\cjoint\,n^2+O(n). \qedhere
+\end{align*}
+\end{proof}
+
+\subsection{Remarks on the spread}\label{supp:crit:spread}
+
+\emph{After Proposition~\ref{prop:straight}.} The bound of the proposition is below the number $n(n+1)/2$ of
+runs exactly when $W(\pi)<(n^2-1)/4$.
+So $|\Sset(\pi)|\ge(\tfrac38+\eta)n^2$ needs spread at least $2\eta n^2-O(n)$, while by
+Theorem~\ref{thm:stability} nearly all sums of $2\pi(i)+1$ can be distinct only if the spread is $o(n^2)$: the
+two problems pull the prefix sums in opposite directions. Precisely, since $W(\pi)\le2\max_k|z_k|$: if
+$|\Sset(\pi)|\ge(\tfrac38+\eta)n^2$ with $\eta>0$, then $\max_k|z_k|\ge\eta n^2-\tfrac18(4n+1)$, and
+Theorem~\ref{thm:stability} gives $|\Sodd(\pi)|\le(\tfrac12-\tfrac12\eta^4+o(1))n^2$. At present this concerns
+a hypothetical case: no arrangements with $|\Sset(\pi)|\ge(\tfrac38+\eta)n^2$ for large $n$ are known (the
+largest counts known are those of Theorem~\ref{thm:lower}). Whether arrangements with spread $o(n^2)$ reach
+$(\tfrac38-o(1))n^2$ is Question~\ref{q:straight}.
+
+\emph{After Propositions~\ref{prop:smallspread} and~\ref{prop:mesotrap}.} The proof of Proposition~\ref{prop:smallspread},
+given in Section~\ref{proofs:ss:spread} (Theorem~\ref{thm:smallspreadproof}), is the window count in the
+plane, for the points $(k,z_k/2)$. For sequences with no repeated difference at any lag (sonar sequences) this
+count is due to Erd\H{o}s, Graham, Ruzsa and Taylor, who prove $m<n+5n^{2/3}$ for an $n\times m$ sonar sequence
+\cite[Theorem~4]{EGRT1992}; the proposition counts the repeats. Every permutation has $W(\pi)\ge n-1$, so the
+global-spread bound covers $n-1\le W<2(n+1)$ (from $n=250$ on, Remark~\ref{proofs:rem:range}). For sequences
+without permutation structure, the small global-spread loss cannot be avoided: for an odd prime $p$ the $p$
+numbers $k^2\bmod p$ $(0\le k<p)$ lie in an interval of length $p-1$ with no repeated difference at any lag
+(Theorem~\ref{thm:smallspreadproof}(c)), which underlies Hegyv\'ari's sequence with prefix sums
+$2pk+(k^2\bmod p)$ \cite[proof of Theorem~1]{Hegyvari1986}. By contrast, Proposition~\ref{prop:mesotrap}\textup{(c)}
+replaces maximum spread by $L^2$-variance and $L^1$-deviation, using the variational quadratic and tent
+kernels to force collisions even when isolated outliers drive $W(\pi)$ above $2n$.
+
+\subsection{Constant pair sums}\label{supp:crit:pairs}
+
+The following example illustrates Theorem~\ref{thm:pairs}(c).
+
+\begin{example}\label{crit:ex:five}
+Modulo $5$ the powers of $2$ are $2,4,3,1$. Follow each by its complement to $9$: the permutation
+$2,7,4,5,3,6,1,8$ has the values $5,15,9,11,7,13,3,17$, in pairs of sum $20$. The ten runs made of whole pairs
+take only the values $20,40,60,80$; the other $26$ runs have distinct sums, so $|\Sodd(\pi)|=30$ of $36$.
+\end{example}
+
+A sequence with distinct differences at every lag is a sonar sequence, and
+$k\mapsto\gamma^k\bmod p$ is Welch's construction (see~\cite{GolombTaylor1984}). By Theorem~\ref{thm:pairs}(a),
+no permutation
+of $1,\dots,n$ with $n=2(p-1)$ for which the values $2\pi(i)+1$ have constant pair sums has more sums than the
+one in Theorem~\ref{thm:pairs}(c).
+
+% proof-of: cor:threeeighths
+\begin{proof}[Proof of Corollary~\ref{cor:threeeighths}]
+Let $n\ge4$, let $p$ be the largest prime with $2(p-1)\le n$, $m=p-1$, and $y_k$ as in
+Theorem~\ref{thm:pairs}(c) for some primitive root modulo $p$. Write $y_1,n+1-y_1,\dots,y_m,n+1-y_m$ and then the unused elements of
+$\{1,\dots,n\}$ in any order; this is a permutation, because $y_k\le p-1<n+2-p\le n+1-y_k$. The values
+$2\pi(i)+1$ at the positions $1,\dots,2m$ satisfy the hypotheses of (b) with $C=2n+4$ and
+$x_k=2y_k+1\le2p-1<C/2$, and the condition of (b) holds as in (c). So $\fodd(n)\ge\tfrac32m(m+1)$, and
+$m/n\to\tfrac12$ because the ratio of consecutive primes tends to $1$ (a consequence of the prime number theorem).
+\end{proof}
+
+For the values $\pi(i)$ the arrangements with constant pair sums do worse, whatever the order of the pairs:
+this is Proposition~\ref{crit:prop:third}.
+
+% proof-of: crit:prop:third
+\begin{proof}[Proof of Proposition~\ref{crit:prop:third}]
+Put $N=n+1$ and $x_k=\pi(2k-1)$. By the formulas in the proof of Theorem~\ref{thm:pairs}, with $C=N$, the run
+sums are the multiples $N,2N,\dots,mN$ and the numbers $dN+(N-x_i)$, $dN+x_j$ and $(j-i)N+(x_j-x_i)$ with
+$i<j$; for each $0\le d\le m-1$ each of the first two forms occurs $m-d$ times. Let $B_d$ be the set of the
+$n$ integers strictly between $dN$ and $(d+1)N$. A number of the third form lies in $B_{j-i}$ if $x_j>x_i$ and
+in $B_{j-i-1}$ if $x_j<x_i$. Let $A_\ell$, respectively $D_\ell$, be the number of pairs $i<j$ with $j-i=\ell$
+and $x_j>x_i$, respectively $x_j<x_i$; so $A_\ell+D_\ell=m-\ell$ for $1\le\ell\le m-1$ and $A_0=D_m=0$. Then
+$B_d$ contains the sums of exactly $2(m-d)+A_d+D_{d+1}$ runs, and at most $n$ distinct ones. For an integer
+$0\le t\le m$ use the bound $n$ for $d<m-t$ and the number of runs for $d\ge m-t$. As $A_{m-t}\le t$,
+\[
+  \sum_{d=m-t}^{m-1}(A_d+D_{d+1})=A_{m-t}+\sum_{d=m-t+1}^{m-1}(m-d)\le\frac{t(t+1)}2,
+  \quad\text{so}\quad |\Sset(\pi)|\le m+2m(m-t)+\tfrac32t(t+1).
+\]
+The right-hand side is a quadratic in $t$ with minimum $\tfrac43m^2+2m-\tfrac38$ at $t^*=(4m-3)/6\in[0,m]$; at
+the integer nearest to $t^*$ it is at most $\tfrac43m^2+2m=n^2/3+n$.
+\end{proof}
+
+The reason for the difference between $\tfrac38$ and $\tfrac13$ is Lemma~\ref{lem:readings}(c): the sum of a
+run of the values $2\pi(i)+1$ shows the parity of its length. In Theorem~\ref{thm:pairs} this keeps the two
+kinds of runs of odd length apart from the runs of even length, and what is left is a condition on one lag at
+a time. For the values $\pi(i)$ all kinds of runs fall into the same sets $B_d$, and those with small $d$ are
+overfull.
+
+\subsection{The chain: Artin's conjecture, an example, and the proof of the even-length law}
+\label{supp:crit:chain}
+
+In Theorem~\ref{thm:pairs} all runs made of the same number of whole pairs have the same sum. The chain of
+Definition~\ref{def:chain} lets the pair sums vary.
+
+\emph{Artin's conjecture for $-2$.} There are $172$ primes below $3000$ for which $-2$ is a primitive root
+(Section~\ref{app:cert}). Whether there are infinitely many is
+Artin's conjecture for the integer $-2$. Hooley \cite{Hooley1967} proved Artin's conjecture under the assumption
+that the Riemann hypothesis holds for the Dedekind zeta functions of certain Kummer fields; for $-2$ these are
+the fields $\mathbb{Q}\bigl((-2)^{1/k},e^{2\cpi i/k}\bigr)$ with $k$ squarefree (see
+\cite[pp.~212--213 and 219--220]{Hooley1967}). According to the survey \cite[Section~6.1]{Moree2012} of 2012, the
+statement is not proved without a hypothesis for $-2$ nor for any other single integer.
+
+\begin{example}\label{crit:ex:seven}
+For $p=7$: $w=(1,5,4,6,2,3)$ and $c=(1,1,2,2,2,1)$ for $u=0,\dots,5$, $h=3$, and the chain is
+\[
+\begin{array}{r@{\quad}cccccccccccc}
+\text{position} & 0&1&2&3&4&5&6&7&8&9&10&11\\
+\text{high} & 7&&11&&10&&12&&8&&9&\\
+\text{low} & &4&&6&&2&&3&&1&&5
+\end{array}
+\]
+The arcs $4,11$ and $12,3$, from the positions $1$ and $6$, have the same sum $15$; the arcs $4,11,6,10$ and
+$12,3,8,1$ have the sums $31$ and $24$, which differ by $p$. In Theorem~\ref{thm:evenlaw}(b) these are the
+cases $t=0$,
+$k=1$, where $c(1)=c(0)$, and $t=0$, $k=2$, where $c(2)-c(0)=1$.
+\end{example}
+
+Parts (a) and (b) of Theorem~\ref{thm:evenlaw} are proved in Section~\ref{crit:ss:chain}. That proof contains
+the formulas \eqref{crit:eq:arcs} for the sums $\sigma_0(t,k)$ and $\sigma_1(t,k)$ of the arcs of length $2k$
+that start at the positions $2t$ and $2t+1$, with $a(u)=w(u-1)$ and $b(u)=w(u)+w(u-1)$, and the fact that no sum
+is taken by three arcs of one even length. We first give the complete proof of the general delay-$d$
+even-length coincidence law of Theorem~\ref{thm:delaychain}\textup{(b)} and then finish Theorem~\ref{thm:evenlaw}.
+
+% proof-of: thm:delaychain
+\begin{proof}[Proof of Theorem~\ref{thm:delaychain}\textup{(b)}]
+Let $G=1+g+\dots+g^{d-1}$. Since $(g-1)(g^d+2G)=g^{d+1}+g^d-2\equiv0\pmod p$ and $g\not\equiv1\pmod p$
+(because $p$ is odd and $g$ is a primitive root modulo $p$, so $m=p-1\ge2$), we obtain $g^d+2G\equiv0\pmod p$; in
+particular $G\not\equiv0\pmod p$ since $p\nmid g^d$.
+
+\textup{(i)} Modulo $p$, $a_d(u)=\sum_{j=1}^d w(u-j)\equiv g^{u-d}(1+g+\dots+g^{d-1})=Gg^{u-d}$, whence
+$2a_d(u)+w(u)\equiv g^{u-d}(2G+g^d)\equiv0\pmod p$. Because $1\le w(v)\le p-1$ for every $v\in\Z/m$, we have
+$0<2a_d(u)+w(u)\le(2d+1)(p-1)<(2d+1)p$, so $c_d(u)=(2a_d(u)+w(u))/p$ is an integer in $\{1,\dots,2d\}$.
+Since $g^h\equiv-1\pmod p$ for $h=m/2$, we have $w(u+h)=p-w(u)$, and hence $a_d(u+h)=dp-a_d(u)$ and
+\[
+  c_d(u+h)=\frac{2(dp-a_d(u))+p-w(u)}{p}=2d+1-c_d(u).
+\]
+
+\textup{(ii)} Set $b_d(u)=a_d(u)+w(u)=\sum_{j=0}^d w(u-j)$. Positions $2j,2j+1$ carry $m+w(j)$ and
+$m+1-w(j-d)$, with pair sum $2m+1+w(j)-w(j-d)=2m+1+a_d(j+1)-a_d(j)$, while positions $2j+1,2j+2$ carry
+$m+1-w(j-d)$ and $m+w(j+1)$, with pair sum $2m+1+w(j+1)-w(j-d)=2m+1+b_d(j+1)-b_d(j)$. Summing over
+$t\le j<t+k$, the arcs of length $2k$ starting at $2t$ and $2t+1$ have sums
+\[
+  \sigma_0^{(d)}(t,k)=k(2m+1)+a_d(t+k)-a_d(t),\qquad
+  \sigma_1^{(d)}(t,k)=k(2m+1)+b_d(t+k)-b_d(t).
+\]
+By \textup{(i)}, $b_d(u)=p\,c_d(u)-a_d(u)=a_d(u+h)+p\,(c_d(u)-d)$, so
+\[
+  \sigma_1^{(d)}(t,k)-\sigma_0^{(d)}(t+h,k)=p\,\bigl(c_d(t+k)-c_d(t)\bigr).
+\]
+Modulo $p$, $a_d(u)\equiv Gg^{u-d}$ and $b_d(u)=p\,c_d(u)-a_d(u)\equiv-Gg^{u-d}$, which gives
+\begin{gather*}
+  \sigma_0^{(d)}(t,k)\equiv k(2m+1)+Gg^{t-d}(g^k-1)\pmod p,\\
+  \sigma_1^{(d)}(t,k)\equiv k(2m+1)-Gg^{t-d}(g^k-1)\pmod p.
+\end{gather*}
+For $0<k<m$, $G(g^k-1)\not\equiv0\pmod p$. Thus $\sigma_0^{(d)}(t,k)=\sigma_0^{(d)}(t',k)$ or
+$\sigma_1^{(d)}(t,k)=\sigma_1^{(d)}(t',k)$ forces $g^t\equiv g^{t'}\pmod p$, that is, $t=t'$ in $\Z/m$; and
+$\sigma_0^{(d)}(t',k)=\sigma_1^{(d)}(t,k)$ forces $g^{t'}\equiv-g^t\pmod p$, that is, $t'=t+h$ in $\Z/m$.
+Combined with the shift identity above, this gives \textup{(ii)}, and no sum is taken by three arcs of one
+even length.
+
+\textup{(iii)} Cut the cycle before position $2s$, so the runs of even length $2k<2m$ are the arcs inside
+positions $2s,\dots,2s+2m-1$ (there is one run of length $2m$). With $t,t'\in[s,s+m-1]$, the arc
+$\sigma_1^{(d)}(t,k)$ is a run if and only if $t+k\le s+m-1$, and $\sigma_0^{(d)}(t',k)$ is a run if and only
+if $t'+k\le s+m$. By \textup{(ii)}, every coincidence at length $2k$ pairs $\sigma_1^{(d)}(t,k)$ with
+$\sigma_0^{(d)}(t',k)$ where $t'\equiv t+h\pmod m$ and $c_d(t+k)=c_d(t)$. If $s\le t\le s+h-1$, then $t'=t+h$
+and both arcs are runs exactly when $t+k\le s+h$; writing $u=t+k$ counts the pairs $t<u$ in $[s,s+h]$ with
+$c_d(t)=c_d(u)$. If $s+h\le t\le s+m-1$, then $t'=t-h$ and both arcs are runs exactly when $t+k\le s+m-1$;
+writing $u=t+k$ counts the pairs $t<u$ in $[s+h,s+m-1]$ with $c_d(t)=c_d(u)$. For a cut before $2s+1$, the
+same bookkeeping replaces $[s+h,s+m-1]$ by $[s+h+1,s+m]$. Because no sum is taken three times at one length,
+the number of lost pairs $(\text{length},\text{sum})$ is $\sum_{i=1}^{2d}\bigl(\binom{\alpha_i}{2}+\binom{\beta_i}{2}\bigr)$.
+By Lemma~\ref{lem:readings}, equality of plain sums at equal length coincides with equality in every affine
+reading $A\pi+B$.
+\end{proof}
+
+% proof-of: thm:evenlaw
+\begin{proof}[Proof of Theorem~\ref{thm:evenlaw}\textup{(c)} and \textup{(d)}]
+(c) Applying Theorem~\ref{thm:delaychain}\textup{(b)} with $d=1$ and $g\equiv-2\pmod p$, the intervals of
+index pairs are $I=[s,s+h]$ and $J=[s+h,s+m-1]$ for the cut before $2s$, and $I=[s,s+h]$, $J=[s+h+1,s+m]$
+for the cut before $2s+1$. In both cases $J=h+(I\setminus\{r\})$. Let $\alpha$ be the number of $u\in I$ with
+$c(u)=c(r)$ and $\beta=h+1-\alpha$, so $e=\alpha-\beta$. By $c(u+h)=3-c(u)$ the two levels are taken
+$\alpha-1$ and $\beta$ times on $J$, and the number of pairs is
+\[
+  \tbinom{\alpha}{2}+\tbinom{\beta}{2}+\tbinom{\alpha-1}{2}+\tbinom{\beta}{2}=(\alpha-1)^2+\beta(\beta-1)
+  =\tfrac14\bigl((h-1+e)^2+(h-e)^2-1\bigr)=\tfrac12h(h-1)+\tfrac12e(e-1) .
+\]
+Here $e(e-1)\ge0$, with equality for $e\in\{0,1\}$. To find such a cut, let $\Lambda(s)$ be the number of
+$u\in[s,s+h]$ with $c(u)=2$ minus the number with $c(u)=1$. Then $\Lambda(s)\equiv h+1\pmod2$,
+$\Lambda(s+1)-\Lambda(s)\in\{-2,0,2\}$, and $\Lambda(s+h)=-\Lambda(s)$. If $h$ is odd, $\Lambda$ is even, so
+$\Lambda(s)=0$ for some $s$, and $e=0$ at the cut before position $2s$. If $h$ is even, $\Lambda$ is odd, so
+$\Lambda(s)=-1$ and $\Lambda(s+1)=1$ for some $s$. Passing from $[s,s+h]$ to $[s+1,s+h+1]$ removes $c(s)$ and
+adds $c(s+h+1)$; as $\Lambda$ rises by $2$, $c(s)=1$. Level $1$ occurs once more than level $2$ on $[s,s+h]$,
+so $e=1$ at the cut before position $2s+1$, where $r=s$.
+
+(d) A run of length $2k$ whose entries have sum $\Sigma$ has sum $2\Sigma+2k$ of the values $2\pi(i)+1$; by
+\eqref{crit:eq:arcs} this is $4pk+2\delta$, with $\delta$ a difference of two values of $a$ or of two values
+of $b$. Now $1\le a(u)\le p-1$, and $b(u)=p\,c(u)-a(u)$ lies in $(p/2,p)$ if $c(u)=1$ and in $(p,3p/2)$ if
+$c(u)=2$. So $|2\delta|<2p$ and the sum determines $k$. There are $m^2=n^2/4$ runs of even length, and by
+Lemma~\ref{lem:readings}(c) no run of odd length has an even sum.
+\end{proof}
+
+Thus every cut of the chain has $|\Sodd(\pi)|\le\tfrac12n(n+1)-\tfrac1{32}n^2+\tfrac18n-\tfrac12e(e-1)$, and the
+loss among runs of even length is known exactly; its size at a given cut depends on the balance of the two
+levels on half a period. For $p=7$ it is $3$ at the cut before position $0$ ($e=0$) and $6$ at the cut before
+position $3$ ($e=-2$). For $d=1$, moreover, every even-length coincidence is a link in the sense of
+Remark~\ref{open:rem:oddrepeats} and~\eqref{open:eq:oddrepeats}. On the odd-sum side, a run of odd length
+$m-1=2(h-1)+1$ starting at $2t+1$ has entry sum
+\[
+  \sigma_1(t,h-1)+\bigl(m+1-w(t+h-2)\bigr)=h(2m+1)-m+p-a_1(t)-b_1(t)=h(2m+1)+1-p\,c_1(t),
+\]
+using $b_1(t+h-1)-w(t+h-2)=w(t+h-1)=p-w(t-1)=p-a_1(t)$, while a run of odd length $m+1=2h+1$ starting at
+$2t$ has entry sum
+\[
+  \sigma_0(t,h)+\bigl(m+w(t+h)\bigr)=h(2m+1)+m+a_1(t+h)-a_1(t)+w(t+h)=h(2m+1)+m+2p-p\,c_1(t),
+\]
+using $a_1(t+h)+w(t+h)=2p-w(t-1)-w(t)$. Because $c_1(t)\in\{1,2\}$, all links pile onto at most these four
+heavy odd sums (at $p=557$, $38{,}513$ links produce $34{,}607$ lost odd sums: $34{,}054$ twice-hit sums and
+$553=p-4$ for the four heavy sums).
+
+\emph{On Figure~\ref{fig:chain}.} The figure shows the chain for $p=61$, so $m=60$, $h=30$ and $n=120$. Above:
+the points
+$w(u-1)/p$ for $u\in\Z/m$. By Theorem~\ref{thm:evenlaw}\textup{(a)} the level $c(u)$ is $2$ where the point lies
+above $\tfrac12$ (filled) and $1$ where it lies below (open); the second half of the period is the first half
+reflected in the line $\tfrac12$, because $w(u+h)=p-w(u)$. Below: for each of the $120$ cuts, the number of runs
+of even length of the cut permutation minus the number of distinct pairs $(\text{length},\text{sum})$ among
+them; squares for the cut before position $2s$, diamonds for the cut before position $2s+1$. At every cut the
+number equals $\tfrac12h(h-1)+\tfrac12e(e-1)$, with $e$ as in Theorem~\ref{thm:evenlaw}\textup{(c)}; its least
+value $435=n^2/32-n/8$ is taken at $12$ cuts and its greatest value is $480$.
+
+\subsection{The runs of odd length}\label{supp:crit:odd}
+
+The constant $\tfrac1{36}$ of Remark~\ref{crit:rem:heur} arises as follows. An arc of
+$2k+1$ positions of the chain starting at $2t$ and one starting at $2u+1$ have the same sum if and only if
+$w(t+k)+w(t+k-1)+w(u)+w(u-1)=w(t-1)+w(u+k)+1$ (Section~\ref{crit:ss:chain}).
+Since $w(v)+w(v-1)=p\,c(v)-w(v-1)$, this condition is
+\begin{equation}\label{crit:eq:oddcond}
+  p\,\bigl(c(t+k)+c(u)\bigr)=w(t-1)+w(t+k-1)+w(u-1)+w(u+k)+1 .
+\end{equation}
+Two runs of different odd lengths have equal sums of the values $2\pi(i)+1$ only if one starts at an even
+position, the other at an odd position, and the second is longer by two (Proposition~\ref{crit:prop:freeze}
+and Remark~\ref{crit:rem:kinds} below); the condition is then
+\eqref{crit:eq:oddcond} with $c(u)-2$ in place of $c(u)$ and $w(u+k+1)$ in place of $w(u+k)$. Modulo $p$ each
+condition determines $w(u-1)$ from $w(t-1)$ and $w(t+k-1)$, unless $k=h-1$, respectively $k=h-2$, and unless $w(t-1)+w(t+k-1)+1$ is divisible by $p$, when there is no such $u$. Put $\xi=w(t-1)/p$, $\eta=w(t+k-1)/p$ and
+$\zeta=w(u-1)/p$ for this $u$. As $c(v)=2$ exactly when $w(v-1)>p/2$, the two conditions become
+\[
+  \lfloor\xi+\eta+\zeta\rfloor=1+[\,\eta>\tfrac12\,]+[\,\zeta>\tfrac12\,]\qquad\text{and}\qquad
+  \lfloor\xi+\eta+\zeta\rfloor+1=[\,\eta>\tfrac12\,]+[\,\zeta>\tfrac12\,] ,
+\]
+and each of them cuts out a subset of the unit cube of volume $\tfrac18+\tfrac1{48}+\tfrac1{48}=\tfrac16$. A cut
+contains $m-k$ runs of length $2k+1$ of each kind, so the two runs of a pair both lie in the cut with frequency
+about $(m-k)^2/m^2$, and $\sum_{k<m}(m-k)^2/m\approx\tfrac13m^2$. If the points $(\xi,\eta,\zeta)$ and the three
+positions $t$, $t+k$, $u$ are jointly equidistributed, each condition therefore has about
+$\tfrac16\cdot\tfrac13\,m^2=\tfrac1{72}n^2$ solutions inside a cut, and $\tfrac1{72}+\tfrac1{72}=\tfrac1{36}$.
+Section~\ref{app:odd} proves the count for the sets that occur, with the error term of Theorem~\ref{thm:oddlaw}. The
+formal proof of Theorem~\ref{thm:oddchain} bounds two counts of this kind for its own arrangements, from
+above, each by $\tfrac1{18}(1+\tfrac1D)\varphi^2$; at $n=2q^k$ this is $(1-\tfrac1q)^2(1+\tfrac1D)\,n^2/72$.
+
+Exact counts for the cut before position $0$ at seven primes are in Remark~\ref{odd:rem:size}: for $p=2837$ the
+two numbers of pairs are $443{,}834$ and $448{,}672$, and $n^2/72=446{,}827.6$. The number of runs of odd length
+exceeds the number of odd elements of $\Sodd(\pi)$ by exactly the sum of the two numbers of pairs and a remainder
+of at most $2h-1$, which comes from the lengths $m+1$ and $m-1$ (Theorem~\ref{odd:thm:structure}).
+
+\emph{After Corollary~\ref{cor:oddlawlimsup}.} The hypothesis of the corollary holds under the assumption of
+Hooley's theorem \cite{Hooley1967} (see Section~\ref{supp:crit:chain}). Without a hypothesis,
+Corollary~\ref{cor:oddlimsup} gives the lower bound
+$\coddlow$, which is about $0.00014$ smaller and rests on a formal proof.
+
+\subsection{The certificate for the powers of a prime, and exact counts}\label{supp:crit:cert}
+
+The arrangements modulo $q^k$ of Theorem~\ref{thm:oddchain} and the chain of Definition~\ref{def:chain}, which
+has a prime modulus, are different arrangements. A complete elementary written proof of
+Theorem~\ref{thm:oddchain}\textup{(i)} (with a threshold $K_0$ depending on $D$ only) and the deduction of
+part~\textup{(iii)} are given in Section~\ref{app:primepowers}; the Lean statements behind
+Theorem~\ref{thm:oddchain} are listed in Section~\ref{cert:odd}. In the formal proof of
+(iii) the threshold for $k$ is at least a number of $178$ digits (Table~\ref{cert:tab:content}). Part (i)
+bounds $|\Sodd(\pi)|$ in terms of $\varphi^2$,
+not of $n^2$, and is of interest only for $n$ close to $2q^k$.
+
+\emph{What the certificate is.} The permutation of Theorem~\ref{thm:oddchain}(i) and the three bounds of its
+formal proof are described after Corollary~\ref{cor:oddlimsup} in the paper. The bounds hold for $k\ge K_0$. The
+one for equal even lengths concerns a sum of two squares of the kind in the proof of
+Theorem~\ref{thm:evenlaw}(c). All three are equidistribution statements for the powers of $-2$ modulo $q^k$ (the
+balance of the two levels, and two for the odd lengths). The constant
+$\bigl(\tfrac{q-1}q\bigr)^2\bigl(\tfrac{127}{288}-\tfrac1{2(q-1)}\bigr)$ increases with $q$ and stays below
+$\tfrac{127}{288}$, and $10007=2\cdot5003+1$ is the only prime for which the two conditions are verified
+formally (Theorem~\ref{thm:oddchain}(ii)); a larger qualifying prime would give a larger number. File and theorem names are in
+Sections~\ref{app:formal} and~\ref{app:cert}.
+
+\emph{On Corollary~\ref{cor:oddlimsup}.} The corollary is a lower bound along the powers of one prime. It separates the two
+upper limits without determining either: the margin $\coddlow-\cmaxup<0.003$ is the distance between a lower bound
+for one of them and an upper bound for the other, and the distance
+between the two upper limits themselves is not known. The corollary does not follow from part (iii) of Theorem~\ref{thm:oddchain} alone, which compares $\fodd(n)$
+and $f(n)$ on a thin set of $n$. For $4\le n\le20$ the
+inequality $\fodd(n)>f(n)$ follows from Proposition~\ref{prop:triangular} and Table~\ref{tab:perfect}. The lower limits
+are not compared: the only lower bound valid for all large $n$ is Corollary~\ref{cor:threeeighths}, and
+$\tfrac38<\cmaxup$.
+
+\emph{The arithmetic $\tfrac12-\tfrac1{32}-\tfrac1{36}$, for the chain and for its variant modulo
+$q^k$ only \textup{(}Remark~\ref{crit:rem:arith}\textup{)}.}
+In that remark $\nu=2\varphi$, which is $n(q-1)/q$ at $n=2q^k$. For the chain of
+Definition~\ref{def:chain} the two terms can be compared with exact counts:
+at $p=2837$, cut before position $0$ ($n=5672$, $e=17$), the number of runs of even length exceeds the number
+of even elements of $\Sodd(\pi)$ by $1{,}004{,}789=\tfrac12h(h-1)+\tfrac12e(e-1)$, the number of runs of odd
+length exceeds the number of odd elements by $895{,}339$, against $n^2/36=893{,}655.1$, and
+$|\Sodd(\pi)|=14{,}188{,}500=\tfrac{127}{288}n^2+1725.1$. The permutation of Theorem~\ref{thm:oddchain} for $q=2837$,
+$k=1$, $n=5674$ has $|\Sodd(\pi)|=14{,}195{,}078=\tfrac{127}{288}n^2-1703.4$ (exact counts,
+Section~\ref{app:cert}). For the chain, $\tfrac{127}{288}$ is the limit of $|\Sodd(\pi)|/n^2$ along the primes of
+Definition~\ref{def:chain}, if there are infinitely many (Theorem~\ref{thm:oddlaw}). It is not shown to be an
+upper bound for $\fodd(n)/n^2$.
+
+\subsection{What is not proved}\label{supp:crit:not}
+
+To Remark~\ref{rem:notproved} we add what is proved: a loss of order $n^2$ whenever some $|z_k|$ is of order
+$n^2$ (Theorem~\ref{thm:stability}), when the global spread satisfies $W(\pi)\le2(1-\varepsilon)(n+1)$
+(Proposition~\ref{prop:smallspread}), when $\pi$ alternates in parity (Theorem~\ref{thm:altodd}), or when $\pi$
+falls into any of the localized block, modular-bias, or low-$L^1$/low-$L^2$ kernel traps of
+Proposition~\ref{prop:mesotrap}. Only the remaining narrow mesoscopic strip of
+Proposition~\ref{prop:mesotrap}\textup{(b)(v)} is unruled. We do not know whether $\fodd(n)<n(n+1)/2$ for all
+large $n$ (Question~\ref{q:nosidon}), nor whether $\limsup_n\fodd(n)/n^2<\tfrac12$ (Question~\ref{q:half}).
+
+\subsection{The chain and the second arrangement}\label{s6:ss:chain}
+
+This subsection proves the statements of Section~\ref{crit:ss:sparse} about the spread of the chain and about
+the second arrangement, and gives further counts.
+
+\begin{proposition}[Spread and affine freeze of the chain]\label{crit:prop:freeze}
+Let $A\ge1$ and $B\ge0$ be coprime integers.
+\begin{enumerate}
+\item[\textup{(a)}] Every cut $\pi$ of the chain of Definition~\ref{def:chain} has spread $W(\pi)=\tfrac32n-1$.
+\item[\textup{(b)}] If two runs of a permutation $\pi$ of $\{1,\dots,n\}$, of lengths $L<L'$, have the same sum
+  in $A\pi+B$, then $L'-L=jA$ for some integer $j\ge1$ satisfying $j\,\bigl(A(n+1)+2B\bigr)\le2W(\pi)$.
+\item[\textup{(c)}] Hence, for every cut $\pi$ of the chain: if $A\ge3$, no two runs of different lengths have
+  the same sum in $A\pi+B$, so $|\Sset_{A,B}(\pi)|=E(\pi)$; and two runs of different lengths with the same
+  sum in $2\pi+1$ differ in length by two.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\textup{(a)} For $j\in\Z$, let $\theta(j)$ be twice the sum of the entries at the positions $0,\dots,j-1$ of
+the chain (counted modulo $n$, with $\theta(0)=0$), minus $j(n+1)$. Because the sum of all $n$ entries is
+$n(n+1)/2$, the function $\theta$ has period $n$, and the cut before position $s$ satisfies
+$z_k=\theta(s+k)-\theta(s)$ for $0\le k\le n$. Positions $2j$ and $2j+1$ carry $m+w(j)$ and $m+1-w(j-1)$, whose
+sum is $n+1+w(j)-w(j-1)$. Summing in pairs gives $\theta(2t)+2w(-1)=2a$ where $a=w(t-1)$, and then adding
+$2\bigl(m+w(t)\bigr)-(n+1)=2w(t)-1$ and substituting $w(t)=p\,c(t)-2a$ yields
+\[
+  \theta(2t)+2w(-1)=2a,\qquad \theta(2t+1)+2w(-1)=2a+2w(t)-1=2p\,c(t)-2a-1.
+\]
+As $t$ runs over $\Z/m$, the integer $a=w(t-1)$ takes each value in $\{1,\dots,p-1\}$ once, and by
+Theorem~\ref{thm:evenlaw}\textup{(a)} we have $c(t)=1$ when $a<p/2$ and $c(t)=2$ when $a>p/2$. Therefore the
+even-position values $2a$ lie in $[2,2p-2]$ and attain $2$ uniquely at $a=1$ (that is, $t\equiv1\pmod m$,
+position $2\pmod n$), while the odd-position values lie in $[p,2p-3]$ when $a<p/2$ and in $[2p+1,3p-2]$ when
+$a>p/2$, attaining $3p-2$ uniquely at $a=(p+1)/2$ (where $w(t)\equiv-2a\equiv-1\pmod p$, so $t\equiv h\pmod m$,
+position $2h+1=m+1\pmod n$). Thus $W(\pi)=(3p-2)-2=3p-4=\tfrac32n-1$ at every cut.
+
+\textup{(b)} By Lemma~\ref{lem:readings}\textup{(a)}, the two runs satisfy $L'-L=jA$ and $\Sigma-\Sigma'=jB$
+for some integer $j$, where $\Sigma$ and $\Sigma'$ are their sums of entries $\pi(i)$; since $L<L'$ and $A\ge1$,
+we have $j\ge1$. A run of length $L$ starting after position $i$ satisfies $2\Sigma=L(n+1)+z_{i+L}-z_i$, and
+similarly for the second run, so
+\[
+  2jB=2(\Sigma-\Sigma')=-(L'-L)(n+1)+(z_{i+L}-z_i)+(z_{i'}-z_{i'+L'})\;\le\;-jA(n+1)+2W(\pi),
+\]
+which rearranges to $j\,\bigl(A(n+1)+2B\bigr)\le2W(\pi)$.
+
+\textup{(c)} Since $2W(\pi)=3n-2<3(n+1)\le A(n+1)+2B$ whenever $A\ge3$ and $B\ge0$, part~\textup{(b)} leaves
+no integer $j\ge1$, so Lemma~\ref{lem:readings}\textup{(b)} gives $|\Sset_{A,B}(\pi)|=E(\pi)$. For
+$(A,B)=(2,1)$, part~\textup{(b)} reads $j(2n+4)\le3n-2$, which forces $j=1$ and hence $L'-L=2$.
+\end{proof}
+
+\begin{remark}[Which runs can collide in $2\pi+B$ and in $\pi$]\label{crit:rem:kinds}
+Let $\pi$ be a cut of the chain of Definition~\ref{def:chain}. By the proof of
+Proposition~\ref{crit:prop:freeze}\textup{(a)}, the shifted function $\theta(x)+2w(-1)$ lies in $[2,2p-2]$ at
+even positions $x$ and in $[p,3p-2]$ at odd positions $x$ of $\Z/n$. Hence, for a run of length $L$ and entry
+sum $\Sigma$ starting at position $b\in\Z/n$ of the chain, the quantity
+$\delta=2\Sigma-L(n+1)=\theta(b+L)-\theta(b)$ satisfies:
+\begin{itemize}
+\item $|\delta|\le2p-2$ if $L$ is even;
+\item $-p+2\le\delta\le3p-4$ if $L$ is odd and $b$ is even;
+\item $-3p+4\le\delta\le p-2$ if $L$ and $b$ are both odd.
+\end{itemize}
+If two runs of lengths $L<L'$ have the same sum in $A\pi+B$ (with $A\ge1$ and $B\ge0$ coprime), write $\delta$
+for the shorter run (starting at $b$) and $\delta'$ for the longer run (starting at $b'$). By
+Proposition~\ref{crit:prop:freeze}\textup{(b)}, $L'-L=jA$ with $j\ge1$ and
+$\delta-\delta'=2(\Sigma-\Sigma')+(L'-L)(n+1)=j\,\bigl(A(n+1)+2B\bigr)$. When $L'-L=2$, both lengths have the
+same parity, and the ranges above give $\delta-\delta'\le4p-4$ if both lengths are even, and
+$\delta-\delta'\le4p-6$ if both lengths are odd except when $b$ is even and $b'$ is odd (in which case
+$\delta-\delta'\le6p-8=2W(\pi)$).
+
+For the reading $2\pi+B$ with $B\ge1$ odd, we have $A(n+1)+2B=4p-2+2B\ge4p$; since $2\cdot4p>6p-8$, this
+forces $j=1$ ($L'-L=2$) and $\delta-\delta'\ge4p>4p-4>4p-6$. Thus any two runs of different lengths with the
+same sum in $2\pi+B$ have odd lengths $L$ and $L+2$, with the shorter starting at an even position of the chain
+and the longer at an odd position. If moreover $B\ge p-2$, then $\delta-\delta'=4p-2+2B\ge6p-6>6p-8$, so no
+such pair exists and $|\Sset_{2,B}(\pi)|=E(\pi)$. For the plain reading $\pi$ ($A=1,B=0$), we have
+$A(n+1)+2B=2p-1$; since $3(2p-1)=6p-3>6p-8$, we get $j\in\{1,2\}$, so the lengths differ by at most two, and
+when they differ by two ($j=2$) we have $\delta-\delta'=4p-2>4p-4>4p-6$, forcing again the same configuration:
+both lengths odd, shorter starting at an even position and longer at an odd position.
+\end{remark}
+
+\emph{The second arrangement.} Let $n=p$ and let the arrangement be as in Section~\ref{crit:ss:sparse}. Its
+$t$-th pair, $0\le t<m'$, is $(x_t,\;p-x_{t-1})$, with $x_{-1}=x_{m'-1}=(p+1)/2$, and has the sum $p+x_t-x_{t-1}$.
+Hence $z^p_{2t}=2x_{t-1}-(p+1)$ for $1\le t\le m'$, a number between $1-p$, taken at $t=1$, and $p-3$; the
+numbers $z^p_{2t+1}=z^p_{2t}+2x_t-p$ lie between $2-p$ and $p-2$; and $z^p_0=0$, $z^p_p=p$. So
+$W_p=p-(1-p)=2p-1$. Consider the runs of $2k$ entries that contain neither the second nor the last entry. One
+that begins at an odd position consists of the pairs $t,\dots,t+k-1$ with $t\ge1$ and has the sum
+$kp+x_{t+k-1}-x_{t-1}$, which is $x_{t-1}\bigl((-2)^k-1\bigr)$ modulo $p$. One that begins at an even position,
+with the entry $p-x_{s-1}$, $s\ge1$, has the sum $kp+(x_{s+k}+x_{s+k-1})-(x_s+x_{s-1})$, which is
+$-x_{s-1}\bigl((-2)^k-1\bigr)$ modulo $p$. As $(-2)^k\not\equiv1$ for $0<k<p-1$, and $-x_{s-1}=x_{s-1+m'}$ is
+not among $x_0,\dots,x_{m'-1}$, two different runs of this kind and of the same even length have different sums.
+For each even length at most three runs contain the second or the last entry, so fewer than $2n$ sums are lost
+among runs of equal even length ($480$ at $p=1109$). The pairs of runs with equal sums, counted by the
+difference of their lengths at $p=1109$: in the reading $2\pi+1$, $34{,}254$ pairs of equal length and
+$67{,}605$ pairs whose lengths differ by two; in the reading $3\pi+1$, $34{,}254$ and $8{,}509$ pairs whose
+lengths differ by three; no other difference occurs.
+
+\emph{The two arrangements in other readings.} For the two arrangements of Table~\ref{tab:chains} the readings
+$6\pi+1$, $6\pi+5$ and $6\pi+7$ give the same four decimals as $6\pi+17$.
+

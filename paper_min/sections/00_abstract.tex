@@ -1,0 +1,16 @@
+\begin{abstract}
+For a permutation $\pi$ of $1,\dots,n$ let $S(\pi)$ be the set of sums of runs of consecutive entries, and let
+$g(n)$ be the smallest value of $|S(\pi)|$. These sums are the positive differences of the $n+1$ prefix sums of
+$\pi$, a set $A$ of integers whose consecutive differences are $1,\dots,n$ in some order, so that $2g(n)+1$ is the
+least size of $A-A$ for such a set. We prove $(n+1)\sqrt{n/8}<g(n)$ for every $n$ and $g(n)<n^{1.7635}$ for all
+large $n$. The lower bound is Solymosi's theorem on sets with distinct consecutive differences, with the constant
+of his proof made explicit; the upper bound improves the exponent $1.9843$ announced by Korsky. The permutations
+are defined through the digits of the position in a fixed base. In base $3$ we prove
+$g(2\cdot3^k)\le8^k+7^k+2\cdot3^k-1$, and a two-term recursion gives the exponent $1.8185$; in base $16$ the bound
+$g(2\cdot16^k)\le4\cdot132.8647^k+2\cdot16^k$ and its extension to every $n$ have formal proofs in Lean~4. The same
+bounds hold for the values $2\pi(i)+1$. The prefix sums of the permutations in base $3$ form sets $A$ with
+consecutive differences $1,\dots,n$ and $|A+A|<2n^{1.7487}$, an exponent below that of the sets with distinct
+consecutive differences constructed by Ruzsa and Solymosi, and the difference sets of the permutations in base
+$16$ answer a question of Konieczny in the negative for every $\delta<0.2365$. We tabulate $g(n)$ for $n\le12$ and
+state open questions.
+\end{abstract}

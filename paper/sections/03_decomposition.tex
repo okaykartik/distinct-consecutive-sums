@@ -1,0 +1,379 @@
+% Section 3: Residue-class decomposition, circulation polytopes, and cross-class links.
+% Labels defined here: sec:decomp, decomp:ss:test, pa:lem:test, pa:eq:slackid, pa:eq:U,
+% decomp:ss:polytope, lem:parity, prop:profile, count:eq:profile, count:eq:pbound,
+% lem:qvar, thm:polytope, decomp:ss:links, open:rem:oddrepeats, open:eq:oddrepeats,
+% decomp:eq:antipile, decomp:prop:loss, decomp:eq:loss, decomp:prop:forced, decomp:eq:forced.
+% In the supplement (supp/S_sec3.tex): s2:ss:parity, rem:residue, count:tab:fp, s3:ss:polytope,
+% s6:ss:fixedparity, s6:tab:links.
+\providecommand{\pbound}{\Theta}   % the parity bound of a permutation, Proposition prop:profile
+
+\section{Residue-class decomposition, circulation polytopes, and cross-class links}\label{sec:decomp}\label{sec:decomposition}
+
+The density and residue-class bounds of Section~\ref{sec:triad} constrain consecutive sums through global interval
+lengths and individual progressions. To go further, one partitions the prefix sums by their residue classes modulo
+$q\ge 2$ and compares the runs within and across classes against the available targets. This section develops that
+machinery in three steps: test-function multiplicity accounting and the $L^1$ shortfall identity
+(Section~\ref{decomp:ss:test}), the parity bound, the universal $q$-residue variance inequality, and the
+circulation polytope characterizing all asymptotic residue-class distributions (Section~\ref{decomp:ss:polytope}), and
+the exact cross-class link identity uniting fixed-parity permutations of $1,\dots,n$ with the cyclic chain in
+$2\pi+1$ (Section~\ref{decomp:ss:links}). Proofs and supporting tables omitted here appear in
+Section~\ref{supp:sec3} of the supplement.
+
+\subsection{Multiplicity accounting, test functions, and the \texorpdfstring{$L^1$}{L1} shortfall identity}\label{decomp:ss:test}
+
+Let $a=(a_1,\dots,a_n)$ be a sequence of positive integers with prefix sums $0=P_0<P_1<\dots<P_n=T$. For each integer
+$s\in\{1,\dots,T\}$, let $m_a(s)$ denote the \emph{multiplicity} of $s$ as a consecutive sum of $a$, that is, the number
+of runs $(i,j)$ ($0\le i<j\le n$) with $P_j-P_i=s$; we also write $r(s)=m_a(s)$ (and $r_\pi(s)=m_\pi(s)$ for a
+permutation $\pi$). Let $\mathbf{1}_{m_a(s)=0}$ be the hole indicator of integers in $\{1,\dots,T\}$ that are not run
+sums of $a$. Since $\sum_{s=1}^{T} m_a(s)=\binom{n+1}{2}$, the total \emph{excess multiplicity}
+$\sum_{s\le T,\ m_a(s)\ge 1}(m_a(s)-1)=\sum_{s=1}^{T}(m_a(s)-1)^{+}$ counts the repetitions among the runs, while
+$\sum_{s=1}^{T}\mathbf{1}_{m_a(s)=0}=T-|\Sset(a)|$ counts the missed integers in $\{1,\dots,T\}$. For a permutation
+$\pi$ of $\{1,\dots,n\}$, the total equals the number of runs, $T=N:=\binom{n+1}{2}$.
+
+\begin{lemma}[Test functions\,\leanokw]\label{pa:lem:test}
+Let $a$ be a sequence of positive integers with total $T$, let $r(s)=m_a(s)$ be the multiplicity of $s$ among its
+consecutive sums, and let $\lambda\colon\{1,\dots,T\}\to[0,1]$. Then
+\begin{equation}\label{pa:eq:slackid}
+  \sum_{s=1}^{T}\lambda(s)+\sum_{\rho}\bigl(1-\lambda(\sigma(\rho))\bigr)
+  =|\Sset(a)|+\sum_{s=1}^{T}\bigl(1-\lambda(s)\bigr)\bigl(r(s)-1\bigr)^{+}+\sum_{s\le T,\ r(s)=0}\lambda(s),
+\end{equation}
+where the second sum on the left ranges over all runs $\rho$ of $a$ with their sums $\sigma(\rho)$; in particular, the
+left-hand side is at least $|\Sset(a)|$. For a permutation $\pi$ of $\{1,\dots,n\}$, which has $T$ runs, the left-hand
+side is $U_\lambda(\pi)$, and
+\begin{equation}\label{pa:eq:U}
+  |\Sset(\pi)|\;\le\;U_\lambda(\pi):=T+\sum_{s=1}^{T}\lambda(s)-\sum_{0\le i<j\le n}\lambda(P_j-P_i).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The left-hand side of \eqref{pa:eq:slackid} is $\sum_{s=1}^{T}\bigl(\lambda(s)+(1-\lambda(s))r(s)\bigr)$, while
+$|\Sset(a)|=\sum_{s=1}^{T}\min(1,r(s))$. For every integer $r\ge 0$ and every $\lambda\in[0,1]$, the quantity
+$\lambda+(1-\lambda)r$ equals $\lambda$ when $r=0$ and $1+(1-\lambda)(r-1)$ when $r\ge 1$. Summing over $s$ gives
+\eqref{pa:eq:slackid}, and \eqref{pa:eq:U} follows because the two non-negative remainder terms drop when $\lambda$ takes
+values in $[0,1]$.
+\end{proof}
+
+Taking the constant test function $\lambda\equiv\tfrac12$ in \eqref{pa:eq:slackid} for a permutation $\pi$ of
+$\{1,\dots,n\}$, where $T=N=\binom{n+1}{2}$, yields the \emph{$L^1$ shortfall identity}
+\[
+  |\Sset(\pi)|\;=\;N-\frac{1}{2}\sum_{s=1}^{N}\bigl|m_\pi(s)-1\bigr|.
+\]
+In words, the shortfall $N-|\Sset(\pi)|$ equals both the number of missed integers in $\{1,\dots,N\}$ and the total
+excess multiplicity $\sum_{s\le N,\ m_\pi(s)\ge 1}(m_\pi(s)-1)$; in particular, by Theorem~\ref{thm:upper} in
+Section~\ref{sec:max}, every permutation misses at least $0.062\,n^2-O(n)$ integers of $\{1,\dots,N\}$. Other choices of
+$\lambda$ yield the main upper bounds of this paper: taking $\lambda$ to be the indicator of the even integers gives
+Lemma~\ref{lem:parity} below; taking $\lambda$ to be the indicator of $\{s\le T/2\}$ gives
+$|\Sset(\pi)|\le\lfloor T/2\rfloor+{}$the number of runs with sum above $T/2$, the starting step of
+Konieczny~\cite[Section~5.1]{Konieczny2015}; and taking cosine polynomials yields Theorems~\ref{thm:upper}
+and~\ref{thm:corner} and Proposition~\ref{prop:fixedparity}.
+
+\subsection{Parity, general \texorpdfstring{$q$}{q}-residue variance, and the circulation polytope}\label{decomp:ss:polytope}
+
+We begin with $q=2$, the test function $\lambda=\mathbf{1}_{\text{even}}$.
+
+\begin{lemma}[Parity lemma\,\leanok]\label{lem:parity}
+Let $a$ be a sequence of positive integers with prefix sums $P_0,\dots,P_n$ and total $T$, and let $z_0$ and $z_1$ be
+the numbers of even and of odd prefix sums among $P_0,\dots,P_n$. Then exactly $z_0 z_1$ runs have an odd sum, and
+\[
+  |\Sset(a)|\;\le\;\Big\lfloor\frac T2\Big\rfloor+z_0 z_1 .
+\]
+\end{lemma}
+
+\begin{proof}
+A run $(i,j)$ ($0\le i<j\le n$) has sum $P_j-P_i$, which is odd precisely when $P_i$ and $P_j$ have opposite parities;
+there are $z_0 z_1$ such pairs. Every element of $\Sset(a)$ lies in $[1,T]$: the even elements are among the
+$\lfloor T/2\rfloor$ even integers in $[1,T]$, and the odd elements are sums of the $z_0 z_1$ runs with an odd sum.
+\end{proof}
+
+By Lemma~\ref{lem:parity}, a permutation has fewer distinct run sums when its prefix sums concentrate in one parity. For
+a sequence $a$, let $e_0$ (respectively $e_1$) be the number of even entries $a_i$ preceded by an even (respectively odd)
+number of odd entries among $a_1,\dots,a_{i-1}$. A permutation $\pi$ has \emph{fixed parity} if $e_0=0$ or $e_1=0$, that
+is, if the number of odd entries preceding an even entry has the same parity for every even entry (for instance, when all
+even entries precede all odd entries, so $e_1=0$).
+
+\begin{proposition}[Parity profile\,\leanokw]\label{prop:profile}
+Let $a$ be a sequence of positive integers with exactly $m$ odd entries. Then
+\begin{equation}\label{count:eq:profile}
+  z_0=\Big\lfloor\frac m2\Big\rfloor+1+e_0,\qquad z_1=\Big\lceil\frac m2\Big\rceil+e_1 .
+\end{equation}
+Consequently, for a permutation $\pi$ of $\{1,\dots,n\}$, where $m=\lceil n/2\rceil$ and $e_0+e_1=\lfloor n/2\rfloor$,
+\begin{equation}\label{count:eq:pbound}
+  |\Sset(\pi)|\;\le\;\pbound(\pi):=\Big\lfloor\frac{n(n+1)}4\Big\rfloor
+      +\Big(\Big\lfloor\frac m2\Big\rfloor+1+e_0\Big)\Big(\Big\lceil\frac m2\Big\rceil+e_1\Big).
+\end{equation}
+\begin{enumerate}
+\item[\textup{(a)}] \textup{(Fixed parity.)} If $e_1=0$, then
+  $\pbound(\pi)=\lfloor n(n+1)/4\rfloor+\lceil m/2\rceil\,(n+1-\lceil m/2\rceil)$; if $e_0=0$, then
+  $\pbound(\pi)=\lfloor n(n+1)/4\rfloor+(\lfloor m/2\rfloor+1)(n-\lfloor m/2\rfloor)$. The second value is at least the
+  first, with equality precisely when $m$ is odd, and it is at most $\tfrac7{16}n^2+\tfrac98 n$. When $4\mid n$, the two
+  values are $\tfrac7{16}n^2+\tfrac n2$ and $\tfrac7{16}n^2+n$.
+\item[\textup{(b)}] \textup{(Converse.)} For every permutation $\pi$ of $\{1,\dots,n\}$,
+  $\pbound(\pi)\ge\tfrac7{16}n^2+\tfrac{n-1}{2}\ge\tfrac7{16}n^2$; among all permutations of $\{1,\dots,n\}$, the
+  bound $\pbound(\pi)$ is smallest precisely when $e_1=0$, and also when $e_0=0$ if $m$ is odd.
+\end{enumerate}
+\end{proposition}
+
+The proof of Proposition~\ref{prop:profile} and small-$n$ data comparing $f(n)$ with the fixed-parity maxima are in
+Section~\ref{s2:ss:parity} of the supplement (Table~\ref{count:tab:fp}); the formal statement covers a weaker form of
+part~\textup{(a)} and omits part~\textup{(b)} (Appendix~\ref{papp:formal}). In fixed-parity arrangements with $n=4h$,
+$z_0:z_1$ is $3:1$ (roughly $3h$ against $h$), saturating the leading coefficient $\tfrac7{16}=\tfrac14+\tfrac3{16}$.
+By part~\textup{(b)}, however, $\tfrac7{16}$ is merely the floor of parity counting, not a bound on $f(n)$: for $n=8$,
+$f(8)=32$ while the fixed-parity maximum is $31$, and whether fixed-parity arrangements approach $f(n)$ asymptotically
+remains open (Question~\ref{q:fixedparity}).
+
+The same residue counting extends to an arbitrary modulus $q\ge 1$. For a permutation $\pi$ of $\{1,\dots,n\}$ and each
+residue class $r\in\Z/q\Z$, let
+\[
+  z_r=\#\{0\le j\le n : P_j\equiv r\pmod q\}
+\]
+be the number of prefix sums in residue class $r$, so that $\sum_{r\in\Z/q\Z}z_r=n+1$. Define the \emph{$q$-residue
+variance}
+\[
+  V_q(\pi):=\sum_{r\in\Z/q\Z}\bigl(qz_r-(n+1)\bigr)^2 .
+\]
+Note that for $q=2$, $V_2(\pi)=2(z_0-z_1)^2$ and the number of odd-sum runs is
+$z_0 z_1=\tfrac14\bigl((n+1)^2-(z_0-z_1)^2\bigr)=\tfrac14(n+1)^2-\tfrac18 V_2(\pi)$. The next lemma records the exact
+general-$q$ identity and ceiling.
+
+\begin{lemma}[Universal $q$-residue variance bound\,\leanok]\label{lem:qvar}
+Let $q\ge 1$ be an integer and let $\pi$ be a permutation of $\{1,\dots,n\}$. Then
+\[
+  V_q(\pi)+q(n+1)^2=q^2\sum_{r\in\Z/q\Z}z_r^2 ,
+\]
+the number of runs with sum divisible by $q$ is
+\[
+  \sum_{r\in\Z/q\Z}\binom{z_r}{2}=\frac{V_q(\pi)+q(n+1)(n+1-q)}{2q^2} ,
+\]
+and
+\[
+  2q^2\,|\Sset(\pi)|+V_q(\pi)\;\le\;q^2 n^2+q(2q-1)n+q(q-1) .
+\]
+In particular, if $a,b$ are positive integers with $a\le b<8a$ and $b\,V_q(\pi)\ge aq^2 n^2$, then
+\[
+  2bq^2\,|\Sset(\pi)|\;\le\;(b-a)q^2 n^2+bq(2q-1)n+bq(q-1) ,
+\]
+with $(b-a)/(2b)<\tfrac7{16}$.
+\end{lemma}
+
+\begin{proof}
+Expanding $\sum_{r\in\Z/q\Z}(qz_r-(n+1))^2$ and using $\sum_{r\in\Z/q\Z}z_r=n+1$ gives
+$V_q(\pi)=q^2\sum_{r}z_r^2-2q(n+1)^2+q(n+1)^2=q^2\sum_r z_r^2-q(n+1)^2$. Subtracting $q^2(n+1)$ and dividing by
+$2q^2$ yields the expression for $\sum_r\binom{z_r}{2}$, since a run $(i,j)$ ($0\le i<j\le n$) has sum divisible by $q$
+precisely when $P_i\equiv P_j\pmod q$. By Remark~\ref{rem:residue} of the supplement,
+$|\Sset(\pi)|\le\lfloor T/q\rfloor+\binom{n+1}{2}-\sum_r\binom{z_r}{2}$. Multiplying by $2q^2$, substituting
+$2q^2\lfloor T/q\rfloor\le 2qT=qn(n+1)$ and $2q^2\binom{n+1}{2}-q^2\sum_r z_r(z_r-1)=q^2(n+1)^2-V_q(\pi)-q(n+1)^2+q^2(n+1)$,
+and simplifying gives
+\[
+  2q^2\,|\Sset(\pi)|+V_q(\pi)\;\le\;qn(n+1)+(q^2-q)(n+1)^2 \;=\; q^2 n^2+q(2q-1)n+q(q-1).
+\]
+If $b\,V_q(\pi)\ge aq^2 n^2$, multiplying by $b$ and subtracting $b\,V_q(\pi)$ gives the final inequality, where
+$(b-a)/(2b)<\tfrac7{16}$ is equivalent to $b<8a$.
+\end{proof}
+
+Lemma~\ref{lem:qvar} strictly strengthens single-class variance bounds on spread profiles: for instance, a share
+vector $(z_r/(n+1))_{r\in\Z/q\Z}$ proportional to $(7,7,1,1)/16$ at $q=4$ satisfies $V_4(\pi)=\tfrac94(n+1)^2>2n^2$
+(giving $|\Sset(\pi)|\le\tfrac{55}{128}n^2+O(n)<\tfrac7{16}n^2$), and $(0,0,1,2,2)/5$ at $q=5$ satisfies
+$V_5(\pi)=4(n+1)^2>\tfrac{25}{8}n^2$ (giving $|\Sset(\pi)|\le\tfrac{21}{50}n^2+O(n)<\tfrac7{16}n^2$), whereas no single
+residue class at either profile crosses the $\tfrac7{16}$ threshold on its own.
+
+To understand which asymptotic share vectors $p=(p_j)_{j\in\Z/q\Z}$ can actually be realized by permutations of
+$\{1,\dots,n\}$, fix an integer $q\ge 2$ and define the \emph{share vector} of a permutation $\pi$ of $\{1,\dots,n\}$ by
+\[
+  p^{(q)}(\pi)=\Bigl(\frac{z_j}{n+1}\Bigr)_{j\in\Z/q\Z}\in\mathbb{R}^{\Z/q\Z}.
+\]
+Let $P_q\subset\mathbb{R}^{\Z/q\Z}$ be the set of all limit points of the vectors $p^{(q)}(\pi_k)$ along sequences of
+permutations $\pi_k$ of $\{1,\dots,n_k\}$ with $n_k\to\infty$; as a set of limit points, $P_q$ is closed. Note that
+only the residue sequence $(\pi(1)\bmod q,\dots,\pi(n)\bmod q)$ determines $(P_t\bmod q)_{0\le t\le n}$, so
+permutations of $\{1,\dots,n\}$ correspond exactly to $q$-class words over $\Z/q\Z$ whose symbol counts match the
+balanced residue supply $z^{\mathrm{val}}_r:=\#\{1\le v\le n : v\equiv r\pmod q\}=n/q+O(1)$. Moreover, any $p\in P_q$
+governs both the $q$-residue variance $V_q(\pi)/n^2\to\sum_{j\in\Z/q\Z}(qp_j-1)^2$ and the asymptotic fraction
+$\sum_{j\in\Z/q\Z}p_j^2$ of runs whose sum lies in residue class $0\pmod q$ (out of $\binom{n+1}{2}$ runs).
+
+Viewing $(P_t\bmod q)_{0\le t\le n}$ as a walk on $\Z/q\Z$ starting at $0$, each step $t$ from $i=P_{t-1}\bmod q$ to
+$j=P_t\bmod q$ either \emph{keeps} the residue class (when $q\mid\pi(t)$, i.e.\ $i=j$) or \emph{moves} it (when
+$\pi(t)\equiv r\not\equiv 0\pmod q$, traversing the directed edge $i\to i+r$). In the limit, define a \emph{flow} to
+be a function $f\ge 0$ on ordered pairs $(i,j)\in(\Z/q\Z)^2$ with $i\ne j$. A flow $f$ is \emph{admissible} if it
+satisfies balanced non-zero step supply and vertex flow conservation:
+\begin{gather*}
+  \sum_{i\in\Z/q\Z}f(i,i+r)=\frac{1}{q}\quad\text{for every }r\in(\Z/q\Z)\setminus\{0\},\\
+  \sum_{i\ne j}f(i,j)=\sum_{i\ne j}f(j,i)\quad\text{for every }j\in\Z/q\Z.
+\end{gather*}
+Writing $\mathrm{in}_f(j):=\sum_{i\ne j}f(i,j)$, the \emph{residue-class circulation polytope} $Q_q\subset\mathbb{R}^{\Z/q\Z}$ is
+\[
+  Q_q:=\Bigl\{\mathrm{in}_f+k : f\text{ admissible},\; k\in\mathbb{R}^{\Z/q\Z},\; k\ge 0,\; \sum_{j\in\Z/q\Z}k_j=\frac{1}{q}\Bigr\}.
+\]
+Being the image under a linear map of a compact convex polytope defined by rational linear constraints, $Q_q$ is a compact
+convex polytope with rational vertices, and every $p\in Q_q$ satisfies $p\ge 0$ and $\sum_{j\in\Z/q\Z}p_j=1$.
+
+\begin{theorem}[Residue-class circulation polytopes\,\leanokw]\label{thm:polytope}
+For every integer $q\ge 2$, the following hold.
+\begin{enumerate}
+\item[\textup{(a)}] \textup{(Circulation characterization.)} $P_q=Q_q$. Moreover, $\max_{p\in Q_q}p_a=\frac{q+1}{2q}$ for
+  every $a\in\Z/q\Z$. At finite size, every permutation of $\{1,\dots,n\}$ satisfies
+  $z_0\le 1+Z+\lfloor M/2\rfloor$ and $z_a\le Z+\lceil M/2\rceil$ ($a\ne 0$), where $Z=\lfloor n/q\rfloor$ and $M=n-Z$;
+  equality for $z_0$ is attained whenever $q\mid n$, whereas it can fail when $q\nmid n$ (for instance at $q=5$, $n=7$
+  and $q=7$, $n=10$).
+\item[\textup{(b)}] \textup{(Exact small-$q$ descriptions.)}
+  \begin{itemize}
+  \item For $q=2$, $Q_2=\{(p_0,p_1)\in\mathbb{R}^2 : p_0+p_1=1,\; \tfrac14\le p_0\le\tfrac34\}$.
+  \item For $q=3$, $Q_3=\{p\in\mathbb{R}^3_{\ge 0} : p_0+p_1+p_2=1,\; \max_j p_j\le\tfrac23\}$ is a triangle; at finite
+    size $n=3z$ ($z\ge 2$), a triple $(z_0,z_1,z_2)\in\mathbb{Z}_{\ge 0}^3$ occurs for a permutation of $\{1,\dots,3z\}$
+    if and only if $z_0+z_1+z_2=3z+1$, $2\le z_0\le 2z+1$, and $z_1,z_2\le 2z$.
+  \item For $q=4$, $Q_4$ is characterized by $p\ge 0$, $\sum_{j=0}^{3}p_j=1$, and ten additional inequalities:
+    two antipodal bounds $p_0+p_2\le\tfrac34$ and $p_1+p_3\le\tfrac34$, four adjacent-pair bounds
+    $p_j+p_{j+1}\le\tfrac78$, and four star bounds $2p_j+p_{j-1}+p_{j+1}\le\tfrac32$ ($j\in\Z/4\Z$). Together with the
+    four nonnegativity constraints $p_j\ge 0$, these $14$ inequalities are irredundant facets and $Q_4$ has $16$
+    vertices in two dihedral orbits, generated by $(0,\tfrac18,\tfrac14,\tfrac58)$ and $(0,\tfrac18,\tfrac12,\tfrac38)$.
+  \end{itemize}
+\item[\textup{(c)}] \textup{(Difference-set facets, star rigidity, and strictness for $q\ge 4$.)} Every $p\in Q_q$
+  satisfies:
+  \begin{itemize}
+  \item for every non-empty subset $S\subseteq\Z/q\Z$, the difference-set inequality
+    $\sum_{j\in S}p_j\le\frac{q+|S-S|}{2q}$;
+  \item for every center $a\in\Z/q\Z$ and every $S\subseteq(\Z/q\Z)\setminus\{0\}$, the star-rigidity inequality
+    $2p_a+\sum_{x\in S}p_{a+x}\le\frac{2q+2+|S\cup(-S)|}{2q}$; and
+  \item maximal-face rigidity: if $q\ge 3$ and $p_a=\frac{q+1}{2q}$, then $p\in Q_q$ if and only if
+    $p_{a+r}+p_{a-r}=\frac{1}{q}$ for every $r\in(\Z/q\Z)\setminus\{0\}$.
+  \end{itemize}
+  Consequently, for every $q\ge 4$, $Q_q$ is strictly smaller than the coordinate-bound simplex
+  $\{p\ge 0 : \sum_j p_j=1,\; \max_j p_j\le\frac{q+1}{2q}\}$: in particular,
+  $p^\ast=(\frac{q+1}{2q},\frac{q-1}{2q},0,\dots,0)\notin Q_q$, and every pair $a\ne b$ satisfies
+  $p_a+p_b\le\frac{q+3}{2q}<1$. For $q=5$, the $25$ inequalities consisting of $p_j\ge 0$, the $10$ pair inequalities
+  $p_a+p_b\le\tfrac45$ ($a\ne b$), and the $10$ opposite-pair star inequalities $2p_a+p_{a+r}+p_{a-r}\le\tfrac75$
+  ($r\in\{1,2\}$) are all valid on $Q_5$, and $40$ extreme points forming four dihedral orbits—generated by
+  $(0,0,\tfrac15,\tfrac15,\tfrac35)$, $(0,0,\tfrac15,\tfrac25,\tfrac25)$, $(0,\tfrac15,0,\tfrac15,\tfrac35)$, and
+  $(0,\tfrac15,\tfrac25,0,\tfrac25)$—belong to $Q_5$; facet completeness of those $25$ inequalities for $Q_5$ is not
+  claimed here.
+\item[\textup{(d)}] \textup{(Connection to restricted difference bases.)} The zero-class difference principle underlying
+  \textup{(c)}—that pairs in a finite set $A\subset\{0,\dots,N\}$ with difference divisible by $q$ can hit at most
+  $\lfloor N/q\rfloor$ distinct targets—governs restricted difference bases and Erd\H{o}s Problem~\#170 in
+  Section~\ref{open:ss:rulers}.
+\end{enumerate}
+\end{theorem}
+
+The complete written proof of $P_q=Q_q$, the $q=2,3$ characterizations, maximal-face rigidity, $q\ge 4$ strictness, and
+the general difference-set and star-rigidity inequalities is given in Section~\ref{s3:ss:polytope} of the supplement. In
+Lean, the quantitative finite-$n$ inclusions for $P_q\subseteq Q_q$ and $Q_q\subseteq P_q$ (via constructive Eulerian
+circuits), the finite-$n$ single-class bounds and $q\nmid n$ obstructions, the exact integer-scale characterizations of
+$Q_2$, $Q_3$ (including $n=3z$, $z\ge 2$), and $Q_4$, the general difference-set and star-rigidity inequalities,
+maximal-face rigidity, $q\ge 4$ strictness, and the $25$ inequalities and $40$ achieved vertices of $Q_5$ are formally
+verified (Appendix~\ref{papp:formal}); the passage to topological limit points for $P_q=Q_q$ and the irredundancy check
+for the $14$ facets and $16$ vertices of $Q_4$ are not formalised, accounting for the mark~\leanokw.
+
+\subsection{Cross-class links, anti-piling, and mirror role exchange}\label{decomp:ss:links}
+
+Returning to $q=2$, Lemma~\ref{lem:parity} separates runs with even sum from runs with odd sum. The next identity
+relates repetitions among odd-sum runs directly to shared even differences between the two parity classes of prefix sums.
+
+\begin{remark}[An identity for repeated odd sums]\label{open:rem:oddrepeats}
+Let $P_{\mathrm{ev}}$ and $P_{\mathrm{od}}$ be the sets of even and of odd prefix sums of a sequence of positive
+integers, $r(s)$ the number of runs with sum $s$, $r_{\mathrm{ev}}(d)$ and $r_{\mathrm{od}}(d)$ the numbers of
+two-element subsets $\{x,x+d\}$ of $P_{\mathrm{ev}}$ and of $P_{\mathrm{od}}$, and $M$ the number of quadruples
+$(a,b,a',b')\in P_{\mathrm{ev}}\times P_{\mathrm{od}}\times P_{\mathrm{ev}}\times P_{\mathrm{od}}$ with $a>b$,
+$a'<b'$ and $a-b=b'-a'$. Then
+\begin{equation}\label{open:eq:oddrepeats}
+  \sum_{s\ \mathrm{odd}}\binom{r(s)}{2}\;=\;\sum_{d>0}r_{\mathrm{ev}}(d)\,r_{\mathrm{od}}(d)\;+\;M .
+\end{equation}
+\end{remark}
+
+Call a run with both endpoints in $P_{\mathrm{ev}}$ an \emph{$\mathrm{EE}$-run}, and a run with both endpoints in
+$P_{\mathrm{od}}$ an \emph{$\mathrm{OO}$-run}. A \emph{link} is a pair consisting of an $\mathrm{EE}$-run $(a,a')$
+($a<a'$ in $P_{\mathrm{ev}}$) and an $\mathrm{OO}$-run $(b,b')$ ($b<b'$ in $P_{\mathrm{od}}$) that have the same even sum
+$d=a'-a=b'-b>0$. Rewriting $a'-a=b'-b$ as $a-b=a'-b'\neq 0$ produces two distinct runs with endpoints $\{a,b\}$ and
+$\{a',b'\}$, both of the same orientation and both having the odd sum $|a-b|$. Conversely, any pair of distinct
+same-orientation runs with equal odd sum determines a unique link (this correspondence is formalized in Lean, and the
+full proof of Remark~\ref{open:rem:oddrepeats} is in Section~\ref{s6:ss:fixedparity} of the supplement). Thus
+$\sum_{d>0}r_{\mathrm{ev}}(d)\,r_{\mathrm{od}}(d)$ is the exact number of links.
+
+Let $Q=\sum_{s\ \mathrm{odd}}\binom{r(s)}{2}$ denote the left-hand side of \eqref{open:eq:oddrepeats}, let
+$\ell_{\mathrm{odd}}=\sum_{s\ \mathrm{odd},\, r(s)\ge 1}(r(s)-1)$ be the number of lost odd sums (odd-sum runs minus
+distinct odd run sums), and, when at least one odd-sum run exists, let $\mu_{\max}=\max_{s\ \mathrm{odd}}r(s)$ be the
+maximum multiplicity of an odd sum. Since $r-1\le\binom{r}{2}\le\tfrac12\mu_{\max}(r-1)$ for every integer
+$1\le r\le\mu_{\max}$, summing over odd $s$ with $r(s)\ge 1$ gives the \emph{anti-piling inequality}
+\begin{equation}\label{decomp:eq:antipile}
+  \frac{2Q}{\mu_{\max}}\;\le\;\ell_{\mathrm{odd}}\;\le\; Q .
+\end{equation}
+Because links count unordered pairs of equal odd sums rather than lost odd sums directly, controlling $\mu_{\max}$—that
+is, preventing links from piling onto $o(n^2)$ heavy odd sums—is the central open wall between \eqref{open:eq:oddrepeats}
+and a quadratic lower bound on $\ell_{\mathrm{odd}}$ (Question~\ref{q:fixedparity}).
+
+For arrangements in which the even entries stand before the odd entries (called \emph{even-first} arrangements; by
+reversal invariance, the same holds when the even entries stand last), link accounting pairs cleanly with even-side
+holes. Let $n=2m\ge 2$ be even, let $T_{\mathrm{e}}=m(m+1)$ be the sum of the even entries, and let $N_{\mathrm{odd}}$
+and $N_{\mathrm{long}}$ be the numbers of odd-sum runs and of even-sum runs with sum exceeding $T_{\mathrm{e}}$. Set
+$\mathrm{cap}_n:=N_{\mathrm{odd}}+T_{\mathrm{e}}/2+N_{\mathrm{long}}$.
+
+\begin{proposition}[Exact loss accounting]\label{decomp:prop:loss}
+For every even-first arrangement $\pi$ of $\{1,\dots,n\}$ ($n=2m$ even),
+\begin{equation}\label{decomp:eq:loss}
+  |\Sset(\pi)|\;=\;\mathrm{cap}_n-C_{\mathrm{odd}}-H-C_{\mathrm{long}},
+\end{equation}
+where $C_{\mathrm{odd}}=\ell_{\mathrm{odd}}(\pi)$ is the number of odd-sum collisions, $H$ is the number of even
+integers in $[2,T_{\mathrm{e}}]$ that are not run sums of $\pi$ (holes), and $C_{\mathrm{long}}$ is the number of
+repeated even sums above $T_{\mathrm{e}}$ ($N_{\mathrm{long}}$ minus the number of distinct even sums above
+$T_{\mathrm{e}}$).
+\end{proposition}
+
+\begin{proof}
+Every sum in $\Sset(\pi)$ is either an odd sum, an even sum in $[2,T_{\mathrm{e}}]$, or an even sum above
+$T_{\mathrm{e}}$, and these three counts are $N_{\mathrm{odd}}-C_{\mathrm{odd}}$, $T_{\mathrm{e}}/2-H$, and
+$N_{\mathrm{long}}-C_{\mathrm{long}}$ respectively.
+\end{proof}
+
+\begin{proposition}[Forced links and filled holes]\label{decomp:prop:forced}
+In an even-first arrangement $\pi$ of $\{1,\dots,n\}$ ($n=2m$ even), the $\mathrm{OO}$-runs are the runs whose
+endpoints lie at positions $m+r$ with $r\in\{1,\dots,m\}$ odd. There are
+\[
+  R=\binom{\lceil m/2\rceil}{2}=\frac{n^2}{32}+O(n)
+\]
+such $\mathrm{OO}$-runs, each with sum at most $m^2<T_{\mathrm{e}}$. Let $H_{\mathrm{ev}}$ be the number of even integers
+in $[2,T_{\mathrm{e}}]$ that are not the sum of an $\mathrm{EE}$-run, let $f$ be the number of those $H_{\mathrm{ev}}$
+integers that are hit by at least one $\mathrm{OO}$-run, and let $c\ge 0$ be the number of collisions among the
+$\mathrm{OO}$-runs landing on those $f$ values. Then
+\begin{equation}\label{decomp:eq:forced}
+  H=H_{\mathrm{ev}}-f,\qquad \#\{\text{links}\}\;\ge\;R-f-c .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For $0\le t\le m$ the prefix sum $P_t$ is even, and for $1\le r\le m$ the prefix sum $P_{m+r}$ is odd precisely when $r$
+is odd, giving $\lceil m/2\rceil$ positions in $P_{\mathrm{od}}$ and $R=\binom{\lceil m/2\rceil}{2}$ $\mathrm{OO}$-runs,
+all contained in the odd block of sum $m^2<T_{\mathrm{e}}$. Since every even-sum run is either an $\mathrm{EE}$-run or an
+$\mathrm{OO}$-run, an $\mathrm{EE}$-hole remains a hole of $\pi$ unless an $\mathrm{OO}$-run lands on it, so
+$H=H_{\mathrm{ev}}-f$. Exactly $f+c$ $\mathrm{OO}$-runs land on the $f$ values outside the $\mathrm{EE}$-sums; each of
+the remaining $R-f-c$ $\mathrm{OO}$-runs shares its sum with an $\mathrm{EE}$-run and therefore produces a link, and
+different $\mathrm{OO}$-runs produce different links because the two endpoints in $P_{\mathrm{od}}$ are uniquely
+recovered from the link.
+\end{proof}
+
+Proposition~\ref{decomp:prop:forced} and Remark~\ref{open:rem:oddrepeats} expose a sharp mirror symmetry between the
+lower-bound constructions for $1,\dots,n$ in Section~\ref{sec:max} and the cyclic $-2$ chain for $2\pi+1$ in
+Section~\ref{sec:crit}:
+\begin{itemize}
+\item \emph{Fixed-parity arrangements for $\pi$.} For $n=4h$ with the even entries before odd pairs of sum $n$, the
+  $\mathrm{EE}$-runs outside the $h(h+1)/2$ runs of whole odd pairs number $h(2h+1)+2h^2=4h^2+h$, matching the even
+  integers in $[2,\binom{n+1}{2}]$. Even sums are therefore already saturated by counting alone, and the
+  $R=\binom{h}{2}=n^2/32+O(n)$ $\mathrm{OO}$-runs trade off between filling even-side holes ($H=H_{\mathrm{ev}}-f$) and
+  forming links paid on the odd-sum side. In computed examples, $\mu_{\max}$ stays small and links convert almost
+  one-for-one into lost odd sums: a two-block arrangement at $n=1152$ has $44{,}329$ links ($0.0334\,n^2$), $M=5{,}237$,
+  $\mu_{\max}=6$, and $\ell_{\mathrm{odd}}=42{,}862=0.0323\,n^2$, while the family $\pi_n$ of Definition~\ref{def:family}
+  at $n=57{,}600$ has $107{,}440{,}903$ links, $M=13{,}100{,}926$, $\mu_{\max}=6$, and
+  $\ell_{\mathrm{odd}}=105{,}100{,}295=0.03168\,n^2$ against $\binom{14400}{2}=103{,}672{,}800$ $\mathrm{OO}$-runs
+  (Table~\ref{s6:tab:links} of the supplement). At finite $n$, however, $\ell_{\mathrm{odd}}=0$ can occur for $n=4$
+  (Example~\ref{count:ex:four} in Section~\ref{sec:triad}, where $\pi=(2,4,1,3)$ has fixed parity and four distinct odd
+  sums), and at $n=1280$ a searched fixed-parity arrangement achieves
+  $\ell_{\mathrm{odd}}=50{,}982=n^2/32-218<\binom{320}{2}=51{,}040$ (with $\mu_{\max}=7$), showing that $R$ is not
+  itself a pointwise lower bound for $\ell_{\mathrm{odd}}$.
+\item \emph{The $-2$ cyclic chain in $2\pi+1$.} For the values $2\pi(i)+1$, every entry is odd, so $P_{\mathrm{ev}}$ and
+  $P_{\mathrm{od}}$ are the even and odd positions and odd-sum runs are precisely runs of odd length
+  (Lemma~\ref{lem:readings}(c)). For the cyclic chain of Definition~\ref{def:chain} (Theorem~\ref{thm:evenlaw}), the
+  $\binom{n/4}{2}+\tfrac12 e(e-1)$ repetitions among runs of even length are \emph{exactly} its links, each accounting
+  for one lost even sum. On the odd-sum side, by contrast, all links pile onto at most \emph{four heavy odd sums}
+  (coming from runs of length $n/2-1$ at odd starts and length $n/2+1$ at even starts via $w(u+h)=p-w(u)$, costing
+  only $p-4$ odd sums at every prime $p$ and every cut), leaving the opposite-orientation term $M$ to produce the
+  $\tfrac1{36}n^2$ odd-length loss (Table~\ref{s6:tab:links} of the supplement). Moreover, this $\tfrac1{32}n^2$ link
+  count is not universal in $2\pi+1$: the second arrangement of Section~\ref{crit:ss:sparse} has only $O(n)$ links among
+  runs of equal even length ($222$ at $p=1109$). Conversely, on the original problem, shifting the descending two-block
+  staircase $\pi_n$ by $+2$ collapses the affine sub-lattice and drops $|\Sset(\pi_n+2)|$ below $\tfrac{49}{144}n^2+O(n)$
+  (Proposition~\ref{prop:pivspi2}).
+\end{itemize}

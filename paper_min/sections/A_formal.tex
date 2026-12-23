@@ -1,0 +1,67 @@
+% A_formal.tex -- Appendix A: Formalisation and certificates. Labels: app:formal, tab:lean, cert:base16.
+\section{Formalisation and certificates}\label{app:formal}
+
+The formal proofs are written in Lean~4 \cite{Lean4}, version \leanname{v4.37.0}, using only Lean's core \leanname{Init} library and importing no external library. None of the files contain \leanname{sorry}, \leanname{native_decide}, or any custom \leanname{axiom} declaration; all proofs are checked by Lean's kernel. Using \printax{} shows that every formal theorem in Table~\ref{tab:lean} depends at most on the three standard axioms of Lean's logic (\leanname{propext}, \leanname{Classical.choice}, and \leanname{Quot.sound}), while the standalone numerical inequalities in \progfile{PaperLemmas} depend on no axioms at all.
+
+\subsection{Lean definitions and indexing conventions}
+
+In Lean, permutations are $0$-indexed functions $\pi\colon\mathbb{N}\to\mathbb{N}$ satisfying \leanname{IsPerm}~$n\,\pi$ (bijectivity on $\{0,\dots,n-1\}$ onto $\{1,\dots,n\}$, in \progfile{OEUpper}, line~41). Prefix and segment sums are defined by \leanname{rangeSum} (line~29) and \leanname{segSum} (line~33); \leanname{allConsecSums} (line~35) collects the consecutive sums of $\pi$ and \leanname{distinctSumCount}~$n\,\pi$ (line~39) returns $|\Sset(\pi)|$. Affine readings $a\pi(i)+c$ are counted by \leanname{affineDistinctCount} (\progfile{TwoAxisAndAffineViews}, line~568), so $|\Sodd(\pi)|$ is \leanname{affineDistinctCount}~$2~1~n\,\pi$.
+
+For digit-additive constructions, \leanname{ValidPattern} (\progfile{DigitAdditiveDefect}, line~868) encodes a base-$b$ pattern $(\rho,e)$, and \leanname{minDigitSeq} produces the $0$-indexed permutation of length $2b^k$. In base~$3$, \leanname{DigitRecurrence.Pseq} (line~236; and \leanname{DigitAutomatonBounds.expandP}) denotes the level-$k$ sheared set $Q_k$ of Proposition~\ref{prop:recursion} by $P_k$ (unrelated to the paper's prefix sums $P_m$); its size $a_k=|Q_k|=|Z_3|$ satisfies \leanname{a_rec} (line~281) and matches \leanname{a_values} (line~320). Every inequality in Lean is formulated over natural numbers or integers with denominators cleared, without limits.
+
+\subsection{Summary of formal statements}
+
+Table~\ref{tab:lean} lists the formal theorems of this paper (repository \texttt{okaykartik/distinct-consecutive-sums}, release \texttt{v1.0.0}, Lean and verification commit \texttt{a482989e94bcd36ef93e950a7720769aeae7216a}; the standalone arithmetic check file \progfile{standalone_lean/PaperLemmas.lean} is in the same repository and Zenodo archive and is compiled separately), omitting the \leanname{.lean} suffix on module names. An asterisk marks statements where Lean's version is weaker than or differs slightly from the printed theorem, as explained below the table.
+
+{\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.65in}>{\raggedright\arraybackslash}p{2.45in}>{\raggedright\arraybackslash}p{1.75in}@{}}
+\caption{Formal Lean~4 statements supporting this paper (commit \texttt{a482989}, including \leanname{standalone\_lean/PaperLemmas}), with file and starting line number.}\label{tab:lean}\\
+\toprule
+Paper reference & Lean theorem or definition & File (line)\\
+\midrule
+\endfirsthead
+\toprule
+Paper reference & Lean theorem or definition & File (line)\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Definition~\ref{def:S} & \leanname{rangeSum}, \leanname{segSum}, \leanname{allConsecSums}, \leanname{distinctSumCount}, \leanname{IsPerm} & \progfile{OEUpper} (29, 33, 35, 39, 41)\\
+ & \leanname{affineDistinctCount} & \progfile{TwoAxisAndAffineViews} (568)\\
+Lemma~\ref{lem:readings}$^{*}$ & \leanpath{affine_le_sameLen}, \leanpath{affine_eq_sameLen_of_coprime_gt} & \progfile{TwoAxisAndAffineViews} (731, 745)\\
+Lemma~\ref{lem:extension}$^{*}$ & \leanpath{bichromatic_subset_transition_threshold}, \leanpath{length_parity_product_floor} & \progfile{BichromaticMinFloor} (264, 713)\\
+Theorem~\ref{thm:minlower}$^{*}$ & \leanpath{perm_min_lower_bound}, \leanpath{affine_perm_min_lower_bound} & \progfile{AllNMinBounds} (762, 772)\\
+Definition~\ref{def:digit} & \leanname{ValidPattern}, \leanname{minDigit_isPerm} & \progfile{DigitAdditiveDefect} (868, 1167)\\
+Theorem~\ref{thm:digit}$^{*}$ & \leanpath{minDigit_tablePairs_bound}, \leanpath{base3_zero_defect_subquadratic} & \progfile{DigitAdditiveDefect} (3063, 3355)\\
+Proposition~\ref{prop:recursion}$^{*}$ & \leanname{Pseq}, \leanname{a_rec}, \leanname{a_values} & \progfile{DigitRecurrence} (236, 281, 320)\\
+ & \leanname{base3_automaton_bound} & \progfile{DigitAutomatonBounds} (2160)\\
+Proposition~\ref{prop:cube} & \leanpath{planar_bichromatic_cube_floor} & \progfile{BichromaticMinFloor} (2063)\\
+Theorem~\ref{thm:base16} & \leanpath{base16_overlap_automaton_bound} & \progfile{DigitMonoidAndMinLanes} (2588)\\
+Theorem~\ref{thm:everyn}\,(a) & \leanpath{base16_every_n_bound}, \leanname{Kb16} & \progfile{DigitMonoidAndMinLanes} (2727, 2719)\\
+ & \leanpath{digitRev_design_planar_bound}, \leanname{CXk}, \leanname{CTk} & \progfile{VarLaneCount} (1140, 947, 948)\\
+Theorem~\ref{thm:everyn}\,(b) & \leanpath{all_n_affine_subquadratic_bound}, \leanpath{min_side_all_n_sandwich} & \progfile{AllNMinBounds} (1781, 2013)\\
+Section~\ref{sec:origins} (item~1) & \leanpath{five_three_no_quadratic_floor} & \progfile{DigitAdditiveDefect} (3565)\\
+Section~\ref{sec:origins} (item~2) & \leanpath{defect_add_two_cls0}, \leanpath{zero_defect_iff_atomic}, \leanpath{general_bound_q}, \leanpath{extreme_q_colour_cap_and_decomp} & \progfile{QColourAtomicDefect} (298, 932, 965, 2279)\\
+ & \leanpath{digitLane_zero_defect_and_divisors}, \leanpath{minDigit_defect_period_scale} & \progfile{DigitAdditiveDefect} (715, 1673)\\
+Section~\ref{sec:origins} (item~3) & \leanpath{fixedParityZero_of_pairDefect_two_zero}, \leanpath{digitLane_even_M_five_three} & \progfile{DigitAdditiveDefect} (3113, 3127)\\
+ & \leanpath{varLane_fixedParityZero}, \leanpath{digitLane_fixedParityZero_of_even}, \leanpath{digitRev2_design_fixedParityZero} & \progfile{VarLaneParity} (209, 223, 276)\\
+ & \leanpath{five_three_base16_automaton_bound}, \leanpath{base16_fiveThree_every_n_bound}, \leanpath{alt2_with_base16_fixedParityZero} & \progfile{DigitMonoidAndMinLanes} (2627, 2853, 2951)\\
+Arithmetic of Lemma~\ref{lem:exponent}, Proposition~\ref{prop:recursion}, Proposition~\ref{prop:sumrecursion} & \leanname{exponent16_upper}, \leanname{exponent16_lower}, \leanname{exponent3_lower}, \leanname{exponent3_upper}, \leanname{sumexponent3_lower}, \leanname{sumexponent3_upper}, \leanname{sqrt33_enclosure}, \leanname{sqrt2_enclosure} & \progfile{standalone_lean/PaperLemmas} (98, 101, 104, 107, 110, 113, 117, 118)\\
+\end{longtable}}
+
+The differences marked with an asterisk are as follows:
+\begin{itemize}
+\item \emph{Lemma~\ref{lem:readings}:} Lean proves $|\Sset_{a,c}(\pi)|\le E(\pi)$ for all natural numbers $a,c$ (\leanpath{affine_le_sameLen}) and equality when $\gcd(a,c)=1$ and $n<a$ (\leanpath{affine_eq_sameLen_of_coprime_gt}), whereas the printed lemma also records the bound for negative $c$.
+\item \emph{Lemma~\ref{lem:extension} and Theorem~\ref{thm:minlower}:} Lean proves the $n^{3/2}$ lower bound with constant $\tfrac14$ in place of $1/\sqrt{8}$, namely $16\,|\Sset(\pi)|^2\ge n^3$ (\leanpath{perm_min_lower_bound}) and $16\,|\Sset_{a,c}(\pi)|^2\ge n^3$ for all $a\ge 1$, $c\ge 0$ (\leanpath{affine_perm_min_lower_bound}). The sharpened constant $1/\sqrt{8}$ of Theorem~\ref{thm:minlower} is proved on paper in Section~\ref{min:sec:lower}.
+\item \emph{Theorem~\ref{thm:digit}:} \leanname{minDigit_tablePairs_bound} bounds $|\Sset(\pi)|$ for the values $\pi(i)$ rather than $E(\pi)$ and all affine readings, and \leanname{base3_zero_defect_subquadratic} states part~\textup{(iii)} for $g$ using the pattern $\rho=(0,2,1)$, $e=(2,1)$, whose tables have the same sizes as $\rho=(2,0,1)$, $e=(1,2)$.
+\item \emph{Proposition~\ref{prop:recursion}:} \leanname{base3_automaton_bound} proves the weaker bound $|\Sset(\pi)|\le 2\cdot 7^k + 2\cdot 7.3724^k + 2\cdot 3^k$ (via the same two-state recursion for $a_k=|Q_k|=|P_k|$, where $Q_k$ in our text corresponds to \leanname{DigitRecurrence.Pseq}~$k$ and \leanname{DigitAutomatonBounds.expandP}~$k$, not to the prefix sums $P_m$), whereas the sharp bound $a_k+7^k-1+2\cdot 3^k$ and the coefficient $1.11$ are proved on paper.
+\end{itemize}
+
+For \emph{Theorem~\ref{thm:everyn}} (which carries no asterisk, as the printed inequalities match the Lean theorems), part~\textup{(a)} is formalised as \leanname{base16_every_n_bound}, establishing the exact inequality in integers with $10^{4k}$ cleared and $K(k)=\leanname{Kb16}~k$ via the general variable-block theorem \leanname{digitRev_design_planar_bound}, and part~\textup{(b)} is proved directly in Lean by \leanname{all_n_affine_subquadratic_bound} using a padded base-$14$ three-state automaton for $n\ge 4096$ and the identity permutation for $n<4096$.
+
+\subsection{The base-16 certificate and script checks}\label{cert:base16}
+
+In \progfile{DigitMonoidAndMinLanes}, the pattern $(\rho,e)$ of Theorem~\ref{thm:base16} is validated by \leanname{ValidPattern}, and the three sheared digit sets $D_1,D_2,D_3\subset\Z^2$ under $(\delta,\varepsilon)\mapsto(\delta,\varepsilon-15\delta)$ are checked to satisfy the three $16\times 16$ modulo-$16$ transition tables by kernel \leanname{decide}. A general automaton theorem proved for every base, level, and pattern then deduces $|Z_m|\le 2(P_m/10^4)^k$ from the integer matrices $M_1,M_2,M_3$ and Lyapunov vectors $\mathbf{w}_1,\mathbf{w}_2,\mathbf{w}_3$ listed in the proof of Theorem~\ref{thm:base16}.
+
+Independently of Lean, \progfile{verify_sec4.py} recomputes in exact integer and rational arithmetic the pattern tables $T_1,T_2,T_3$, the sheared sets, all three $2\times 2$ transition matrices and Lyapunov checks, the integer exponent inequalities of Lemma~\ref{lem:exponent} and Proposition~\ref{prop:recursion}, and the threshold values of Theorem~\ref{thm:everyn}. Similarly, \progfile{every_size_design.py} checks the permutation property, prefix-sum formula, three remainder bounds, and $(\text{length},\text{sum})$ pair bound in exact integer arithmetic across $642$ parameter combinations and all lengths $6\le n\le 200$ in base~$3$.

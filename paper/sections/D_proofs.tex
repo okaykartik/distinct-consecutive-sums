@@ -1,0 +1,341 @@
+% Section "Further proofs" of the supplement.
+% Preserved labels: app:proofs, proofs:ss:spread, proofs:eq:rhoE, proofs:lem:window, thm:smallspreadproof,
+% proofs:rem:range, proofs:ss:levels, proofs:eq:N.
+% In the appendix of the paper (sections/P_levels.tex): proofs:eq:limit, proofs:def:layout,
+% proofs:prop:levels (statement), tab:levels, fig:ceilings, proofs:ss:chart, fig:chart.
+\section{Further proofs}\label{app:proofs}
+
+\subsection{The loss at small spread}\label{proofs:ss:spread}
+
+This subsection proves Proposition~\ref{prop:smallspread}. The argument is the window count of
+Erd\H{o}s and Tur\'an~\cite{ErdosTuran1941} carried out in the plane, for the points $(k,y_k)$ of the graph of a
+sequence; for sequences with no repeated difference at any lag it is the argument of
+\cite[Theorem~4]{EGRT1992}.
+
+Let $y_0,\dots,y_n$ be real numbers and $N=n+1$. For a lag $1\le\ell\le n$ let $D_\ell$ be the number of distinct
+values among the $N-\ell$ differences $y_{i+\ell}-y_i$, $0\le i\le n-\ell$, and put
+\[
+  \rho(y)=\sum_{\ell=1}^{n}\bigl(N-\ell-D_\ell\bigr)\ \ge0 ,
+\]
+the number of repeated differences at equal lag. For example, $y=(0,1,4,2,2,4,1)$, the squares modulo $7$, has
+the differences $1,3,-2,0,2,-3$ at lag $1$, all distinct, and in fact $\rho(y)=0$; the constant sequence of
+length $N$ has $\rho=\binom N2-n$.
+
+For a permutation $\pi$ of $1,\dots,n$ with prefix sums $P_k$ we use $y_k=P_k-\tfrac12k(n+1)=\tfrac12z_k$, with
+$z_k$ and the spread $W(\pi)=\max_kz_k-\min_kz_k$ as in Section~\ref{sec:count}. A run of length $\ell$ and sum
+$\Sigma$ is a difference $y_{i+\ell}-y_i=\Sigma-\tfrac12\ell(n+1)$. So $D_\ell$ is the number of distinct sums of
+runs of length $\ell$, and
+\begin{equation}\label{proofs:eq:rhoE}
+  \rho(y)=\binom{n+1}{2}-E(\pi),
+\end{equation}
+where $E(\pi)$ is the number of distinct pairs $(\text{length},\text{sum})$ of runs (Definition~\ref{def:S}).
+
+\begin{lemma}[Window inequality]\label{proofs:lem:window}
+Let $y_0,\dots,y_n$ be real numbers in a closed interval of length $K$, $N=n+1$, and suppose that for each lag
+$\ell$ the differences $y_{i+\ell}-y_i$ $(0\le i\le n-\ell)$ are congruent to one another modulo~$1$. Then for
+all integers $U,V\ge1$
+\[
+  N^2\,UV\;\le\;(N+U-1)(K+V)\bigl(N+(U-1)V+2\rho(y)\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Let the interval be $[\lambda,\lambda+K]$. For an integer $a$ and a real $b$ let $c(a,b)$ be the number of
+indices $k$ with $a\le k<a+U$ and $b\le y_k<b+V$. It vanishes unless $-U<a\le n$, which leaves $N+U-1$ integers
+$a$, and $\lambda-V<b\le\lambda+K$, an interval of length $K+V$. Each $k$ is counted for $U$ values of $a$ and
+for a set of $b$ of measure $V$, so $\sum_a\int c\,db=NUV$, and by the Cauchy--Schwarz inequality
+\[
+  (NUV)^2\;\le\;(N+U-1)(K+V)\sum_a\int c^2\,db .
+\]
+On the other hand $c(a,b)^2$ counts the ordered pairs $(k,k')$ of indices in the window, so
+\[
+  \sum_a\int c^2\,db\;=\;NUV+2\sum_{k<k'}\bigl(U-(k'-k)\bigr)^{+}\bigl(V-|y_{k'}-y_k|\bigr)^{+},
+\]
+with $x^+=\max(x,0)$. Fix a lag $\ell<U$. The differences at lag $\ell$ take $D_\ell$ distinct values, all in
+one class $\theta+\Z$ with $0\le\theta<1$, and since $V$ is an integer
+\[
+  \sum_{d\in\theta+\Z}(V-|d|)^{+}=\sum_{j=0}^{V-1}(V-\theta-j)+\sum_{j=1}^{V}(V-j+\theta)=V^2 .
+\]
+Choose one pair $(i,i+\ell)$ for each of the $D_\ell$ values: these pairs contribute at most $V^2$ to the sum
+$\sum(V-|y_{k'}-y_k|)^+$ over the pairs at lag $\ell$, and each of the other $N-\ell-D_\ell$ pairs contributes at
+most $V$. Hence the double sum is at most
+$\sum_{\ell=1}^{U-1}(U-\ell)V^2+UV\rho(y)=\tfrac12U(U-1)V^2+UV\rho(y)$, so that
+$\sum_a\int c^2\,db\le UV\bigl(N+(U-1)V+2\rho(y)\bigr)$. Insert this in the first display and divide by $UV$.
+\end{proof}
+
+\begin{theorem}[Loss at small spread]\label{thm:smallspreadproof}
+Let $0<\varepsilon\le1$.
+\begin{enumerate}
+\item[\textup{(a)}] In the situation of Lemma~\ref{proofs:lem:window}, if $K\le(1-\varepsilon)N$ then
+\[ \rho(y)\;>\;\frac{\varepsilon^3}{64}N^2-\frac{N+1}{2}. \]
+\item[\textup{(b)}] Let $\pi$ be a permutation of $1,\dots,n$ with $W(\pi)\le2(1-\varepsilon)(n+1)$. Then for all
+coprime integers $A\ge1$, $B\ge0$
+\[
+  |\Sset(A\pi+B)|\;\le\;E(\pi)\;<\;\frac{n(n+1)}2-\frac{\varepsilon^3}{64}(n+1)^2+\frac{n+2}2 ;
+\]
+in particular this bounds $|\Sset(\pi)|$ and $|\Sodd(\pi)|$, which is Proposition~\ref{prop:smallspread}.
+\item[\textup{(c)}] For an odd prime $p$ the sequence $y_k=k^2\bmod p$ $(0\le k<p)$ satisfies the hypotheses of
+Lemma~\ref{proofs:lem:window} with $N=p$ and $K=p-1$, and $\rho(y)=0$. So no lower bound for $\rho(y)$ that is
+positive for large $N$ holds for all sequences in an interval of length $N-1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Put $m=\lfloor\varepsilon N/4\rfloor$. If $m=0$ then $\varepsilon N<4$, so
+$\varepsilon^3N^2<16\varepsilon\le16$ and the right-hand side is negative. Let $m\ge1$ and $\mu=m/N\le\varepsilon/4$. Then
+\[
+  (N+m-1)(K+m)<N^2(1+\mu)(1-\varepsilon+\mu)\le N^2\bigl(1+\tfrac\varepsilon4\bigr)\bigl(1-\tfrac{3\varepsilon}4\bigr)
+  <N^2\bigl(1-\tfrac\varepsilon2\bigr).
+\]
+Lemma~\ref{proofs:lem:window} with $U=V=m$ now gives
+$N+(m-1)m+2\rho(y)>m^2/(1-\tfrac\varepsilon2)\ge m^2(1+\tfrac\varepsilon2)$, that is,
+$2\rho(y)>\tfrac\varepsilon2m^2+m-N$. As $m>\tfrac{\varepsilon N}4-1\ge0$, we have
+$\tfrac\varepsilon2m^2>\tfrac{\varepsilon^3}{32}N^2-\tfrac{\varepsilon^2}4N$, and
+$m>\tfrac{\varepsilon N}4-1\ge\tfrac{\varepsilon^2N}4-1$ because $\varepsilon\le1$. Adding,
+$2\rho(y)>\tfrac{\varepsilon^3}{32}N^2-N-1$.
+
+(b) The numbers $y_k=\tfrac12z_k$ lie in a closed interval of length $\tfrac12W(\pi)\le(1-\varepsilon)N$, and
+their differences at lag $\ell$ lie in $-\tfrac12\ell(n+1)+\Z$. So (a) applies, and \eqref{proofs:eq:rhoE} gives
+the bound for $E(\pi)$. The inequality $|\Sset(A\pi+B)|\le E(\pi)$ is Lemma~\ref{lem:readings}(b).
+
+(c) The $y_k$ are integers in $[0,p-1]$. If $y_{i+\ell}-y_i=y_{i'+\ell}-y_{i'}$ with $1\le\ell<p$, then
+$2\ell i+\ell^2\equiv2\ell i'+\ell^2\pmod p$, so $i\equiv i'\pmod p$ because $2\ell$ is invertible, and $i=i'$ as
+$0\le i,i'<p$. Hence $D_\ell=N-\ell$ for every $\ell$.
+\end{proof}
+
+\begin{remark}[What the theorem covers for permutations]\label{proofs:rem:range}
+\textup{(1)} Every permutation has $W(\pi)\ge n-1$ (Section~\ref{sec:count}), so in (b) only
+$\varepsilon\le\frac{n+3}{2(n+1)}$ occurs: the loss proved is at most about $(n+1)^2/512$, and the bound in (b)
+is below the trivial bound $n(n+1)/2$ only for $n\ge250$ (at the smallest spread $W=n-1$; for
+$\varepsilon=\frac12$, only for $n\ge256$). The theorem covers the range $n-1\le W(\pi)<2(n+1)$.
+
+\textup{(2)} A simpler count is empty for permutations. The differences
+$z_{i+\ell}-z_i$ at lag $\ell$ have a fixed parity and lie in $[-W,W]$, so $D_\ell\le W+1$ and
+$\rho\ge\sum_\ell(n-\ell-W)^+$, which equals $\binom{n-W}{2}$ if $W\le n$ and is $0$ as soon as $W\ge n-1$. As $W\ge n-1$
+for every permutation, the right-hand side is always $0$.
+The window count is what gives a loss beyond $W=n$.
+
+\textup{(3)} Among permutations we do not know where the threshold lies. For a prime $p$ and $1\le d<p$ the
+permutation $\pi(i)=di\bmod p$ of $1,\dots,p-1$ has $P_k\equiv d\binom{k+1}2\pmod p$; the run of length
+$\ell\le p-1$ after position $i$ has a sum congruent to $d\bigl(\ell i+\binom{\ell+1}2\bigr)$, which determines
+$i$, so $E(\pi)=\binom p2$ and no pair $(\text{length},\text{sum})$ is repeated. Its spread, minimised over $d$,
+is $W=201=2(n+1)-1$ for $p=101$ and $W=512>2(n+1)$ for $p=211$ (computed exactly). So at $n=100$ a
+permutation without any repetition at equal length has spread just below the bound $2(n+1)$ of the theorem.
+\end{remark}
+
+As a numerical check, all permutations with $n\le8$ were tested against the inequality of
+Lemma~\ref{proofs:lem:window} (every $U\le n+3$ and $V\le\frac12W(\pi)+n+3$), against \eqref{proofs:eq:rhoE},
+against $W(\pi)\ge n-1$ and against Theorem~\ref{thm:smallspreadproof}(b); the sequences $k^2\bmod p$ for the odd primes $p<100$ against (c) and,
+on a grid of $U$ and $V$, against the lemma; and $700$ random bounded sequences with $N\le400$ ($400$ of integers,
+$300$ with half-integer steps) against the lemma on a grid and against (a), which was a positive bound in $343$ of
+the checks. These computations were done in exact arithmetic and found no failure; a separate check is made by one of the
+programs of Table~\ref{cert:tab:data}.
+
+\subsection{The counting bound for \texorpdfstring{$K$}{K} equal levels}\label{proofs:ss:levels}
+
+The layouts with $K$ equal levels, the numbers $C(J)$ and $C_K$ (Definition~\ref{proofs:def:layout}), the closed
+formula for them (Proposition~\ref{proofs:prop:levels}) and Table~\ref{tab:levels} are in
+Appendix~\ref{papp:levels} of the paper, whose notation is used here. This subsection contains the proof of the proposition, a remark on its hypotheses,
+the checks that were made, and further remarks on the table and on the chart of that appendix.
+
+The hypotheses of the proposition matter. If no $w$ as in (H1) exists, the first bracket is not defined; this happens, for instance,
+for every non-empty $J$ when $K\le3$. If (H1) holds and (H2) fails, the formula is not available either: among
+the layouts with $K\le12$ there are, by exact computation, $342$ such; in $288$ of them no index $t$ exists, and
+in the other $54$ the right-hand side is defined and differs from $\mathcal N(J)$.
+
+% proof-of: proofs:prop:levels
+\begin{proof}[Proof of Proposition~\ref{proofs:prop:levels}]
+Use the coordinate $u=4K^2s\in[0,K^2]$ and put $F=2K^2\Lambda_J^{\mathrm f}$, $G=2K^2\Lambda_J^{\mathrm b}$,
+$H=F+G-u=2K^2(\Lambda_J-2s)$. In this coordinate the level $j$ has length $2j-1$, and $F$ or $G$ rises by $K$
+across it. All levels together have length $K^2$, so $G$ is constant $=mK$ from $u=\sigma$ on and $F$ is constant
+$=(K-m)K$ from $u=K^2-\sigma$ on. The definition of $C(J)$ reads
+\begin{equation}\label{proofs:eq:N}
+  \mathcal N(J)=-3K^3-24Km(K-m)+\frac{12}{K}\Bigl(\int_0^{K^2}F\,du+\int_0^{K^2}G\,du+\int_0^{K^2}H^{+}du\Bigr).
+\end{equation}
+Write $X=\sum_ix_i^2$ and $Y=\sum_i(2i-1)x_i$. Integrals of piecewise linear functions are sums of trapezoids.
+
+\emph{The integrals of $G$ and $F$.} The $i$-th level behind the odd block is $j_{m+1-i}$, and $G$ rises from
+$(i-1)K$ to $iK$ across it. So
+$\int G=\frac K2\sum_i(2i-1)x_{m+1-i}+mK(K^2-\sigma)=\frac K2(2m\sigma-Y)+mK(K^2-\sigma)$, that is,
+$\frac{12}K\int G=12mK^2-6Y$. A level $f\notin J$ is preceded by the $K-f-c(f)$ higher levels in front, where
+$c(f)$ is the number of $i$ with $j_i>f$; so
+$\int F=\frac K2\sum_{f\notin J}\bigl(2K-2f+1-2c(f)\bigr)(2f-1)+(K-m)K\sigma$. Here
+$\sum_{f=1}^{K}(2K-2f+1)(2f-1)=\frac13(2K^3+K)$, the terms with $f\in J$ sum to $2K\sigma-X$, and
+\[
+  \sum_{f\notin J}c(f)(2f-1)=\sum_{i=1}^{m}\Bigl((j_i-1)^2-\sum_{i'<i}x_{i'}\Bigr)=\frac X4+\frac m4-m\sigma+\frac Y2 ,
+\]
+because the odd numbers below $x_i$ sum to $(j_i-1)^2=\frac14(x_i-1)^2$ and
+$\sum_i\sum_{i'<i}x_{i'}=\sum_i(m-i)x_i=m\sigma-\frac12(Y+\sigma)$. Together,
+$\frac{12}K\int F=4K^3+2K+3X-6Y-3m$. For $m=0$ the function $H=F-u$ is convex (its slopes $\frac K{2f-1}-1$
+increase as $f$ decreases) and vanishes at $u=0$ and $u=K^2$, so $H^+=0$, and \eqref{proofs:eq:N} gives (a).
+
+\emph{The sign of $H$ for $m\ge1$.} Let $u_m=2mK-m^2$, the total length of the levels $K,\dots,K-m+1$; by (H2)
+these are the first $m$ levels in front. (i) On $(0,u_m]$ we have $H>0$. Indeed $F(u)>\frac u2$ for $0<u\le K^2-\sigma$, as
+all slopes of $F$ on $[0,K^2-\sigma]$ are $\frac K{2f-1}>\frac12$. And $G\ge F$ on $[0,u_m]$: by (H2) the $i$-th level
+behind is lower, hence shorter, than the $i$-th level in front, so $G$ reaches each of the values $K,2K,\dots,mK$
+no later than $F$, both being linear in between. Thus $H\ge2F-u>0$; also $\sigma\le u_m$. (ii) On $[u_m,K^2-\sigma]$ only
+$F$ moves, and $H$ is convex there as before. After $q\ge m$ levels in front, $q\le w+1$, its value is
+$(m+q)K-(2qK-q^2)=\gamma(q)$ by (H2). By (H1), $H$ passes from $\gamma(w)>0$ to $\gamma(w+1)\le0$ across the level
+$K-w$; so $K-2w-1=\gamma(w)-\gamma(w+1)>0$. At $u=K^2-\sigma$ we have $H=\sigma=\eta_0>0$, and $\eta_i$ is the value of
+$H$ at the beginning of the level $f_i$, because $H$ changes by $K-(2f_i-1)$ across that level. The end of the
+level $K-w$, where $H\le0$, is therefore not the end of the front; it is the beginning of some level $f_i$, and
+so there is a least $t$ with $\eta_{t+1}\le0$; then $\eta_t>0\ge\eta_{t+1}$. By convexity $H>0$ on $[u_m,a)$ and on
+$(b,K^2-\sigma]$ and $H\le0$ on $[a,b]$, where $a$ lies in the level $K-w$ and $b$ in the level $f_{t+1}$.
+(iii) On $[K^2-\sigma,K^2]$, $H=K^2-u\ge0$.
+
+\emph{The integral of $H^+$.} A level in front on which $H$ changes from $H'$ to $H''$ has length
+$K-(H''-H')$, so its trapezoid has area
+$\frac12(H'+H'')\bigl(K+H'-H''\bigr)=\frac K2(H'+H'')+\frac12(H'^2-H''^2)$, and the squares telescope.
+On $[u_m,a]$ this gives $\frac K2\sum_{q=m}^{w-1}(\gamma(q)+\gamma(q+1))+\frac12(\gamma(m)^2-\gamma(w)^2)$ for the full
+levels, and the triangle in the level $K-w$ has height $\gamma(w)$ and base
+$(2K-2w-1)\gamma(w)/(K-2w-1)$, hence area $\frac K2\frac{\gamma(w)^2}{K-2w-1}+\frac12\gamma(w)^2$. With $\gamma(m)=m^2$,
+\[ \int_{u_m}^{a}H\,du=\frac K2\Bigl(\sum_{q=m}^{w-1}\bigl(\gamma(q)+\gamma(q+1)\bigr)+\frac{\gamma(w)^2}{K-2w-1}\Bigr)+\frac{m^4}2 . \]
+In the same way, with $H'=\eta_i$ and $H''=\eta_{i-1}$ on the level $f_i$, and with the triangle of height
+$\eta_t$ in the level $f_{t+1}$, whose base is $(K-\delta)\eta_t/\delta$ for $\delta=\eta_t-\eta_{t+1}>0$,
+\[ \int_{b}^{K^2-\sigma}H\,du=\frac K2\Bigl(\sum_{i=1}^{t}(\eta_{i-1}+\eta_i)+\frac{\eta_t^2}{\eta_t-\eta_{t+1}}\Bigr)-\frac{\sigma^2}2 , \]
+and $\int_{K^2-\sigma}^{K^2}H\,du=\frac12\sigma^2$. Finally, on $[0,u_m]$, by the trapezoids of $F$ and of $G$,
+\[ \int_0^{u_m}H\,du=\frac K2\sum_{r=0}^{m-1}(2r+1)(2K-2r-1)+\frac K2(2m\sigma-Y)+mK(u_m-\sigma)-\frac{u_m^2}2 , \]
+and $\sum_{r<m}(2r+1)(2K-2r-1)=2Km^2-\frac13m(4m^2-1)$, $\ u_m^2-m^4=4Km^2(K-m)$. Therefore
+\[ \frac{12}K\Bigl(\int_0^{u_m}H\,du+\frac{m^4}2\Bigr)=12Km^2+4m^3+2m-6Y . \]
+
+\emph{Collecting.} By \eqref{proofs:eq:N}, $\mathcal N(J)$ is the sum of $-3K^3-24Km(K-m)$, of $12mK^2-6Y$, of
+$4K^3+2K+3X-6Y-3m$, of $12Km^2+4m^3+2m-6Y$, and of six times the two brackets; the first four add up to
+$K^3-12mK^2+36Km^2+4m^3+2K-m+3X-18Y$. This equals
+$(K-2m)^2(K-8m)+2(K+4m)+3\sum_i(x_i-3(2i-1))^2$, since $(K-2m)^2(K-8m)=K^3-12mK^2+36Km^2-32m^3$ and
+$27\sum_{i\le m}(2i-1)^2=36m^3-9m$.
+\end{proof}
+
+As a check, the formula was compared with an exact integration of the definition of $C(J)$: for all $32{,}766$
+layouts with $K\le14$ it agrees in each of the $457$ layouts that satisfy the hypotheses ($14$ with
+$J=\emptyset$, $443$ with (H1) and (H2)). The identities for $\int F$ and $\int G$ were checked on all these
+layouts, the identity for $\int_0^{u_m}H$ on the $443$, and the inequalities of step (i) on a grid of points for
+$K\le12$, all in rational arithmetic. A second program (Section~\ref{app:cert}), which treats
+the layouts with at most four levels behind, finds the same $457$ agreements among those with $K\le14$. The
+algebraic identity behind the formula, namely that the trapezoid pieces of the two clipped integrals add up to the
+closed form, for every layout and any numbers of pieces, is verified in Lean (Section~\ref{app:formal}). That the pieces are the integrals
+of the positive parts, which is where the hypotheses (H1) and (H2) enter, is not in Lean.
+
+\emph{Further remarks on Table~\ref{tab:levels}.} They continue the three of Appendix~\ref{papp:levels}.
+\begin{enumerate}
+\item[\textup{(4)}] All twelve values lie
+between $\frac38$ and $0.4072$; for comparison, Theorem~\ref{thm:lower} gives
+$\liminf f(n)/n^2>\cmaxlowdec$.
+\item[\textup{(5)}] \emph{The maximising layout is not unique} for $K=3,4,9,10,11$.
+\item[\textup{(6)}] \emph{The values are not monotone in $K$:} $C_6>C_7>C_8<C_9$ and $C_{11}>C_{12}$.
+\item[\textup{(7)}] $\frac{13}{32}-C_6=\frac1{25920}$, less than the difference at $K=7$ and at $K=8$.
+\item[\textup{(8)}] For each $K\le12$ at least one maximising layout satisfies the hypotheses of
+Proposition~\ref{proofs:prop:levels}: $J=\emptyset$ for $K\le3$, and the listed layouts for $K\ge4$.
+\end{enumerate}
+
+\emph{The values of the chart.} The values $V_0,\dots,V_8$ of the upper panel of Figure~\ref{fig:chart}, which
+are defined in Appendix~\ref{papp:levels}, are
+$\tfrac18,\ \tfrac38,\ \tfrac38,\ \tfrac{313}{864},\ \tfrac{2477}{6912},\ \tfrac{61817}{172800},\
+\tfrac{185431}{518400},\ \tfrac{63562333}{177811200},\ \tfrac{63443263}{177811200}$.
+The numbers
+$V_3>V_4>\dots>V_8$ decrease: they are the stages of one sum, not maxima for arrangements with $K$ levels.
+
+\subsection{Limiting density of balanced periodic block arrangements}\label{proofs:ss:periodic}
+
+This subsection proves the asymptotic statement used by the periodic-block evaluator of Section~\ref{cert:programs}. Recall that a periodic block arrangement of scale $m$ is a concatenation of finitely many blocks $\beta=1,\dots,B$, where block $\beta$ is specified by $r_\beta\ge1$ integer triples $(a_{\beta,j},b_{\beta,j},c_{\beta,j})$ ($1\le j\le r_\beta$) and emits the $r_\beta m$ entries $a_{\beta,j}m+b_{\beta,j}+c_{\beta,j}i$ for $i=0,\dots,m-1$ and, for each $i$, for $j=1,\dots,r_\beta$. Put $L=\sum_{\beta=1}^B r_\beta$, so the resulting sequence $\pi_m$ has length $n=Lm$. A block $\beta$ is called \emph{balanced} if $\sum_{j=1}^{r_\beta}c_{\beta,j}=0$. (A finite number of fixed-length one-period blocks may also be included without affecting the result, as runs touching them number $O(n)$.)
+
+\begin{proposition}[Limiting density of balanced periodic block arrangements]\label{proofs:prop:periodic}
+Let a periodic block arrangement have every block balanced \textup{(}$\sum_{j=1}^{r_\beta}c_{\beta,j}=0$ for all $\beta=1,\dots,B$\textup{)}. Then there exist a positive integer modulus $Q$ and, for each residue class $m_0\in\{0,\dots,Q-1\}$, a rational number $a\in\mathbb{Q}_{\ge0}$ together with explicit constants $m_1\ge1$ and $C_1^-,C_0^-,C_1^+,C_0^+\ge0$ such that for every integer $m\ge m_1$ with $m\equiv m_0\pmod{Q}$, the sequence $\pi_m$ of length $n=Lm$ satisfies
+\[
+  a n^2 - C_1^- n - C_0^- \;\le\; |\Sset(\pi_m)| \;\le\; a n^2 + C_1^+ n + C_0^+ .
+\]
+In particular, $|\Sset(\pi_m)|/n^2\to a$ as $m\to\infty$ along $m\equiv m_0\pmod{Q}$.
+\end{proposition}
+
+The balanced-block hypothesis is essential: if a block has $s_\beta=\sum_{j=1}^{r_\beta}c_{\beta,j}\ne0$, then its period sums $C_\beta(m)+s_\beta i$ vary linearly with $i$, so the prefix sums acquire a quadratic term $\tfrac12 s_\beta i^2$ and run sums are no longer affine images of lattice polygons. For instance, the single unbalanced block $(0,1,1)$ ($s_1=1$) produces the increasing permutation, whose distinct sum count is $o(n^2)$ (Section~\ref{supp:intro:identity}).
+
+\begin{proof}
+We assume $m\ge1$ and write $\overline{B}(z,\rho)$ for the closed Euclidean disk of radius $\rho>0$ centred at $z\in\mathbb{R}^2$, and $X\oplus\rho=\{z\in\mathbb{R}^2:\operatorname{dist}(z,X)\le\rho\}$ and $X\ominus\rho=\{z\in X:\overline{B}(z,\rho)\subseteq X\}$ for the outer and inner parallel bodies of a subset $X\subseteq\mathbb{R}^2$.
+
+\emph{Step~1: Prefix sums in base $m$.}
+Because every block $\beta$ is balanced, every period $i$ of block $\beta$ has the same sum $A_\beta m+B_\beta$, where $A_\beta=\sum_{j=1}^{r_\beta}a_{\beta,j}$ and $B_\beta=\sum_{j=1}^{r_\beta}b_{\beta,j}$. Put $\alpha_\beta=\sum_{\beta'<\beta}A_{\beta'}$, $\gamma_\beta=\sum_{\beta'<\beta}B_{\beta'}$, and for $0\le\ell<r_\beta$ set $\tilde a_{\beta,\ell}=\sum_{j=1}^\ell a_{\beta,j}$, $\tilde b_{\beta,\ell}=\sum_{j=1}^\ell b_{\beta,j}$, and $\tilde c_{\beta,\ell}=\sum_{j=1}^\ell c_{\beta,j}$. The prefix sum $P(\beta,i,\ell)$ immediately before entry $j=\ell+1$ of period $i$ in block $\beta$ ($0\le i<m$) is
+\[
+  P(\beta,i,\ell) \;=\; \bigl(\alpha_\beta m+\gamma_\beta+A_\beta i+\tilde a_{\beta,\ell}\bigr)m
+    + \bigl((\tilde c_{\beta,\ell}+B_\beta)i+\tilde b_{\beta,\ell}\bigr).
+\]
+The only prefix sum omitted by this indexing is the final total $P_n$, and runs ending at $P_n$ number at most $n$ (contributing at most $n$ distinct sums, absorbed into $C_1^+$). Put $K=\max_{\beta,\ell}\bigl(|\tilde c_{\beta,\ell}+B_\beta|+|\tilde b_{\beta,\ell}|\bigr)$. For all $m\ge1$ and $0\le i<m$, the term $R_{\beta,\ell}(m,i)=(\tilde c_{\beta,\ell}+B_\beta)i+\tilde b_{\beta,\ell}$ lies in $[-Km,Km]$, so the integer carry $q=\lfloor R_{\beta,\ell}(m,i)/m\rfloor$ lies in $[-K,K]$. Partitioning each pair $(\beta,\ell)$ by $q$ splits the indexed prefix sums into finitely many segments $s$, on each of which $P=Jm+R$ with $0\le R\le m-1$, both $J$ and $R$ integer affine functions of $(m,i)$, and $i$ constrained by the integer linear inequalities $0\le i\le m-1$ and $0\le R\le m-1$.
+
+\emph{Step~2: Run families and the common lattice.}
+Each run starting at prefix sum $x$ (segment $s$, index $i$) and ending at prefix sum $y$ (segment $t$, index $j$) with position order $\operatorname{pos}(x)<\operatorname{pos}(y)$ has sum $P_y-P_x=Jm+\rho$, where, writing $b=\mathbf{1}[R_y<R_x]\in\{0,1\}$,
+\[
+  (\rho,J) \;=\; (R_y-R_x+bm,\; J_y-J_x-b).
+\]
+Since $0\le R_x,R_y\le m-1$, we have $0\le\rho\le m-1$ in both cases $b=0$ and $b=1$. By uniqueness of Euclidean division by $m$, two runs have the same sum if and only if they yield the same lattice point $(\rho,J)\in\mathbb{Z}^2$.
+
+For each triple $f=(s,t,b)$, the map $(i,j)\mapsto(\rho,J)$ takes the form $u_f(m)+M_f(i,j)$ for a fixed $2\times2$ integer matrix $M_f$ and an integer vector $u_f(m)=u_f^{(1)}m+u_f^{(0)}$ affine in $m$. The admissible pairs $(i,j)$ are the integer points of a closed bounded polygon in $[0,m-1]^2$ defined by finitely many integer linear inequalities (the segment bounds, the position inequality $\operatorname{pos}(x)<\operatorname{pos}(y)$, and the borrow inequality $R_x-R_y\le0$ if $b=0$ or $R_y-R_x\le-1$ if $b=1$).
+
+Define the modulus
+\[
+  Q \;:=\; \operatorname{lcm}\bigl(\{1\}\cup\{|\det M_f|:\det M_f\ne0\}\bigr)
+\]
+and the lattice $\Lambda:=Q\mathbb{Z}^2$, of determinant $\det\Lambda=Q^2$. For every family $f$ with $\det M_f\ne0$, the matrix $QM_f^{-1}=(Q/|\det M_f|)\cdot(\pm\operatorname{adj}M_f)$ has integer entries, so $\Lambda\subseteq M_f\mathbb{Z}^2$. Fix $m_0\in\{0,\dots,Q-1\}$ and write $m=m_0+Q\tau$ with $\tau\in\mathbb{Z}_{\ge0}$. Then $u_f(m)=v_f(\tau):=v_f^{(1)}\tau+v_f^{(0)}$, where $v_f^{(1)}=Qu_f^{(1)}\in\Lambda$ and $v_f^{(0)}=u_f(m_0)\in\mathbb{Z}^2$. Hence the coset $v_f(\tau)+M_f\mathbb{Z}^2=v_f^{(0)}+M_f\mathbb{Z}^2$ is independent of $\tau$ and is a disjoint union of $\det\Lambda/|\det M_f|$ cosets of $\Lambda$.
+
+Write the admissible polygon of family $f$ as $K_f(\tau)=\{x\in\mathbb{R}^2:\alpha_k\cdot x\le g_{1,k}\tau+g_{0,k}\}$ (with $\alpha_k\in\mathbb{Z}^2$, $g_{1,k},g_{0,k}\in\mathbb{Z}$), and define $K'_f=\{x\in\mathbb{R}^2:\alpha_k\cdot x\le g_{1,k}\}$, $P_f(\tau)=M_f K_f(\tau)+v_f(\tau)$, and $P'_f=M_f K'_f+v_f^{(1)}$. Any constraint with $\alpha_k=0$ either fails for all sufficiently large $\tau$ (in which case we discard $f$) or holds for all sufficiently large $\tau$ (in which case we drop the constraint); thus we retain only constraints with $\alpha_k\ne0$. For every family $f$ with $\det M_f\ne0$, injectivity of $M_f$ and the inclusion $\Lambda\subseteq M_f\mathbb{Z}^2$ imply that the image of $K_f(\tau)\cap\mathbb{Z}^2$ under $x\mapsto M_f x+v_f(\tau)$ equals $(v_f^{(0)}+M_f\mathbb{Z}^2)\cap P_f(\tau)$.
+
+Let $\mathcal{F}_2$ be the set of families with $\det M_f\ne0$ and $\operatorname{area}(K'_f)>0$. For each coset $r\in\mathbb{Z}^2/\Lambda$, write $f\ni r$ when $f\in\mathcal{F}_2$ and $r+\Lambda\subseteq v_f^{(0)}+M_f\mathbb{Z}^2$, and set $U_r(\tau)=\bigcup_{f\ni r}P_f(\tau)$ and $U'_r=\bigcup_{f\ni r}P'_f$.
+
+\emph{Step~3: Elementary boundary-strip and lattice-point estimates.}
+For a compact convex polygon $P\subset\mathbb{R}^2$ (allowing a segment of length $\ell$, for which we set $\operatorname{per}(P)=2\ell$, and a point, for which $\operatorname{per}(P)=0$) and any $\rho>0$, two elementary bounds hold:
+\begin{equation}\label{proofs:eq:strips}
+  \operatorname{area}\bigl((P\oplus\rho)\setminus P\bigr)\;\le\;\rho\,\operatorname{per}(P)+\cpi\rho^2,
+  \qquad
+  \operatorname{area}\bigl(P\setminus(P\ominus\rho)\bigr)\;\le\;\rho\,\operatorname{per}(P).
+\end{equation}
+For the first inequality, every point $z\in(P\oplus\rho)\setminus P$ has a closest point $w\in\partial P$. If $w$ lies in the relative interior of an edge $e$, then $z-w$ is an outward normal to $e$ of length at most $\rho$, so $z$ lies in the outward rectangle of base $|e|$ and height $\rho$. If $w$ is a vertex $v$, then $z$ lies in the circular sector of radius $\rho$ swept out between the outward normals to the two edges meeting at $v$; the exterior turning angles sum to $2\cpi$, so these sectors have total area $\cpi\rho^2$. (For a segment of length $\ell$, two rectangles and two semicircles give $2\rho\ell+\cpi\rho^2=\rho\operatorname{per}(P)+\cpi\rho^2$; for a point, a single disk gives $\cpi\rho^2$.) For the second inequality, if $P$ is a point or segment then $\operatorname{area}(P)=0$. If $P$ is a nondegenerate convex polygon (with each interior angle strictly less than $\cpi$), every $z\in P\setminus(P\ominus\rho)$ has a closest point $w\in\partial P$ at distance strictly less than $\rho$. That point $w$ cannot be a vertex $v$: otherwise the open segment from $z$ to $v$ would lie in the interior of $P$ and form angles at least $\cpi/2$ with both edges meeting at $v$, forcing the interior angle at $v$ to be at least $\cpi$, a contradiction. Hence $w$ lies in the relative interior of an edge $e$, placing $z$ in the inward rectangle on $e$ of area $\rho|e|$; summing over all edges yields~\eqref{proofs:eq:strips}.
+
+Now let $B=[0,Q)^2$ be the half-open fundamental square of $\Lambda=Q\mathbb{Z}^2$, of area $\det\Lambda=Q^2$ and diameter $\delta=Q\sqrt{2}$. The translates $y+B$ ($y\in r+\Lambda$) partition $\mathbb{R}^2$ and contain $y$ (since $0\in B$). Let $Q_1,\dots,Q_s$ be nonempty compact convex polygons (possibly segments or points) and put $U=\bigcup_{k=1}^s Q_k$.
+\begin{itemize}
+\item \emph{Lower count.} Every $y\in r+\Lambda$ with $y+B\subseteq U$ belongs to $(r+\Lambda)\cap U$. If $y+B$ meets $U$ without lying inside it, choose $z_1\in(y+B)\cap Q_k$ (for some $k$) and $z_2\in(y+B)\setminus U$; by convexity of $y+B$, the segment $[z_1,z_2]$ lies in $y+B$ and meets $\partial Q_k$ at some point $p$, so $y+B\subseteq\{z\in\mathbb{R}^2:\operatorname{dist}(z,\partial Q_k)\le\delta\}$. Combining the two inequalities of~\eqref{proofs:eq:strips} bounds the area of $\{z:\operatorname{dist}(z,\partial Q_k)\le\delta\}$ by $2\delta\operatorname{per}(Q_k)+\cpi\delta^2$ (since $\partial Q_k$ has area~$0$ for a polygon, and for a segment or point $Q_k\ominus\delta=\emptyset$ so the outer bound alone applies). Hence
+\[
+  \#\bigl((r+\Lambda)\cap U\bigr) \;\ge\;
+  \frac{\operatorname{area}(U)-\sum_{k=1}^s\bigl(2\delta\operatorname{per}(Q_k)+\cpi\delta^2\bigr)}{\det\Lambda}.
+\]
+\item \emph{Upper count.} If $U\subseteq\bigcup_{k=1}^s(Q_k\oplus\varepsilon_k)$ with $\varepsilon_k\ge0$, then every $y\in(r+\Lambda)\cap U$ satisfies $y+B\subseteq U\oplus\delta\subseteq\bigcup_{k=1}^s(Q_k\oplus(\varepsilon_k+\delta))$. Because the tiles $y+B$ are pairwise disjoint of area $\det\Lambda$, applying the outer bound of~\eqref{proofs:eq:strips} gives
+\[
+  \#\bigl((r+\Lambda)\cap U\bigr) \;\le\;
+  \frac{\operatorname{area}(U_0)+\sum_{k=1}^s\bigl((\varepsilon_k+\delta)\operatorname{per}(Q_k)+\cpi(\varepsilon_k+\delta)^2\bigr)}{\det\Lambda},
+\]
+where $U_0=\bigcup_{k=1}^s Q_k$.
+\end{itemize}
+
+\emph{Step~4: Inner and outer scaling of the polygons.}
+For each $f\in\mathcal{F}_2$, put $G_f=\max_k\max(0,-g_{0,k})/\|\alpha_k\|$ and $\varepsilon_f=\|M_f\|G_f+\|v_f^{(0)}\|$, where $\|M_f\|$ denotes the Euclidean operator norm. We claim that $Q_f(\tau):=\tau P'_f\ominus\varepsilon_f\subseteq P_f(\tau)$. Indeed, if $y\in\tau P'_f\ominus\varepsilon_f$, then by the triangle inequality $\overline{B}(y-v_f^{(0)},\|M_f\|G_f)\subseteq\overline{B}(y,\varepsilon_f)\subseteq\tau P'_f=M_f(\tau K'_f)+v_f^{(1)}\tau$, so $\overline{B}(y-v_f(\tau),\|M_f\|G_f)\subseteq M_f(\tau K'_f)$. Setting $x=M_f^{-1}(y-v_f(\tau))$, every vector $u\in\mathbb{R}^2$ with $\|u\|\le G_f$ satisfies $\|M_f u\|\le\|M_f\|G_f$, so $x+u\in\tau K'_f$. Taking $u=G_f\alpha_k/\|\alpha_k\|$ yields $\alpha_k\cdot x\le g_{1,k}\tau-G_f\|\alpha_k\|\le g_{1,k}\tau+g_{0,k}$ for every $k$, hence $x\in K_f(\tau)$ and $y\in P_f(\tau)$. Note also that $Q_f(\tau)$ is obtained from the half-plane intersection $\tau P'_f$ by translating each defining half-plane inward by $\varepsilon_f$, so $Q_f(\tau)$ is a compact convex polygon (possibly a segment, a point, or empty) and satisfies $\operatorname{per}(Q_f(\tau))\le\operatorname{per}(\tau P'_f)=\tau\operatorname{per}(P'_f)$ (each inward half-plane cut replaces a boundary chain by a straight chord, which cannot increase perimeter by the triangle inequality).
+
+For the outer inclusion, consider any family $f$ with $\det M_f\ne0$. Each vertex of the bounded convex polygon $K_f(\tau)$ is the unique intersection of two constraint lines with linearly independent normals $\alpha_k,\alpha_{k'}$, which by Cramer's rule has the form $\tau A+B$ for fixed rational vectors $A,B\in\mathbb{Q}^2$. Substituting $\tau A+B$ into any constraint $j$ gives $(\alpha_j\cdot A-g_{1,j})\tau+(\alpha_j\cdot B-g_{0,j})\le0$, an affine inequality in $\tau$ whose truth value is constant above the root of the left-hand side (when $\alpha_j\cdot A\ne g_{1,j}$). Choose $\tau_1\ge0$ strictly greater than all such roots (and all thresholds for discarded $\alpha_k=0$ constraints) over all families $f$. Then for every $\tau>\tau_1$, the set $\mathcal{V}_f$ of pairs $(A,B)$ whose intersection lies in $K_f(\tau)$ is constant in $\tau$, every $(A,B)\in\mathcal{V}_f$ satisfies $\alpha_j\cdot A\le g_{1,j}$ for all $j$ (so $A\in K'_f$), and $K_f(\tau)=\operatorname{conv}\{\tau A+B:(A,B)\in\mathcal{V}_f\}$. Setting $\beta_f=\max_{(A,B)\in\mathcal{V}_f}\|B\|$ (or $0$ if $\mathcal{V}_f=\emptyset$), every convex combination $\sum_v\lambda_v(\tau A_v+B_v)$ lies within distance $\beta_f$ of $\tau\sum_v\lambda_v A_v\in\tau K'_f$, so $K_f(\tau)\subseteq\tau K'_f\oplus\beta_f$ (and $K_f(\tau)=\emptyset$ if $K'_f=\emptyset$). Applying $M_f$ and translating by $v_f(\tau)$ yields $P_f(\tau)\subseteq\tau P'_f\oplus\varepsilon'_f$ with $\varepsilon'_f=\|M_f\|\beta_f+\|v_f^{(0)}\|$.
+
+\emph{Step~5: Combining the bounds.}
+Let $\tau>\tau_1$. For the lower bound, set $V_r(\tau)=\bigcup_{f\ni r}Q_f(\tau)\subseteq U_r(\tau)$. Because $\tau U'_r\setminus V_r(\tau)\subseteq\bigcup_{f\ni r}(\tau P'_f\setminus Q_f(\tau))$, the inner bound of~\eqref{proofs:eq:strips} gives $\operatorname{area}(V_r(\tau))\ge\tau^2\operatorname{area}(U'_r)-\tau\sum_{f\ni r}\varepsilon_f\operatorname{per}(P'_f)$ (this holds even when some $Q_f(\tau)$ is empty, as $\tau P'_f\setminus\emptyset=\tau P'_f\subseteq\tau P'_f\setminus(\tau P'_f\ominus\varepsilon_f)$). Applying the lower lattice-point count to the nonempty polygons among $Q_f(\tau)$ and summing over the disjoint cosets $r\in\mathbb{Z}^2/\Lambda$ (each $f\in\mathcal{F}_2$ lies in $\det\Lambda/|\det M_f|$ cosets) yields
+\[
+  |\Sset(\pi_m)| \;\ge\;
+  \tau^2\sum_{r\in\mathbb{Z}^2/\Lambda}\frac{\operatorname{area}(U'_r)}{\det\Lambda}
+  - \tau\sum_{f\in\mathcal{F}_2}\frac{(\varepsilon_f+2\delta)\operatorname{per}(P'_f)}{|\det M_f|}
+  - \sum_{f\in\mathcal{F}_2}\frac{\cpi\delta^2}{|\det M_f|}.
+\]
+For the upper bound, every run sum arises from one of four sources:
+\begin{enumerate}
+\item[(1)] runs ending at $P_n$, giving at most $n$ sums;
+\item[(2)] families with $\det M_f=0$: either $M_f=0$ (at most $1$ value), or both rows of $M_f$ are integer multiples of one nonzero integer vector $w=(w_1,w_2)$, so $v_f(\tau)+M_f(i,j)$ depends only on the integer $w\cdot(i,j)$ for $(i,j)\in[0,m-1]^2$ and takes at most $(|w_1|+|w_2|)m+1$ values;
+\item[(3)] families with $\det M_f\ne0$ and $\operatorname{area}(K'_f)=0$: for $\tau>\tau_1$ either $K_f(\tau)=\emptyset$ or $K'_f$ is a point or a segment of length $\ell_f$ with $K_f(\tau)\subseteq\tau K'_f\oplus\beta_f$; the pairwise disjoint unit squares $x+[0,1)^2$ for $x\in K_f(\tau)\cap\mathbb{Z}^2$ lie in $\tau K'_f\oplus(\beta_f+\sqrt{2})$, whose area is $2(\beta_f+\sqrt{2})\ell_f\tau+\cpi(\beta_f+\sqrt{2})^2$, bounding the family's count by the same quantity;
+\item[(4)] the two-dimensional families $f\in\mathcal{F}_2$, whose values lie in $\bigsqcup_{r\in\mathbb{Z}^2/\Lambda}\bigl((r+\Lambda)\cap U_r(\tau)\bigr)$.
+\end{enumerate}
+Applying the upper lattice-point count to each $U_r(\tau)$ using $P_f(\tau)\subseteq\tau P'_f\oplus\varepsilon'_f$ and summing over $r$ yields
+\[
+  |\Sset(\pi_m)| \;\le\;
+  \tau^2\sum_{r\in\mathbb{Z}^2/\Lambda}\frac{\operatorname{area}(U'_r)}{\det\Lambda}
+  + \tau\sum_{f\in\mathcal{F}_2}\frac{(\varepsilon'_f+\delta)\operatorname{per}(P'_f)}{|\det M_f|}
+  + \sum_{f\in\mathcal{F}_2}\frac{\cpi(\varepsilon'_f+\delta)^2}{|\det M_f|}
+  + C'_{\mathrm{deg}}\tau + C''_{\mathrm{deg}} + n,
+\]
+where $C'_{\mathrm{deg}},C''_{\mathrm{deg}}$ sum the explicit linear and constant terms from (2) and (3) (using $m=m_0+Q\tau$).
+
+Finally, each $K'_f$ is cut out by integer linear inequalities, so its vertices, and hence those of $P'_f=M_f K'_f+v_f^{(1)}$, are rational points. Cutting the plane by the vertical lines through all vertices and pairwise edge intersections of the polygons $P'_f$ partitions each $U'_r$ into finitely many trapezoids and triangles with rational vertices, so $\operatorname{area}(U'_r)\in\mathbb{Q}_{\ge0}$. Defining
+\[
+  a \;:=\; \frac{1}{L^2 Q^2 \det\Lambda}\sum_{r\in\mathbb{Z}^2/\Lambda}\operatorname{area}(U'_r) \;\in\;\mathbb{Q}_{\ge0}
+\]
+and substituting $L^2Q^2\tau^2=(n-Lm_0)^2=n^2-2Lm_0 n+L^2m_0^2$ and $0\le\tau\le n/(LQ)$ (for $m\ge m_1:=m_0+Q(\lfloor\tau_1\rfloor+1)$) produces explicit nonnegative constants $C_1^-,C_0^-,C_1^+,C_0^+$ satisfying the stated two-sided inequality.
+\end{proof}
+

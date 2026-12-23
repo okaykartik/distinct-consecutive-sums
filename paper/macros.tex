@@ -1,0 +1,53 @@
+% macros.tex -- shared by the paper and the supplement.
+\newcommand{\leanname}[1]{\texttt{\detokenize{#1}}}
+% ---- Objects ----
+\newcommand{\Sset}{S}                         % S(\pi): set of consecutive sums
+\newcommand{\Sodd}{S_{\mathrm{odd}}}          % S_odd(\pi): consecutive sums of 2\pi(i)+1
+\newcommand{\fodd}{f_{\mathrm{odd}}}
+\newcommand{\godd}{g_{\mathrm{odd}}}
+\newcommand{\cinf}{c^{-}}                     % liminf f(n)/n^2
+\newcommand{\csup}{c^{+}}                     % limsup f(n)/n^2
+\newcommand{\Z}{\mathbb{Z}}
+% ---- Constants: exact value, then a decimal rounded in the safe direction ----
+\newcommand{\cmaxup}{\tfrac{8757}{20000}}
+\newcommand{\cmaxupdec}{0.43785}
+\newcommand{\cmaxlow}{\tfrac{127142465567}{358318080000}}
+\newcommand{\cmaxlowdec}{0.3548312}
+\newcommand{\cmaxlowvac}{786{,}519{,}276{,}262{,}604}
+\newcommand{\cfpup}{\tfrac{8717}{20000}}
+\newcommand{\cfpupdec}{0.43585}
+\newcommand{\coddlow}{\tfrac{3178450927}{7210083528}}
+\newcommand{\coddlowdec}{0.4408341}
+\newcommand{\KonLowExact}{\tfrac32-\tfrac{2}{\sqrt{e}}}
+\newcommand{\KonLowDec}{0.28693}
+\newcommand{\KonUpExact}{\tfrac14+\tfrac{\cpi}{16}}
+\newcommand{\KonUpDec}{0.44635}
+\newcommand{\minexp}{1.763454}               % log_16 132.8647 < 1.763454
+\newcommand{\minexpthree}{1.8185}            % log_3 ((9+sqrt 33)/2) < 1.8185
+\newcommand{\sumexpthree}{1.7487}            % log_3 (4 + 2 sqrt 2) < 1.7487
+\newcommand{\windowdec}{0.4572}              % 1/2 - (1-1/sqrt 2)^2/2 < 0.4572
+\newcommand{\cjoint}{\tfrac{93677}{100000}}
+\newcommand{\cjointdec}{0.93677}
+\newcommand{\caltodd}{\tfrac{7565533}{16000000}}
+\newcommand{\caltodddec}{0.47285}
+% ---- Marks ----
+% \leanok: the statement has a formal proof in Lean; \leanokw: the formal statement is weaker than the printed
+% one or covers a part of it (both are explained in the Introduction; the Lean names are in Appendix A).
+\newcommand{\leanok}{\textup{$\checkmark$}}
+\newcommand{\leanokw}{\textup{$\checkmark^{*}$}}
+\newcommand{\cpi}{\uppi}                    % the number 3.14159...; \pi is a permutation
+% ---- Captions of long tables in the style of the other captions ----
+\makeatletter
+\@ifundefined{LT@makecaption}{}{\setlength\LTcapwidth{\textwidth}%
+\def\LT@makecaption#1#2#3{%
+  \LT@mcol\LT@cols c{\hbox to\z@{\hss\parbox[t]\LTcapwidth{%
+    \normalsize
+    \sbox\@tempboxa{#1{{\scshape #2}.\enspace}#3}%
+    \ifdim\wd\@tempboxa>\hsize
+      #1{{\scshape #2}.\enspace}#3%
+    \else
+      \hbox to\hsize{\hfil\box\@tempboxa\hfil}%
+    \fi
+    \endgraf\vskip\baselineskip}%
+  \hss}}}}
+\makeatother

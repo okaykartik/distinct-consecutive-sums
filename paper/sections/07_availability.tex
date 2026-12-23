@@ -1,0 +1,31 @@
+% Data and code availability. Text only; the heading is in main.tex.
+The Lean development (Appendix~\ref{papp:formal}), certificates, and verification scripts are archived on Zenodo at
+\url{https://doi.org/10.5281/zenodo.25547822}. The repository is also maintained at
+\url{https://github.com/okaykartik/distinct-consecutive-sums} (release \texttt{v1.0.0}; Lean and verification commit
+\texttt{a482989e94bcd36ef93e950a7720769aeae7216a}, where all Lean line numbers in Table~\ref{tab:lean} of the
+supplement are pinned), which includes \texttt{standalone\_lean/PaperLemmas.lean} and
+\texttt{standalone\_lean/OddPerfectWitnesses.lean}. To rebuild the development, compile the files
+named in Table~\ref{tab:lean} of the supplement and the files they import, with the command \texttt{lean -o}, each file
+after the files it imports and starting from an empty output folder.
+
+The following are archived with the Lean sources, so that each certificate can be regenerated and checked
+outside Lean as well as by its kernel. Section~\ref{app:cert} of the supplement says what each program does and how
+far it is independent of the Lean proof, and gives the file names and the options with which the Lean data files
+are reproduced.
+\textup{(a)}~The build logs, with the axioms on which each cited theorem depends.
+\textup{(b)}~The two certificate files for Theorem~\ref{thm:upper} and for the bound for the fixed-parity class
+of Proposition~\ref{prop:fixedparity}, and the program that re-evaluates them in exact integer arithmetic and writes them as
+Lean data.
+\textup{(c)}~The check scripts, in exact arithmetic, for the certificates of Theorems~\ref{thm:lower}
+and~\ref{thm:oddchain}, and for the base-$16$ minimum certificate summarised in
+Section~\ref{sec:min}~\cite{CompanionMin} (with the helper modules that its script imports), and their logs.
+\textup{(d)}~The programs and logs of the computations reported in this paper, among them those for
+Table~\ref{tab:perfect}, Table~\ref{tab:levels} and the search at $n=21$ (Section~\ref{sec:crit}), and two small
+Lean files that accompany this paper.
+\textup{(e)}~The exact evaluator of periodic block arrangements and the exact counter of run values: the sources,
+with the arrangement files that the evaluator needs to build, its specification and its test vectors, and one
+command for each number quoted from either program, with the class of sizes for which a constant of the evaluator
+is stated.
+The program that produced the tables in the certificate of Theorem~\ref{thm:lower} is not available; the tables
+are part of the Lean file and are checked there by the kernel. The search programs that found the
+certificates, the digit patterns and the arrangements are not used in a proof.

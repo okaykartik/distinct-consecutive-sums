@@ -1,0 +1,643 @@
+% supp/S_sec4.tex -- Supplement to Section 4 of the paper (the maximum outside and inside fixed parity).
+% Labels defined here: s2:ss:overlap, s2:ss:cert, s2:lem:l2, supp:lower:family, supp:lower:method,
+% supp:lower:ceilings, lower:tab:prog, lower:lem:classes, lower:lem:prog, lower:lem:margin,
+% lower:eq:iw, lower:prop:witness, lower:lem:squares, lower:eq:N, lower:lem:count.
+This section contains the supplementary proofs and certificate descriptions for Section~\ref{sec:max}
+(specifically Theorem~\ref{thm:overlap}, Theorem~\ref{thm:corner}, and Section~\ref{pa:method}) and for
+Section~\ref{sec:lower} (Lemma~\ref{lower:lem:perm}, Section~\ref{lower:ss:method}, and
+Proposition~\ref{prop:twosided}).
+
+\subsection{Runs of odd and of even length: proof of Theorem~\ref{thm:overlap}\textup{(c)} for even \texorpdfstring{$n$}{n}}\label{s2:ss:overlap}
+
+Let $n=2m$ and $M=n+1$. For a divisor $g$ of $m$ let $A_g=\{2gt+r+1:\ 0\le t<m/g,\ 0\le r<g\}$: blocks of $g$
+consecutive integers separated by $g$ missing ones. Then $\sigma_{m,g}=(a_1,M-a_1,\dots,a_m,M-a_m)$ with
+$a_1<\dots<a_m$ the elements of $A_g$. We show that for a permutation $\pi$ of $1,\dots,n$ the following are
+equivalent: \textup{(1)} $I(\pi)=0$; \textup{(2)} no run of length $2$ has the same sum as a run of length $1$
+or $3$; \textup{(3)} $\pi$ or its reversal is $\sigma_{m,g}$ for a divisor $g$ of $m$. Reversal changes neither
+the lengths nor the sums of the runs, so \textup{(1)} and \textup{(2)} hold for $\pi$ exactly when they hold for
+its reversal; and \textup{(1)} implies \textup{(2)}.
+
+\emph{From \textup{(2)} to \textup{(3)}.} Every value $1,\dots,n$ is the sum of a run of length $1$, so every two
+adjacent entries have sum at least $M$. The $m$ disjoint pairs $(\pi(2k-1),\pi(2k))$ have total $mM$, so each has
+sum $M$, and $\pi(2k)+\pi(2k+1)\ge M$ gives $\pi(2k+1)>\pi(2k-1)$. Write $a_k=\pi(2k-1)$, $b_k=M-a_k=\pi(2k)$,
+$A=\{a_k\}$, $B=\{b_k\}=M-A$; then $a_1<\dots<a_m$, $b_1>\dots>b_m$, and $A$, $B$ partition $\{1,\dots,2m\}$. The
+run $(b_k,a_{k+1})$ has sum $M+d$ with $d=a_{k+1}-a_k\in[1,2m-1]$, and the runs of length $3$ have the sums
+$M+a_j$ $(j\ge2)$ and $M+b_l$ $(l\le m-1)$. So $d$ is none of $a_2,\dots,a_m,b_1,\dots,b_{m-1}$, that is,
+$a_{k+1}-a_k\in\{\min A,\min B\}$ for $1\le k<m$. One of $\min A$, $\min B$ is $1$; reversing $\pi$ exchanges $A$
+and $B$, so let $\min A=1$ and put $g=\min B-1$. Every gap of $A$ is $1$ or $g+1$: $A$ is a union of maximal
+intervals, the first beginning at $1$, with exactly $g$ integers missing between consecutive ones; and
+$\max A=M-\min B=2m-g$, so exactly $g$ integers are missing after the last. Hence every maximal interval of $B$
+has length $g$. The map $x\mapsto M-x$ carries $A$ onto $B$ and maximal intervals to maximal intervals, so those
+of $A$ have length $g$ as well. Therefore $A=A_g$ and $g$ divides $m$.
+
+\emph{From \textup{(3)} to \textup{(1)}.} Let $\pi=\sigma_{m,g}$. A run of even length $2q$ has the sum $qM$ if
+it starts at an odd position, and $qM+(a_j-a_i)$ with $j-i=q$ if it starts at an even position. A run of odd
+length has the sum $qM+a_l$ with $0\le q\le l-1$, or $qM+b_l$ with $0\le q\le m-l$. The numbers $a_l$, $b_l$,
+$a_j-a_i$ lie in $[1,2m]$, so a common value has the same $q$ on both sides, and \textup{(1)} says: if
+$a_j-a_i=a_l$ then $l\le j-i$, and if $a_j-a_i=b_l$ then $m+1-l\le j-i$. Index $A_g$ by $k=gt+r+1$,
+$a_k=2gt+r+1$, and for $i<j$ let $\Delta t\ge0$ and $-g<\Delta r<g$ be the differences of the coordinates, so
+that $j-i=g\Delta t+\Delta r$ and $a_j-a_i=2g\Delta t+\Delta r$. If $\Delta r\ge1$, then $a_j-a_i=a_l$ with
+$l=g\Delta t+\Delta r=j-i$. If $\Delta r\le0$, then $\Delta t\ge1$ and
+$M-(a_j-a_i)=2g(m/g-\Delta t)-\Delta r+1=a_l$ with $l=m+1-(j-i)$, so $a_j-a_i=b_l$. Both conditions hold.
+
+\emph{The count.} As $I=0$, $|\Sset(\sigma_{m,g})|$ is the number of sums of runs of odd length plus that of runs
+of even length. The first is $\sum_l l+\sum_l(m-l+1)=m(m+1)$. For the second there are the $m$ sums $qM$, and for
+each $q=gu+v$, $0\le v<g$, $1\le q\le m-1$, the differences $a_{i+q}-a_i$ take the value $2gu+v$ and, exactly when
+$v\ge1$ and $u\le m/g-2$, also $2gu+g+v$. This gives $(m-1)+(g-1)(m/g-1)=2m-g-m/g$ sums, and in all
+$m(m+1)+m+2m-g-m/g=m^2+4m-g-m/g$. Since $g+m/g\ge2$, this is at most $\tfrac14n^2+2n-2$.
+
+\emph{Odd $n=2m+1$ ($m\ge1$).} Put $M=n+1=2m+2$. In any permutation $\pi$ of $\{1,\dots,2m+1\}$ with
+$I(\pi)=0$, every adjacent pair sums to at least $M$, so no two elements of $\{1,\dots,m+1\}$ can be adjacent;
+hence $\{1,\dots,m+1\}$ occupies the odd positions and $\{m+2,\dots,2m+1\}$ the even positions. Writing
+$2c+1$ ($0\le c\le m$) for the position of $m+1$, the remaining $m$ disjoint adjacent pairs have total sum $mM$
+and therefore each sum to $M$. Letting $L_A=\{\pi(2k-1):1\le k\le c\}$ and $R_B=\{\pi(2k+1):c+1\le k\le m\}$
+(which partition $\{1,\dots,m\}$), adjacent bounds order the left half upward and the right half downward.
+Deflating entries above $m+1$ by $1$ yields a subset $\tilde A$ of $\{1,\dots,2m\}$ paired with
+$\tilde B=(2m+1)-\tilde A$. After reversing $\pi$ if needed so that $1\in L_A$, either $c=m$ (giving
+$\sigma'_{m,m}$) or $1\le c<m$, in which case letting $g=\min R_B-1\ge1$ and excluding length-$3$ sums
+$M+(L_A\setminus\{1\})$ and $M+(R_B\setminus\{g+1\})$ forces every non-pair length-$2$ excess---including the
+two distinct crossings $m+1-\max L_A$ and $m+1-\max R_B$---into $\{1,g+1\}$. Thus those two crossings equal
+$\{1,g+1\}$, every consecutive gap of $\tilde A$ lies in $\{1,g+1\}$ with $\min\tilde A=1$ and
+$\max\tilde A=2m-g$, and block symmetry forces $g\mid m$, $\tilde A=A_g$, $c=\lfloor(m/g+1)/2\rfloor g$, and
+$\pi=\sigma'_{m,g}$. Conversely, putting $q=m/g$, $c=\lfloor(q+1)/2\rfloor g$, and $c'=m-c$, the prefix sums of
+$\sigma'_{m,g}$ split into $L_0=\{kM:0\le k\le c\}$, $L_1=\{(k-1)M+a_k:1\le k\le c\}$,
+$R_1=\{kM+m+1:c\le k\le m\}$, and $R_0=\{kM+m+1-b_k:c+1\le k\le m\}$ (with $a_k\in A_g$, $b_k=2m+1-a_k$).
+Writing run sums as $dM+r$ ($0\le r<M$): the even-length families $L_0\to L_0$ and $R_1\to R_1$ give
+$\{dM:1\le d\le c\}$ (size $c$), while $L_0\to R_0$ (size $c'(c+1)$) and $L_1\to R_1$ (size $c(c'+1)$) land in
+the disjoint remainder sets $L_A$ and $R_B$ (in that order for even $q$, swapped for odd $q$) and cover both
+$L_1\to L_1$ and $R_0\to R_0$ (by writing $k-1=gt_2+r_2$, $i-1=gt_1+r_1$, $\Delta t=t_2-t_1$,
+$\Delta r=r_2-r_1$ and matching the sign of $\Delta r$ with the parity of $q$), yielding $2cc'+m+c$ even-length
+sums in all. Among odd-length runs, $L_0\to R_1$ gives $\{dM+m+1:0\le d\le m\}$ (size $m+1$); $L_0\to L_1$ and
+$R_0\to R_1$ (total $\tfrac12 c(c+1)+\tfrac12 c'(c'+1)$) have quotients strictly below the even-length minima
+at every remainder in $L_A\cup R_B$; $L_1\to L_0$ and $R_1\to R_0$ (total $\tfrac12 c(c+1)+\tfrac12 c'(c'+1)$)
+lie in remainders $[m+2,2m+1]$ and absorb all $L_1\to R_0$ sums with $a_k-a_i<m$; and the remaining $L_1\to R_0$
+sums with $a_k-a_i\ge m$ sit strictly above the even-length maxima (at $r=0$, $(c+1)M$ only when $q$ is even;
+at $r\in[1,m-1]$, indexed injectively by $(\Delta t,\Delta r)$ with $2g\Delta t+\Delta r>gq$), contributing
+exactly $c'+(g-1)\lfloor(q-1)/2\rfloor$ new odd-length sums. Hence $I(\sigma'_{m,g})=0$ and
+$|\Sset(\sigma'_{m,g})|=(2cc'+m+c)+(c^2+c'^2+2m+c'+1)+(g-1)\lfloor(q-1)/2\rfloor=m^2+4m+1+(g-1)\lfloor(q-1)/2\rfloor$.
+Since $2(g-1)\lfloor(q-1)/2\rfloor\le(g-1)(q-1)=m-g-q+1\le m-1$ (as $g,q\ge1$), we obtain
+\[
+  4|\Sset(\sigma'_{m,g})|\;\le\;4m^2+18m+2\;=\;n^2+7n-6\;<\;n^2+8n-8,
+\]
+because $(n^2+8n-8)-(n^2+7n-6)=n-2\ge1$ for all $n=2m+1\ge3$.
+
+\emph{Shift unfreezing ramp \textup{(Theorem~\ref{thm:overlap}(d))}.} Let $m=gq$ ($g,q\ge1$),
+$\pi=\sigma_{m,g}$, $M=2m+1$, and $M_s=M+2s$ ($s\ge0$). Every odd-length run sum of $\pi+s$ has the form
+$rM_s+(x+s)$ with $x\in A_g\cup(M-A_g)\subseteq[1,2m]$ (so $1\le x+s<M_s$), and every even-length run sum has
+the form $rM_s+y$ with $y\in\{0\}\cup\{a_j-a_i:j-i=r\}\subseteq[0,2m-1]$ (so $0\le y<M_s$). Thus
+$|\Sset^{\mathrm o}(\pi+s)|=|\Sset^{\mathrm o}(\pi)|$, $|\Sset^{\mathrm e}(\pi+s)|=|\Sset^{\mathrm e}(\pi)|$,
+and (since $I(\pi)=0$) $I_{1,s}(\pi)=E(\pi)-|\Sset(\pi+s)|$; moreover, at $s=0$, every run of length $L$ and
+sum $S$ obeys $\lfloor S/M\rfloor=\lfloor L/2\rfloor$. For $s\ge1$, a common sum requires $y=x+s>0$, so
+$y=a_j-a_i=2g\Delta t+\Delta r$ with $r=j-i=g\Delta t+\Delta r\in[1,m-1]$ ($\Delta t\ge0$, $|\Delta r|<g$).
+Writing $l-1=gt'+r'$ ($0\le t'<q$, $0\le r'<g$), the case $x=b_l$ ($1\le l\le m-r$) gives
+$2g(\Delta t-\tilde t)-s\in[2,3g-1]$ (with $\tilde t=q-1-t'$), forcing $\Delta t-\tilde t\ge1$ and
+$(m+1-l)-r=g(\Delta t-\tilde t-1)-s<0$ in all cases ($\Delta t-\tilde t=1$, $=2$, or $\ge3$). The case
+$x=a_l$ ($r+1\le l\le m$) gives $2g(\Delta t-t')-s=(r'+1)-\Delta r\in[2-g,2g-1]$ and
+$l-r=g(\Delta t-t')-s$, forcing $\Delta t-t'=1$ and $l-r=g-s$. Hence no overlap exists when $s\ge g$; when
+$1\le s\le g-1$, putting $u=r'-(g-s)$ yields $0\le t'\le q-2$ and $0\le u\le s-1$, and every pair $(t',u)$ is
+realized (by $i=g-u$, $j=g(t'+1)+1$, and $l=gt'+g-s+u+1$), producing the $s(q-1)$ distinct common sums
+$(gt'+u+1)M_s+(2gt'+g+u+1)$ (uniquely decoded by remainder modulo $M_s$, then quotient and remainder modulo
+$2g$). Thus $I_{1,s}(\sigma_{m,g})=s(q-1)$ for $1\le s\le g-1$, and $0$ for $s=0$ or $s\ge g$.
+
+\emph{Universal affine freeze \textup{(Proposition~\ref{open:prop:snake})}.} Let $n=2m\ge2$ and $M=2m+1$. By
+the even-$n$ formula above, both $\sigma_{m,m}$ and $\sigma_{m,1}$ have $I=0$, $m(m+1)$ distinct odd-length
+sums (all odd-length runs), $3m-m-1=n-1$ distinct even-length sums, and total $m^2+3m-1=\tfrac14n^2+\tfrac32n-1$.
+If $|\Sset(A\pi+B)|=E(\pi)$ for all $A\ge1$, $B\ge0$, then $(A,B)=(1,0)$ gives $\pi$ or $\pi^{\mathrm{rev}}$
+equal to $\sigma_{m,g}$ ($g\mid m$) and $(A,B)=(1,1)$ gives $I_{1,1}(\sigma_{m,g})=0$, excluding $1<g<m$
+since $I_{1,1}(\sigma_{m,g})=m/g-1>0$. Conversely, for $\pi\in\{\sigma_{m,m},\sigma_{m,1}\}$ and $A\ge1$,
+$B\ge0$, dividing by $d=\gcd(A,B)$ reduces to coprime $(A',B')$. If $A'=1$, the shift ramp gives
+$I_{1,B'}(\pi)=0$ (since $q=1$ for $g=m$ and $B'=0$ or $B'\ge1=g$ for $g=1$). If $A'\ge2$, any equality
+$A'S_1+B'L_1=A'S_2+B'L_2$ with $L_1<L_2$ implies $A'\mid(L_2-L_1)$ by coprimality; when $A'=2$, $B'$ is odd
+so $L_1\equiv L_2\pmod2$, and in both cases $L_2-L_1\ge2$ while $A'(S_1-S_2)=B'(L_2-L_1)\ge0$ gives
+$S_1\ge S_2$, contradicting the floor law $\lfloor S_2/M\rfloor=\lfloor L_2/2\rfloor\ge\lfloor L_1/2\rfloor+1>\lfloor S_1/M\rfloor$.
+Hence $L_1=L_2$ and $S_1=S_2$, so $|\Sset(A\pi+B)|=E(\pi)$. \textup{(}The all-$n$ equivalence
+$I(\pi)=0\iff|\Sset(\pi)|=E(\pi)$ and all three results above are also verified in Lean,
+Appendix~\ref{papp:formal}.\textup{)} \qed
+
+\subsection{The upper bounds: the constant and the certificates}\label{s2:ss:cert}
+
+The notation is that of Section~\ref{pa:method}. Section~\ref{app:cert} says how the certificates were found and
+what Lean checks.
+
+\emph{The constant of Theorem~\textup{\ref{thm:upper}}.} Inequality \eqref{count:eq:upper} is the statement as
+formalised: its only hypothesis is that $\pi$ is a permutation, and $C$ is chosen before $n$ and $\pi$.
+Compared with the
+trivial bound $|\Sset(\pi)|\le n(n+1)/2$, inequality \eqref{count:eq:upper} is the weaker of the two exactly
+when $621500\,n\le C-5\cdot10^{6}$. The constant produced by the formal proof exceeds $4.8\cdot10^{24}$
+(Section~\ref{pa:method}); with such a constant \eqref{count:eq:upper} is weaker than the trivial bound for
+every $n$ up to about $7.7\cdot10^{18}$ (see also Section~\ref{app:cert}). We do not know whether
+\eqref{count:eq:upper} holds with a constant of moderate size.
+
+\emph{Written proofs.} The best upper bounds with a written proof are Konieczny's
+$\csup\le\KonUpExact<\KonUpDec$ \cite[Theorem~1.2]{Konieczny2015} and, in a recent preprint, Chen's: he obtains
+$f(n)\le0.4435834\,n^2+1100\,n$ for every $n\ge1$ \cite{Chen2026}.
+
+\emph{Linear certificates.} Lemma~\ref{lem:parity} is the linear certificate, in the sense of
+Proposition~\ref{prop:linearcert}, with $D=1$ and $(\kappa,\nu)=(1,0)$ for even $d$ and $(0,1)$ for odd $d$.
+
+\emph{The certificate of Theorem~\textup{\ref{thm:upper}}} fixes $K=12$, $L=157/200$ and thirteen coefficients
+$a_m$ with denominator $10^5$ (Section~\ref{app:cert}), of which $a_3,a_6,a_{10}$ are negative; so
+$M^-=\{3,6,10\}$ and $x(\pi)\in\mathbb{R}^6$. It uses $\beta\le0.450236137$. It contains a box in $\mathbb{R}^6$
+together with nine functions $\Phi$ which show, as in the paragraph \emph{Assembly} of Section~\ref{pa:method}, that $x(\pi)$ or the vector
+of the reversal lies in it; a tree of $366$ bisections whose $367$ leaves cover the box without gaps (the leaves
+of a bisection tree partition the box, and Lean checks that they are exactly the boxes of the certificate, so no
+permutation escapes the case distinction), and for each leaf the points $c_m$, six multipliers and a function $\Phi_Q$ ($21$ linear pieces on average). Lean's kernel evaluates $40$
+computations on these data: that $0\le\Lambda\le1$, a table of $2049\times12$ values of the $\zeta_m$ to $15$
+digits, the nine inequalities for the box, the cover, and for each leaf one inequality between integers:
+\[
+  \beta+\gamma_Q+\Bigl[t_0+\frac1{2N_Q}\sum_{r<N_Q}\varphi_r+\sum_k\Delta_k\,\varrho(s_k)\Bigr]+\varepsilon_Q
+  \;\le\;\frac{4378500}{10^{7}} .
+\]
+Here $N_Q\in\{64,\dots,4096\}$ is the number of cells of a grid on $[0,1]$ ($774{,}976$ cells over all leaves),
+$\varphi_r$ is the larger of the two values of $\Phi_Q\circ F_Q$ at the ends of cell $r$, $\Delta_k$ and $s_k$ are
+the lengths and slopes of the pieces of $\Phi_Q$, $\varrho(s)=\int_0^1(1-sx)^{+}dx$, and $\varepsilon_Q$ bounds the
+errors of interpolation and rounding.
+
+\emph{The angle and the constants.} For the angle $\theta_n$ of \eqref{pa:eq:thetan}, $\theta_nT$ tends to
+$2^{20}\tau$, which is $\cpi/L$ times $1-1.2\cdot10^{-10}$. Below the threshold $N_0$ of Section~\ref{pa:method} the formal
+proof uses $|\Sset(\pi)|\le T\le(N_0+1)n$, so the constant $C$ it produces is at least $10^{7}(N_0+1)$ and exceeds
+$4.8\cdot10^{24}$. The sizes of the threshold and of the constant are those of the formal proof
+(Section~\ref{app:cert}).
+
+\emph{Fixed parity.} For a permutation of fixed parity the signs $(-1)^{P_j}$ in
+$G^-_m=\sum_j(-1)^{P_j}\zeta_m(P_j)$ cancel in pairs between consecutive even entries, so $G_m^-$ is, up to sign
+and $O(1)$, the sum of $\zeta_m(P_i)$ over the positions of the even entries. In the certificate for the
+fixed-parity bound of Proposition~\ref{prop:fixedparity}, $K=5$, two coefficients of $\Lambda^-$ are negative, the box lies
+in $\mathbb{R}^4$, and the cover has $280$ leaves.
+
+\emph{Theorem~\textup{\ref{thm:corner}}, Proposition~\textup{\ref{prop:fourway}}, and sub-$7/16$ structural certificates.} The numbers $N$ and $C$ of Theorem~\ref{thm:corner} are not explicit; $N$ is at
+least the threshold $N_0$ of Section~\ref{pa:method}. A permutation with more than $0.43745\,n^2+Cn$ distinct run
+sums, $n\ge N$, if there is one, is far from fixed parity by \textup{(ii)}, has $G_1$ and $G_2$ in the window of \textup{(i)},
+and by \textup{(iii)} repeats almost no sum in the upper half of the range.
+
+By \eqref{pa:eq:slack} and Theorem~\ref{thm:corner}, an upper bound below $\tfrac7{16}$ for all permutations would follow
+from a lower bound $\varepsilon n^2-O(n)$, with a fixed $\varepsilon>\tfrac7{19000}$, for the sum in
+\textup{(iii)} on the permutations with \textup{(i)} and \textup{(ii)}: then
+$|\Sset(\pi)|\le(0.43785-\tfrac{19}{20}\varepsilon)n^2+O(n)$ for these, and
+$0.43785-\tfrac{19}{20}\varepsilon<\tfrac7{16}$. This implication has a formal proof in Lean for every rational
+$\varepsilon>\tfrac7{19000}$ (Appendix~\ref{papp:formal}); for
+$\varepsilon=\tfrac4{10000}$ the bound is $0.43747\,n^2+O(n)$. The arrangements with the smaller half of
+the numbers at the two ends in random order, for which the sum in \textup{(iii)} is about $0.055\,n^2$, have
+about $0.30\,n^2$ distinct run sums. For Proposition~\ref{prop:fourway}\textup{(a)}, Lean checks two degree-$12$
+Bernstein polynomial certificates verifying $\lambda(s)\ge\tfrac{19}{20}$ on $[1,T/5]$ and
+$1-\lambda(s)\ge\tfrac{499}{500}$ on $[11T/20,T]$ and preserves the exact mode-$1$ quadratic term $Q_1(\pi)$ across
+all $367$ leaves; similarly, the sub-$7/16$ bounds of Propositions~\ref{prop:qdefect}, \ref{prop:qmoment}, and
+\ref{prop:pivspi2} are checked in Lean via finite rational certificates and modular prefix-sum reductions
+(Appendix~\ref{papp:formal}).
+
+\begin{lemma}[Prefix-sum excess and squared displacement]\label{s2:lem:l2}
+Let $\pi$ be a permutation of $1,\dots,n$, with prefix sums $P_m=\sum_{i=1}^{m}\pi(i)$, and put $T_m=m(m+1)/2$. Then
+\[
+  \sum_{i=1}^{n}\bigl(\pi(i)-i\bigr)^{2}=2\sum_{m=1}^{n-1}(P_m-T_m),
+\]
+and for every $1\le k\le n$,
+\[
+  \sum_{i=1}^{k}\bigl(\pi(i)-i\bigr)^{2}\;\le\;2\sum_{m=1}^{k-1}(P_m-T_m)+2(n-k)(P_k-T_k).
+\]
+\end{lemma}
+
+\begin{proof}
+Write $d_i=\pi(i)-i$, so that $P_m-T_m=\sum_{i=1}^{m}d_i$. For $1\le k\le n$, summing by parts gives
+$\sum_{m=1}^{k-1}(P_m-T_m)=\sum_{i=1}^{k}(k-i)d_i=k(P_k-T_k)-\sum_{i=1}^{k}i\,d_i$. Since
+$d_i^2=(\pi(i)^2-i^2)-2i\,d_i$, summing over $1\le i\le k$ gives
+\[
+  \sum_{i=1}^{k}d_i^2=\sum_{i=1}^{k}\bigl(\pi(i)^2-i^2\bigr)+2\sum_{m=1}^{k-1}(P_m-T_m)-2k(P_k-T_k).
+\]
+For $k=n$ we have $\sum_{i=1}^{n}\pi(i)^2=\sum_{i=1}^{n}i^2$ and $P_n=T_n$, giving the equality. For general $k$,
+$\sum_{i=1}^{k}(\pi(i)^2-i^2)-2n(P_k-T_k)=\sum_{i=1}^{k}(\pi(i)^2-2n\pi(i))-\sum_{i=1}^{k}(i^2-2ni)$ depends on
+$\pi(1),\dots,\pi(k)$ only through the $k$-element set $\{\pi(1),\dots,\pi(k)\}\subseteq\{1,\dots,n\}$. Because
+$a\mapsto a^2-2na=(a-n)^2-n^2$ decreases on $\{1,\dots,n\}$, its sum over a $k$-element subset of $\{1,\dots,n\}$
+is largest for $\{1,\dots,k\}$, so $\sum_{i=1}^{k}(\pi(i)^2-i^2)\le 2n(P_k-T_k)$, giving the inequality.
+\end{proof}
+
+\subsection{The family}\label{supp:lower:family}
+
+The notation is that of Definition~\ref{def:family} and of the paragraph after it. We have $N/2=16\cdot360\,t$ and
+$2m=8\cdot360\,t$. The cell $b$ of the class $c$ is $\{16(bt+u')+\rho_c:\ 0\le u'<t\}$, and a track receives $t$
+pairs of each column. Within a row of the table the cell moves by one from each column to the next, in the
+direction given by $\delta$; this is why the numbers $\lambda$ of a track form one arithmetic progression along a
+row. The tracks $j$ and $j+4$ have the same rows with other classes; the only exception is in the
+columns $240$ to $299$ of the tracks $0$ and $4$. The prefix sums of Example~\ref{ex:sixteen} are
+\[
+  0,\;6,\;10,\;12,\;20,\;34,\;46,\;56,\;72,\;73,\;88,\;91,\;104,\;109,\;120,\;127,\;136 ;
+\]
+the example has the two even blocks with $m=2$ and
+its odd pairs in increasing order. For large $n$ the prefix sums of this pattern lie on a bounded number of
+arithmetic progressions, so that their differences can be counted (Lemma~\ref{lower:lem:prog}).
+
+% proof-of: lower:lem:perm
+\begin{proof}[Proof of Lemma~\ref{lower:lem:perm}]
+(a) For each $j$ the ranges of $v$ in the rows of the table are consecutive intervals with union
+$\{0,\dots,359\}$. In a row, $b$ is $v$ plus a constant or a constant minus $v$, so the row maps its columns
+bijectively onto an interval of values of $b$, with one value of $c$. These $35$ intervals are, for each $c$ and in
+increasing order (the index is the track $j$ of the row),
+\[
+\begin{array}{@{}l@{\quad}l@{}}
+%%IMG-BEGIN
+c=0: & [0,119]_{2},\ [120,179]_{0},\ [180,239]_{4},\ [240,359]_{6};\\
+c=1: & [0,179]_{3},\ [180,239]_{6},\ [240,299]_{5},\ [300,359]_{0};\\
+c=2: & [0,119]_{6},\ [120,179]_{4},\ [180,238]_{0},\ [239,239]_{0},\ [240,359]_{2};\\
+c=3: & [0,179]_{7},\ [180,239]_{2},\ [240,299]_{1},\ [300,359]_{4};\\
+c=4: & [0,119]_{7},\ [120,179]_{5},\ [180,239]_{6},\ [240,359]_{0};\\
+c=5: & [0,29]_{3},\ [30,59]_{7},\ [60,119]_{4},\ [120,239]_{5},\ [240,359]_{1};\\
+c=6: & [0,119]_{3},\ [120,179]_{1},\ [180,239]_{2},\ [240,359]_{4};\\
+c=7: & [0,29]_{7},\ [30,59]_{3},\ [60,119]_{0},\ [120,239]_{1},\ [240,359]_{5}.
+%%IMG-END
+\end{array}
+\]
+For each $c$ they are consecutive intervals with union $\{0,\dots,359\}$.
+
+(b) For $n<57600$ there is nothing to prove; let $n\ge57600$. The numbers $4(m-i)-2$ and $4i+4$,
+$0\le i<m$, are the even numbers in $[2,4m]$, and adding $4m$ gives those in $[4m+2,8m]$. The map
+$k\mapsto(j,v,u)$ is a bijection of $\{0,\dots,2m-1\}$ onto $\{0,\dots,7\}\times\{0,\dots,359\}\times\{0,\dots,t-1\}$,
+because $2m=8\cdot360\,t$. For fixed $(j,v)$ the map $u\mapsto u'$ is a bijection of $\{0,\dots,t-1\}$, so by (a) the
+map $k\mapsto(c,b,u')$ is a bijection onto the same set. Finally $(c,b,u')\mapsto16(bt+u')+\rho_c$ is a bijection
+onto the odd numbers below $16\cdot360\,t=N/2$, because $bt+u'$ runs once through $\{0,\dots,360t-1\}$ and
+$\rho_c$ through the odd numbers below $16$. So the numbers $\lambda$ are the odd numbers below $N/2$, each once,
+and the numbers $N-\lambda$ are the odd numbers between $N/2$ and $N$, each once. The tail supplies
+$N+1,\dots,n$.
+\end{proof}
+
+\subsection{The method of the lower bound}\label{supp:lower:method}
+
+The notation is that of Section~\ref{lower:ss:method}: $n\ge57600$, $H=N/2=5760\,t$, the prefix sums $P_p$, the
+points $(q,r)$, the $40$ progressions $U$ with their constants, and the witnesses $w=(U,V,\sigma)$ with
+$\Delta,\gamma,d_1,d_0,g,d$. The three \emph{blocks} are those of Definition~\ref{def:family}: they occupy the
+positions $[0,2m)$, $[2m,4m)$ and $[4m,8m)$.
+
+\begin{lemma}[Prefix sums]\label{lower:lem:prog}
+For $0\le i<m$ and $0\le k<2m$,
+\begin{gather*}
+ P_{2i}=(H+2)\,i,\qquad P_{2i+1}=H-2+(H-2)\,i,\qquad P_{4m+2k}=H(H+1)+2Hk,\\
+ P_{2m+2i}=m(H+2)+(3H+2)\,i,\qquad P_{2m+2i+1}=m(H+2)+2H-2+(3H-2)\,i .
+\end{gather*}
+Let a row of Table~\ref{lower:tab:tau} have the track $j$, the columns $v_0\le v<v_0+\ell$, the class $c$ and the
+bits $\delta,\omega$, and let $b_0$ be its value of $b$ at $v=v_0$. Put $\lambda_0=16\,b_0t+\rho_c$ if $\delta=0$ and
+$\lambda_0=16(b_0+1)t-16+\rho_c$ if $\delta=1$, and $\lambda_0^{*}=\lambda_0$ if $\omega=0$ and $\lambda_0^{*}=N-\lambda_0$ if
+$\omega=1$. Then for $0\le i<\ell t$ and $k=8(v_0t+i)+j$ the $k$-th pair of the odd block has
+$\lambda=\lambda_0+16(-1)^{\delta}i$, and
+\[
+  P_{4m+2k+1}=H(H+1)+2H(8v_0t+j)+\lambda_0^{*}+\bigl(16H+16(-1)^{\delta+\omega}\bigr)\,i .
+\]
+\end{lemma}
+
+\begin{proof}
+The pairs of the three blocks have the sums $4m+2=H+2$, $12m+2=3H+2$ and $N=2H$, and the even numbers up to $N$
+have the sum $H(H+1)$. This gives the prefix sums at even positions. Those at odd positions are obtained by adding
+the first entry of a pair: $4(m-i)-2=H-2-4i$ in the lower even block and $2H-2-4i$ in the upper one. In the odd
+block write $i=v't+u$ with $0\le v'<\ell$, $0\le u<t$; then $k=8t(v_0+v')+8u+j$, so the pair $k$ belongs to the
+column $v=v_0+v'$, where $b=b_0+(-1)^{\delta}v'$, since $b$ is $v$ plus a constant if $\delta=0$ and a constant minus
+$v$ if $\delta=1$. Hence $bt+u'$ equals $b_0t+i$ if $\delta=0$ and $(b_0+1)t-1-i$ if
+$\delta=1$, which is the formula for $\lambda$. The first entry of the pair is $\lambda$ if $\omega=0$ and
+$N-\lambda$ if $\omega=1$, that is, $\lambda_0^{*}+16(-1)^{\delta+\omega}i$; add $P_{4m+2k}=H(H+1)+2H(8v_0t+j)+16Hi$.
+\end{proof}
+
+By Lemma~\ref{lower:lem:perm}(a) every $k<2m$ belongs to exactly one row and one $i$. So each of
+$P_0,\dots,P_{N-1}$ is a term of exactly one of $40$ arithmetic progressions: the five of the first display and one
+for each row of Table~\ref{lower:tab:tau}. Table~\ref{lower:tab:prog} lists them in the notation of
+Section~\ref{lower:ss:method}.
+
+\begin{table}[ht]
+\centering
+\caption{The $40$ progressions of prefix sums: first term, difference, number of terms divided by $t$,
+position, block (lower even, upper even, odd). In the last line $j,v_0,\ell,\lambda_0^{*}$ and the sign
+$(-1)^{\delta+\omega}$ are those of Lemma~\ref{lower:lem:prog}. Since $m=1440\,t$ and $H=5760\,t$, every $a_U$ is
+$A_UtH+B_Ut+C_U$ with integers $A_U,B_U,C_U$.}
+\label{lower:tab:prog}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+$U_i$ & $a_U$ & $\beta_UH+e_U$ & $L_U$ & $p_Ut+s_Ui+o_U$ & block\\
+\midrule
+$P_{2i}$ & $0$ & $H+2$ & $1440$ & $2i$ & lower\\
+$P_{2i+1}$ & $H-2$ & $H-2$ & $1440$ & $2i+1$ & lower\\
+$P_{2m+2i}$ & $m(H+2)$ & $3H+2$ & $1440$ & $2880\,t+2i$ & upper\\
+$P_{2m+2i+1}$ & $m(H+2)+2H-2$ & $3H-2$ & $1440$ & $2880\,t+2i+1$ & upper\\
+$P_{4m+2i}$ & $H(H+1)$ & $2H$ & $2880$ & $5760\,t+2i$ & odd\\
+row of $\tau$ & $H(H+1)+2H(8v_0t+j)+\lambda_0^{*}$ & $16H\pm16$ & $\ell$ & $(5760+16v_0)\,t+16i+2j+1$ & odd\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In Lemma~\ref{lower:lem:two} the integer $\sigma$ moves a multiple of $H$ between the two brackets $H(g+q')$ and
+$d+r'$ of its proof: the same pair of
+progressions is used with several $\sigma$.
+
+\begin{lemma}[Residue classes]\label{lower:lem:classes}
+Let $w=(U,V,\sigma)$ be a witness with $\Delta\ne0$, and let $\mathcal C_w$ be the set of points $(q,r)\in\Z^2$ for
+which $i$ and $j$ in \eqref{lower:eq:ij} are integers. Then $\mathcal C_w$ is a coset of the lattice
+$\Lambda_w=\Z(\beta_V,e_V)+\Z(\beta_U,e_U)$, which has index $|\Delta|$ in $\Z^2$. Suppose that $|\Delta|$ divides
+$480$, or that $|\Delta|=512$ and $\beta_U,\beta_V,e_U,e_V$ are multiples of $16$. Then $\mathcal C_w$ is a union of
+exactly $480^{2}/|\Delta|$ residue classes of pairs $(q,r)$ modulo $480$, and these classes depend only on the
+residue of $t$ modulo $480$.
+\end{lemma}
+
+\begin{proof}
+The equations $\beta_Vj-\beta_Ui=q'$, $e_Vj-e_Ui=r'$ say that $(q',r')=j(\beta_V,e_V)-i(\beta_U,e_U)$, and the two
+vectors are independent because their determinant is $-\Delta$. So $i,j$ are integers exactly when
+$(q',r')\in\Lambda_w$, that is, when $(q,r)\in(g+\sigma,\,d-\sigma H)+\Lambda_w$; and the index of $\Lambda_w$ is
+$|\Delta|$. If $|\Delta|$ divides $480$, then $480\,\Z^2\subset|\Delta|\,\Z^2\subset\Lambda_w$. In the other case
+$\Lambda_w=16\Lambda'$ with a lattice $\Lambda'$ of index $512/256=2$, so $2\Z^2\subset\Lambda'$ and
+$480\,\Z^2\subset32\,\Z^2\subset\Lambda_w$. In both cases a coset of $\Lambda_w$ is a union of
+$[\Lambda_w:480\Z^2]=480^{2}/|\Delta|$ classes modulo $480$. The coset is determined by the residues modulo $480$
+of $g+\sigma=\gamma t+\sigma$ and of $d-\sigma H=(d_1-5760\sigma)t+d_0$, hence by the residue of $t$.
+\end{proof}
+
+\emph{Trapezoids and squares.} We use the coordinates $x=45q/t$, $y=45r/t$, in which the points $(q,r)$ with
+$0\le q<N$, $0\le r<H$ lie in the rectangle $R=[0,518400]\times[0,259200]$ for every $t$. A \emph{trapezoid} is the
+convex hull $T\subset R$ of four points $(x_0,y_0),(x_0,y_0'),(x_1,y_1),(x_1,y_1')$ with integer coordinates,
+$x_0<x_1$, $y_0\le y_0'$ and $y_1\le y_1'$; its \emph{range} is $[x_0,x_1]$, its lower edge joins $(x_0,y_0)$ to
+$(x_1,y_1)$ and its upper edge joins $(x_0,y_0')$ to $(x_1,y_1')$. For integers $\xi,\eta\ge0$ the \emph{square}
+$D_{\xi,\eta}$ is the set of the $480^{2}$ integer points $(q,r)$ with $480\xi\le q<480\xi+480$ and
+$480\eta\le r<480\eta+480$; it contains exactly one point of every residue class modulo $480$. We say that a
+point $(q,r)\in\Z^2$ is \emph{well inside $T$ at scale $t$} if
+\[
+  x_0t+46080\le45q\le x_1t-46080\qquad\text{and}\qquad \bigl(45q,\;45r\pm46080\bigr)\in tT ,
+\]
+and that a square is \emph{inside $T$ at scale $t$} if all its points are. Here $46080=45\cdot1024$, so the
+margin is $1024$ in $q$ and in $r$. Such a point has $0\le q<N$ and $0\le r<H$, because $tT\subset tR$.
+
+\begin{lemma}[Margin]\label{lower:lem:margin}
+Let $\varphi(x,y)=\varphi_1x+\varphi_2y+\varphi_0$ with real $\varphi_0,\varphi_1,\varphi_2$ satisfy $\varphi\le0$ at
+the four vertices of a trapezoid $T$, and let $(q,r)$ be well inside $T$ at scale $t$. Then
+$t\,\varphi(45q/t,45r/t)\le-46080\,|\varphi_2|$, and if $\varphi_2=0$ then
+$t\,\varphi(45q/t,45r/t)\le-46080\,|\varphi_1|$.
+\end{lemma}
+
+\begin{proof}
+Put $\Phi(X,Y)=\varphi_1X+\varphi_2Y+\varphi_0t$, so that $\Phi(tx,ty)=t\varphi(x,y)$. Then $\Phi\le0$ at the
+vertices of $tT$, hence on $tT$, and $t\varphi(45q/t,45r/t)=\Phi(45q,45r)$. The two points $(45q,45r\pm46080)$ lie
+in $tT$, which gives $\Phi(45q,45r)\pm46080\,\varphi_2\le0$. If $\varphi_2=0$, then $\Phi$ does not depend on $Y$; as
+$x_0t\le45q\pm46080\le x_1t$, the set $tT$ contains points with the abscissas $45q\pm46080$, which gives
+$\Phi(45q,45r)\pm46080\,\varphi_1\le0$.
+\end{proof}
+
+For a witness $w=(U,V,\sigma)$ with $\Delta\ne0$ define the affine functions
+\begin{equation}\label{lower:eq:iw}
+\begin{aligned}
+  i_w(x,y)&=\frac{\beta_Vy-e_Vx}{45\Delta}+\frac{\beta_V(5760\sigma-d_1)+e_V\gamma}{\Delta},\\
+  j_w(x,y)&=\frac{\beta_Uy-e_Ux}{45\Delta}+\frac{\beta_U(5760\sigma-d_1)+e_U\gamma}{\Delta},
+\end{aligned}
+\end{equation}
+and the integers $z_I=e_V\sigma-\beta_Vd_0$, $z_J=e_U\sigma-\beta_Ud_0$. Inserting $g=\gamma t$, $d=d_1t+d_0$ and
+$H=5760t$ in \eqref{lower:eq:ij} one finds, for $x=45q/t$ and $y=45r/t$,
+\[
+  i=t\,i_w(x,y)+\frac{z_I}{\Delta},\qquad j=t\,j_w(x,y)+\frac{z_J}{\Delta}.
+\]
+So $i_w$ and $j_w$ are the two indices to first order in $t$, and they do not depend on $t$. Let $Q_w$ be the set
+of points $(x,y)$ of the plane with
+\[
+  0\le i_w(x,y)\le L_U,\qquad 0\le j_w(x,y)\le L_V,
+\]
+and, if $U$ and $V$ lie in the same block, also $p_U+s_U\,i_w(x,y)\le p_V+s_V\,j_w(x,y)$.
+It is an intersection of half-planes, so a trapezoid lies in $Q_w$ as soon as its four vertices do. We call $w$
+\emph{admissible} if
+\begin{itemize}
+\item[\textup{(W1)}] $\Delta\ne0$, and either $|\Delta|$ divides $480$, or $|\Delta|=512$ and $16$ divides
+  $\beta_U,\beta_V,e_U,e_V$;
+\item[\textup{(W2)}] $|z_I|+|\Delta|\le1024\,\beta_V$ and $|z_J|+|\Delta|\le1024\,\beta_U$;
+\item[\textup{(W3)}] either the block of $U$ comes before the block of $V$, or $U$ and $V$ lie in the same block and
+  $|s_Uz_I-s_Vz_J|+|\Delta|(o_U+o_V+1)\le1024\,\mu_w$, where $\mu_w=|s_U\beta_V-s_V\beta_U|$ if this is not $0$ and
+  $\mu_w=|s_Ue_V-s_Ve_U|$ otherwise.
+\end{itemize}
+
+\begin{proposition}[A witness on a trapezoid]\label{lower:prop:witness}
+Let $w$ be an admissible witness and $T\subset Q_w$ a trapezoid. If $(q,r)\in\mathcal C_w$ is well inside $T$ at
+scale $t$, then $Hq+r\in\Sset(\pi_n)$.
+\end{proposition}
+
+\begin{proof}
+Let $i,j$ be given by \eqref{lower:eq:ij}; they are integers because $(q,r)\in\mathcal C_w$. Put $x=45q/t$,
+$y=45r/t$. The functions $-i_w$ and $i_w-L_U$ are at most $0$ on $T$, and their coefficient of $y$ has the absolute
+value $\beta_V/(45|\Delta|)$. By Lemma~\ref{lower:lem:margin},
+$1024\,\beta_V/|\Delta|\le t\,i_w(x,y)\le L_Ut-1024\,\beta_V/|\Delta|$. With $i=t\,i_w(x,y)+z_I/\Delta$ and (W2) this
+gives $1\le i\le L_Ut-1$. In the same way $1\le j\le L_Vt-1$. If the block of $U$ comes before that of $V$, the
+position of $U_i$ is smaller than that of $V_j$. Otherwise $\psi=p_U+s_Ui_w-p_V-s_Vj_w$ is at most $0$ on $T$; its
+coefficients of $y$ and of $x$ are $(s_U\beta_V-s_V\beta_U)/(45\Delta)$ and $-(s_Ue_V-s_Ve_U)/(45\Delta)$, so
+$t\,\psi(x,y)\le-1024\,\mu_w/|\Delta|$ by Lemma~\ref{lower:lem:margin}. The difference of the two positions is
+\begin{align*}
+  (p_Ut+s_Ui+o_U)-(p_Vt+s_Vj+o_V)&=t\,\psi(x,y)+\frac{s_Uz_I-s_Vz_J}{\Delta}+o_U-o_V\\
+  &\le-(o_U+o_V+1)+o_U-o_V<0
+\end{align*}
+by (W3). Now Lemma~\ref{lower:lem:two} applies.
+\end{proof}
+
+\begin{lemma}[Squares in a trapezoid]\label{lower:lem:squares}
+Let $T$ be a trapezoid and $\nu_T(t)$ the number of squares inside $T$ at scale $t$. Then for every integer
+$t\ge1$
+\[
+  \nu_T(t)\;\ge\;\frac{\operatorname{area}(T)}{21600^{2}}\,t^{2}-250\,t .
+\]
+\end{lemma}
+
+\begin{proof}
+In the coordinates $X=45q$, $Y=45r$ the square $D_{\xi,\eta}$ lies in
+$[21600\xi,21600(\xi+1)]\times[21600\eta,21600(\eta+1)]$. Let $f_-\le f_+$ be the affine functions on
+$[x_0t,x_1t]$ whose graphs are the lower and the upper edge of $tT$. They take values in $[0,259200\,t]$, so their
+slopes are at most $\theta=259200/(x_1-x_0)$ in absolute value, and $\int(f_+-f_-)\,dX=\operatorname{area}(T)\,t^{2}$.
+Call an integer $\xi$ \emph{good} if $x_0t+46080\le21600\xi$ and $21600(\xi+1)+46080\le x_1t$, and for a good $\xi$
+let $y^-_\xi$ be the maximum of $f_-$ and $y^+_\xi$ the minimum of $f_+$ on $J_\xi=[21600\xi,21600(\xi+1)]$. If $\xi$ is
+good and $\eta$ is an integer with $y^-_\xi+46080\le21600\eta$ and $21600(\eta+1)+46080\le y^+_\xi$, then $D_{\xi,\eta}$
+is inside $T$ at scale $t$: for a point of the square, $X\in J_\xi$ gives the condition on $q$, and
+$f_-(X)\le y^-_\xi\le Y-46080$ and $Y+46080\le y^+_\xi\le f_+(X)$ give the condition on $r$. For real $\alpha,\alpha'$ there are more than
+$(\alpha'-\alpha)/21600-2$ integers $\eta$ with $\alpha\le21600\eta$ and $21600(\eta+1)\le\alpha'$. Moreover
+$y^+_\xi-y^-_\xi\ge f_+(X)-f_-(X)-43200\,\theta$ for every $X\in J_\xi$, hence
+$y^+_\xi-y^-_\xi\ge\frac1{21600}\int_{J_\xi}(f_+-f_-)\,dX-43200\,\theta$. There are at most $(x_1-x_0)t/21600\le24t$ good
+$\xi$. Summing over them,
+\[
+  \nu_T(t)\;\ge\;\frac1{21600^{2}}\int_{J}(f_+-f_-)\,dX-\frac{(x_1-x_0)\,t}{21600}\,2\theta
+  -24t\Bigl(\frac{92160}{21600}+2\Bigr),
+\]
+where $J$ is the union of the intervals $J_\xi$ with $\xi$ good. The second term is $24t$ and the third is
+$150.4\,t$. The good $\xi$ are the integers of an interval, so the part of $[x_0t,x_1t]$ outside $J$ has length
+less than $2(46080+21600)=135360$ (if there is no good $\xi$, then $(x_1-x_0)t<135360$), and
+$f_+-f_-\le259200\,t$ there. So the integral over $J$ is at least
+$\operatorname{area}(T)\,t^{2}-135360\cdot259200\,t$, and $135360\cdot259200/21600^{2}=75.2$. Together the loss is
+at most $(75.2+24+150.4)\,t<250\,t$.
+\end{proof}
+
+\emph{The table and the count.} The table of the formal proof consists of $541$ witnesses; $1{,}318$ lists of
+witnesses, each list $\mathcal L$ with a number $\chi(\mathcal L)$; and $3{,}282$ trapezoids, each trapezoid $T$ with
+one of the lists, $\mathcal L_T$. We write $\chi_T=\chi(\mathcal L_T)$. The table has the following properties.
+\begin{itemize}
+\item[\textup{(T0)}] Every witness consists of two of the $40$ progressions and an integer, every list consists
+  of witnesses of the table, and every trapezoid is a trapezoid in the sense defined above; in particular it
+  lies in $R$.
+\item[\textup{(T1)}] Every witness is admissible.
+\item[\textup{(T2)}] For every list $\mathcal L$, and for $t\equiv5\pmod{480}$, $\chi(\mathcal L)$ is the number
+  of residue classes of pairs $(q,r)$ modulo $480$ that lie in $\mathcal C_w$ for at least one $w\in\mathcal L$.
+\item[\textup{(T3)}] For every trapezoid $T$ and every $w\in\mathcal L_T$, the four vertices of $T$ lie in $Q_w$.
+\item[\textup{(T4)}] For any two trapezoids, either the ranges have at most one point in common, or over the
+  common part of the ranges the upper edge of one of them is nowhere above the lower edge of the other.
+\item[\textup{(T5)}] $W:=\sum_T\chi_T\cdot2\operatorname{area}(T)=43940436099955200$.
+\end{itemize}
+By Lemma~\ref{lower:lem:classes} and (T1), the statement (T2) makes sense: the classes do not depend on the choice of
+$t\equiv5\pmod{480}$.
+
+% proof-of: lower:prop:count
+\begin{proof}[Proof of Proposition~\ref{lower:prop:count}]
+Let $T$ be a trapezoid and $D$ a square inside $T$ at scale $t$. By (T2), $\chi_T$ residue classes modulo $480$ lie
+in $\mathcal C_w$ for some $w\in\mathcal L_T$ (depending on the class); $D$ contains one point $(q,r)$ of each of
+them, and $Hq+r\in\Sset(\pi_n)$ by (T1), (T3) and Proposition~\ref{lower:prop:witness}. No square is inside two
+trapezoids $T,T'$ at scale $t$. Indeed, if $(q,r)$ is well inside both, then $45q/t$ is an interior point of both
+ranges, so by (T4) we may assume that the upper edge of $T$ is not above the lower edge of $T'$ at $45q/t$; but
+$(45q,45r+46080)\in tT$ shows that $t$ times the height of the upper edge of $T$ at $45q/t$ is at least
+$45r+46080$, and $(45q,45r-46080)\in tT'$ that $t$ times the height of the lower edge of $T'$ there is at most
+$45r-46080$. So the points $(q,r)$ obtained from different pairs of a trapezoid and a square are different; they have $0\le r<H$, so the sums $Hq+r$ are different too. Hence
+$|\Sset(\pi_n)|\ge\sum_T\chi_T\,\nu_T(t)$. Now multiply by $2\cdot21600^{2}$ and use
+Lemma~\ref{lower:lem:squares}, $\chi_T\le480^{2}$ and (T5).
+\end{proof}
+
+\emph{The constant.} We have $N=11520\,t$, $\;2\cdot21600^{2}\cdot11520^{2}=345600\cdot358318080000$ and
+$W=345600\cdot127142465567$. So \eqref{lower:eq:count}, multiplied by $11520^{2}/345600$, is
+\begin{equation}\label{lower:eq:N}
+  358318080000\,|\Sset(\pi_n)|\;\ge\;127142465567\,N^{2}-K_1N,
+\end{equation}
+where $K_1=\tfrac{11520}{345600}\cdot3282\cdot480^{2}\cdot\kappa_0<5.9\cdot10^{18}$.
+For $n\ge5529600$ we have $0\le n-5529600<N\le n$, hence $N^{2}\ge n^{2}-11059200\,n$, and \eqref{lower:eq:N} gives
+$358318080000\,|\Sset(\pi_n)|\ge127142465567\,n^{2}-K_2n$ with
+$K_2=K_1+127142465567\cdot11059200<7.3\cdot10^{18}$. For $n<5529600$ we have
+$127142465567\,n^{2}<7.1\cdot10^{17}\,n$. This is \eqref{lower:eq:fin} for $\pi=\pi_n$ and every $n$, with $K_2$ in the
+place of $10^{26}$, so that it is not trivial from $n=57{,}306{,}532$ on. The formal proof has the same steps with
+a cruder form of
+Lemma~\ref{lower:lem:squares}, in which $72752902963201000$ stands in the place of $\kappa_0$; with it the linear
+term is below $1.9\cdot10^{24}\,n$, and the formal statement has $10^{26}\,n$. Since $\operatorname{area}(R)=45^{2}\cdot11520^{2}/2$ and $21600=45\cdot480$, the
+two expressions for the constant in \eqref{lower:eq:mean} are equal. The fraction $\cmaxlow$ is in lowest terms, and it exceeds $\cmaxlowdec$ because
+$127142465567\cdot10^{7}-3548312\cdot358318080000=312589040000>0$.
+
+\emph{What is computed.} The properties (T0)--(T5) are finite statements about the table, and the proof of
+Proposition~\ref{lower:prop:count} rests on them. The formal proof establishes them, in a slightly different form, by evaluation in
+Lean's kernel: (T0); (T1) for the $541$ witnesses, which use $416$ ordered pairs $(U,V)$, the integers
+$|\sigma|\le16$ and the values $|\Delta|\in\{4,8,12,16,32,48,80,512\}$; (T2) for the $1{,}318$ lists, which have at
+most $59$ and together $29{,}227$ members; (T3) for the $70{,}869$ pairs of a trapezoid and a witness of its list; (T4)
+for the $106{,}471$ pairs of trapezoids whose ranges have more than one point in common; and (T5), a sum of $3{,}282$
+products. Of (T2) it establishes that at least $\chi(\mathcal L)$ classes lie in the union, which is what the
+proof uses. A separate program reads the table from the Lean file and evaluates the properties in the form
+printed here (Section~\ref{app:cert}); it also finds that the trapezoids cover $\tfrac{47}{48}$ of $R$ and that
+the mean over $R$ of $\chi_T/480^{2}$, with the value $0$ outside the trapezoids, is $0.70966\ldots$, twice the
+constant $\cmaxlow$. Lemma~\ref{lower:lem:perm}(a)
+corresponds in the formal proof to the evaluation of the $2{,}880$ values of $\tau$ against the $35$ rows of
+Table~\ref{lower:tab:tau} and against a table of the inverse map.
+
+The prefix sums of the permutation of Proposition~\ref{lower:prop:small} (the unreversed three-phase arrangement
+with $t_0=\lfloor n/8640\rfloor$, $m_0=1080\,t_0$, $N_0=8m_0=8640\,t_0$, $c_1=m_0/2$ and $c_2=8m_0/9$) lie on
+$11$ affine progressions of prefix sums: two in the lower even block, two in the upper even block, one for the
+even positions of the odd block, and two for the odd positions in each of the three phases. Its certificate uses
+the same method on a modulo-$120$ tile grid ($2\cdot120^{2}=28{,}800$ residue classes per tile) in place of
+modulo~$480$, with $72$ witnesses, $96$ profiles (lists), $235$ trapezoids and total weighted area
+$W_0=758{,}135{,}255{,}040$, where $135\,W_0=1{,}371{,}049\cdot8640^{2}$ and $135\cdot28{,}800=3{,}888{,}000$.
+
+\subsection{Ceilings by counting}\label{supp:lower:ceilings}
+
+The setting and the notation are those of Section~\ref{lower:ss:ceilings}. In general $L(j)=0$ for $j\le0$. In
+Example~\ref{ex:sixteen} the locations are
+\[
+  -72,-66,-62,-60,-52,-38,-26,-16,\qquad 0,1,16,19,32,37,48,55,64 ,
+\]
+and $L(1),L(2),L(3)=1,2,3$.
+
+\begin{lemma}\label{lower:lem:count}
+In this setting \textup{(a)} exactly $h(3h+1)$ runs have odd sum, and \textup{(b)} the number of even values in
+$\Sset(\pi)$ is at most $2h^{2}+h+pp'+\sum_{d}\#\{t:\ 0\le t<h,\ nt<d\}$, the sum being over the $2h$ distances.
+\end{lemma}
+
+\begin{proof}
+(a) An odd-sum run joins one of the $h$ locations $\zeta_k$ to one of the $3h+1$ even locations.
+(b) There are $2h^{2}+h$ even integers in $[2,T_{\mathrm e}]$. Consider a run with even sum larger than $T_{\mathrm e}$. A run inside
+the front or inside the back has sum at most $T_{\mathrm e}$, and a run inside the odd block has sum at most $hn<T_{\mathrm e}$. So the run
+joins the front to the back, and there are $pp'$ such runs; or it joins a front position at distance $d$ to a
+location $kn$; or a location $kn$ to a back position at distance $d$. In the second case the sum is $d+kn$, which
+exceeds $T_{\mathrm e}=hn+2h$ only if $n(h-k)<d-2h$; as $d\le T_{\mathrm e}$, the integer $t=h-k$ then satisfies $0\le t<h$ and $nt<d$.
+In the third case the sum is $d+(h-k)n$, and the same holds with $t=k$.
+\end{proof}
+
+Since $W(e)\ge0$, the bound of Proposition~\ref{prop:evenfirst} is below the number $n(n+1)/2$ of runs from $n=8$
+on (at $n=4$ it is $\tfrac{21}2$, more than the $10$ runs).
+Reversing an arrangement does not change its set of run sums, so the same bound holds when the even entries come
+last, with $W$ computed for the even entries read from the end. The order of the even entries enters only through
+$W(e)$, which runs from $0$ for the increasing order to $\frac{n^{3}}{24}-\frac n6$ for the decreasing order, so
+the coefficient of $n^{2}$ runs from $\frac{19}{48}$ down to $\frac{17}{48}$. For $K$ equal rising blocks it is
+$\frac{19}{48}-\frac1{48K^{2}}$ (Example~\ref{lower:ex:blocks}).
+
+With even entries on both sides of the odd block the count has a second ingredient. Each interval $(jn,(j+1)n)$
+contains $2h$ odd integers and receives $2(h-j)$ odd-sum runs from inside the odd block. An even position at
+distance $d$ sends one further odd-sum run into each interval $(kn+d,(k+1)n+d)$, $0\le k<h$. So a window $(an,bn)$
+receives at least $\sum_{a<j<b}L(j)$ more, and it is overfull when $\sum_{a<j<b}(L(j)-2j)>2a$: when, on average over
+the window, more than $2j$ even positions lie within distance $jn$ of the odd block.
+
+% proof-of: prop:twosided
+\begin{proof}[Proof of Proposition~\ref{prop:twosided}]
+(a) For $r=0$ this is Lemma~\ref{lower:lem:count}, because
+$h(3h+1)+2h^{2}+h+pp'+\sum_{t=0}^{h-1}(2h-L(t))=7h^{2}+2h+pp'-\sum_{j=1}^{h-1}L(j)$. For the windows, write
+$L=L^F+L^B$, where $L^F(j)$ counts the front distances and $L^B(j)$ the back distances that are at most $nj$. Fix
+integers $0\le a<b\le h$. The interval $(na,nb)$ contains $2h(b-a)$ odd integers. We list odd-sum runs whose sum
+certainly lies in it.
+
+(i) The run between $\zeta_k$ and the location $k'n$ has sum $(k-k')n+o_{2k+1}\in(n(k-k'),n(k-k'+1))$ if $k'\le k$,
+and sum $(k'-k-1)n+(n-o_{2k+1})\in(n(k'-k-1),n(k'-k))$ if $k'>k$. For each $j$ with $a\le j<b$ there are $h-j$
+pairs $(k,k')$ with $k-k'=j$ and $h-j$ pairs with $k'-k-1=j$. This gives $2h(b-a)-2\sum_{j=a}^{b-1}j$ runs.
+
+(ii) The run between a front position at distance $d$ and $\zeta_k$ has sum $d+kn+o_{2k+1}\in(nk+d,\,n(k+1)+d)$, which
+lies in $(na,nb)$ whenever $n(a-k)\le d\le n(b-1-k)$. For fixed $k$ the number of front distances in that range is
+at least $L^F(b-1-k)-L^F(a-k)$. Summing over $0\le k<h$ and using $b-h\le0$ and $a-h+1\le0$,
+\[
+  \sum_{k=0}^{h-1}\bigl(L^F(b-1-k)-L^F(a-k)\bigr)=\sum_{j=1}^{b-1}L^F(j)-\sum_{j=1}^{a}L^F(j)=\sum_{a<j<b}L^F(j).
+\]
+
+(iii) The run between $\zeta_k$ and a back position at distance $d$ has sum
+$d+(h-1-k)n+(n-o_{2k+1})\in(n(h-1-k)+d,\,n(h-k)+d)$. As $h-1-k$ also runs over $\{0,\dots,h-1\}$, the computation
+of (ii) gives at least $\sum_{a<j<b}L^B(j)$ runs.
+
+The runs in (i), (ii), (iii) are different runs. So at least $2h(b-a)+\sum_{a<j<b}(L(j)-2j)-2a$ odd-sum runs have
+their sum in $(na,nb)$, which contains only $2h(b-a)$ odd integers. The windows $(na_i,nb_i)$ are disjoint, so the
+runs listed for different windows are different. The number of odd values in $\Sset(\pi)$ is at most the number of
+odd integers in the windows plus the number of odd-sum runs not listed, that is, at most
+$h(3h+1)-\sum_{i}\bigl(\sum_{a_i<j<b_i}(L(j)-2j)-2a_i\bigr)$. Adding the even values counted in
+Lemma~\ref{lower:lem:count}(b) gives (a).
+
+(b) We have $L(j)=n\Lambda_\pi(j/n)$, and $\Lambda_\pi$ is nondecreasing with values in $[0,\frac12]$, so
+$L(j)\ge n^{2}\int_{(j-1)/n}^{j/n}\Lambda_\pi$. Hence
+$\sum_{j=1}^{h-1}L(j)\ge n^{2}\int_0^{1/4}\Lambda_\pi-\frac n2$ and
+$\sum_{a<j<b}L(j)\ge n^{2}\int_{a/n}^{b/n}\Lambda_\pi-\frac n2$. Also
+$\sum_{a<j<b}2j+2a=b^{2}-a^{2}-(b-a)\le n^{2}\int_{a/n}^{b/n}2s\,ds$, and $7h^{2}+2h=\frac7{16}n^{2}+\frac n2$.
+Insert these in (a).
+
+(c) Put $c_i=\lfloor ih/M\rfloor$ for $0\le i\le M$ and $u_i=c_{i-1}/n$, $v_i=c_i/n$ for $1\le i\le M$. The
+intervals $[u_i,v_i]$ cover $[0,\frac14]$ and $v_i-u_i<\frac1{4M}+\frac1n$. Call $i$ \emph{good} if $u_i<v_i$ and
+$\Lambda_\pi(u_i)>2v_i$. On a good interval $\Lambda_\pi(s)-2s\ge\Lambda_\pi(u_i)-2v_i>0$. On an interval of positive length that is
+not good $\Lambda_\pi(u_i)\le2v_i$, hence
+$(\Lambda_\pi(s)-2s)^{+}\le(\Lambda_\pi(v_i)-2u_i)^{+}\le\bigl(\Lambda_\pi(v_i)-\Lambda_\pi(u_i)\bigr)+2(v_i-u_i)$.
+The right sides are nonnegative and sum over all $i$ to at most $\Lambda_\pi(\frac14)+\frac12\le1$, so the
+integral of $(\Lambda_\pi(s)-2s)^{+}$ over the intervals that are not good is less than $\frac1{4M}+\frac1n$.
+Hence, with $U$ the union of the good intervals,
+$\int_U(\Lambda_\pi(s)-2s)\,ds\ge\int_0^{1/4}(\Lambda_\pi(s)-2s)^{+}ds-\frac1{4M}-\frac1n$. Joining adjacent good
+intervals makes $U$ a union of $r\le M$ windows with end points in $\frac1n\Z$, and (b) for these windows gives
+(c).
+\end{proof}
+
+For $r=0$ the bound (a) is $7h^{2}+2h=\frac7{16}n^{2}+\frac n2$, the value of the parity count of
+Lemma~\ref{lem:parity} for these arrangements (they have $3h+1$ even and $h$ odd prefix sums), corrected by
+$pp'-\sum_{j<h}L(j)$. With $M=\lceil\sqrt{n/2}\,\rceil$, (c) gives
+$|\Sset(\pi)|\le n^{2}B(\pi)+n^{3/2}/\sqrt2+\frac52n$; this is the inequality for the upper limits stated after
+the proposition.
+If along a sequence of such arrangements $\Lambda_\pi\to\Lambda$ pointwise on $[0,\frac14]$ and
+$pp'/n^{2}\to\mu$, then by bounded convergence
+$B(\pi)\to\frac7{16}+\mu-\int_0^{1/4}\Lambda(s)\,ds-\int_0^{1/4}(\Lambda(s)-2s)^{+}ds$. In words: from
+$\frac7{16}+\mu$ one subtracts the even positions near the odd block, counted once at every distance, and once
+more where they are denser than the positions of the odd block itself.
+
+\emph{On Remark~\ref{rem:blind}.} The brackets of Proposition~\ref{prop:twosided}(a) belong to the windows
+$(a_in,b_in)$: the proofs compare runs and integers of the right parity window by window, and a bracket is
+positive exactly when its window is overfull. Inside the odd block no odd sum is repeated: by (i)
+of the proof of Proposition~\ref{prop:twosided} such a sum is congruent modulo $n$ to $o_{2k+1}$ or to $o_{2k+2}$,
+which determines $k$ and the case, and then the sum determines $k'$. So every repetition among the odd sums
+involves an even position, and whenever $L(j)\le2j$ for all $j$, part (a) counts all $h(3h+1)$ odd-sum runs as
+different. This is far from the actual count in the following two cases. In Example~\ref{ex:sixteen}, (a) gives $114$
+against $|\Sset(\pi)|=103$, and $8$ of the $11$ are repetitions among the $52$ odd-sum runs. For $\pi_n$ at
+$n=57600$ the difference between the bound (a) and $|\Sset(\pi_n)|=1{,}177{,}281{,}273$ is $118{,}776{,}325$
+(Section~\ref{app:cert}). Of it, $105{,}100{,}295$ are
+repetitions among the $h(3h+1)=622{,}094{,}400$ odd-sum runs, and the remaining $13{,}676{,}030=0.0041\,n^2$ is the
+slack of the bound for the even sums. Finally, the class of these arrangements is not
+known to contain the arrangements with the most sums, and for small $n$ it does not: its largest value of
+$|\Sset(\pi)|$ is $30$ for $n=8$ (exhaustive search), while $f(8)=32$.

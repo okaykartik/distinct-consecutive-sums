@@ -1,0 +1,1107 @@
+% Section "The runs of odd length of the chain" of the supplement: the chain is that of Definition def:chain.
+% Fixed label: app:odd. All other labels defined here carry the prefix "odd:".
+\section{The runs of odd length of the chain}\label{app:odd}
+
+This section treats the runs of odd length of the cuts of the chain of Definition~\ref{def:chain}, for the
+values $2\pi(i)+1$. Theorem~\ref{odd:thm:structure} says which of these runs have equal sums, at every cut.
+Theorem~\ref{odd:thm:count} counts them: the number of runs of odd length exceeds the number of odd elements of
+$\Sodd$ by $n^2/36$, up to an error of order $p^{3/2}(\log p)^{16}$. Corollary~\ref{odd:cor:total} combines this
+with Theorem~\ref{thm:evenlaw}. Sections~\ref{odd:ss:values} to~\ref{odd:ss:vol} are elementary: they reduce the
+count to the number of pairs $(a,b)$ of residues modulo $p$ for which the residues and the indices of $a$, of
+$b$ and of a third residue $d_i(a,b)$ lie, for each of the two kinds of pairs, in one of at most $18$ convex sets, up to at most $p$ further pairs, and
+they compute the volumes of these sets. Sections~\ref{odd:ss:char} and~\ref{odd:ss:fourier} bound the character sums over these pairs and count
+them. One result is used without proof, the Weil bound for a mixed character sum in one variable
+(Theorem~\ref{odd:thm:weil}).
+
+\subsection{Notation}\label{odd:ss:notation}
+
+Throughout this section $p$ is a prime for which $-2$ is a primitive root, so that $p\ge5$, and $m=p-1$,
+$h=m/2$, $n=2m$, $w(u)$ and the level $c(u)$ are as in Definition~\ref{def:chain}. Positions are elements of
+$\Z/n$, the indices $t,u$ are elements of $\Z/m$, and $k$ is an integer with $0\le k\le m-1$. Except in the
+expression $2\pi(i)+1$ for the values, the letter $i$ is always $1$ or $2$. The integer $w(u)$ is also read as an element of $\mathbb F_p^*$. Logarithms are natural. For a
+real number $\vartheta$ we write $\{\vartheta\}=\vartheta-\lfloor\vartheta\rfloor$ for its fractional part,
+$\|\vartheta\|$ for its distance from the nearest integer, and
+$\epsilon(\vartheta)=\exp(2\cpi\sqrt{-1}\,\vartheta)$. A bracket $[\,\cdot\,]$ around a statement is $1$ if the
+statement is true and $0$ otherwise. The other symbols are these.
+
+\begin{center}\small
+\begin{tabular}{@{}lp{0.70\textwidth}@{}}
+\toprule
+$q$, $\pi_q$ & a cut, $0\le q\le n-1$; the permutation obtained by cutting the chain before position $q$\\
+$e$ & the integer of Theorem~\ref{thm:evenlaw}(c) for the cut in question\\
+$X(j)$, $V(\cdot)$ & the value at position $j$; the sum of the values over an arc\\
+$H(t,k)$, $L(u,k)$ & the arcs of $2k+1$ positions that start at position $2t$, respectively $2u+1$\\
+$\tau_q(t)$, $\upsilon_q(u)$ & the offsets of $t$ and $u$ from the cut (Lemma~\ref{odd:lem:cut})\\
+$v_j$, $\mu_j$, $\ell_j$ $(1\le j\le4)$ & the exceptional values and their multiplicities
+  (Sections~\ref{odd:ss:exc} and~\ref{odd:ss:structure})\\
+$\mathcal L_{\mathrm{odd}}(q)$ & the number of runs of $\pi_q$ of odd length minus the number of odd elements
+  of $\Sodd(\pi_q)$\\
+$\Xi_i(q)$, $R(q)$ & the number of pairs of runs $H(t,k)$, $L(u,k+i-1)$ of $\pi_q$ with equal values; the
+  remainder of Theorem~\ref{odd:thm:structure}(d)\\
+$a$, $b$, $d$ & elements of $\mathbb F_p^*$; in the application $w(t-1)$, $w(t+k-1)$, $w(u-1)$\\
+$d_i(a,b)$, $D_i$ & the rational functions \eqref{odd:eq:d} and their domains\\
+$\tilde x$, $\rho(x)$ & for $x\in\mathbb F_p$: the representative in $\{0,\dots,p-1\}$, and $\tilde x/p$\\
+$\operatorname{ind}(x)$, $\iota(x)$ & for $x\in\mathbb F_p^*$: the integer in $\{0,\dots,m-1\}$ with
+  $(-2)^{\operatorname{ind}(x)}=x$, and $\operatorname{ind}(x)/m$\\
+$(\xi,\eta,\zeta,\xi',\eta',\zeta')$ & a point of $[0,1)^6$: three residue coordinates, three index
+  coordinates\\
+$\Pi_i$, $I_i(q)$, $K_i(q)$ & the residue sets (Section~\ref{odd:ss:crit}), the index sets
+  (Section~\ref{odd:ss:lattice}), and $\Pi_i\times I_i(q)$\\
+$P_i(a,b)$, $\Lambda_i(q)$ & the point of $[0,1)^6$ belonging to $(a,b)\in D_i$; the number of these points in
+  $K_i(q)$\\
+$\psi$, $\omega$ & the characters $\psi(x)=\epsilon(\tilde x/p)$ of $\mathbb F_p$ and
+  $\omega(x)=\epsilon(\iota(x))$ of $\mathbb F_p^*$\\
+$g(\chi,\kappa)$, $T(\kappa)$, $Z$ & the Gauss sum; the sum of Lemma~\ref{odd:lem:onevar}; the sum of
+  Theorem~\ref{odd:thm:charsum}\\
+$\mathcal Y$, $\widehat F$, $\|\widehat F\|_1$ & a product of cyclic groups; the Fourier transform of a function
+  $F$ on it; the sum of its absolute values\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The chain has the entry $m+w(t)$ at position $2t$ and the entry $m+1-w(t-1)$ at position $2t+1$. The
+\emph{value} at a position is twice the entry plus one:
+\begin{equation}\label{odd:eq:values}
+  X(2t)=2p-1+2w(t),\qquad X(2t+1)=2p+1-2w(t-1).
+\end{equation}
+For $t,u\in\Z/m$ and $0\le k\le m-1$ let $H(t,k)$ be the arc of the $2k+1$ consecutive positions
+$2t,2t+1,\dots,2t+2k$ and $L(u,k)$ the arc of the $2k+1$ consecutive positions $2u+1,\dots,2u+2k+1$. These are
+all arcs of odd length, and an arc is determined by its kind ($H$ or $L$), its first index and $k$. The
+\emph{value} $V(\cdot)$ of an arc is the sum of the values at its positions. For $0\le q\le n-1$ the permutation
+$\pi_q$ has the entries at the positions $q,q+1,\dots,q+n-1$, in this order. A run of $\pi_q$ occupies an arc,
+and the sum of its values $2\pi_q(\cdot)+1$ is the value of that arc. An \emph{$H$-run} (an \emph{$L$-run}) of
+$\pi_q$ is a run of odd length whose first position in the chain is even (odd). By
+Lemma~\ref{lem:readings}(c) the sum of the values of a run is odd exactly when its length is odd. So
+\[
+  \mathcal L_{\mathrm{odd}}(q)=\#\{\text{runs of $\pi_q$ of odd length}\}-\#\{\text{odd elements of }\Sodd(\pi_q)\}
+\]
+is the number of runs of odd length minus the number of distinct sums among them.
+
+\subsection{The values of the arcs and their coincidences}\label{odd:ss:values}
+
+\begin{lemma}[Levels]\label{odd:lem:levels}
+For every $u\in\Z/m$ we have $c(u)\in\{1,2\}$, with $c(u)=1$ exactly when $w(u-1)<p/2$; moreover
+$w(u+h)=p-w(u)$ and $c(u+h)=3-c(u)$.
+\end{lemma}
+
+\begin{proof}
+This is Theorem~\ref{thm:evenlaw}(a); the relation $w(u+h)=p-w(u)$, which holds because $(-2)^h\equiv-1$,
+is shown in its proof.
+\end{proof}
+
+\begin{lemma}[Values of the arcs]\label{odd:lem:arcvalues}
+For $t,u\in\Z/m$ and $0\le k\le m-1$,
+\begin{align*}
+  V(H(t,k))&=4pk+2p-1+2\beta(t,k), & \beta(t,k)&=p\,c(t+k)-w(t+k-1)-w(t-1),\\
+  V(L(u,k))&=4pk+2p+1+2\beta'(u,k), & \beta'(u,k)&=w(u+k)+w(u-1)-p\,c(u),
+\end{align*}
+and
+\begin{equation}\label{odd:eq:ranges}
+  \tfrac{3-p}2\le\beta(t,k)\le\tfrac{3p-3}2,\qquad \tfrac{3-3p}2\le\beta'(u,k)\le\tfrac{p-3}2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The arc $H(t,k)$ consists of the positions $2j$ for $t\le j\le t+k$ and $2j+1$ for $t\le j\le t+k-1$. By
+\eqref{odd:eq:values},
+\begin{align*}
+  V(H(t,k))&=(k+1)(2p-1)+k(2p+1)+2\Bigl(\sum_{j=t}^{t+k}w(j)-\sum_{j=t-1}^{t+k-2}w(j)\Bigr)\\
+  &=4pk+2p-1+2\bigl(w(t+k)+w(t+k-1)-w(t-1)\bigr)
+\end{align*}
+(for $k=0$ the bracket is $w(t)$, in agreement with the formula), and $w(t+k)+w(t+k-1)=p\,c(t+k)-w(t+k-1)$ by
+the definition of the level. The arc $L(u,k)$ consists of the positions $2j+1$ for $u\le j\le u+k$ and $2j$ for
+$u+1\le j\le u+k$, so
+\begin{align*}
+  V(L(u,k))&=(k+1)(2p+1)+k(2p-1)+2\Bigl(\sum_{j=u+1}^{u+k}w(j)-\sum_{j=u-1}^{u+k-1}w(j)\Bigr)\\
+  &=4pk+2p+1+2\bigl(w(u+k)-w(u)-w(u-1)\bigr),
+\end{align*}
+and $w(u)+w(u-1)=p\,c(u)-w(u-1)$. For the ranges we use Lemma~\ref{odd:lem:levels}. If $c(t+k)=1$ then
+$1\le w(t+k-1)\le\frac{p-1}2$, so $\frac{3-p}2\le\beta\le p-2$; if $c(t+k)=2$ then
+$\frac{p+1}2\le w(t+k-1)\le p-1$, so $2\le\beta\le\frac{3p-3}2$. If $c(u)=1$ then $1\le w(u-1)\le\frac{p-1}2$, so
+$2-p\le\beta'\le\frac{p-3}2$; if $c(u)=2$ then $\frac{p+1}2\le w(u-1)\le p-1$, so
+$\frac{3-3p}2\le\beta'\le-2$.
+\end{proof}
+
+\begin{lemma}[Coincidences of arcs of odd length]\label{odd:lem:coinc}
+Two different arcs of odd length have the same value if and only if they are, in some order, one of the
+following.
+\begin{enumerate}
+\item[\textup{(i)}] $H(t,k)$ and $L(u,k+i-1)$, with $i\in\{1,2\}$, $0\le k\le m-i$, and
+  \begin{equation}\label{odd:eq:E}
+    p\,\bigl(c(t+k)+c(u)-2(i-1)\bigr)=w(t-1)+w(t+k-1)+w(u-1)+w(u+k+i-1)+1 .
+  \end{equation}
+\item[\textup{(ii)}] $H(t,h)$ and $H(t',h)$ with $t\ne t'$ and $c(t)=c(t')$.
+\item[\textup{(iii)}] $L(u,h-1)$ and $L(u',h-1)$ with $u\ne u'$ and $c(u)=c(u')$.
+\end{enumerate}
+Moreover $V(H(t,h))=4ph+2p-1+2p\,\bigl(c(t+h)-1\bigr)$ and $V(L(u,h-1))=4p(h-1)+2p+1-2p\,\bigl(c(u)-1\bigr)$.
+\end{lemma}
+
+\begin{proof}
+We use Lemma~\ref{odd:lem:arcvalues} throughout.
+
+\emph{Two arcs $H(t,k)$, $H(t',k')$.} Equal values mean $2p(k-k')=\beta(t',k')-\beta(t,k)$. By
+\eqref{odd:eq:ranges} the right-hand side has absolute value at most $2p-3$, so $k=k'$ and
+$\beta(t,k)=\beta(t',k)$. Put $\lambda=(-2)^k$. Modulo $p$,
+$\beta(t,k)=w(t+k)+w(t+k-1)-w(t-1)\equiv w(t-1)\,(-2\lambda+\lambda-1)=-(\lambda+1)\,w(t-1)$. If
+$\lambda\not\equiv-1$ this gives $w(t-1)\equiv w(t'-1)$, so $t=t'$ and the arcs are the same. Hence
+$\lambda\equiv-1$, and since $-2$ is a primitive root and $0\le k\le m-1$, $k=h$. For $k=h$ the relation
+$w(t+h-1)=p-w(t-1)$ gives $\beta(t,h)=p\,(c(t+h)-1)$, which is the stated value of $H(t,h)$; so
+$V(H(t,h))=V(H(t',h))$ exactly when $c(t+h)=c(t'+h)$, that is, when $c(t)=c(t')$. This is (ii).
+
+\emph{Two arcs $L(u,k)$, $L(u',k')$.} In the same way $k=k'$ and $\beta'(u,k)=\beta'(u',k)$, and modulo $p$,
+$\beta'(u,k)=w(u+k)-w(u)-w(u-1)\equiv w(u-1)\,(-2\lambda+2-1)=(1-2\lambda)\,w(u-1)$. So the arcs are the same
+unless $2\lambda\equiv1$, that is, $\lambda\equiv(-2)^{h-1}$ and $k=h-1$. For $k=h-1$ the relation
+$w(u+h-1)=p-w(u-1)$ gives $\beta'(u,h-1)=p\,(1-c(u))$. This is (iii).
+
+\emph{An arc $H(t,k)$ and an arc $L(u,k')$.} Equal values mean $2p(k-k')=1+\beta'(u,k')-\beta(t,k)$. By
+\eqref{odd:eq:ranges}, $3-3p\le\beta'-\beta\le p-3$, so $4-3p\le2p(k-k')\le p-2$ and $k'-k\in\{0,1\}$. For
+$k'=k$ the equation is $\beta(t,k)-\beta'(u,k)=1$, which is \eqref{odd:eq:E} with $i=1$. For $k'=k+1$ (so
+$k\le m-2$) it is $\beta(t,k)-\beta'(u,k+1)=2p+1$, which is \eqref{odd:eq:E} with $i=2$. Each step is an
+equivalence.
+\end{proof}
+
+\subsection{The cut}\label{odd:ss:cut}
+
+\begin{lemma}[Which arcs are runs]\label{odd:lem:cut}
+Let $0\le q\le n-1$. For $t,u\in\Z/m$ let $\tau_q(t)\in\{0,\dots,m-1\}$ be the residue of
+$t-\lceil q/2\rceil$ and $\upsilon_q(u)\in\{0,\dots,m-1\}$ the residue of $u-\lfloor q/2\rfloor$ modulo $m$.
+The runs of $\pi_q$ of odd length correspond one to one to the arcs
+\[
+  H(t,k)\ \text{with}\ \tau_q(t)+k\le m-1\qquad\text{and}\qquad L(u,k)\ \text{with}\ \upsilon_q(u)+k\le m-1 ,
+\]
+the run having the value of the arc. For each $k$ there are $m-k$ runs of each kind, and $\pi_q$ has $m(m+1)$
+runs of odd length.
+\end{lemma}
+
+\begin{proof}
+A run of length $2k+1$ occupies $2k+1$ consecutive integers $j,\dots,j+2k$ with $q\le j$ and $j+2k\le q+n-1$;
+the positions are these integers modulo $n$, and $n$ is even, so the parity of $j$ is the parity of the first
+position. The even integers in $[q,q+n-1]$ are $2(\lceil q/2\rceil+\tau)$, $0\le\tau\le m-1$. The run that
+starts there is $H(t,k)$ with $t\equiv\lceil q/2\rceil+\tau$, so $\tau=\tau_q(t)$, and it lies in $[q,q+n-1]$
+exactly when $2\lceil q/2\rceil+2\tau+2k\le q+n-1$. The right-hand side minus $2\lceil q/2\rceil$ is $2m-1$ for
+even $q$ and $2m-2$ for odd $q$, so in both cases the condition is $\tau+k\le m-1$. The odd integers in
+$[q,q+n-1]$ are $2(\lfloor q/2\rfloor+\upsilon)+1$, $0\le\upsilon\le m-1$; the run that starts there is $L(u,k)$
+with $\upsilon=\upsilon_q(u)$, and it lies in $[q,q+n-1]$ exactly when
+$2\lfloor q/2\rfloor+2\upsilon+1+2k\le q+n-1$, that is, $2\upsilon+2k\le2m-2$ for even $q$ and
+$2\upsilon+2k\le2m-1$ for odd $q$: again $\upsilon+k\le m-1$. Different runs have different first positions or
+different lengths, so they are different arcs. The count is $2\sum_{k=0}^{m-1}(m-k)=m(m+1)$.
+\end{proof}
+
+\subsection{The criterion in the unit cube}\label{odd:ss:crit}
+
+For $a,b\in\mathbb F_p^*$ let
+\begin{equation}\label{odd:eq:d}
+  d_1(a,b)=\frac{a(a+b+1)}{2b-a},\qquad d_2(a,b)=-\frac{a(a+b+1)}{a+4b},
+\end{equation}
+and let $D_i$ be the set of $(a,b)\in(\mathbb F_p^*)^2$ at which the denominator of $d_i$ is not $0$ and
+$d_i(a,b)\ne0$. Define the following subsets of $[0,1)^3$, with coordinates $(\xi,\eta,\zeta)$:
+\begin{align*}
+ \Pi_1^1&=\{\eta<\tfrac12,\ \zeta<\tfrac12,\ \xi+\eta+\zeta\ge1\}, & \Pi_2^1&=\{\eta>\tfrac12,\ \zeta>\tfrac12,\ \xi+\eta+\zeta<2\},\\
+ \Pi_1^2&=\{\eta>\tfrac12,\ \zeta<\tfrac12,\ \xi+\eta+\zeta\ge2\}, & \Pi_2^2&=\{\eta>\tfrac12,\ \zeta<\tfrac12,\ \xi+\eta+\zeta<1\},\\
+ \Pi_1^3&=\{\eta<\tfrac12,\ \zeta>\tfrac12,\ \xi+\eta+\zeta\ge2\}, & \Pi_2^3&=\{\eta<\tfrac12,\ \zeta>\tfrac12,\ \xi+\eta+\zeta<1\},
+\end{align*}
+and $\Pi_i=\Pi_i^1\cup\Pi_i^2\cup\Pi_i^3$. Each of the six sets is convex (a box intersected with a half-space),
+the three sets of each union are pairwise disjoint, and none of them depends on $p$. For
+$(\xi,\eta,\zeta)\in[0,1)^3$ with $\eta,\zeta\ne\frac12$,
+\begin{equation}\label{odd:eq:floor}
+\begin{aligned}
+  (\xi,\eta,\zeta)\in\Pi_1&\iff\lfloor\xi+\eta+\zeta\rfloor=1+[\eta>\tfrac12]+[\zeta>\tfrac12],\\
+  (\xi,\eta,\zeta)\in\Pi_2&\iff\lfloor\xi+\eta+\zeta\rfloor+1=[\eta>\tfrac12]+[\zeta>\tfrac12].
+\end{aligned}
+\end{equation}
+Indeed, for $\Pi_1$: if $\eta,\zeta<\frac12$ then $\xi+\eta+\zeta<2$, and the floor is $1$ exactly when
+$\xi+\eta+\zeta\ge1$; if exactly one of $\eta,\zeta$ exceeds $\frac12$ then $\xi+\eta+\zeta<\frac52$, and the
+floor is $2$ exactly when $\xi+\eta+\zeta\ge2$; if $\eta,\zeta>\frac12$ the floor is at most $2<3$. For $\Pi_2$:
+if $\eta,\zeta<\frac12$ the left-hand side is at least $1>0$; if exactly one exceeds $\frac12$ the floor must be
+$0$; if both exceed $\frac12$ then $\xi+\eta+\zeta>1$, and the floor is $1$ exactly when $\xi+\eta+\zeta<2$.
+
+\begin{lemma}[Criterion]\label{odd:lem:criterion}
+Let $a,b\in\mathbb F_p^*$, let $t\in\Z/m$ be given by $w(t-1)=a$ and $k\in\{0,\dots,m-1\}$ by $w(t+k-1)=b$; so
+$t\equiv\operatorname{ind}(a)+1$ and $k\equiv\operatorname{ind}(b)-\operatorname{ind}(a)\pmod m$, and
+$\lambda:=(-2)^k\equiv b/a$. Let $u\in\Z/m$ and $d=w(u-1)$. Let $i\in\{1,2\}$, and for $i=2$ assume $k\le m-2$.
+\begin{enumerate}
+\item[\textup{(a)}] If \eqref{odd:eq:E} holds, then $(2b-a)\,d\equiv a(a+b+1)$ for $i=1$, respectively
+  $(a+4b)\,d\equiv-a(a+b+1)$ for $i=2$, modulo $p$. In particular, if the denominator of $d_i(a,b)$ is not $0$,
+  then $(a,b)\in D_i$ and $d=d_i(a,b)$.
+\item[\textup{(b)}] If $(a,b)\in D_i$ and $d=d_i(a,b)$, then $\tilde a+\tilde b+\tilde d+1\not\equiv0\pmod p$,
+  and \eqref{odd:eq:E} holds if and only if $\bigl(\rho(a),\rho(b),\rho(d)\bigr)\in\Pi_i$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Modulo $p$ we have $w(u+k)\equiv(-2)^{k+1}d=-2\lambda d$ and $w(u+k+1)\equiv4\lambda d$. So
+\eqref{odd:eq:E} gives $0\equiv a+\lambda a+d-2\lambda d+1$ for $i=1$ and $0\equiv a+\lambda a+d+4\lambda d+1$
+for $i=2$. Multiplying by $a$ and using $\lambda a=b$ we get $(2b-a)d\equiv a(a+b+1)$, respectively
+$(a+4b)d\equiv-a(a+b+1)$. If the denominator is not $0$ this says $d=d_i(a,b)$, and $d\ne0$, so $(a,b)\in D_i$.
+
+(b) Let $w^*=w(u+k+i-1)$ and $\Sigma=\tilde a+\tilde b+\tilde d$. Reading the computation of (a) backwards,
+$d=d_i(a,b)$ gives $\Sigma+w^*+1\equiv0\pmod p$. As $1\le w^*\le p-1$, we have $\Sigma+1\not\equiv0$, and
+$\Sigma+w^*+1$ is the least multiple of $p$ above $\Sigma+1$:
+$\Sigma+w^*+1=p\,(\lfloor(\Sigma+1)/p\rfloor+1)=p\,(\lfloor\Sigma/p\rfloor+1)$, the last step because
+$p\nmid\Sigma+1$. By Lemma~\ref{odd:lem:levels}, $c(t+k)=1+[\tilde b>p/2]$ and $c(u)=1+[\tilde d>p/2]$. With
+$(\xi,\eta,\zeta)=\bigl(\rho(a),\rho(b),\rho(d)\bigr)$, equation \eqref{odd:eq:E} therefore reads
+$2+[\eta>\frac12]+[\zeta>\frac12]=\lfloor\xi+\eta+\zeta\rfloor+1$ for $i=1$ and
+$[\eta>\frac12]+[\zeta>\frac12]=\lfloor\xi+\eta+\zeta\rfloor+1$ for $i=2$. As $p$ is odd, $\eta,\zeta\ne\frac12$,
+and by \eqref{odd:eq:floor} these are the statements $(\xi,\eta,\zeta)\in\Pi_1$, respectively $\Pi_2$.
+\end{proof}
+
+\subsection{The two exceptional lengths}\label{odd:ss:exc}
+
+By Lemma~\ref{odd:lem:coinc} the arcs $H(t,h)$, of length $m+1$, take the two values
+\[
+  v_1=4ph+2p-1\ \ \text{if } c(t)=2,\qquad v_2=v_1+2p\ \ \text{if } c(t)=1,
+\]
+and the arcs $L(u,h-1)$, of length $m-1$, take the two values
+\[
+  v_3=4p(h-1)+2p+1\ \ \text{if } c(u)=1,\qquad v_4=v_3-2p\ \ \text{if } c(u)=2 .
+\]
+(For $H(t,h)$ the value is $v_1$ exactly when $c(t+h)=1$, that is, when $c(t)=2$, by
+Lemma~\ref{odd:lem:levels}.) The four numbers are different: $v_2-v_1=v_3-v_4=2p$ and $v_3-v_1=2-4p$.
+
+\begin{lemma}[The arcs with the values $v_1,\dots,v_4$]\label{odd:lem:exceptional}
+\begin{enumerate}
+\item[\textup{(1)}] The arcs of odd length with the value $v_1$ are the $H(t,h)$ with $c(t)=2$ and, if
+  $p\equiv1\pmod3$, the one arc $L(u,h)$ with $w(u-1)=\frac{p-1}3$.
+\item[\textup{(2)}] The arcs with the value $v_2$ are the $H(t,h)$ with $c(t)=1$ and, if $p\equiv1\pmod3$, the
+  one arc $L(u,h+1)$ with $w(u-1)=\frac{2p+1}3$.
+\item[\textup{(3)}] The arcs with the value $v_3$ are the $L(u,h-1)$ with $c(u)=1$ and, if $p\equiv1\pmod3$,
+  the one arc $H(t,h-1)$ with $w(t-1)=\frac{2p-2}3$.
+\item[\textup{(4)}] The arcs with the value $v_4$ are the $L(u,h-1)$ with $c(u)=2$ and, if $p\equiv1\pmod3$,
+  the one arc $H(t,h-2)$ with $w(t-1)=\frac{p-4}3$.
+\end{enumerate}
+If $p\equiv2\pmod3$ there is no arc of the second kind in any of the four cases.
+\end{lemma}
+
+\begin{proof}
+Both levels occur, because $c(u+h)=3-c(u)$; so each $v_j$ is the value of some arc $H(t_0,h)$ (for $j=1,2$) or
+$L(u_0,h-1)$ (for $j=3,4$). By Lemma~\ref{odd:lem:coinc}, an $H$-arc with the same value as $H(t_0,h)$ is an
+$H(t,h)$, and an $L$-arc with the same value as $L(u_0,h-1)$ is an $L(u,h-1)$; this gives the first kind of
+arcs in each case. The arcs of the other kind are found from case (i) of Lemma~\ref{odd:lem:coinc}.
+
+\emph{Parts \textup{(1)} and \textup{(2)}.} An $L$-arc with the value of $H(t,h)$ is $L(u,h+i-1)$ with
+\eqref{odd:eq:E} for $(t,h,u)$ and $i=1$ or $i=2$. Here $a=w(t-1)$ and $b=w(t+h-1)=-a$, so $2b-a=a+4b=-3a\ne0$,
+$d_1(a,b)=-\frac13$, $d_2(a,b)=\frac13$, and $(a,b)\in D_1\cap D_2$. Put
+$(\xi,\eta,\zeta)=\bigl(\rho(a),\rho(b),\rho(d)\bigr)$ with $d=w(u-1)$. Then $\xi+\eta=1$ and $0<\zeta<1$, so
+$\lfloor\xi+\eta+\zeta\rfloor=1$. By Lemma~\ref{odd:lem:criterion} and \eqref{odd:eq:floor}, equation
+\eqref{odd:eq:E} with $i=1$ holds if and only if $d=-\frac13$, $\eta<\frac12$ and $\zeta<\frac12$; with $i=2$
+it holds if and only if $d=\frac13$, $\eta>\frac12$ and $\zeta>\frac12$. Now $\eta<\frac12$ exactly when
+$c(t+h)=1$, that is, when the value is $v_1$. The representative of $-\frac13$ is $\frac{p-1}3$ if
+$p\equiv1$ and $\frac{2p-1}3$ if $p\equiv2\pmod3$; it is below $p/2$ only in the first case. The representative
+of $\frac13$ is $\frac{2p+1}3$ if $p\equiv1$ and $\frac{p+1}3$ if $p\equiv2\pmod3$; it is above $p/2$ only in
+the first case. (For $p\equiv1\pmod3$ we have $p\ge7$ and $h\ge3$, so $L(u,h+1)$ is an arc.)
+
+\emph{Parts \textup{(3)} and \textup{(4)}.} An $H$-arc with the value of $L(u,h-1)$ is $H(t,h-1)$ with
+\eqref{odd:eq:E} for $(t,h-1,u)$ and $i=1$, or $H(t,h-2)$ with \eqref{odd:eq:E} for $(t,h-2,u)$ and $i=2$. The
+two possibilities are treated in turn; together they give (3) and (4).
+
+\emph{The arcs $H(t,h-1)$.} Here $w(u+h-1)=p-w(u-1)$, so \eqref{odd:eq:E} with $i=1$ reads
+$p\,\bigl(c(t+h-1)+c(u)-1\bigr)=\tilde a+\tilde b+1$ with $a=w(t-1)$ and $b=w(t+h-2)$. As
+$3\le\tilde a+\tilde b+1\le2p-1$, this holds if and only if $c(t+h-1)=c(u)=1$ and $\tilde a+\tilde b=p-1$.
+Since $(-2)^{h-1}\equiv\frac12$, we have $a\equiv2b$, so $\tilde a+\tilde b=p-1$ forces $b\equiv-\frac13$; and
+$c(t+h-1)=1$ means $\tilde b<p/2$, which with $b\equiv-\frac13$ means $p\equiv1\pmod3$ and
+$\tilde b=\frac{p-1}3$, $\tilde a=p-1-\tilde b=\frac{2p-2}3$. Conversely, if $p\equiv1\pmod3$ and
+$w(t-1)=\frac{2p-2}3$, then $b\equiv a/2$ has $\tilde b=\frac{p-1}3<p/2$ and $\tilde a+\tilde b=p-1$, and
+\eqref{odd:eq:E} holds if and only if $c(u)=1$, that is, if and only if the value of $L(u,h-1)$ is $v_3$. So
+$H(t,h-1)$ has the value $v_3$ for this one $t$, and no arc $H(t,h-1)$ has the value $v_4$.
+
+\emph{The arcs $H(t,h-2)$} (recall that $h\ge2$). Here $w(u+(h-2)+1)=p-w(u-1)$, so \eqref{odd:eq:E} with $i=2$
+reads $p\,\bigl(c(t+h-2)+c(u)-3\bigr)=\tilde a+\tilde b+1$ with $a=w(t-1)$ and $b=w(t+h-3)$; it holds if and
+only if $c(t+h-2)=c(u)=2$ and $\tilde a+\tilde b=p-1$. Since $(-2)^{h-2}\equiv-\frac14$, we have $a\equiv-4b$,
+so $b\equiv\frac13$; and $c(t+h-2)=2$ means $\tilde b>p/2$, which with $b\equiv\frac13$ means $p\equiv1\pmod3$,
+$\tilde b=\frac{2p+1}3$ and $\tilde a=\frac{p-4}3$. Conversely, if $p\equiv1\pmod3$ and $w(t-1)=\frac{p-4}3$
+(so $p\ge7$), then $b\equiv-a/4\equiv\frac13$ has $\tilde b=\frac{2p+1}3>p/2$ and $\tilde a+\tilde b=p-1$, and
+\eqref{odd:eq:E} holds if and only if $c(u)=2$, that is, if and only if the value of $L(u,h-1)$ is $v_4$. So
+$H(t,h-2)$ has the value $v_4$ for this one $t$, and no arc $H(t,h-2)$ has the value $v_3$.
+\end{proof}
+
+\begin{lemma}[A level is not constant for long]\label{odd:lem:levelruns}
+If $c$ is constant on $r$ consecutive indices, then $2^{r-1}\le p-3$. Consequently, for $p\ge13$ every set of
+$h$ consecutive indices contains an index of level $1$ and an index of level $2$.
+\end{lemma}
+
+\begin{proof}
+Let $c(u_0+j)=1$ for $0\le j\le r-1$ and put $w_j=w(u_0-1+j)$. For these $j$ we have $1\le w_j\le\frac{p-1}2$
+(Lemma~\ref{odd:lem:levels}) and $w_{j+1}=p-2w_j$ (definition of the level), so $3w_{j+1}-p=-2(3w_j-p)$ and
+$|3w_{r-1}-p|=2^{r-1}|3w_0-p|\ge2^{r-1}$, because $p\ne3w_0$ ($p>3$ is prime and $0<w_0<p$). On the other hand
+$3-p\le3w_{r-1}-p\le\frac{p-3}2$, so $2^{r-1}\le p-3$. If instead the level is $2$, then
+$\frac{p+1}2\le w_j\le p-1$, $w_{j+1}=2p-2w_j$, $3w_{j+1}-2p=-2(3w_j-2p)$, $2p\ne3w_0$, and
+$\frac{3-p}2\le3w_{r-1}-2p\le p-3$, with the same conclusion. For the second statement, $p\ge13$ means $h\ge6$,
+and then $2^{h-1}>2h-2=p-3$; so $c$ is not constant on $h$ consecutive indices.
+\end{proof}
+
+\subsection{The structure theorem}\label{odd:ss:structure}
+
+For a cut $q$ let
+\begin{align*}
+  \mu_1&=\#\{t:\tau_q(t)\le h-1,\ c(t)=2\}, & \mu_2&=\#\{t:\tau_q(t)\le h-1,\ c(t)=1\},\\
+  \mu_3&=\#\{u:\upsilon_q(u)\le h,\ c(u)=1\}, & \mu_4&=\#\{u:\upsilon_q(u)\le h,\ c(u)=2\},
+\end{align*}
+so that $\mu_1+\mu_2=h$ and $\mu_3+\mu_4=h+1$; the indices $t$ with $\tau_q(t)\le h-1$ are $h$ consecutive
+ones, and the indices $u$ with $\upsilon_q(u)\le h$ are $h+1$ consecutive ones. Put
+$\ell_1=\ell_2=\ell_3=\ell_4=0$ if $p\equiv2\pmod3$. If $p\equiv1\pmod3$, let $u_1,u_2,t_3,t_4\in\Z/m$ be given
+by $w(u_1-1)=\frac{p-1}3$, $w(u_2-1)=\frac{2p+1}3$, $w(t_3-1)=\frac{2p-2}3$, $w(t_4-1)=\frac{p-4}3$, and
+\[
+  \ell_1=[\upsilon_q(u_1)\le h-1],\qquad \ell_2=[\upsilon_q(u_2)\le h-2],\qquad
+  \ell_3=[\tau_q(t_3)\le h],\qquad \ell_4=[\tau_q(t_4)\le h+1].
+\]
+Recall that $\Xi_i(q)$ is the number of pairs $\bigl(H(t,k),L(u,k+i-1)\bigr)$ of runs of $\pi_q$ with equal
+values: for $i=1$ the two runs have the same length, for $i=2$ the $L$-run is longer by two.
+
+\begin{theorem}[Structure]\label{odd:thm:structure}
+Let $p$ be a prime for which $-2$ is a primitive root and let $0\le q\le n-1$.
+\begin{enumerate}
+\item[\textup{(a)}] Two runs of $\pi_q$ of different odd lengths have the same sum of the values
+  $2\pi_q(\cdot)+1$ only if one is an $H$-run, the other an $L$-run, and the $L$-run is longer by two.
+\item[\textup{(b)}] Every odd element of $\Sodd(\pi_q)$ other than $v_1,\dots,v_4$ is the sum of at most one
+  $H$-run and at most one $L$-run.
+\item[\textup{(c)}] For $j=1,2$ the number $v_j$ is the sum of exactly $\mu_j$ $H$-runs, all of length $m+1$,
+  and of exactly $\ell_j$ $L$-runs. For $j=3,4$ it is the sum of exactly $\mu_j$ $L$-runs, all of length $m-1$,
+  and of exactly $\ell_j$ $H$-runs.
+\item[\textup{(d)}] $\displaystyle \mathcal L_{\mathrm{odd}}(q)=\Xi_1(q)+\Xi_2(q)+R(q)$ with
+  $\displaystyle R(q)=\sum_{j=1}^4\max(\mu_j-1,0)\,(1-\ell_j)$.
+\item[\textup{(e)}] $0\le R(q)\le 2h-1$. If $p\ge13$, then $\mu_j\ge1$ for all $j$ and
+  $R(q)=2h-3-\sum_{j=1}^4\ell_j(\mu_j-1)$. In particular, if $p\ge13$ and $p\equiv2\pmod3$, then $R(q)=2h-3$ at
+  every cut.
+\item[\textup{(f)}] Let $p\equiv1\pmod3$. Then $u_2=u_1+h$, $t_3=u_1+h+1$ and $t_4=u_1+2$, and at every cut:
+  $\ell_1=\ell_4=1$ if $\upsilon_q(u_1)\le h-1$; $\ell_2=\ell_3=1$ if $h\le\upsilon_q(u_1)\le m-2$;
+  $\ell_3=\ell_4=1$ if $\upsilon_q(u_1)=m-1$. If moreover $p\ge13$, then $R(q)\le2h-4$ at every cut.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) This is Lemma~\ref{odd:lem:coinc} with Lemma~\ref{odd:lem:cut}: the only coincidences between arcs of
+different lengths are those of case (i) with $i=2$.
+
+(c) By Lemma~\ref{odd:lem:cut}, $H(t,h)$ is a run of $\pi_q$ if and only if $\tau_q(t)\le m-1-h=h-1$, and
+$L(u,h-1)$ is a run if and only if $\upsilon_q(u)\le h$. With Lemma~\ref{odd:lem:exceptional} this gives the
+numbers $\mu_j$. The other arc in each case of Lemma~\ref{odd:lem:exceptional} is a run if and only if
+$\upsilon_q(u_1)+h\le m-1$, $\upsilon_q(u_2)+h+1\le m-1$, $\tau_q(t_3)+h-1\le m-1$, $\tau_q(t_4)+h-2\le m-1$
+respectively, which are the conditions defining $\ell_1,\dots,\ell_4$.
+
+(b) Let $v\notin\{v_1,\dots,v_4\}$ be odd. Two $H$-runs with the sum $v$ would be a coincidence of type (ii) of
+Lemma~\ref{odd:lem:coinc}, so $v\in\{v_1,v_2\}$; two $L$-runs would be of type (iii), so $v\in\{v_3,v_4\}$.
+
+(d) For an odd $v\in\Sodd(\pi_q)$ let $r_H(v)$ and $r_L(v)$ be the numbers of $H$-runs and of $L$-runs with
+the sum $v$. Then $\mathcal L_{\mathrm{odd}}(q)=\sum_v\bigl(r_H(v)+r_L(v)-1\bigr)$. By Lemma~\ref{odd:lem:coinc},
+every pair of an $H$-run and an $L$-run with equal sums is counted by $\Xi_1(q)$ or by $\Xi_2(q)$, and by exactly
+one of them; so $\Xi_1(q)+\Xi_2(q)=\sum_vr_H(v)\,r_L(v)$, and
+\[
+  \mathcal L_{\mathrm{odd}}(q)-\Xi_1(q)-\Xi_2(q)=-\sum_v\bigl(r_H(v)-1\bigr)\bigl(r_L(v)-1\bigr).
+\]
+If $v\notin\{v_1,\dots,v_4\}$ then $r_H(v),r_L(v)\le1$ by (b) and $r_H(v)+r_L(v)\ge1$, so one of them is $1$
+and the term is $0$. If $v=v_j\in\Sodd(\pi_q)$ with $j\le2$ then $r_H(v)=\mu_j$ and $r_L(v)=\ell_j$ by (c), and
+the term is $(\mu_j-1)(1-\ell_j)$; this is $0$ if $\ell_j=1$, and if $\ell_j=0$ then $\mu_j\ge1$. For $j\ge3$
+the roles of $r_H(v)$ and $r_L(v)$ are exchanged. If $v_j\notin\Sodd(\pi_q)$ then $\mu_j=\ell_j=0$.
+In all cases the contribution of $v_j$ is $\max(\mu_j-1,0)(1-\ell_j)$.
+
+(e) Clearly $R(q)\ge0$, and
+$R(q)\le\max(\mu_1-1,0)+\max(\mu_2-1,0)+\max(\mu_3-1,0)+\max(\mu_4-1,0)\le(h-1)+h$. If $p\ge13$,
+Lemma~\ref{odd:lem:levelruns}, applied to the $h$ indices $t$ with $\tau_q(t)\le h-1$ and to the indices $u$
+with $\upsilon_q(u)\le h$, gives $\mu_j\ge1$ for all $j$, so
+$R(q)=\sum_j(\mu_j-1)(1-\ell_j)=(h-2)+(h-1)-\sum_j\ell_j(\mu_j-1)$.
+
+(f) Modulo $p$ the four residues are $w(u_1-1)\equiv-\frac13$, $w(u_2-1)\equiv\frac13=(-2)^h(-\frac13)$,
+$w(t_3-1)\equiv-\frac23=(-2)^{h+1}(-\frac13)$ and $w(t_4-1)\equiv-\frac43=(-2)^2(-\frac13)$; this gives the three
+relations. Let $\upsilon=\upsilon_q(u_1)$ and $o=\lceil q/2\rceil-\lfloor q/2\rfloor\in\{0,1\}$. Then
+$\upsilon_q(u_2)$, $\tau_q(t_3)$ and $\tau_q(t_4)$ are the residues of $\upsilon+h$, $\upsilon+h+1-o$ and
+$\upsilon+2-o$ modulo $m$ in $\{0,\dots,m-1\}$. If $\upsilon\le h-1$, then $\ell_1=1$, and
+$0\le\upsilon+2-o\le h+1$, so $\ell_4=1$. If $h\le\upsilon\le m-2$, then $\upsilon_q(u_2)=\upsilon-h\le h-2$, so
+$\ell_2=1$, and $\tau_q(t_3)=\upsilon-h+1-o\le h$, so $\ell_3=1$. If $\upsilon=m-1$, then
+$\tau_q(t_3)=h-o\le h$ and $\tau_q(t_4)=1-o\le h+1$, so $\ell_3=\ell_4=1$. In each case
+$\ell_j=1$ for some $j\in\{3,4\}$. Now let $p\ge13$. We claim that $\mu_3,\mu_4\ge2$; then (e) gives
+$R(q)\le2h-3-(\mu_j-1)\le2h-4$. Suppose that one level occurs at most once among the $h+1$ consecutive indices
+$u$ with $\upsilon_q(u)\le h$. Then the other level is constant on $\lceil h/2\rceil$ consecutive indices, and
+Lemma~\ref{odd:lem:levelruns} gives $2^{\lceil h/2\rceil-1}\le2h-2$, which is false for $h\ge11$. The only
+prime $p$ with $13\le p<23$ for which $-2$ is a primitive root is $13$; there the levels $c(0),\dots,c(11)$ are
+$1,1,2,1,1,1,2,2,1,2,2,2$, and any seven cyclically consecutive ones contain each level at least twice.
+\end{proof}
+
+\subsection{Reduction to lattice points}\label{odd:ss:lattice}
+
+For a cut $q$ put
+\[
+  \theta_H=\frac{(\lceil q/2\rceil-1)\bmod m}{m},\qquad \theta_L=\frac{(\lfloor q/2\rfloor-1)\bmod m}{m},
+\]
+and for $i\in\{1,2\}$ define, with coordinates $(\xi',\eta',\zeta')$,
+\begin{equation}\label{odd:eq:I}
+  I_i(q)=\Bigl\{(\xi',\eta',\zeta')\in[0,1)^3:\ \{\xi'-\theta_H\}+\{\eta'-\xi'\}\le1-\tfrac1m,\quad
+  \{\zeta'-\theta_L\}+\{\eta'-\xi'\}\le1-\tfrac im\Bigr\}.
+\end{equation}
+For $\sigma=(\sigma_1,\sigma_2,\sigma_3)\in\{0,1\}^3$ let $C_\sigma$ be the set of
+$(\xi',\eta',\zeta')\in[0,1)^3$ with $[\xi'<\theta_H]=\sigma_1$, $[\eta'<\xi']=\sigma_2$ and
+$[\zeta'<\theta_L]=\sigma_3$. The eight sets $C_\sigma$ are convex and partition $[0,1)^3$, and on $C_\sigma$
+the three fractional parts are $\xi'-\theta_H+\sigma_1$, $\eta'-\xi'+\sigma_2$ and $\zeta'-\theta_L+\sigma_3$.
+Hence
+\begin{equation}\label{odd:eq:Ipieces}
+  I_i^\sigma(q):=I_i(q)\cap C_\sigma=\Bigl\{(\xi',\eta',\zeta')\in C_\sigma:\
+  \begin{aligned}[c]
+  &\eta'-\theta_H+\sigma_1+\sigma_2\le1-\tfrac1m,\\
+  &\zeta'+\eta'-\xi'-\theta_L+\sigma_2+\sigma_3\le1-\tfrac im
+  \end{aligned}\Bigr\}
+\end{equation}
+is convex, $I_i(q)$ is the disjoint union of the sets $I_i^\sigma(q)$, and $I_i^\sigma(q)=\emptyset$ when
+$\sigma_1=\sigma_2=1$ (then $\eta'-\theta_H+2>1$). So $I_i(q)$ is a disjoint union of at most six convex sets.
+Finally let
+\[
+  K_i(q)=\Pi_i\times I_i(q)\subset[0,1)^6,\qquad
+  P_i(a,b)=\bigl(\rho(a),\rho(b),\rho(d_i(a,b)),\iota(a),\iota(b),\iota(d_i(a,b))\bigr)
+\]
+for $(a,b)\in D_i$,
+and $\Lambda_i(q)=\#\{(a,b)\in D_i:P_i(a,b)\in K_i(q)\}$. The set $K_i(q)$ is the disjoint union of the at most
+$18$ convex sets $\Pi_i^j\times I_i^\sigma(q)$ with $j\in\{1,2,3\}$ and $(\sigma_1,\sigma_2)\ne(1,1)$. It
+depends on $q$ only through $\theta_H$ and $\theta_L$. Each of these sets is given by eight conditions: the
+set $\Pi_i^j\times I_i^\sigma(q)$ consists of the points $(\xi,\eta,\zeta,\xi',\eta',\zeta')\in[0,1)^6$ with
+\begin{equation}\label{odd:eq:pieceform}
+\begin{gathered}
+  \eta\in J_1,\qquad \zeta\in J_2,\qquad \xi+\eta+\zeta\in J_3,\\
+  \xi'\in J_4,\qquad \eta'\in J_5,\qquad \zeta'\in J_6,\qquad \eta'-\xi'\in J_7,\qquad \zeta'+\eta'-\xi'\in J_8,
+\end{gathered}
+\end{equation}
+for intervals $J_1,\dots,J_8\subseteq\mathbb R$. Here $J_1$ and $J_2$ are $[0,\frac12)$ or $(\frac12,1)$ and
+$J_3$ is $[1,\infty)$, $[2,\infty)$, $(-\infty,1)$ or $(-\infty,2)$, according to the definition of $\Pi_i^j$;
+$J_4$ is $[0,\theta_H)$ or $[\theta_H,1)$, $J_6$ is $[0,\theta_L)$ or $[\theta_L,1)$, and $J_7$ is
+$(-\infty,0)$ or $[0,\infty)$, according to $\sigma$; and by \eqref{odd:eq:Ipieces},
+$J_5=(-\infty,\,1-\frac1m+\theta_H-\sigma_1-\sigma_2]$ and
+$J_8=(-\infty,\,1-\frac im+\theta_L-\sigma_2-\sigma_3]$.
+
+\begin{lemma}[The cut in the index coordinates]\label{odd:lem:index}
+Let $a,b,d\in\mathbb F_p^*$, and let $t,k,u$ be given by $w(t-1)=a$, $w(t+k-1)=b$, $w(u-1)=d$ and
+$0\le k\le m-1$, as in Lemma~\ref{odd:lem:criterion}. Then
+\[
+  \tfrac1m\tau_q(t)=\{\iota(a)-\theta_H\},\qquad \tfrac km=\{\iota(b)-\iota(a)\},\qquad
+  \tfrac1m\upsilon_q(u)=\{\iota(d)-\theta_L\},
+\]
+and for $i\in\{1,2\}$: $H(t,k)$ and $L(u,k+i-1)$ are both runs of $\pi_q$ if and only if
+$\bigl(\iota(a),\iota(b),\iota(d)\bigr)\in I_i(q)$.
+\end{lemma}
+
+\begin{proof}
+As $t\equiv\operatorname{ind}(a)+1$, we have $\tau_q(t)\equiv\operatorname{ind}(a)-(\lceil q/2\rceil-1)\pmod m$,
+and dividing the residue in $\{0,\dots,m-1\}$ by $m$ gives $\{\iota(a)-\theta_H\}$. The same holds for
+$\upsilon_q(u)$ with $\lfloor q/2\rfloor$, and $k\equiv\operatorname{ind}(b)-\operatorname{ind}(a)$. By
+Lemma~\ref{odd:lem:cut}, both arcs are runs if and only if $\tau_q(t)+k\le m-1$ and $\upsilon_q(u)+k+i-1\le m-1$
+(for $i=2$ and $k=m-1$ there is no arc $L(u,m)$, and the second inequality fails). Dividing by $m$ gives
+\eqref{odd:eq:I}.
+\end{proof}
+
+\begin{theorem}[Lattice points]\label{odd:thm:lattice}
+For every cut $q$,
+\[
+  \Xi_1(q)=\Lambda_1(q)+\ell_3\mu_3,\qquad \Xi_2(q)=\Lambda_2(q)+\ell_4\mu_4,
+  \qquad 0\le\ell_3\mu_3,\ \ell_4\mu_4\le h+1 .
+\]
+More precisely, for $i=1,2$ the map
+$(a,b)\mapsto\bigl(H(t,k),\,L(u,k+i-1)\bigr)$, where
+\[
+  t\equiv\operatorname{ind}(a)+1,\qquad k\equiv\operatorname{ind}(b)-\operatorname{ind}(a),\qquad
+  u\equiv\operatorname{ind}(d_i(a,b))+1\pmod m
+\]
+and $0\le k\le m-1$, is a bijection from $\{(a,b)\in D_i:P_i(a,b)\in K_i(q)\}$ onto the set of the pairs counted
+by $\Xi_i(q)$ with $k\ne h-i$; and the pairs counted by $\Xi_i(q)$ with $k=h-i$ number $\ell_{i+2}\mu_{i+2}$.
+\end{theorem}
+
+\begin{proof}
+Let $i=1$. The case $i=2$ is the same with $L(u,k+1)$, $a+4b$, $-\frac14\equiv(-2)^{h-2}$ and $h-2$ in place of
+$L(u,k)$, $2b-a$, $\frac12\equiv(-2)^{h-1}$ and $h-1$; in that case
+$\bigl(\iota(a),\iota(b),\iota(d)\bigr)\in I_2(q)$ forces $k\le m-2$ by Lemma~\ref{odd:lem:index}, so that
+Lemma~\ref{odd:lem:criterion} applies.
+
+\emph{The map is well defined.} Let $(a,b)\in D_1$ with $P_1(a,b)\in K_1(q)$, and $d=d_1(a,b)$. By
+Lemma~\ref{odd:lem:criterion}(b), \eqref{odd:eq:E} holds for $(t,k,u)$, so $V(H(t,k))=V(L(u,k))$ by
+Lemma~\ref{odd:lem:coinc}; by Lemma~\ref{odd:lem:index} both arcs are runs of $\pi_q$. As $2b-a\ne0$ and
+$b\equiv(-2)^ka$, we have $(-2)^k\not\equiv\frac12\equiv(-2)^{h-1}$, so $k\ne h-1$.
+
+\emph{Injective.} The pair $(a,b)=\bigl(w(t-1),w(t+k-1)\bigr)$ is determined by $H(t,k)$.
+
+\emph{Surjective.} Let $H(t,k)$, $L(u,k)$ be runs of $\pi_q$ with equal values and $k\ne h-1$. Put $a=w(t-1)$,
+$b=w(t+k-1)$, $d=w(u-1)$. By Lemma~\ref{odd:lem:coinc}, \eqref{odd:eq:E} holds. As $k\ne h-1$, we have
+$2b-a\ne0$, so by Lemma~\ref{odd:lem:criterion}(a), $(a,b)\in D_1$ and $d=d_1(a,b)$; by
+Lemma~\ref{odd:lem:criterion}(b), $\bigl(\rho(a),\rho(b),\rho(d)\bigr)\in\Pi_1$; by Lemma~\ref{odd:lem:index},
+$\bigl(\iota(a),\iota(b),\iota(d)\bigr)\in I_1(q)$. So $P_1(a,b)\in K_1(q)$, and the pair is the image of
+$(a,b)$.
+
+\emph{The pairs with $k=h-1$.} These are pairs $\bigl(H(t,h-1),L(u,h-1)\bigr)$ of runs with equal values; the
+value is $v_3$ or $v_4$. By Lemma~\ref{odd:lem:exceptional}(3),(4) and Theorem~\ref{odd:thm:structure}(c), the
+value is $v_3$, the $H$-run is the one counted by $\ell_3$, and the $L$-runs are the $\mu_3$ runs with the sum
+$v_3$. For $i=2$ the pairs are $\bigl(H(t,h-2),L(u,h-1)\bigr)$, the value is $v_4$, and there are $\ell_4\mu_4$
+pairs. Finally $\mu_3,\mu_4\le h+1$.
+\end{proof}
+
+\subsection{Volumes}\label{odd:ss:vol}
+
+\begin{theorem}[Volumes]\label{odd:thm:vol}
+The sets $\Pi_i^1$ have volume $\frac18$ and the sets $\Pi_i^2$, $\Pi_i^3$ have volume $\frac1{48}$, so
+$\operatorname{vol}(\Pi_1)=\operatorname{vol}(\Pi_2)=\frac16$. For every cut $q$,
+\[
+  \operatorname{vol}(I_1(q))=\tfrac13\bigl(1-\tfrac1m\bigr)^3,\qquad
+  \operatorname{vol}(I_2(q))=\tfrac16\bigl(1-\tfrac2m\bigr)^2\bigl(2-\tfrac1m\bigr).
+\]
+Hence, for every $q$,
+\[
+  \operatorname{vol}(K_1(q))=\tfrac1{18}\bigl(1-\tfrac1m\bigr)^3,\qquad
+  \operatorname{vol}(K_2(q))=\tfrac1{36}\bigl(1-\tfrac2m\bigr)^2\bigl(2-\tfrac1m\bigr),
+\]
+and
+\begin{equation}\label{odd:eq:volbounds}
+  -\tfrac p4\le p^2\operatorname{vol}(K_1(q))-\tfrac{p^2}{18}\le0,\qquad
+  -\tfrac p3\le p^2\operatorname{vol}(K_2(q))-\tfrac{p^2}{18}\le0 .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\emph{Residue sets.} For $\Pi_1^1$: for $(\eta,\zeta)\in[0,\frac12)^2$ the admissible $\xi$ form the interval
+$[1-\eta-\zeta,1)$, of length $\eta+\zeta\le1$, and
+$\int_0^{1/2}\!\!\int_0^{1/2}(\eta+\zeta)\,d\eta\,d\zeta=\frac18$. For $\Pi_1^2$ put
+$\xi_0=1-\xi\in(0,1]$, $\eta_0=1-\eta\in(0,\frac12)$, $\zeta_0=\frac12-\zeta\in(0,\frac12]$; the condition
+$\xi+\eta+\zeta\ge2$ is $\xi_0+\eta_0+\zeta_0\le\frac12$, and the simplex
+$\{\xi_0,\eta_0,\zeta_0>0,\ \xi_0+\eta_0+\zeta_0\le\frac12\}$ lies inside these ranges, so
+$\operatorname{vol}(\Pi_1^2)=\frac16(\frac12)^3=\frac1{48}$. The set $\Pi_1^3$ is $\Pi_1^2$ with $\eta$ and
+$\zeta$ exchanged. For $\Pi_2^2$: with $\eta_0=\eta-\frac12\in(0,\frac12)$ the condition is
+$\xi+\eta_0+\zeta<\frac12$, again a simplex of side $\frac12$ inside the ranges, of volume $\frac1{48}$; the
+same holds for $\Pi_2^3$. For $\Pi_2^1$: with $\eta_0=\eta-\frac12$ and $\zeta_0=\zeta-\frac12$ in
+$(0,\frac12)$ the condition is $\xi<1-\eta_0-\zeta_0$, where $0<1-\eta_0-\zeta_0\le1$, and
+$\int_0^{1/2}\!\!\int_0^{1/2}(1-\eta_0-\zeta_0)\,d\eta_0\,d\zeta_0=\frac14-\frac18=\frac18$.
+
+\emph{Index sets.} The map
+$\Phi(\xi',\eta',\zeta')=\bigl(\{\xi'-\theta_H\},\{\eta'-\xi'\},\{\zeta'-\theta_L\}\bigr)$ is a bijection of
+$[0,1)^3$ onto itself, with the inverse
+$(\xi^*,\eta^*,\zeta^*)\mapsto\bigl(\xi',\{\eta^*+\xi'\},\{\zeta^*+\theta_L\}\bigr)$, where
+$\xi'=\{\xi^*+\theta_H\}$. On each of the eight convex sets $C_\sigma$ it is the affine map
+$(\xi',\eta',\zeta')\mapsto(\xi'-\theta_H+\sigma_1,\ \eta'-\xi'+\sigma_2,\ \zeta'-\theta_L+\sigma_3)$, whose
+linear part has determinant $1$. So $\Phi$ preserves Lebesgue measure, and by \eqref{odd:eq:I}
+\[
+  \Phi(I_i(q))=\bigl\{(\xi^*,\eta^*,\zeta^*)\in[0,1)^3:\ \xi^*+\eta^*\le1-\tfrac1m,\ \ \zeta^*+\eta^*\le1-\tfrac im\bigr\}.
+\]
+For $i=1$ the volume of this set is
+$\int_0^{1-1/m}(1-\frac1m-\eta^*)^2\,d\eta^*=\frac13(1-\frac1m)^3$. For $i=2$, substituting
+$\vartheta=1-\frac2m-\eta^*$, it is
+$\int_0^{1-2/m}(\vartheta+\frac1m)\,\vartheta\,d\vartheta
+=\frac13(1-\frac2m)^3+\frac1{2m}(1-\frac2m)^2=\frac16(1-\frac2m)^2(2-\frac1m)$.
+
+\emph{Products.} We have $\operatorname{vol}(K_i(q))=\operatorname{vol}(\Pi_i)\operatorname{vol}(I_i(q))$. For
+\eqref{odd:eq:volbounds}: $(1-\frac1m)^3\ge1-\frac3m$ gives
+$\operatorname{vol}(K_1(q))\ge\frac1{18}-\frac1{6m}$, and $\frac{p^2}{6m}=\frac p6\cdot\frac p{p-1}\le\frac p4$
+for $p\ge5$; and $(1-\frac2m)^2(2-\frac1m)\ge(1-\frac4m)(2-\frac1m)\ge2-\frac9m$ gives
+$\operatorname{vol}(K_2(q))\ge\frac1{18}-\frac1{4m}$, and $\frac{p^2}{4m}\le\frac p3$ for $p\ge5$. The upper
+bounds are clear.
+\end{proof}
+
+\subsection{Character sums}\label{odd:ss:char}
+
+In the rest of this section nothing is used about $-2$ except that it is a primitive root modulo $p$. The
+function $\psi(x)=\epsilon(\tilde x/p)$ is a non-trivial additive character of $\mathbb F_p$, and
+$\omega(x)=\epsilon(\operatorname{ind}(x)/m)$ is a character of $\mathbb F_p^*$ of order $m$; the characters of
+$\mathbb F_p^*$ are the powers $\omega^\nu$, $\nu\in\Z/m$. A character is \emph{trivial} if it is $\omega^0$.
+Characters of $\mathbb F_p^*$ are evaluated at non-zero arguments only. Put
+\[
+  \delta_1(\lambda)=2\lambda-1,\qquad \delta_2(\lambda)=-(4\lambda+1),\qquad \lambda_1^*=\tfrac12,\qquad
+  \lambda_2^*=-\tfrac14,\qquad \Omega_i=\mathbb F_p\setminus\{0,-1,\lambda_i^*\},
+\]
+where $\lambda\in\mathbb F_p$ and $\frac12$, $-\frac14$ are elements of $\mathbb F_p$.
+
+\begin{lemma}[The fibres $b=\lambda a$]\label{odd:lem:fibres}
+Let $i\in\{1,2\}$.
+\begin{enumerate}
+\item[\textup{(a)}] $\lambda_i^*\notin\{0,-1\}$, so $|\Omega_i|=p-3$.
+\item[\textup{(b)}] For $(a,b)\in(\mathbb F_p^*)^2$ and $\lambda=b/a$ the denominator of $d_i(a,b)$ is
+  $a\,\delta_1(\lambda)$ for $i=1$ and $-a\,\delta_2(\lambda)$ for $i=2$, and if it is not $0$ then
+  $d_i(a,b)=\bigl((1+\lambda)a+1\bigr)/\delta_i(\lambda)$.
+\item[\textup{(c)}] $D_i=\{(a,\lambda a):\ \lambda\in\mathbb F_p\setminus\{0,\lambda_i^*\},\ a\in\mathbb F_p^*,\
+  (1+\lambda)a\ne-1\}$.
+\item[\textup{(d)}] For $\lambda=-1$ every $a\in\mathbb F_p^*$ occurs, and $d_i(a,-a)=1/\delta_i(-1)$, which is
+  $-\frac13$ for $i=1$ and $\frac13$ for $i=2$. For $\lambda\in\Omega_i$ the map $a\mapsto x=(1+\lambda)a$ is a
+  bijection from $\{a:(a,\lambda a)\in D_i\}$ onto $\mathbb F_p\setminus\{0,-1\}$, and
+  \[ a=\frac x{1+\lambda},\qquad b=\frac{\lambda x}{1+\lambda},\qquad d_i(a,b)=\frac{x+1}{\delta_i(\lambda)} . \]
+\item[\textup{(e)}] $|D_i|=(p-3)(p-2)+(p-1)=p^2-4p+5$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Each of $\frac12=-1$ and $-\frac14=-1$ means $3=0$ in $\mathbb F_p$, which is excluded by $p\ge5$.
+(b) We have $2b-a=a(2\lambda-1)$ and $a+4b=a(1+4\lambda)$; hence
+$d_1(a,b)=a(a+\lambda a+1)/\bigl(a(2\lambda-1)\bigr)$ and $d_2(a,b)=-a(a+\lambda a+1)/\bigl(a(1+4\lambda)\bigr)$.
+(c) follows from (b): the denominator vanishes exactly for $\lambda=\lambda_i^*$, and $d_i(a,b)=0$ exactly for
+$(1+\lambda)a=-1$. (d) For $\lambda=-1$ the condition $(1+\lambda)a\ne-1$ is empty; for $\lambda\ne-1$ it reads
+$x\ne-1$, and $a\ne0$ reads $x\ne0$. (e) There are $p-2$ admissible $\lambda$; $\lambda=-1$ contributes $p-1$
+pairs and each of the other $p-3$ contributes $p-2$.
+\end{proof}
+
+\begin{theorem}[Weil; see Castro and Moreno~\cite{CastroMoreno2000}]\label{odd:thm:weil}
+Let $p$ be a prime, let $\chi$ and $\chi'$ be non-trivial characters of $\mathbb F_p^*$, and let
+$\kappa\in\mathbb F_p^*$. Then
+\[
+  \Bigl|\sum_{x\in\mathbb F_p\setminus\{0,-1\}}\chi(x)\,\chi'(x+1)\,\psi(\kappa x)\Bigr|\le2\sqrt p .
+\]
+\end{theorem}
+
+We do not prove this theorem. With $\chi=\omega^{\nu}$ and $\chi'=\omega^{\nu'}$, $1\le\nu,\nu'\le m-1$, the
+summand is $\omega\bigl(x^{\nu}(x+1)^{\nu'}\bigr)\,\psi(\kappa x)$: a multiplicative character of order $m$ of a
+polynomial that has the two distinct roots $0$ and $-1$ and is not an $m$-th power, because $m\nmid\nu$, times
+a non-trivial additive character of a polynomial of degree one. It is a case of the bound of Castro and
+Moreno~\cite{CastroMoreno2000} for mixed character sums; this case, a polynomial with two distinct roots and a
+linear phase, goes back to Weil. Theorem~\ref{odd:thm:weil} is used once, in Lemma~\ref{odd:lem:onevar}(d).
+
+\begin{lemma}[Gauss sums]\label{odd:lem:gauss}
+Let $\chi$ be a character of $\mathbb F_p^*$ and $\kappa\in\mathbb F_p$, and put
+$g(\chi,\kappa)=\sum_{x\in\mathbb F_p^*}\chi(x)\psi(\kappa x)$ and $g(\chi)=g(\chi,1)$. If $\chi$ is
+non-trivial, then $g(\chi,0)=0$ and $|g(\chi)|=\sqrt p$, and for
+$\kappa\ne0$ we have $g(\chi,\kappa)=\overline{\chi}(\kappa)\,g(\chi)$. If $\chi$ is trivial, then
+$g(\chi,0)=p-1$, and $g(\chi,\kappa)=-1$ for $\kappa\ne0$.
+\end{lemma}
+
+\begin{proof}
+The value $g(\chi,0)$ and the trivial case are the orthogonality relations. For $\kappa\ne0$ substitute
+$x\mapsto x/\kappa$. Finally, with $x=x'x''$,
+\[
+  |g(\chi)|^2=\sum_{x,x''\ne0}\chi(x)\overline{\chi}(x'')\psi(x-x'')
+  =\sum_{x'\ne0}\chi(x')\sum_{x''\ne0}\psi\bigl((x'-1)x''\bigr)=p-1-\sum_{x'\ne0,1}\chi(x')=p .\qedhere
+\]
+\end{proof}
+
+\begin{lemma}[The sums in one variable]\label{odd:lem:onevar}
+Let $\chi,\chi'$ be characters of $\mathbb F_p^*$ and, for $\kappa\in\mathbb F_p$,
+\[ T(\kappa)=\sum_{x\in\mathbb F_p\setminus\{0,-1\}}\chi(x)\,\chi'(x+1)\,\psi(\kappa x). \]
+\begin{enumerate}
+\item[\textup{(a)}] $\sum_{\kappa\in\mathbb F_p}|T(\kappa)|^2=p(p-2)$.
+\item[\textup{(b)}] If $\chi$ and $\chi'$ are trivial, then $T(0)=p-2$, and $T(\kappa)=-1-\psi(-\kappa)$, so
+  $|T(\kappa)|\le2$, for $\kappa\ne0$.
+\item[\textup{(c)}] If exactly one of them is trivial, then $|T(0)|=1$, and $|T(\kappa)|\le\sqrt p+1$ for
+  $\kappa\ne0$.
+\item[\textup{(d)}] If neither is trivial, then $|T(0)|\le\sqrt p$, and $|T(\kappa)|\le2\sqrt p$ for
+  $\kappa\ne0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Expanding the square and summing over $\kappa$ first,
+\[
+  \sum_\kappa|T(\kappa)|^2=\sum_{x,x'\ne0,-1}\chi(x)\chi'(x+1)\,\overline{\chi(x')\chi'(x'+1)}\,
+  \sum_\kappa\psi\bigl(\kappa(x-x')\bigr)=p\,(p-2),
+\]
+because the inner sum is $p$ for $x=x'$ and $0$ otherwise, and each term with $x=x'$ has modulus $1$.
+
+(b) Here $T(\kappa)=\sum_{x\in\mathbb F_p}\psi(\kappa x)-1-\psi(-\kappa)$.
+
+(c) If $\chi'$ is trivial, then $T(\kappa)=g(\chi,\kappa)-\chi(-1)\psi(-\kappa)$. If $\chi$ is trivial, the
+substitution $x\mapsto x-1$ gives $T(\kappa)=\psi(-\kappa)\bigl(g(\chi',\kappa)-\psi(\kappa)\bigr)$. Now apply
+Lemma~\ref{odd:lem:gauss}.
+
+(d) By Lemma~\ref{odd:lem:gauss} for $\overline{\chi'}$, for every $x\in\mathbb F_p$ the sum
+$\sum_{x'\ne0}\overline{\chi'}(x')\psi\bigl(x'(x+1)\bigr)$ equals $\chi'(x+1)\,g(\overline{\chi'})$ if $x\ne-1$
+and $0$ if $x=-1$. Hence
+\[
+  g(\overline{\chi'})\,T(0)=\sum_{x'\ne0}\overline{\chi'}(x')\psi(x')\sum_{x\ne0}\chi(x)\psi(x'x)
+  =g(\chi)\sum_{x'\ne0}\overline{\chi\chi'}(x')\,\psi(x').
+\]
+The last sum is $g(\overline{\chi\chi'})$, of modulus $\sqrt p$, if $\chi\chi'$ is non-trivial, and $-1$
+otherwise. So $|T(0)|$ is $\sqrt p$ or $1$. The bound for $\kappa\ne0$ is Theorem~\ref{odd:thm:weil}.
+\end{proof}
+
+\begin{theorem}[The character sums]\label{odd:thm:charsum}
+Let $i\in\{1,2\}$, let $\chi_1,\chi_2,\chi_3$ be characters of $\mathbb F_p^*$ and
+$\alpha_1,\alpha_2,\alpha_3\in\mathbb F_p$, and put
+\[
+  Z=\sum_{(a,b)\in D_i}\chi_1(a)\,\chi_2(b)\,\chi_3\bigl(d_i(a,b)\bigr)\,
+  \psi\bigl(\alpha_1a+\alpha_2b+\alpha_3\,d_i(a,b)\bigr).
+\]
+Unless $\chi_1,\chi_2,\chi_3$ are trivial and $\alpha_1=\alpha_2=\alpha_3=0$, we have $|Z|\le2\,p^{3/2}$.
+\end{theorem}
+
+\begin{proof}
+Let $\chi_{12}=\chi_1\chi_2$.
+
+\emph{Step 1: the fibres.} By Lemma~\ref{odd:lem:fibres}(c),(d), $Z=Z_{-1}+\sum_{\lambda\in\Omega_i}Z_\lambda$,
+where $Z_\lambda$ is the sum over the pairs $(a,\lambda a)\in D_i$. For $\lambda=-1$ the value
+$d_i(a,-a)=1/\delta_i(-1)$ does not depend on $a$, so
+\[
+  Z_{-1}=\chi_2(-1)\,\chi_3\bigl(1/\delta_i(-1)\bigr)\,\psi\bigl(\alpha_3/\delta_i(-1)\bigr)\,
+  g(\chi_{12},\alpha_1-\alpha_2).
+\]
+By Lemma~\ref{odd:lem:gauss}, $|Z_{-1}|$ is $p-1$ if $\chi_{12}$ is trivial and $\alpha_1=\alpha_2$; it is $1$
+if $\chi_{12}$ is trivial and $\alpha_1\ne\alpha_2$; it is $0$ if $\chi_{12}$ is non-trivial and
+$\alpha_1=\alpha_2$; and it is $\sqrt p$ if $\chi_{12}$ is non-trivial and $\alpha_1\ne\alpha_2$. In every case
+$|Z_{-1}|\le p-1$.
+
+For $\lambda\in\Omega_i$ substitute $x=(1+\lambda)a$ (Lemma~\ref{odd:lem:fibres}(d)). Then
+$\chi_1(a)\chi_2(b)\chi_3(d_i(a,b))=\chi_{12}(x)\,\overline{\chi_{12}}(1+\lambda)\,\chi_2(\lambda)\,\chi_3(x+1)\,
+\overline{\chi_3}(\delta_i(\lambda))$ and
+\[
+  \alpha_1a+\alpha_2b+\alpha_3d_i(a,b)=\kappa_i(\lambda)\,x+\frac{\alpha_3}{\delta_i(\lambda)},\qquad
+  \kappa_i(\lambda)=\frac{\alpha_1+\alpha_2\lambda}{1+\lambda}+\frac{\alpha_3}{\delta_i(\lambda)} .
+\]
+Hence
+\begin{equation}\label{odd:eq:fibre}
+  Z_\lambda=\phi_i(\lambda)\,T\bigl(\kappa_i(\lambda)\bigr),\qquad
+  \phi_i(\lambda)=\chi_2(\lambda)\,\overline{\chi_{12}}(1+\lambda)\,\overline{\chi_3}(\delta_i(\lambda))\,
+  \psi\bigl(\alpha_3/\delta_i(\lambda)\bigr),
+\end{equation}
+where $|\phi_i(\lambda)|=1$ and $T$ is the sum of Lemma~\ref{odd:lem:onevar} for the characters $\chi=\chi_{12}$
+and $\chi'=\chi_3$.
+
+\emph{Step 2: when $\kappa_i$ is constant.} For $\kappa_0\in\mathbb F_p$ and $\lambda\in\Omega_i$, the equation
+$\kappa_i(\lambda)=\kappa_0$ is equivalent to $\Psi(\lambda)=0$, where
+$\Psi(\lambda)=(\alpha_1+\alpha_2\lambda)\delta_i(\lambda)+\alpha_3(1+\lambda)-\kappa_0(1+\lambda)\delta_i(\lambda)$
+is a polynomial of degree at most $2$:
+\begin{align*}
+  i=1:&\quad \Psi(\lambda)=2(\alpha_2-\kappa_0)\lambda^2+(2\alpha_1-\alpha_2+\alpha_3-\kappa_0)\lambda
+        +(\alpha_3-\alpha_1+\kappa_0),\\
+  i=2:&\quad \Psi(\lambda)=-4(\alpha_2-\kappa_0)\lambda^2+(-4\alpha_1-\alpha_2+\alpha_3+5\kappa_0)\lambda
+        +(\alpha_3-\alpha_1+\kappa_0).
+\end{align*}
+In both cases the three coefficients vanish if and only if $\alpha_2=\kappa_0$, $\alpha_3=\alpha_1-\kappa_0$ and
+$3(\alpha_1-\kappa_0)=0$, that is, if and only if $(\alpha_1,\alpha_2,\alpha_3)=(\kappa_0,\kappa_0,0)$; here we
+use that $2$ and $3$ are not $0$ in $\mathbb F_p$. Consequently, if
+$(\alpha_1,\alpha_2,\alpha_3)=(\kappa_0,\kappa_0,0)$ then $\kappa_i(\lambda)=\kappa_0$ for every
+$\lambda\in\Omega_i$; and if $(\alpha_1,\alpha_2,\alpha_3)$ is not of this form for any $\kappa_0$, then every
+value is taken by $\kappa_i$ at most twice on $\Omega_i$.
+
+\emph{Case A: $(\alpha_1,\alpha_2,\alpha_3)$ is not of the form $(\kappa_0,\kappa_0,0)$.} By the Cauchy--Schwarz
+inequality, Step~2 and Lemma~\ref{odd:lem:onevar}(a),
+\begin{align*}
+  \sum_{\lambda\in\Omega_i}|Z_\lambda|
+  &\le\Bigl((p-3)\sum_{\lambda\in\Omega_i}\bigl|T(\kappa_i(\lambda))\bigr|^2\Bigr)^{1/2}
+  \le\Bigl(2(p-3)\sum_{\kappa\in\mathbb F_p}|T(\kappa)|^2\Bigr)^{1/2}\\
+  &=\bigl(2p(p-2)(p-3)\bigr)^{1/2}<\sqrt2\,p^{3/2},
+\end{align*}
+and $|Z|<\sqrt2\,p^{3/2}+p-1$. No property of the characters is used.
+
+\emph{Cases B and C: $(\alpha_1,\alpha_2,\alpha_3)=(\kappa_0,\kappa_0,0)$.} Now
+$Z=Z_{-1}+T(\kappa_0)\sum_{\lambda\in\Omega_i}\phi_i(\lambda)$, with
+$\bigl|\sum_\lambda\phi_i(\lambda)\bigr|\le p-3$ and $\alpha_1=\alpha_2$. We distinguish six cases.
+
+B1 ($\kappa_0\ne0$; $\chi_{12}$ and $\chi_3$ trivial): $|T(\kappa_0)|\le2$ and $|Z_{-1}|=p-1$, so
+$|Z|\le2(p-3)+p-1=3p-7$.
+
+B2 ($\kappa_0\ne0$; exactly one of $\chi_{12}$, $\chi_3$ trivial): $|T(\kappa_0)|\le\sqrt p+1$ and
+$|Z_{-1}|\le p-1$, so $|Z|\le(\sqrt p+1)(p-3)+p-1$.
+
+B3 ($\kappa_0\ne0$; neither trivial): $|T(\kappa_0)|\le2\sqrt p$ by Lemma~\ref{odd:lem:onevar}(d), and
+$Z_{-1}=0$, so $|Z|\le2\sqrt p\,(p-3)$.
+
+C1 ($\kappa_0=0$; both trivial): then $\chi_1=\overline{\chi_2}$, and $\chi_2$ is non-trivial because the case
+in which all characters are trivial and $\alpha_1=\alpha_2=\alpha_3=0$ is excluded. Here $T(0)=p-2$,
+$\phi_i(\lambda)=\chi_2(\lambda)$ and
+$\sum_{\lambda\in\Omega_i}\chi_2(\lambda)=-\chi_2(-1)-\chi_2(\lambda_i^*)$, so $|Z|\le2(p-2)+(p-1)=3p-5$.
+
+C2 ($\kappa_0=0$; exactly one trivial): $|T(0)|=1$, so $|Z|\le(p-3)+(p-1)=2p-4$.
+
+C3 ($\kappa_0=0$; neither trivial): $|T(0)|\le\sqrt p$ and $Z_{-1}=0$, so $|Z|\le\sqrt p\,(p-3)$.
+
+\emph{The uniform bound.} Let $p\ge5$. Then $\sqrt2\,p^{3/2}+p-1\le2p^{3/2}$ because
+$p-1\le(2-\sqrt2)\,p^{3/2}$; next $(\sqrt p+1)(p-3)+p-1<p^{3/2}+2p\le2p^{3/2}$ because $\sqrt p\ge2$; and
+$3p\le2p^{3/2}$. The bounds in the cases B3 and C3 are less than $2p^{3/2}$.
+\end{proof}
+
+\subsection{From character sums to counts}\label{odd:ss:fourier}
+
+Let $\mathcal Y=\prod_{j\le r}\Z/N_j$ be a product of cyclic groups, with $N_j\ge2$. For $y\in\mathcal Y$ let
+$\tilde y_j\in\{0,\dots,N_j-1\}$ be the representatives of its coordinates, and for $\nu,y\in\mathcal Y$ let
+$\langle\nu,y\rangle=\sum_{j\le r}\tilde\nu_j\tilde y_j/N_j$. For $F:\mathcal Y\to\mathbb C$ put
+\[
+  \widehat F(\nu)=\frac1{|\mathcal Y|}\sum_{y\in\mathcal Y}F(y)\,\epsilon\bigl(-\langle\nu,y\rangle\bigr),\qquad
+  \|\widehat F\|_1=\sum_{\nu\in\mathcal Y}|\widehat F(\nu)| ,
+\]
+so that $F(y)=\sum_{\nu\in\mathcal Y}\widehat F(\nu)\,\epsilon\bigl(\langle\nu,y\rangle\bigr)$.
+Three properties are used: $\|\widehat{F_1+F_2}\|_1\le\|\widehat{F_1}\|_1+\|\widehat{F_2}\|_1$;
+$\|\widehat{F_1F_2}\|_1\le\|\widehat{F_1}\|_1\|\widehat{F_2}\|_1$, because $\widehat{F_1F_2}$ is the convolution
+of $\widehat{F_1}$ and $\widehat{F_2}$; and if $F(y)=\prod_jF_j(y_j)$ then
+$\|\widehat F\|_1=\prod_j\|\widehat{F_j}\|_1$, where $\widehat{F_j}$ is the transform on $\Z/N_j$. In particular
+a function of some of the coordinates has the same $\|\widehat{\,\cdot\,}\|_1$ on $\mathcal Y$ as on the product of the
+corresponding factors, because the constant function $1$ has $\|\widehat 1\|_1=1$.
+
+In Propositions~\ref{odd:prop:count} and~\ref{odd:prop:pieces}, $\mathcal Y=(\Z/p)^3\times(\Z/m)^3$, that is, $r=6$, $N_1=N_2=N_3=p$
+and $N_4=N_5=N_6=m$. For $(a,b)\in D_i$ let
+\[
+  Y_i(a,b)=\bigl(a,\,b,\,d_i(a,b),\,\operatorname{ind}a,\,\operatorname{ind}b,\,\operatorname{ind}d_i(a,b)\bigr)
+  \in(\Z/p)^3\times(\Z/m)^3 ,
+\]
+so that $P_i(a,b)=(\tilde y_j/N_j)_{j\le6}$ for $y=Y_i(a,b)$.
+
+\begin{proposition}[From sums to counts]\label{odd:prop:count}
+For every $F:(\Z/p)^3\times(\Z/m)^3\to\mathbb C$ and $i\in\{1,2\}$,
+\[
+  \Bigl|\sum_{(a,b)\in D_i}F\bigl(Y_i(a,b)\bigr)-\widehat F(0)\,|D_i|\Bigr|
+  \le2p^{3/2}\bigl(\|\widehat F\|_1-|\widehat F(0)|\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+We have $\sum_{(a,b)\in D_i}F(Y_i(a,b))=\sum_{\nu}\widehat F(\nu)\sum_{(a,b)\in D_i}
+\epsilon\bigl(\langle\nu,Y_i(a,b)\rangle\bigr)$, and
+\[
+  \epsilon\bigl(\langle\nu,Y_i(a,b)\rangle\bigr)=\psi\bigl(\nu_1a+\nu_2b+\nu_3d_i(a,b)\bigr)\;
+  \omega^{\nu_4}(a)\,\omega^{\nu_5}(b)\,\omega^{\nu_6}\bigl(d_i(a,b)\bigr),
+\]
+so the inner sum is the sum $Z$ of Theorem~\ref{odd:thm:charsum} with
+$(\alpha_1,\alpha_2,\alpha_3)=(\nu_1,\nu_2,\nu_3)$ and $\chi_j=\omega^{\nu_{3+j}}$. The frequencies
+$\nu_1,\nu_2,\nu_3$ run over $\Z/p$ and $\nu_4,\nu_5,\nu_6$ over $\Z/m$; the characters are trivial and the
+$\alpha_j$ are $0$ exactly for $\nu=0$, where the inner sum is $|D_i|$. For $\nu\ne0$ it is at most $2p^{3/2}$
+in modulus.
+\end{proof}
+
+\begin{lemma}[Arcs and exponentials on $\Z/N$]\label{odd:lem:arcs}
+Let $N\ge2$.
+\begin{enumerate}
+\item[\textup{(a)}] Let $B\subseteq\Z/N$ be an arc, that is, the image of a set of at most $N$ consecutive
+  integers, and $1_B$ its indicator function. Then $\widehat{1_B}(0)=|B|/N$ and
+  $\sum_{\nu\ne0}|\widehat{1_B}(\nu)|\le1+\log(N/2)$. In particular $\|\widehat{1_B}\|_1\le2+\log(N/2)$.
+\item[\textup{(b)}] Let $\vartheta$ be real and $F_\vartheta(y)=\epsilon(\vartheta\tilde y)$ for $y\in\Z/N$.
+  Then $\|\widehat{F_\vartheta}\|_1\le3+\log N$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For $\nu\ne0$, $\widehat{1_B}(\nu)=\frac1N\sum_{y\in B}\epsilon(-\tilde\nu\tilde y/N)$ is a geometric sum
+over consecutive integers, so for $1\le\tilde\nu\le N-1$
+\[
+  |\widehat{1_B}(\nu)|\le\frac1{N\,|\sin(\cpi\tilde\nu/N)|}\le\frac1{2N\,\|\tilde\nu/N\|}
+  =\frac1{2\min(\tilde\nu,N-\tilde\nu)},
+\]
+by the inequality $|\sin\cpi\vartheta|\ge2\|\vartheta\|$. The values $\tilde\nu$ and $N-\tilde\nu$ together
+contribute $1/j$ for $j=\min(\tilde\nu,N-\tilde\nu)<N/2$, and $\tilde\nu=N/2$ contributes $1/N$; so
+$\sum_{\nu\ne0}|\widehat{1_B}(\nu)|\le\sum_{1\le j\le N/2}1/j\le1+\log(N/2)$.
+
+(b) We have $\widehat{F_\vartheta}(\nu)=\frac1N\sum_{j=0}^{N-1}\epsilon\bigl((\vartheta-\tilde\nu/N)j\bigr)$,
+so $|\widehat{F_\vartheta}(\nu)|\le\min\bigl(1,\,1/(2N\|\vartheta-\tilde\nu/N\|)\bigr)$. Choose $\nu_0$ with
+$\|\vartheta-\tilde\nu_0/N\|\le1/(2N)$. For $\nu=\nu_0+j$, $1\le j\le N-1$, we have
+$\|\vartheta-\tilde\nu/N\|\ge\|j/N\|-\frac1{2N}=(2l-1)/(2N)$ with $l=\min(j,N-j)$, hence
+$|\widehat{F_\vartheta}(\nu)|\le1/(2l-1)$. Therefore
+$\|\widehat{F_\vartheta}\|_1\le1+2\sum_{1\le l\le N/2}\frac1{2l-1}\le1+2\bigl(1+\frac12\log(N-1)\bigr)$.
+\end{proof}
+
+\begin{lemma}[A strip with an integer normal]\label{odd:lem:strip}
+Let $\mathcal Y=\prod_{j\le r}\Z/N_j$ with $N_j\ge2$, let $\gamma_1,\dots,\gamma_r$ be integers, not all $0$,
+and $\Theta(y)=\sum_j\gamma_j\tilde y_j$. Let $J\subseteq\mathbb R$ be an interval \textup{(}of any kind,
+bounded or not\textup{)}, and let $F(y)=1$ if $\Theta(y)\in J$ and $F(y)=0$ otherwise. Then
+\[
+  \|\widehat F\|_1\le\bigl(2+\log(M/2)\bigr)\prod_{j:\,\gamma_j\ne0}\bigl(3+\log N_j\bigr),\qquad
+  M=1+\sum_{j\le r}|\gamma_j|\,(N_j-1).
+\]
+\end{lemma}
+
+\begin{proof}
+The values of $\Theta$ are integers in a set of $M$ consecutive integers, and $M\ge2$. The integers of $J$ in
+this set are consecutive; let $B\subseteq\Z/M$ be their image. Reduction modulo $M$ is injective on the set, so
+$F(y)=1_B(\Theta(y)\bmod M)$. By Lemma~\ref{odd:lem:arcs}(a),
+$1_B(z)=\sum_{\nu\in\Z/M}\widehat{1_B}(\nu)\,\epsilon(\tilde\nu\tilde z/M)$ with
+$\sum_\nu|\widehat{1_B}(\nu)|\le2+\log(M/2)$, hence
+\[ F(y)=\sum_{\nu\in\Z/M}\widehat{1_B}(\nu)\prod_{j\le r}\epsilon\bigl((\tilde\nu\gamma_j/M)\,\tilde y_j\bigr). \]
+For each $\nu$ the product is a product of functions of one coordinate; the $j$-th is $1$ if $\gamma_j=0$ and
+has $\|\widehat{\,\cdot\,}\|_1\le3+\log N_j$ otherwise, by Lemma~\ref{odd:lem:arcs}(b).
+\end{proof}
+
+\begin{lemma}[Grid points and volume]\label{odd:lem:grid}
+Let $r\ge1$ and $N_1,\dots,N_r\ge1$, let $\Gamma=\prod_{j\le r}\{0,\frac1{N_j},\dots,\frac{N_j-1}{N_j}\}$, and
+let $K\subseteq\mathbb R^r$ be convex. Then
+\[
+  \Bigl|\frac{\#(\Gamma\cap K)}{|\Gamma|}-\operatorname{vol}\bigl(K\cap[0,1)^r\bigr)\Bigr|\le\sum_{j\le r}\frac1{N_j} .
+\]
+\end{lemma}
+
+\begin{proof}
+We use induction on $r$. For $r=1$ the set $K\cap[0,1)$ is an interval, and the number of
+$j\in\{0,\dots,N_1-1\}$ with $j/N_1\in K$ differs from $N_1$ times its length by at most $1$. Let $r\ge2$ and
+write $\Gamma=\{0,\dots,\frac{N_1-1}{N_1}\}\times\Gamma'$. For $z\in\Gamma'$ the set
+$K_z=\{\vartheta\in[0,1):(\vartheta,z)\in K\}$ is an interval; let $|K_z|$ be its length. The number of points
+$j/N_1$ in $K_z$ differs from $N_1|K_z|$ by at most $1$. Hence
+\[ \Bigl|\#(\Gamma\cap K)-N_1\sum_{z\in\Gamma'}|K_z|\Bigr|\le|\Gamma'| . \]
+For $\vartheta\in\mathbb R$ let $K^{(\vartheta)}=\{z\in\mathbb R^{r-1}:(\vartheta,z)\in K\}$, a convex set. Then
+$\sum_{z\in\Gamma'}|K_z|=\int_0^1\#(\Gamma'\cap K^{(\vartheta)})\,d\vartheta$, and by the induction hypothesis
+$\#(\Gamma'\cap K^{(\vartheta)})$ differs from
+$|\Gamma'|\operatorname{vol}_{r-1}\bigl(K^{(\vartheta)}\cap[0,1)^{r-1}\bigr)$ by at most
+$|\Gamma'|\sum_{j\ge2}1/N_j$. Integrating over $\vartheta\in[0,1)$ and using Fubini's theorem, we see that
+$\sum_z|K_z|$ differs from $|\Gamma'|\operatorname{vol}(K\cap[0,1)^r)$ by at most $|\Gamma'|\sum_{j\ge2}1/N_j$.
+Multiply by $N_1$, add the first error, and divide by $|\Gamma|=N_1|\Gamma'|$. (Convex sets are Lebesgue
+measurable.)
+\end{proof}
+
+\begin{proposition}[Points in a product of a residue set and an index set]\label{odd:prop:pieces}
+Let $J_1,\dots,J_8\subseteq\mathbb R$ be intervals \textup{(}of any kind, possibly empty; they may depend on $p$\textup{)} and
+let $K$ be the set of the points $(\xi,\eta,\zeta,\xi',\eta',\zeta')\in[0,1)^6$ that satisfy the eight
+conditions \eqref{odd:eq:pieceform}. Then for $i=1,2$
+\[
+  \Bigl|\#\{(a,b)\in D_i:\ P_i(a,b)\in K\}-\operatorname{vol}(K)\,p^2\Bigr|\le2\,p^{3/2}\,(3+\log p)^{16}+10p .
+\]
+\end{proposition}
+
+\begin{proof}
+Let $\mathcal Y=(\Z/p)^3\times(\Z/m)^3$. For $y\in\mathcal Y$ the point $(\tilde y_j/N_j)_{j\le6}$ satisfies the
+eight conditions if and only if
+\[
+\begin{gathered}
+  \tilde y_2\in pJ_1,\qquad \tilde y_3\in pJ_2,\qquad \tilde y_1+\tilde y_2+\tilde y_3\in pJ_3,\\
+  \tilde y_4\in mJ_4,\qquad \tilde y_5\in mJ_5,\qquad \tilde y_6\in mJ_6,\qquad \tilde y_5-\tilde y_4\in mJ_7,
+  \qquad \tilde y_6+\tilde y_5-\tilde y_4\in mJ_8 .
+\end{gathered}
+\]
+Let $F_1,\dots,F_8$ be the indicator functions of these conditions on $\mathcal Y$ and $F=F_1\cdots F_8$. Then
+$P_i(a,b)\in K$ if and only if $F(Y_i(a,b))=1$. Each of the five conditions on a single coordinate $\tilde y_j$
+says that $y_j$ lies in an arc of $\Z/N_j$, so by Lemma~\ref{odd:lem:arcs}(a) the corresponding $F_l$ has
+$\|\widehat{F_l}\|_1\le2+\log(p/2)\le3+\log p$. For the condition on $\tilde y_1+\tilde y_2+\tilde y_3$,
+Lemma~\ref{odd:lem:strip} applies with $M=1+3(p-1)\le3p$ and gives
+$\|\widehat{F_3}\|_1\le(2+\log\frac{3p}2)(3+\log p)^3\le(3+\log p)^4$. For the conditions on
+$\tilde y_5-\tilde y_4$ and on $\tilde y_6+\tilde y_5-\tilde y_4$ it applies with $M=1+2(m-1)\le2p$,
+respectively $M=1+3(m-1)\le3p$, and gives $\|\widehat{F_7}\|_1\le(3+\log p)^3$ and
+$\|\widehat{F_8}\|_1\le(3+\log p)^4$. The exponents add up to $5+4+3+4=16$, so
+$\|\widehat F\|_1\le(3+\log p)^{16}$. By Proposition~\ref{odd:prop:count},
+\[
+  \Bigl|\#\{(a,b)\in D_i:P_i(a,b)\in K\}-\widehat F(0)\,|D_i|\Bigr|\le2p^{3/2}(3+\log p)^{16} .
+\]
+Now $\widehat F(0)=\#(\Gamma\cap K)/|\Gamma|$ for the grid $\Gamma=\{(\tilde y_j/N_j)_{j\le6}:y\in\mathcal Y\}$,
+and $K$ is convex, so $|\widehat F(0)-\operatorname{vol}(K)|\le\frac3p+\frac3m$ by Lemma~\ref{odd:lem:grid}.
+Finally $|D_i|=p^2-4p+5$ (Lemma~\ref{odd:lem:fibres}), so $|D_i|/p\le p-3$ and $|D_i|/m\le p-2$, and
+\[
+  \bigl|\widehat F(0)\,|D_i|-\operatorname{vol}(K)\,p^2\bigr|\le\Bigl(\frac3p+\frac3m\Bigr)|D_i|+(4p-5)
+  \le3(p-3)+3(p-2)+4p-5<10p .\qedhere
+\]
+\end{proof}
+
+\subsection{The count, the balance of the two levels, and the size of \texorpdfstring{$\Sodd$}{S\_odd}}\label{odd:ss:count}
+
+\begin{theorem}[Count]\label{odd:thm:count}
+Let $p$ be a prime for which $-2$ is a primitive root, $n=2(p-1)$, and let $0\le q\le n-1$. Then
+\[
+  \Bigl|\Lambda_i(q)-\frac{p^2}{18}\Bigr|\le36\,p^{3/2}(3+\log p)^{16}+181\,p\qquad(i=1,2),
+\]
+and the number of runs of $\pi_q$ of odd length minus the number of odd elements of $\Sodd(\pi_q)$ satisfies
+\[
+  \Bigl|\mathcal L_{\mathrm{odd}}(q)-\frac{n^2}{36}\Bigr|\le72\,p^{3/2}(3+\log p)^{16}+362\,p
+  \le73\,p^{3/2}(3+\log p)^{16}.
+\]
+For $p\ge23$ the right-hand side is at most $73\cdot2^{16}\,p^{3/2}(\log p)^{16}$.
+\end{theorem}
+
+\begin{proof}
+The set $K_i(q)$ is the disjoint union of at most $18$ sets of the form \eqref{odd:eq:pieceform}
+(Section~\ref{odd:ss:lattice}). Proposition~\ref{odd:prop:pieces} for each of them gives
+$|\Lambda_i(q)-p^2\operatorname{vol}(K_i(q))|\le18\bigl(2p^{3/2}(3+\log p)^{16}+10p\bigr)$, and by
+\eqref{odd:eq:volbounds}, $-\frac p3\le p^2\operatorname{vol}(K_i(q))-\frac{p^2}{18}\le0$, more precisely
+$-\frac p4$ for $i=1$. This is the first statement. Write $\Delta=36\,p^{3/2}(3+\log p)^{16}+180\,p$. Then
+$\frac{p^2}9-\frac{7p}{12}-2\Delta\le\Lambda_1(q)+\Lambda_2(q)\le\frac{p^2}9+2\Delta$. By
+Theorems~\ref{odd:thm:structure}(d) and~\ref{odd:thm:lattice},
+\begin{equation}\label{odd:eq:lossexact}
+  \mathcal L_{\mathrm{odd}}(q)=\Lambda_1(q)+\Lambda_2(q)+\ell_3\mu_3+\ell_4\mu_4+R(q),\qquad
+  0\le\ell_3\mu_3+\ell_4\mu_4+R(q)\le p .
+\end{equation}
+For the inequality, note that $\ell_j\mu_j+\max(\mu_j-1,0)(1-\ell_j)\le\mu_j$ for $j=3,4$ and
+$\max(\mu_j-1,0)(1-\ell_j)\le\mu_j$ for $j=1,2$, so the sum is at most $\mu_1+\mu_2+\mu_3+\mu_4=2h+1=p$. Hence
+$\frac{p^2}9-\frac{7p}{12}-2\Delta\le\mathcal L_{\mathrm{odd}}(q)\le\frac{p^2}9+p+2\Delta$. As
+$\frac{n^2}{36}=\frac{(p-1)^2}9=\frac{p^2}9-\frac{2p-1}9$, this gives
+$-2\Delta-p\le\mathcal L_{\mathrm{odd}}(q)-\frac{n^2}{36}\le2\Delta+2p$, and $2\Delta+2p=72\,p^{3/2}(3+\log p)^{16}+362\,p$.
+Finally $362\,p\le p^{3/2}(3+\log p)^{16}$, and $3+\log p\le2\log p$ for $p\ge23$.
+\end{proof}
+
+\begin{theorem}[Balance]\label{odd:thm:balance}
+Let $U$ be a set of consecutive integers with $1\le|U|\le m$ and let $B\subseteq\{1,\dots,p-1\}$ be a set of
+consecutive integers. Then
+\[
+  \Bigl|\#\{u\in U:\ w(u)\in B\}-\frac{|U|\,|B|}{m}\Bigr|
+  \le\sqrt p\,\bigl(1+\log\tfrac m2\bigr)\bigl(1+\log\tfrac p2\bigr).
+\]
+In particular, for every integer $s$,
+\[
+  \Bigl|\#\{u:\ s\le u\le s+h,\ w(u)<p/2\}-\frac{h+1}2\Bigr|\le\sqrt p\,\bigl(1+\log\tfrac p2\bigr)^2
+  \le1.42\,\sqrt p\,(\log p)^2 .
+\]
+\end{theorem}
+
+\begin{proof}
+The map $u\mapsto w(u)$ is a bijection from $U$ onto $\{x\in\mathbb F_p^*:\operatorname{ind}(x)\in U'\}$, where
+$U'\subseteq\Z/m$ is the image of $U$, an arc with $|U|$ elements. By Lemma~\ref{odd:lem:arcs}(a),
+$1_{U'}(\operatorname{ind}x)=\sum_{\nu\in\Z/m}\widehat{1_{U'}}(\nu)\,\omega^\nu(x)$ with
+$\widehat{1_{U'}}(0)=|U|/m$ and $\sum_{\nu\ne0}|\widehat{1_{U'}}(\nu)|\le1+\log(m/2)$. Hence
+\[
+  \#\{u\in U:w(u)\in B\}=\sum_{x\in B}1_{U'}(\operatorname{ind}x)
+  =\frac{|U|\,|B|}m+\sum_{\nu\ne0}\widehat{1_{U'}}(\nu)\sum_{x\in B}\omega^\nu(x).
+\]
+Let $\chi=\omega^\nu$ with $\nu\ne0$. The set $B$ is an arc of $\Z/p$ that does not contain $0$; by
+Lemma~\ref{odd:lem:arcs}(a), $1_B(x)=\sum_{\kappa\in\Z/p}\widehat{1_B}(\kappa)\,\psi(\kappa x)$ with
+$\sum_{\kappa\ne0}|\widehat{1_B}(\kappa)|\le1+\log(p/2)$, and by Lemma~\ref{odd:lem:gauss}
+\[
+  \sum_{x\in B}\chi(x)=\sum_{\kappa}\widehat{1_B}(\kappa)\,g(\chi,\kappa)
+  =g(\chi)\sum_{\kappa\ne0}\widehat{1_B}(\kappa)\,\overline{\chi}(\kappa),\qquad
+  \Bigl|\sum_{x\in B}\chi(x)\Bigr|\le\sqrt p\,\bigl(1+\log\tfrac p2\bigr).
+\]
+This is the P\'olya--Vinogradov inequality with its usual proof. The first statement follows. For the second
+take $U=\{s,\dots,s+h\}$ and $B=\{1,\dots,h\}$: the condition $w(u)<p/2$ means $w(u)\le h$, and
+$|U|\,|B|/m=(h+1)h/(2h)$. Finally $(1+\log(p/2))/\log p=1+(1-\log2)/\log p$ decreases in $p$ and is less than
+$1.191$ at $p=5$, and $1.191^2<1.42$.
+\end{proof}
+
+\begin{corollary}[The even lengths at every cut]\label{odd:cor:even}
+At every cut of the chain the integer $e$ of Theorem~\ref{thm:evenlaw}\textup{(c)} satisfies
+$|e|\le2\sqrt p\,\bigl(1+\log\frac p2\bigr)^2$, and therefore
+\[ 0\le\frac{e(e-1)}2\le2p\,\bigl(1+\log\tfrac p2\bigr)^4+\sqrt p\,\bigl(1+\log\tfrac p2\bigr)^2 . \]
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:evenlaw}(a), $c(u)=1$ exactly when $w(u-1)<p/2$. So the number of $u\in\{s,\dots,s+h\}$
+with $c(u)=1$ is the number $A$ of $u'$ with $s-1\le u'\le s-1+h$ and $w(u')<p/2$, and by the definition of
+$e$ in Theorem~\ref{thm:evenlaw}(c), $e$ is $2A-(h+1)$ or its negative. Apply Theorem~\ref{odd:thm:balance}
+with $s-1$ in place of $s$; then use $0\le e(e-1)/2\le(e^2+|e|)/2$.
+\end{proof}
+
+By Theorem~\ref{thm:evenlaw}(c), the number of runs of even length minus the number of distinct pairs
+$(\text{length},\text{sum})$ among them is therefore $\frac{n^2}{32}-\frac n8+\frac{e(e-1)}2$ with
+$\frac{e(e-1)}2=O(n\log^4n)$, at every cut of the chain.
+
+\begin{corollary}[The size of $\Sodd$ at every cut]\label{odd:cor:total}
+Let $p$ be a prime for which $-2$ is a primitive root, $n=2(p-1)$, and $0\le q\le n-1$. Then
+\begin{equation}\label{odd:eq:exacttotal}
+  |\Sodd(\pi_q)|=\tfrac{15}{32}n^2+\tfrac58n-\tfrac{e(e-1)}2-\mathcal L_{\mathrm{odd}}(q),
+\end{equation}
+with $\mathcal L_{\mathrm{odd}}(q)$ given by \eqref{odd:eq:lossexact}, and
+\[
+  \Bigl|\,|\Sodd(\pi_q)|-\frac{127}{288}\,n^2\Bigr|
+  \le72\,p^{3/2}(3+\log p)^{16}+362\,p+3p\,\bigl(1+\log\tfrac p2\bigr)^4\le73\,p^{3/2}(3+\log p)^{16}.
+\]
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{odd:lem:cut}, $\pi_q$ has $m(m+1)=\frac{n^2}4+\frac n2$ runs of odd length, so $\Sodd(\pi_q)$ has
+$\frac{n^2}4+\frac n2-\mathcal L_{\mathrm{odd}}(q)$ odd elements. By Theorem~\ref{thm:evenlaw}(d) it has
+$\frac{n^2}4-\frac{n^2}{32}+\frac n8-\frac{e(e-1)}2$ even elements. The sum is \eqref{odd:eq:exacttotal}. As
+$\frac{15}{32}-\frac1{36}=\frac{127}{288}$,
+\[
+  |\Sodd(\pi_q)|-\tfrac{127}{288}n^2=\tfrac58n-\tfrac{e(e-1)}2-\bigl(\mathcal L_{\mathrm{odd}}(q)-\tfrac{n^2}{36}\bigr).
+\]
+By Theorem~\ref{odd:thm:count} and Corollary~\ref{odd:cor:even} the absolute value of the right-hand side is at
+most $72\,p^{3/2}(3+\log p)^{16}+362\,p+\frac58n+2p\,(1+\log\frac p2)^4+\sqrt p\,(1+\log\frac p2)^2$. Here
+$\frac58n<\frac54p$, and $\frac54p+\sqrt p\,(1+\log\frac p2)^2\le p\,(1+\log\frac p2)^4$ because
+$1+\log\frac p2>1.9$. This is the first bound. The second follows from
+$362+3\,(1+\log\frac p2)^4\le\sqrt p\,(3+\log p)^{16}$.
+\end{proof}
+
+\begin{remark}[The size of the error terms; exact counts]\label{odd:rem:size}
+Theorem~\ref{odd:thm:count} and Corollary~\ref{odd:cor:total} are inequalities for each prime $p$ for which $-2$
+is a primitive root, and their content is asymptotic, along such primes (see the discussion after
+Definition~\ref{def:chain}). The bound
+$72\,p^{3/2}(3+\log p)^{16}+362\,p$ of Theorem~\ref{odd:thm:count} is smaller than the main term $n^2/36$
+exactly when $\log p>179.58$, that is, from about $p=9.8\cdot10^{77}$ on; the bound
+$73\,p^{3/2}(3+\log p)^{16}$ is smaller than $n^2/36$ exactly when $\log p>179.61$, and smaller than
+$\frac{127}{288}n^2$ exactly when $\log p>172.88$, that is, from about $p=1.2\cdot10^{75}$ on; and the bound
+$73\cdot2^{16}\,p^{3/2}(\log p)^{16}$ is smaller than $n^2/36$ exactly when $\log p>205.58$ (the thresholds are
+rounded to two decimals). The bound $2\sqrt p\,(1+\log\frac p2)^2$ of Corollary~\ref{odd:cor:even} is
+smaller than the trivial bound $|e|\le h+1$ exactly when $\log p>13.18$, that is, from about $p=5.3\cdot10^5$
+on. So these bounds are trivial at every prime at
+which the runs have been counted. The exact statements, Theorems~\ref{odd:thm:structure}
+and~\ref{odd:thm:lattice} and the identities \eqref{odd:eq:lossexact} and \eqref{odd:eq:exacttotal}, hold for
+every $p$. The following exact counts are for the cut before position $0$; $\Xi_1(0)$ is the number of pairs of runs of equal odd length with equal
+sums, one from an even and one from an odd position, and $\Xi_2(0)$ the number of such pairs with lengths
+differing by two.
+\begin{center}\small
+\begin{tabular}{@{}l*{7}{r}@{}}
+\toprule
+$p$ & 167 & 317 & 557 & 607 & 1109 & 2029 & 2837\\
+\midrule
+$\Xi_1(0)$ & 1538 & 5611 & 17190 & 20490 & 68267 & 229485 & 443834\\
+$\Xi_2(0)$ & 1465 & 5372 & 16864 & 20307 & 67470 & 227155 & 448672\\
+$n^2/72$ & 1530.9 & 5547.6 & 17174.2 & 20402.0 & 68203.6 & 228488.0 & 446827.6\\
+$R(0)$ & 163 & 313 & 553 & 302 & 1105 & 973 & 2833\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each case $\mathcal L_{\mathrm{odd}}(0)=\Xi_1(0)+\Xi_2(0)+R(0)$, as in Theorem~\ref{odd:thm:structure}(d).
+The primes $607$ and $2029$ are congruent to $1$ modulo $3$; the other five are congruent to $2$ modulo $3$,
+and for them $R(0)=2h-3$.
+\end{remark}

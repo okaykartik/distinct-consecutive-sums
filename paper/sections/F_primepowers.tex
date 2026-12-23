@@ -1,0 +1,911 @@
+% Section "An unconditional lower bound at prime powers" of the supplement.
+% Fixed label: app:primepowers. All other labels defined here carry the prefix "pp:".
+\section{An unconditional lower bound at prime powers}\label{app:primepowers}
+
+This section gives a complete, self-contained, elementary proof of Theorem~\ref{thm:oddchain}\textup{(i)}
+(in fact with the smaller linear term $360D(q-1)\varphi$ in place of $576D(q-1)\varphi$, and with a threshold
+$K_0$ depending on $D$ only), together with the written deduction of Theorem~\ref{thm:oddchain}\textup{(iii)}
+from parts~\textup{(i)} and~\textup{(ii)} and Theorem~\ref{thm:upper}. No external analytic theorem is used:
+the proof combines an exact analysis of the runs of one explicit permutation with an elementary $q$-adic
+character-sum argument (a quadratic expansion of the discrete logarithm on cosets of $1+q^r\Z$, one Weyl
+differencing, a quadratic-congruence root count, and a Fej\'er majorant for boxes).
+
+The scope of the result is strictly one-sided and asymptotic in the exponent $k$ along $n\ge2q^k$. It bounds
+the two odd-length collision counts $N_{O,1}$ and $N_{O,2}$ from above only, and it says nothing at $k=1$
+(prime modulus). It therefore does not establish the two-sided $n^2/36$ odd-length law for the chain of
+Definition~\ref{def:chain}; that law is proved for prime moduli in Section~\ref{app:odd}. The declarations
+and line references of the corresponding formal proof in Lean are catalogued in Sections~\ref{app:formal}
+and~\ref{app:cert}.
+
+\subsection{Statement and notation}\label{pp:ss:notation}
+
+Throughout this section, $q$ is a \emph{qualifying} prime: $-2$ is a primitive root modulo $q$ and
+$(-2)^{q-1}\not\equiv1\pmod{q^2}$. Necessarily $q\ge5$ (for $q=2$ we have $-2\equiv0$, and for $q=3$ we have
+$-2\equiv1$). Let $k\ge1$ be an integer and set
+\[
+  m=q^k,\qquad \varphi=(q-1)q^{k-1},\qquad h=\tfrac{q-1}2,\qquad g=-2,\qquad
+  \epsilon(x)=\exp(2\cpi\sqrt{-1}\,x).
+\]
+For an integer $z$, let $v_q(z)$ be the exponent of $q$ dividing $z$ (with $v_q(0)=\infty$), and put
+$T(y)=y(y-1)/2$ for every $y\in\Z$. An integer not divisible by $q$ is called a \emph{unit}. In this section
+positions of a permutation $\pi$ of $\{1,\dots,n\}$ are indexed from $0$ to $n-1$ (the paper indexes them from
+$1$ to $n$). The other global symbols of this section are summarized below; each carries a single meaning.
+
+\begin{center}\small
+\begin{tabular}{@{}lp{0.72\textwidth}@{}}
+\toprule
+$i_t$, $\tau(x)$, $\sigma(x)$ & $g^{t+1}\bmod m\in\{1,\dots,m-1\}$; the index $t\in\{0,\dots,\varphi-1\}$ with
+  $i_t\equiv x\pmod m$; the indicator $[x>m/2]\in\{0,1\}$\\
+$v_j$, $C$, $A_t$, $B_t$ & $2\pi(j)+1$; $4m+4$; the prefix sums $v_0+\dots+v_{2t}$ and $v_0+\dots+v_{2t+1}$\\
+$w(x)$, $\Gamma(x,y)$ & $2m\,\sigma(x)-2x$ and $4m+3-2x+w(y)$ for $1\le x,y\le m-1$\\
+$\mathcal R$, $N_E$, $N_O$, $N_{O,e}$ & the set of good runs; the even-length and odd-length collision counts\\
+$M_1$, $M_0$ & $\#\{0\le t<\varphi/2:\ i_t>m/2\}$ and $\varphi/2-M_1$\\
+$e$, $\gamma_e$, $\Lambda_e$, $\delta_e$ & $e\in\{1,2\}$; $\gamma_1=1$, $\gamma_2=-1$; the distance set
+  \eqref{pp:eq:Lambda}; $1+g^{d+e}$\\
+$j_e(t,d)$, $V_e$, $\theta$ & the solution of \eqref{pp:eq:j}; the valid pairs $(t,d)$; $\tau(j_e(t,d))$\\
+$r$, $N$, $\varphi_r$, $u_0$ & $1\le r<k$ with $3r\ge k$; $q^{k-r}$; $(q-1)q^{r-1}$; any integer with
+  $g^{\varphi_r}\equiv1+u_0q^r\pmod m$\\
+$\xi_1,\dots,\xi_6$, $\Xi$ & integer Fourier frequencies; $\Xi=\xi_1+\xi_2$\\
+$\rho$, $B$, $S_2$, $S_{6,e}$ & $\lfloor k/24\rfloor$; $q^\rho$; the two- and six-dimensional character sums\\
+$M$, $H$, $L$, $\psi$ & modulus, cutoff, padding width, and Fej\'er majorant on $\Z/M$\\
+$\mathcal W$, $\mathcal U_e$, $G$, $\delta$, $\varepsilon$ & target regions in $[0,1)^3$; even grid size; relative
+  padding; tolerance\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{theorem}\label{pp:thm}
+For every integer $D\ge1$ there is an integer $K_0\ge1$, depending on $D$ only, such that for every qualifying
+prime $q$, every integer $k\ge K_0$, and every integer $n\ge2q^k$, there is a permutation $\pi$ of
+$\{1,\dots,n\}$ satisfying
+\[
+  \bigl((127D-17)(q-1)-144D\bigr)\varphi^2\;\le\;72D(q-1)\,|\Sodd(\pi)|+360D(q-1)\,\varphi .
+\]
+In particular, since $360\le576$, Theorem~\ref{thm:oddchain}\textup{(i)} holds.
+\end{theorem}
+
+The proof proceeds in four stages: exact run-sum structure of one explicit arrangement
+(Section~\ref{pp:ss:structure}), the $q$-adic quadratic expansion of the index and two elementary bounds
+(Section~\ref{pp:ss:padic}), bounds for two character sums (Section~\ref{pp:ss:charsums}), and Fej\'er box
+estimates leading to the three counts and final assembly (Section~\ref{pp:ss:counts}).
+Section~\ref{pp:ss:deduction} deduces Theorem~\ref{thm:oddchain}\textup{(iii)} and records remarks on the
+comparison with the formal proof and with the prime-modulus chain of Definition~\ref{def:chain}.
+
+\subsection{The arrangement and the exact structure}\label{pp:ss:structure}
+
+\begin{lemma}\label{pp:lem:root}
+The order of $g=-2$ modulo $q^k$ is $\varphi$, and $g^{\varphi/2}\equiv-1\pmod{q^k}$.
+\end{lemma}
+
+\begin{proof}
+Write $g^{q-1}=1+b_0q$; the second hypothesis on $q$ says that $q\nmid b_0$. We show by induction on $j\ge0$
+that $g^{(q-1)q^j}=1+b_jq^{j+1}$ for some integer $b_j$ with $q\nmid b_j$. Assuming this for $j$, the binomial
+theorem gives
+\[
+  g^{(q-1)q^{j+1}}=\bigl(1+b_jq^{j+1}\bigr)^q
+  =1+b_jq^{j+2}+\tbinom{q}{2}b_j^2q^{2j+2}+\sum_{l=3}^{q}\tbinom{q}{l}b_j^lq^{l(j+1)}
+  \equiv1+b_jq^{j+2}\pmod{q^{j+3}},
+\]
+because $q$ is odd so $q\mid\binom{q}{2}$ (making $q\cdot q^{2j+2}=q^{2j+3}$ divisible by $q^{j+3}$), and
+$l(j+1)\ge3(j+1)\ge j+3$ for $l\ge3$. Thus $g^{(q-1)q^{j+1}}=1+b_{j+1}q^{j+2}$ with $b_{j+1}\equiv b_j\not\equiv0\pmod q$.
+
+Let $\omega$ be the order of $g$ modulo $q^k$. Since $q\nmid g$, Euler's theorem gives $\omega\mid\varphi$.
+Moreover $g^\omega\equiv1\pmod q$, so $(q-1)\mid\omega$ because $g$ has order $q-1$ modulo $q$. Hence
+$\omega=(q-1)q^j$ for some $0\le j\le k-1$. If $j\le k-2$, then $j+1<k$, so $g^\omega=1+b_jq^{j+1}\not\equiv1\pmod{q^k}$,
+a contradiction. Therefore $\omega=\varphi$. Finally, $\varphi$ is even, and $x=g^{\varphi/2}$ satisfies
+$q^k\mid(x^2-1)=(x-1)(x+1)$ while $q^k\nmid(x-1)$. Since $q$ is odd, $q$ cannot divide both $x-1$ and $x+1$
+(whose difference is $2$), so $q\nmid(x-1)$ and therefore $q^k\mid(x+1)$.
+\end{proof}
+
+\emph{The orbit.} For $t\in\Z$, let $i_t\in\{1,\dots,m-1\}$ be the least positive residue of $g^{t+1}$ modulo
+$m$. By Lemma~\ref{pp:lem:root}, the sequence $t\mapsto i_t$ has period $\varphi$ and maps $\{0,\dots,\varphi-1\}$
+bijectively onto the units in $\{1,\dots,m-1\}$. For every unit $x\in\Z$, write $\tau(x)$ for the unique
+$t\in\{0,\dots,\varphi-1\}$ such that $i_t\equiv x\pmod m$. Let $\sigma(x)=1$ if $x>m/2$ and $\sigma(x)=0$ if
+$x<m/2$ (note that $m$ is odd). Then for every $t\in\Z$ and every $x\in\{1,\dots,m-1\}$,
+\begin{equation}\label{pp:eq:orbit}
+  i_{t+1}=m\bigl(1+\sigma(i_t)\bigr)-2i_t,\qquad i_{t+\varphi/2}=m-i_t,\qquad i_{\varphi-1}=1,\qquad
+  \sigma(m-x)=1-\sigma(x).
+\end{equation}
+Indeed, $m(1+\sigma(i_t))-2i_t$ is congruent to $-2i_t\equiv i_{t+1}\pmod m$ and lies in $(0,m)$ (being $m-2i_t$
+when $0<i_t<m/2$ and $2m-2i_t$ when $m/2<i_t<m$); the second identity follows from $g^{\varphi/2}\equiv-1\pmod m$;
+the third holds because $g^\varphi\equiv1\pmod m$; and the fourth holds because $m$ is odd.
+
+\emph{The arrangement.} For any integer $n\ge2m$, define $\pi:\{0,\dots,n-1\}\to\{1,\dots,n\}$ by setting
+\[
+  \pi(0)=m+1+i_0,\qquad \pi(2t+1)=m+1+i_{t+1},\qquad \pi(2t+2)=m-i_t\qquad(0\le t\le\varphi-2),
+\]
+and placing the remaining elements of $\{1,\dots,n\}$ in increasing order at positions
+$2\varphi-1,\dots,n-1$. The \emph{high} entries $m+1+i_t$ ($0\le t\le\varphi-1$) are pairwise distinct and lie
+in $[m+2,2m]$, while the \emph{low} entries $m-i_t$ ($0\le t\le\varphi-2$) are pairwise distinct and lie in
+$[1,m-1]$. Since $2\varphi-1<2m\le n$, these two sets are disjoint subsets of $\{1,\dots,n\}$, so $\pi$ is a
+permutation of $\{1,\dots,n\}$. Put $v_j=2\pi(j)+1$ for $0\le j\le n-1$ and $C=4m+4$.
+
+\begin{lemma}\label{pp:lem:prefix}
+Set $A_t=v_0+\dots+v_{2t}$ for $0\le t\le\varphi-1$ and $B_t=v_0+\dots+v_{2t+1}$ for $0\le t\le\varphi-2$. Then
+\[
+  A_t=tC+2m+3+2i_t,\qquad B_t=tC+6m+6-2i_t+2m\,\sigma(i_t).
+\]
+\end{lemma}
+
+\begin{proof}
+We have $A_0=v_0=2(m+1+i_0)+1=2m+3+2i_0$, and for $0\le t\le\varphi-2$,
+\[
+  A_{t+1}-A_t=v_{2t+1}+v_{2t+2}=\bigl(2m+3+2i_{t+1}\bigr)+\bigl(2m+1-2i_t\bigr)=C+2(i_{t+1}-i_t),
+\]
+so the formula for $A_t$ follows by induction on $t$. Next, for $0\le t\le\varphi-2$,
+\[
+  B_t=A_t+v_{2t+1}=tC+4m+6+2i_t+2i_{t+1}=tC+6m+6-2i_t+2m\,\sigma(i_t),
+\]
+using $2i_{t+1}=2m(1+\sigma(i_t))-4i_t$ from \eqref{pp:eq:orbit}.
+\end{proof}
+
+\emph{Four families of runs.} Write $P_u=v_0+\dots+v_u$ for $0\le u\le2\varphi-2$, so that $P_{2t}=A_t$
+($0\le t\le\varphi-1$) and $P_{2t+1}=B_t$ ($0\le t\le\varphi-2$). A run contained in positions
+$1,\dots,2\varphi-2$ consists of positions $a,\dots,b$ with $1\le a\le b\le2\varphi-2$ and has sum
+$P_b-P_{a-1}$. Setting $u=a-1$ and $v=b$ gives a bijection between all runs inside positions
+$1,\dots,2\varphi-2$ and all integer pairs $(u,v)$ with $0\le u<v\le2\varphi-2$; in particular there are
+exactly $\binom{2\varphi-1}{2}=2\varphi^2-3\varphi+1$ such runs. Partitioning these pairs $(u,v)$ according to
+the parities of $u$ and $v$ decomposes all runs inside positions $1,\dots,2\varphi-2$ into four pairwise
+disjoint families, with $d=t'-t$ in each case:
+\[
+\begin{array}{lllll}
+\text{family} & \text{parities of }(u,v) & \text{range of }(t,t') & \text{positions} & \text{sum of the }v_j\\[2pt]
+AA & (2t,\,2t') & 0\le t<t'\le\varphi-1 & 2t+1,\dots,2t' & A_{t'}-A_t\\
+BB & (2t+1,\,2t'+1) & 0\le t<t'\le\varphi-2 & 2t+2,\dots,2t'+1 & B_{t'}-B_t\\
+AB & (2t,\,2t'+1) & 0\le t\le t'\le\varphi-2 & 2t+1,\dots,2t'+1 & B_{t'}-A_t\\
+BA & (2t+1,\,2t') & 0\le t\le\varphi-2,\ t<t'\le\varphi-1 & 2t+2,\dots,2t' & A_{t'}-B_t
+\end{array}
+\]
+In each case the parity pair uniquely determines the family, and $(u,v)$ uniquely determines $(t,t')$;
+conversely every $(t,t')$ in the stated range gives $0\le u<v\le2\varphi-2$. Runs of $AA$ and $BB$ have even
+length $2d$; runs of $AB$ have odd length $2d+1$ and start with a high entry; runs of $BA$ have odd length
+$2d-1$ and start with a low entry.
+
+Call a run of $AA$ or $BB$ \emph{good} if $(q-1)\nmid d$, and call a run of $AB$ or $BA$ \emph{good} if
+$d\not\equiv h\pmod{q-1}$. Let $\mathcal R$ be the set of all good runs across the four families. Set
+\[
+  w(x)=2m\,\sigma(x)-2x,\qquad \Gamma(x,y)=4m+3-2x+w(y)\qquad(1\le x,y\le m-1).
+\]
+When $1\le x<m/2$ we have $w(x)=-2x\in[-(m-1),-2]$; when $m/2<x\le m-1$ we have
+$w(x)=2m-2x\in[2,m-1]$. Thus $|w(x)|\le m-1<m$, $w(x)$ is even, $w(x)\equiv-2x\pmod m$, and
+$m+6\le\Gamma(x,y)\le5m$ with $\Gamma(x,y)$ odd. By Lemma~\ref{pp:lem:prefix}, writing $B_t=tC+6m+6+w(i_t)$,
+the sums in the four families $AA,BB,AB,BA$ are, respectively,
+\begin{equation}\label{pp:eq:sums}
+  dC+2(i_{t'}-i_t),\qquad dC+w(i_{t'})-w(i_t),\qquad dC+\Gamma(i_t,i_{t'}),\qquad dC-\Gamma(i_{t'},i_t).
+\end{equation}
+Sums in $AA$ and $BB$ are even; sums in $AB$ and $BA$ are odd. In each family, the term added to $dC$ lies in
+an interval of length strictly less than $C=4m+4$ (lengths $4m-8$, $4m-4$, $4m-6$, and $4m-6$, respectively),
+so within any single family two runs with equal sums must have the same value of $d$.
+
+\begin{lemma}\label{pp:lem:inj}
+Within each of the four families, good runs have pairwise distinct sums.
+\end{lemma}
+
+\begin{proof}
+Suppose two good runs of the same family, with first indices $t_1$ and $t_2$, have equal sums. Then they have
+the same $d$. Set $\lambda=g^d$, so that $i_{t+d}\equiv\lambda i_t\pmod m$ for all $t$. Reducing
+\eqref{pp:eq:sums} modulo $m$ and using $w(x)\equiv-2x\pmod m$, the difference of the two sums is congruent to
+$2(\lambda-1)(i_{t_1}-i_{t_2})$ for $AA$, to $-2(\lambda-1)(i_{t_1}-i_{t_2})$ for $BB$, to
+$-2(\lambda+1)(i_{t_1}-i_{t_2})$ for $AB$, and to $2(\lambda+1)(i_{t_1}-i_{t_2})$ for $BA$. Because $g$ has
+order $q-1$ modulo $q$, we have $\lambda\equiv1\pmod q$ only when $(q-1)\mid d$, and $\lambda\equiv-1\pmod q$
+only when $d\equiv h\pmod{q-1}$. Since the runs are good and $q$ is odd, the coefficient $\pm2(\lambda\mp1)$ is
+a unit modulo $m$. Thus $i_{t_1}\equiv i_{t_2}\pmod m$, and hence $t_1=t_2$ because $0\le t_1,t_2<\varphi$.
+\end{proof}
+
+\begin{lemma}\label{pp:lem:card}
+The number of good runs satisfies
+\[
+  |\mathcal R|\;\ge\;2\varphi^2-\frac{2\varphi^2}{q-1}-5\varphi+1\;>\;2\varphi^2-\frac{2\varphi^2}{q-1}-5\varphi .
+\]
+\end{lemma}
+
+\begin{proof}
+As shown above, the four families together contain exactly $2\varphi^2-3\varphi+1$ runs. For a fixed value of
+$d=t'-t$, the number of pairs $(t,t')$ with that $d$ is $\varphi-d$ in $AA$ ($1\le d\le\varphi-1$) and $BA$
+($1\le d\le\varphi-1$), and $\varphi-1-d<\varphi-d$ in $BB$ ($1\le d\le\varphi-2$) and $AB$
+($0\le d\le\varphi-2$). In each family the excluded values of $d$ lie in a single residue class modulo $q-1$
+inside $[0,\varphi-1]$, so writing $Q_0=q^{k-1}$ (whence $\varphi=(q-1)Q_0$), they form a subset of
+$\{\rho_0+l(q-1):\ 0\le l\le Q_0-1\}$ for some $\rho_0\in\{0,h\}$. Since $\varphi-(\rho_0+l(q-1))\le\varphi-l(q-1)$,
+the number of excluded runs in each family is at most
+\[
+  \sum_{l=0}^{Q_0-1}\bigl(\varphi-l(q-1)\bigr)
+  =Q_0\varphi-(q-1)\frac{Q_0(Q_0-1)}2
+  =\frac{\varphi(Q_0+1)}2
+  =\frac{\varphi^2}{2(q-1)}+\frac\varphi2 .
+\]
+Subtracting four times this bound from $2\varphi^2-3\varphi+1$ yields the lemma.
+\end{proof}
+
+\begin{lemma}[Even-length collisions]\label{pp:lem:even}
+Let $N_E$ be the number of good $BB$ runs whose sum equals the sum of some good $AA$ run. Let
+$M_1=\#\{0\le t<\varphi/2:\ i_t>m/2\}$ and $M_0=\varphi/2-M_1$. Then $M_1\ge1$ and
+\[
+  N_E\;\le\;M_0(M_0-1)+(M_1-1)^2\;\le\;M_0^2+M_1^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Since $i_{\varphi-1}=1$ by \eqref{pp:eq:orbit}, we have $i_{\varphi/2-1}=m-1>m/2$, so $M_1\ge1$. Suppose a good
+$BB$ run $(t,t')$ with $d=t'-t$ and a good $AA$ run $(s,s')$ with $d_1=s'-s$ have equal sums. By
+\eqref{pp:eq:sums}, $(d-d_1)C=2(i_{s'}-i_s)-\bigl(w(i_{t'})-w(i_t)\bigr)$, whose right-hand side has absolute
+value at most $2(m-2)+2(m-1)=4m-6<C$; hence $d=d_1$ and the equality reads
+$2(i_{s+d}-i_s)=w(i_{t+d})-w(i_t)$. Writing $\lambda=g^d$ and reducing modulo $m$ yields
+$2(\lambda-1)i_s\equiv-2(\lambda-1)i_t\pmod m$. Because the runs are good and $q$ is odd, $2(\lambda-1)$ is
+a unit modulo $m$, so $i_s\equiv-i_t\pmod m$, hence $i_s=m-i_t$ and $s\equiv t+\varphi/2\pmod\varphi$, and
+similarly $i_{s'}=m-i_{t'}$. Substituting $i_{s'}-i_s=-(i_{t'}-i_t)$ back into the exact equality
+$2(i_{s'}-i_s)=w(i_{t'})-w(i_t)=-2(i_{t'}-i_t)+2m\bigl(\sigma(i_{t'})-\sigma(i_t)\bigr)$ gives
+$\sigma(i_{t'})=\sigma(i_t)$.
+
+Because $0\le s<s'=s+d\le\varphi-1$ and $0\le t<t'=t+d\le\varphi-2$, there are two possibilities: either
+$s=t+\varphi/2$, in which case $s'=t'+\varphi/2\le\varphi-1$ forces $0\le t<t'<\varphi/2$; or
+$s=t-\varphi/2$, in which case $\varphi/2\le t<t'\le\varphi-2$. Thus $N_E$ is at most the number of pairs
+$t<t'$ with $\sigma(i_t)=\sigma(i_{t'})$ lying either both in $[0,\varphi/2)$ or both in $[\varphi/2,\varphi-2]$.
+The first region contains $M_0$ indices with $\sigma=0$ and $M_1$ with $\sigma=1$, contributing
+$\binom{M_0}{2}+\binom{M_1}{2}$ pairs. By \eqref{pp:eq:orbit}, $\sigma(i_{u+\varphi/2})=1-\sigma(i_u)$ for
+$0\le u<\varphi/2$, so $[\varphi/2,\varphi-1]$ contains $M_1$ indices with $\sigma=0$ and $M_0$ with
+$\sigma=1$. Since $i_{\varphi-1}=1$ has $\sigma(i_{\varphi-1})=0$, removing $\varphi-1$ leaves $M_1-1$ indices
+with $\sigma=0$ and $M_0$ with $\sigma=1$ in $[\varphi/2,\varphi-2]$, contributing
+$\binom{M_1-1}{2}+\binom{M_0}{2}$ pairs. Adding the two counts yields
+$2\binom{M_0}{2}+\binom{M_1}{2}+\binom{M_1-1}{2}=M_0(M_0-1)+(M_1-1)^2\le M_0^2+M_1^2$.
+\end{proof}
+
+Note that when $k=1$, every difference $t'-t$ inside either half-interval satisfies $1\le t'-t<\varphi/2<q-1$
+and is therefore automatically good, so the bound $N_E=M_0(M_0-1)+(M_1-1)^2$ is exact at $k=1$.
+
+\emph{The odd-length collisions.} For $e\in\{1,2\}$, put $\gamma_1=1$, $\gamma_2=-1$, and
+\begin{equation}\label{pp:eq:Lambda}
+  \Lambda_e=\{\,0\le d<\varphi:\ d\not\equiv h,\ d+e\not\equiv h\ (\mathrm{mod}\ q-1)\,\}.
+\end{equation}
+Since $q\ge5$ and $e\in\{1,2\}$, the residue classes $h$ and $h-e$ modulo $q-1$ are distinct, so
+$|\Lambda_e|=(q-3)q^{k-1}$. For $d\in\Lambda_e$, let $\lambda=g^d\bmod m$ and
+$\delta_e=1+g^{d+e}\bmod m$, so $\delta_1\equiv1-2\lambda$ and $\delta_2\equiv1+4\lambda\pmod m$; because
+$d\not\equiv h$ and $d+e\not\equiv h\pmod{q-1}$, both $1+\lambda$ and $\delta_e$ are units modulo $m$. For
+each $0\le t<\varphi$ and $d\in\Lambda_e$, let $j_e(t,d)\in\{0,\dots,m-1\}$ be the unique solution of
+\begin{equation}\label{pp:eq:j}
+  \delta_e\,j\equiv\gamma_e-i_t-i_{t+d}\pmod m,\qquad\text{equivalently}\qquad j\equiv\alpha+\beta\,i_t\pmod m,
+\end{equation}
+where $\alpha\equiv\gamma_e\delta_e^{-1}$ and $\beta\equiv-(1+\lambda)\delta_e^{-1}\pmod m$ are units in
+$\{0,\dots,m-1\}$ depending only on $d$ and $e$. Define
+\[
+  V_e=\{\,(t,d):\ 0\le t<\varphi,\ d\in\Lambda_e,\ q\nmid j_e(t,d)\,\}.
+\]
+For each fixed $d\in\Lambda_e$, as $t$ runs over $\{0,\dots,\varphi-1\}$, the residue $i_t$ runs over all units
+modulo $m$. Since $\alpha$ and $\beta$ are units, the congruence $\alpha+\beta i_t\equiv0\pmod q$ excludes
+exactly one nonzero residue class modulo $q$ (containing $q^{k-1}$ values of $i_t$). Consequently,
+\begin{equation}\label{pp:eq:V}
+  \#\{t:\ (t,d)\in V_e\}=(q-2)q^{k-1}\quad(d\in\Lambda_e),\qquad
+  |V_e|=(q-2)(q-3)q^{2k-2}\le\varphi^2 .
+\end{equation}
+Let $N_{O,e}$ be the number of pairs $(t,d)\in V_e$ such that, writing $j=j_e(t,d)$ and $\theta=\tau(j)$,
+\begin{equation}\label{pp:eq:coll}
+\begin{gathered}
+  t+d\le\varphi-2,\qquad \theta\le\varphi-2,\qquad \theta+d+e\le\varphi-1,\\
+  i_t+i_{t+d}+j+i_{\theta+d+e}=
+  \begin{cases}
+    2m+1+m\bigl(\sigma(i_{t+d})+\sigma(j)\bigr)&(e=1),\\[2pt]
+    -1+m\bigl(\sigma(i_{t+d})+\sigma(j)\bigr)&(e=2).
+  \end{cases}
+\end{gathered}
+\end{equation}
+
+\begin{lemma}[Odd-length collisions]\label{pp:lem:odd}
+Let $N_O$ be the number of good $AB$ runs whose sum equals the sum of some good $BA$ run. Then
+$N_O=N_{O,1}+N_{O,2}$. Specifically, $N_{O,1}$ counts the pairs of a good $AB$ run and a good $BA$ run with
+equal sums and equal odd lengths, and $N_{O,2}$ counts such pairs in which the $BA$ run is longer by two.
+\end{lemma}
+
+\begin{proof}
+Suppose a good $AB$ run $(t,t+d)$ and a good $BA$ run $(s,s+d')$ have equal sums. By \eqref{pp:eq:sums},
+$(d'-d)C=\Gamma(i_t,i_{t+d})+\Gamma(i_{s+d'},i_s)$. Since $m+6\le\Gamma(x,y)\le5m$, the right-hand side lies in
+$[2m+12,10m]\subset(0,3C)$ as $C=4m+4$. Hence $e=d'-d$ must belong to $\{1,2\}$, so the lengths $2d+1$ and
+$2(d+e)-1$ are equal when $e=1$ and differ by two (with the $BA$ run longer) when $e=2$. Put
+$\Sigma=i_t+i_{t+d}+i_s+i_{s+d+e}$ and $E=\sigma(i_{t+d})+\sigma(i_s)$. Expanding the two $\Gamma$-terms turns
+$eC=\Gamma(i_t,i_{t+d})+\Gamma(i_{s+d+e},i_s)$ into $e(4m+4)=8m+6-2\Sigma+2mE$, which rearranges to
+$\Sigma=2m+1+mE$ when $e=1$ and $\Sigma=-1+mE$ when $e=2$. Reducing modulo $m$ and using
+$i_s+i_{s+d+e}\equiv\delta_ei_s\pmod m$ gives $\delta_ei_s\equiv\gamma_e-i_t-i_{t+d}\pmod m$. Because both runs
+are good, we have $d\not\equiv h$ and $d+e\not\equiv h\pmod{q-1}$, so $d\in\Lambda_e$. Hence $i_s=j_e(t,d)$ (both
+lie in $\{0,\dots,m-1\}$), which is a unit, so $(t,d)\in V_e$, $\theta=\tau(i_s)=s$, and the inequalities and
+equality of \eqref{pp:eq:coll} hold.
+
+Conversely, every $(t,d)\in V_e$ satisfying \eqref{pp:eq:coll} yields a valid good $AB$ run $(t,t+d)$ (since
+$0\le t\le t+d\le\varphi-2$ and $d\not\equiv h\pmod{q-1}$) and a valid good $BA$ run $(\theta,\theta+d+e)$
+(since $0\le\theta<\theta+d+e\le\varphi-1$ and $d+e\not\equiv h\pmod{q-1}$), and reversing the algebra above
+shows that they have equal sums. By Lemma~\ref{pp:lem:inj}, the sums of the good $BA$ runs are pairwise
+distinct, so each good $AB$ run shares its sum with at most one good $BA$ run (in particular, the sets of pairs
+$(t,d)$ counted by $N_{O,1}$ and $N_{O,2}$ correspond to disjoint sets of good $AB$ runs). Therefore
+$N_O=N_{O,1}+N_{O,2}$.
+\end{proof}
+
+\begin{proposition}\label{pp:prop:exact}
+For every qualifying prime $q$, every $k\ge1$, and every $n\ge2q^k$, the good runs of $\pi$ have exactly
+$|\mathcal R|-N_E-N_{O,1}-N_{O,2}$ distinct sums, and consequently
+\[
+  |\Sodd(\pi)|\;\ge\;2\varphi^2-\frac{2\varphi^2}{q-1}-5\varphi-\bigl(M_0^2+M_1^2\bigr)-N_{O,1}-N_{O,2}.
+\]
+\end{proposition}
+
+\begin{proof}
+Writing $\mathcal R_{AA},\mathcal R_{BB},\mathcal R_{AB},\mathcal R_{BA}$ for the good runs in each of the
+four families, Lemma~\ref{pp:lem:inj} implies that the sums of $\mathcal R_{AA}$ are pairwise distinct and the
+sums of $\mathcal R_{BB}$ are pairwise distinct, so the good runs of even length take exactly
+$|\mathcal R_{AA}|+|\mathcal R_{BB}|-N_E$ distinct values, all even. Likewise, the good runs of odd length take
+exactly $|\mathcal R_{AB}|+|\mathcal R_{BA}|-N_O$ distinct values, all odd. Since even and odd values are
+disjoint, the good runs take $|\mathcal R|-N_E-N_O$ distinct values in total, all lying in $\Sodd(\pi)$. Applying Lemmas~\ref{pp:lem:card}, \ref{pp:lem:even}, and~\ref{pp:lem:odd} gives the bound.
+\end{proof}
+
+\subsection{The index modulo \texorpdfstring{$q^k$}{q\^k} and two elementary bounds}\label{pp:ss:padic}
+
+In this subsection assume $k\ge2$, and let $r$ be an integer satisfying $1\le r<k$ and $3r\ge k$. Put
+\[
+  N=q^{k-r},\qquad \varphi_r=(q-1)q^{r-1},\qquad\text{so that}\qquad m=q^rN,\quad \varphi=\varphi_rN .
+\]
+
+\begin{lemma}[Quadratic expansion of the index on a coset]\label{pp:lem:padic}
+\leavevmode
+\begin{enumerate}
+\item[\textup{(a)}] There exists an integer $u_0$ with $q\nmid u_0$ such that
+  $g^{\varphi_r}\equiv1+u_0q^r\pmod m$.
+\item[\textup{(b)}] Let $x\in\Z$ be a unit, let $b\in\Z$, and let $u_0,c\in\Z$ be any integers satisfying
+  $g^{\varphi_r}\equiv1+u_0q^r\pmod m$ and $cu_0x\equiv b\pmod m$. Put $\ell=c-u_0q^rT(c)$ and
+  $\kappa=-u_0q^rc^2$. Then for every integer $y\in\Z$,
+  \[
+    \tau\bigl(x+byq^r\bigr)\;\equiv\;\tau(x)+\varphi_r\bigl(\ell y+\kappa T(y)\bigr)\pmod\varphi .
+  \]
+\item[\textup{(c)}] In the notation of~\textup{(b)}, $\kappa u_0x^2\equiv-q^rb^2\pmod m$. In particular,
+  $v_q(\kappa)=r+2v_q(b)$ whenever $r+2v_q(b)<k$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Put $a=g^{\varphi_r}$. By Lemma~\ref{pp:lem:root} applied to the moduli $q^r$ and $q^{r+1}$ (note
+$r+1\le k$), we have $a\equiv1\pmod{q^r}$ and $a\not\equiv1\pmod{q^{r+1}}$, which is the claim.
+
+(b) Because $g$ has order $\varphi=\varphi_rN$ modulo $m$, the element $a=g^{\varphi_r}$ has order $N$ modulo
+$m$; for any $s\in\Z$, write $a^s$ for $a^{s\bmod N}$ (where $s\bmod N\in\{0,\dots,N-1\}$). For any integer
+$s_0\ge0$, the binomial theorem and $q^{3r}\equiv0\pmod m$ (since $3r\ge k$) yield
+\[
+  a^{s_0}\equiv(1+u_0q^r)^{s_0}\equiv F(s_0):=1+s_0u_0q^r+T(s_0)u_0^2q^{2r}\pmod m .
+\]
+For every $s\in\Z$, $T(s+N)-T(s)=N\bigl(s+(N-1)/2\bigr)$ is divisible by $N$ because $N$ is odd; since
+$Nq^r=m$, it follows that $F(s+N)\equiv F(s)\pmod m$. Thus $F(s)$ depends only on $s\bmod N$, and therefore
+$a^s\equiv F(s)\pmod m$ for every integer $s\in\Z$.
+
+Now fix $y\in\Z$ and put $s=cy-u_0q^rT(cy)\in\Z$. The polynomial identity $T(cy)=c^2T(y)+T(c)y$ holds for all
+integers $c,y$ and yields $s=\ell y+\kappa T(y)$. Moreover, $2\bigl(T(s)-T(cy)\bigr)=(s-cy)(s+cy-1)$ is
+divisible by $q^r$, and since $q^r$ is odd we have $T(s)\equiv T(cy)\pmod{q^r}$. Using $q^{3r}\equiv0\pmod m$
+again,
+\[
+  F(s)\equiv1+\bigl(cy-u_0q^rT(cy)\bigr)u_0q^r+T(cy)u_0^2q^{2r}=1+cu_0yq^r\pmod m .
+\]
+Multiplying by $x$ and using $cu_0x\equiv b\pmod m$ gives $xa^s\equiv x+byq^r\pmod m$ (which is a unit since
+$q\nmid x$ and $r\ge1$). Since $x\equiv g^{\tau(x)+1}\pmod m$ and $a^s\equiv g^{\varphi_rs}\pmod m$ (as
+$\varphi_rN=\varphi$), we obtain $g^{\tau(x+byq^r)+1}\equiv g^{\tau(x)+1+\varphi_rs}\pmod m$. By
+Lemma~\ref{pp:lem:root}, $\tau(x+byq^r)\equiv\tau(x)+\varphi_rs\pmod\varphi$.
+
+(c) Directly, $\kappa u_0x^2=-q^r(cu_0x)^2\equiv-q^rb^2\pmod m$. Since $q\nmid u_0x$, we have
+$v_q(\kappa)=v_q(-q^rb^2)=r+2v_q(b)$ whenever $r+2v_q(b)<k$.
+\end{proof}
+
+\begin{lemma}[Weyl differencing]\label{pp:lem:weyl}
+Let $N_0\ge1$ be an odd integer and let $a_1,a_2\in\Z$. Then
+\[
+  \Bigl|\sum_{y=0}^{N_0-1}\epsilon\Bigl(\frac{a_1y+a_2T(y)}{N_0}\Bigr)\Bigr|^2
+  \;\le\;N_0\cdot\#\{0\le z<N_0:\ N_0\mid a_2z\}\;=\;N_0\gcd(a_2,N_0).
+\]
+\end{lemma}
+
+\begin{proof}
+Write $\psi_0(y)=\epsilon\bigl((a_1y+a_2T(y))/N_0\bigr)$. Because $N_0$ is odd,
+$T(y+N_0)-T(y)=N_0\bigl(y+(N_0-1)/2\bigr)$ is a multiple of $N_0$, so $\psi_0$ has period $N_0$. Reindexing
+$y'=y+z$ modulo $N_0$ gives
+\[
+  \Bigl|\sum_{y=0}^{N_0-1}\psi_0(y)\Bigr|^2
+  =\sum_{z=0}^{N_0-1}\sum_{y=0}^{N_0-1}\psi_0(y+z)\overline{\psi_0(y)}
+  =\sum_{z=0}^{N_0-1}\epsilon\Bigl(\frac{a_1z+a_2T(z)}{N_0}\Bigr)\sum_{y=0}^{N_0-1}\epsilon\Bigl(\frac{a_2zy}{N_0}\Bigr),
+\]
+using $T(y+z)-T(y)=T(z)+yz$. The inner sum equals $N_0$ if $N_0\mid a_2z$ and $0$ otherwise. Applying the
+triangle inequality yields the stated upper bound. Finally, with $d_0=\gcd(a_2,N_0)$, the condition
+$N_0\mid a_2z$ is equivalent to $(N_0/d_0)\mid z$, which has exactly $d_0$ solutions in $\{0,\dots,N_0-1\}$.
+\end{proof}
+
+\begin{lemma}[Roots of a quadratic congruence]\label{pp:lem:roots}
+Let $a,b,c\in\Z$ not all be divisible by $q$, and let $1\le s\le R$ be integers. Then
+\[
+  \#\{0\le x<q^R:\ ax^2+bx+c\equiv0\ (\mathrm{mod}\ q^s)\}\;\le\;2\,q^{\lfloor s/2\rfloor}\,q^{R-s}.
+\]
+\end{lemma}
+
+\begin{proof}
+Every residue modulo $q^s$ has exactly $q^{R-s}$ lifts in $\{0,\dots,q^R-1\}$, so it suffices to prove the case
+$R=s$: $\#\{0\le x<q^s:\ f(x)\equiv0\pmod{q^s}\}\le2q^{\lfloor s/2\rfloor}$, where $f(x)=ax^2+bx+c$. We prove
+this by induction on $s\ge1$ (simultaneously for all triples $(a,b,c)$ not all divisible by $q$).
+
+For $s=1$, the reduction of $f$ modulo $q$ is a nonzero polynomial of degree at most $2$ over the field
+$\Z/q\Z$, so it has at most $2=2q^{\lfloor 1/2\rfloor}$ roots.
+
+Now let $s\ge2$ and assume the $R=s'$ case for all $1\le s'<s$. If $x_0\in\{0,\dots,q-1\}$ is a root of $f$
+modulo $q$ with $q\nmid f'(x_0)$, where $f'(x)=2ax+b$, then at most one root modulo $q^s$ lifts $x_0$: for any
+two lifts $x_1,x_2$ with $f(x_1)\equiv f(x_2)\equiv0\pmod{q^s}$, we have
+$q^s\mid f(x_2)-f(x_1)=(x_2-x_1)\bigl(a(x_1+x_2)+b\bigr)$, and the second factor is congruent to
+$2ax_0+b=f'(x_0)\not\equiv0\pmod q$, forcing $q^s\mid(x_2-x_1)$. If no root of $f$ modulo $q$ satisfies
+$q\mid f'(x_0)$, then there are at most $2\le2q^{\lfloor s/2\rfloor}$ roots modulo $q^s$.
+
+Suppose instead that some root $x_0$ modulo $q$ satisfies $q\mid f'(x_0)$. Then $q\nmid a$ (otherwise
+$q\mid b$, and $q\mid f(x_0)$ would force $q\mid c$, contradicting the hypothesis). Since
+$f(x)-f(x_0)=a(x-x_0)^2+f'(x_0)(x-x_0)\equiv a(x-x_0)^2\pmod q$, the residue $x_0$ is the unique root of $f$
+modulo $q$. Every root modulo $q^s$ therefore has the form $x=x_0+qz$ with $0\le z<q^{s-1}$, and
+$f(x)=f(x_0)+qf'(x_0)z+aq^2z^2$. If $q^2\nmid f(x_0)$, then $q^2\nmid f(x)$ and there are no roots modulo
+$q^s$. Otherwise $c'=f(x_0)/q^2$ and $b'=f'(x_0)/q$ are integers, $q\nmid a$ (so $a,b',c'$ are not all
+divisible by $q$), and $f(x)\equiv0\pmod{q^s}$ is equivalent to $az^2+b'z+c'\equiv0\pmod{q^{s-2}}$. If $s=2$,
+there are $q\le2q^{\lfloor 2/2\rfloor}$ values of $z$. If $s\ge3$, each solution modulo $q^{s-2}$ lifts to
+exactly $q$ values of $z\in\{0,\dots,q^{s-1}-1\}$, so by the induction hypothesis for $s'=s-2$ the number of
+solutions is at most $q\cdot2q^{\lfloor(s-2)/2\rfloor}=2q^{\lfloor s/2\rfloor}$.
+\end{proof}
+
+\subsection{Two character sums}\label{pp:ss:charsums}
+
+For integers $\xi_1,\dots,\xi_6$, define
+\begin{align*}
+  S_2(\xi_1,\xi_2)&=\sum_{t=0}^{\varphi-1}\epsilon\Bigl(\frac{\xi_1t}{\varphi}+\frac{\xi_2i_t}{m}\Bigr),\\
+  S_{6,e}(\xi_1,\dots,\xi_6)&=\sum_{(t,d)\in V_e}\epsilon\Bigl(\frac{\xi_1t+\xi_2(t+d)+\xi_3\,\tau(j)}{\varphi}
+    +\frac{\xi_4i_t+\xi_5i_{t+d}+\xi_6\,j}{m}\Bigr),\qquad j=j_e(t,d).
+\end{align*}
+Assume throughout this subsection that $k\ge24$, and set
+\[
+  \rho=\lfloor k/24\rfloor\ge1,\qquad B=q^\rho,\qquad r=\lceil k/3\rceil,\qquad N=q^{k-r},\qquad
+  \varphi_r=(q-1)q^{r-1}.
+\]
+Note that $8\le r\le(k+2)/3<k$ and $3r\ge k$, so Lemma~\ref{pp:lem:padic} applies; fix an integer $u_0$ with
+$q\nmid u_0$ and $g^{\varphi_r}\equiv1+u_0q^r\pmod m$.
+
+\begin{proposition}\label{pp:prop:2d}
+If $(\xi_1,\xi_2)\ne(0,0)$ and $|\xi_1|,|\xi_2|<B$, then $|S_2(\xi_1,\xi_2)|\le\varphi/B$.
+\end{proposition}
+
+\begin{proof}
+If $\xi_1=0$, then $0<|\xi_2|<B=q^\rho\le q^{k-1}$ (since $\rho\le k/24\le k-1$), and
+\[
+  S_2(0,\xi_2)=\sum_{x=0}^{m-1}\epsilon\Bigl(\frac{\xi_2x}{m}\Bigr)
+  -\sum_{t=0}^{q^{k-1}-1}\epsilon\Bigl(\frac{\xi_2t}{q^{k-1}}\Bigr)=0,
+\]
+because neither $m$ nor $q^{k-1}$ divides $\xi_2$.
+
+Suppose now that $\xi_1\ne0$. Write each unit $x\in\{0,\dots,m-1\}$ uniquely as $x=x_0+yq^r$ with a unit
+$x_0\in\{0,\dots,q^r-1\}$ and $0\le y<N$; there are $\varphi_r$ choices for $x_0$. For each $x_0$, choose
+$c\in\Z$ with $cu_0x_0\equiv1\pmod m$ and apply Lemma~\ref{pp:lem:padic}\textup{(b)} with $b=1$ to obtain
+$\ell,\kappa$ depending on $x_0$. Since $\varphi_r/\varphi=1/N$ and $q^r/m=1/N$, we obtain
+\[
+  S_2(\xi_1,\xi_2)=\sum_{x_0}\epsilon\Bigl(\frac{\xi_1\tau(x_0)}{\varphi}+\frac{\xi_2x_0}{m}\Bigr)
+  \sum_{y=0}^{N-1}\epsilon\Bigl(\frac{a_1y+a_2T(y)}{N}\Bigr),\qquad
+  a_1=\xi_1\ell+\xi_2,\quad a_2=\xi_1\kappa .
+\]
+Because $0<|\xi_1|<q^\rho$, we have $v_q(\xi_1)\le\rho-1$. As $r+\rho-1\le(k+2)/3+k/24-1=3k/8-1/3<k$,
+Lemma~\ref{pp:lem:padic}\textup{(c)} gives $v_q(\kappa)=r$ and hence $v_q(a_2)=r+v_q(\xi_1)\le r+\rho-1$. By
+Lemma~\ref{pp:lem:weyl}, the inner sum has absolute value at most $q^{(k-r)/2}q^{(r+\rho-1)/2}=q^{(k+\rho-1)/2}$.
+Multiplying by $\varphi_r=\varphi q^{r-k}$ gives
+\[
+  |S_2(\xi_1,\xi_2)|\;\le\;\varphi\,q^{\,r-(k-\rho+1)/2}\;\le\;\varphi\,q^{-\rho}=\frac\varphi B,
+\]
+since $r-(k-\rho+1)/2\le(k+2)/3-(k-\rho+1)/2=-k/6+\rho/2+1/6\le-\rho$ (equivalently $9\rho+1\le k$, which
+holds because $9\rho+1\le3k/8+1\le k$ for $k\ge2$).
+\end{proof}
+
+\begin{proposition}\label{pp:prop:6d}
+For $e\in\{1,2\}$, if $(\xi_1,\dots,\xi_6)\ne(0,\dots,0)$ and $|\xi_i|<B/2$ for $1\le i\le6$, then
+$|S_{6,e}(\xi_1,\dots,\xi_6)|\le4\varphi^2/B$.
+\end{proposition}
+
+\begin{proof}
+Set $\Xi=\xi_1+\xi_2$, so $|\Xi|<B$. For each fixed $d\in\Lambda_e$, let $S_{6,e,d}$ denote the part of
+$S_{6,e}$ with that $d$, and let $\lambda=g^d\bmod m$, $\delta_e=1+g^{d+e}\bmod m$, and $\alpha,\beta$ be as
+in \eqref{pp:eq:j}. Substituting $x=i_t$ (so $i_{t+d}\equiv\lambda x\pmod m$ and $j\equiv\alpha+\beta x\pmod m$)
+gives
+\begin{equation}\label{pp:eq:Sd}
+  S_{6,e,d}=\epsilon\Bigl(\frac{\xi_2d}{\varphi}\Bigr)
+  \sum_{x}\epsilon\Bigl(\frac{\Xi\,\tau(x)+\xi_3\,\tau(\alpha+\beta x)}{\varphi}
+    +\frac{(\xi_4+\xi_5\lambda)x+\xi_6(\alpha+\beta x)}{m}\Bigr),
+\end{equation}
+where the sum runs over the $(q-2)q^{k-1}\le\varphi$ integers $x\in\{0,\dots,m-1\}$ with $q\nmid x$ and
+$q\nmid(\alpha+\beta x)$. We consider three cases.
+
+\emph{Case~1: $\Xi=\xi_3=\xi_4=\xi_5=\xi_6=0$.} Then $\xi_2=-\xi_1\ne0$, so $0<|\xi_2|<B/2<q^{k-1}$, and
+$S_{6,e}=(q-2)q^{k-1}\sum_{d\in\Lambda_e}\epsilon(\xi_2d/\varphi)$. The set $\Lambda_e$ is a disjoint union of
+residue classes modulo $q-1$ in $\{0,\dots,\varphi-1\}$, and on any single class
+$\{d_0+l(q-1):\ 0\le l<q^{k-1}\}$ the sum is
+$\epsilon(\xi_2d_0/\varphi)\sum_{l=0}^{q^{k-1}-1}\epsilon(\xi_2l/q^{k-1})=0$ because $q^{k-1}\nmid\xi_2$. Thus
+$S_{6,e}=0$.
+
+\emph{Case~2: $\Xi=\xi_3=0$ and $(\xi_4,\xi_5,\xi_6)\ne(0,0,0)$.} Put $\mathsf c=\xi_4+\xi_5\lambda+\xi_6\beta$,
+so \eqref{pp:eq:Sd} becomes
+$S_{6,e,d}=\epsilon(\xi_2d/\varphi+\xi_6\alpha/m)\sum_x\epsilon(\mathsf cx/m)$. Because $\alpha$ and $\beta$
+are units, the conditions $q\mid x$ and $q\mid(\alpha+\beta x)$ define two distinct residue classes modulo $q$
+in $\{0,\dots,m-1\}$. Over all $x\in\{0,\dots,m-1\}$, the sum of $\epsilon(\mathsf cx/m)$ vanishes unless
+$m\mid\mathsf c$; over any single residue class $x\equiv x_*\pmod q$ (writing $x=x_*+qt$ with $0\le t<q^{k-1}$),
+the sum equals $\epsilon(\mathsf cx_*/m)\sum_{t=0}^{q^{k-1}-1}\epsilon(\mathsf ct/q^{k-1})$, which vanishes
+unless $q^{k-1}\mid\mathsf c$. Hence $S_{6,e,d}=0$ unless $q^{k-1}\mid\mathsf c$, while $|S_{6,e,d}|\le\varphi$
+always.
+
+Using $\delta_e\beta\equiv-(1+\lambda)\pmod m$ and $\delta_1\equiv1-2\lambda$, $\delta_2\equiv1+4\lambda$, we
+obtain $\delta_e\mathsf c\equiv Q_e(\lambda)\pmod m$, where
+\[
+  Q_1(X)=-2\xi_5X^2+(\xi_5-2\xi_4-\xi_6)X+(\xi_4-\xi_6),\qquad
+  Q_2(X)=4\xi_5X^2+(\xi_5+4\xi_4-\xi_6)X+(\xi_4-\xi_6).
+\]
+Let $v$ be the minimum of the $q$-adic valuations of the three coefficients of $Q_e$. We claim $v\le\rho-1$:
+if $\xi_5\ne0$, then $q\nmid(-2)$ and $q\nmid4$ give $v\le v_q(\xi_5)\le\rho-1$ (as $0<|\xi_5|<B/2<q^\rho$);
+if $\xi_5=0$ and $\xi_4\ne\xi_6$, then $0<|\xi_4-\xi_6|<B/2+B/2=q^\rho$ gives $v\le v_q(\xi_4-\xi_6)\le\rho-1$;
+if $\xi_5=0$ and $\xi_4=\xi_6\ne0$, then the linear coefficient is $-3\xi_4$ (for $e=1$) or $3\xi_4$ (for
+$e=2$), and since $q\ge5$ we have $v\le v_q(\xi_4)\le\rho-1$. Write $Q_e=q^vQ'$; the coefficients of $Q'$ are
+not all divisible by $q$. Since $3\rho\le k/8<k$, we have $2\rho\le k-\rho\le k-1-v$. Thus
+$q^{k-1}\mid\mathsf c$ implies $q^{k-1}\mid Q_e(\lambda)$ and hence $q^{2\rho}\mid Q'(\lambda)$. By
+Lemma~\ref{pp:lem:roots} (with $R=k$ and $s=2\rho$), at most $2q^\rho q^{k-2\rho}=2q^{k-\rho}$ residues
+$\lambda\in\{0,\dots,m-1\}$ satisfy this. Because $d\mapsto g^d\bmod m$ is injective on $\{0,\dots,\varphi-1\}$,
+at most $2q^{k-\rho}$ values of $d\in\Lambda_e$ have $S_{6,e,d}\ne0$. Since $q\ge5$ implies
+$q^k/\varphi=q/(q-1)\le5/4$,
+\[
+  |S_{6,e}|\;\le\;2q^{k-\rho}\varphi\;=\;\frac{2q^k\varphi}{B}\;\le\;\frac{5\varphi^2}{2B}\;\le\;\frac{4\varphi^2}{B}.
+\]
+
+\emph{Case~3: $(\Xi,\xi_3)\ne(0,0)$.} Fix $d\in\Lambda_e$ and write each $x$ in \eqref{pp:eq:Sd} uniquely as
+$x=x_0+yq^r$ with $x_0\in\{0,\dots,q^r-1\}$, $q\nmid x_0$, $q\nmid(\alpha+\beta x_0)$, and $0\le y<N$. Put
+$j_0=\alpha+\beta x_0$, so that $\alpha+\beta x=j_0+\beta yq^r$. Choose integers $f_1,f_2$ with
+$f_1u_0x_0\equiv1\pmod m$ and $f_2u_0j_0\equiv\beta\pmod m$, and apply Lemma~\ref{pp:lem:padic}\textup{(b)}
+to $(x_0,1)$ and to $(j_0,\beta)$ to obtain pairs $(\ell_1,\kappa_1)$ and $(\ell_2,\kappa_2)$. Substituting
+into \eqref{pp:eq:Sd} yields
+\[
+  S_{6,e,d}=\sum_{x_0}\mu(x_0)\,I(x_0),\qquad
+  I(x_0)=\sum_{y=0}^{N-1}\epsilon\Bigl(\frac{a_1y+a_2T(y)}{N}\Bigr),
+\]
+where $|\mu(x_0)|=1$, $a_1=\Xi\ell_1+\xi_3\ell_2+\xi_4+\xi_5\lambda+\xi_6\beta$, and
+$a_2=\Xi\kappa_1+\xi_3\kappa_2=-u_0q^r\bigl(\Xi f_1^2+\xi_3f_2^2\bigr)$. Setting
+\[
+  P(X)=\Xi(\alpha+\beta X)^2+\xi_3\beta^2X^2=\beta^2(\Xi+\xi_3)X^2+2\Xi\alpha\beta X+\Xi\alpha^2,
+\]
+we have $u_0^2x_0^2j_0^2(\Xi f_1^2+\xi_3f_2^2)\equiv\Xi j_0^2+\xi_3\beta^2x_0^2=P(x_0)\pmod m$. Because
+$q\nmid u_0x_0j_0$, the quantities $v_q(\Xi f_1^2+\xi_3f_2^2)$ and $v_q(P(x_0))$ agree whenever either is less
+than $k$, so $\min\bigl(k-r,\,r+v_q(\Xi f_1^2+\xi_3f_2^2)\bigr)=\min\bigl(k-r,\,r+v_q(P(x_0))\bigr)$. Since
+$N=q^{k-r}$ and $q\nmid u_0$, we obtain $\gcd(a_2,N)=q^{\min(k-r,\,r+v_q(P(x_0)))}$, and Lemma~\ref{pp:lem:weyl}
+gives
+\begin{equation}\label{pp:eq:I}
+  |I(x_0)|^2\;\le\;N\,q^{\min(k-r,\;r+v_q(P(x_0)))}.
+\end{equation}
+
+Let $v$ be the minimum of the $q$-adic valuations of the three coefficients of $P$. If $\Xi\ne0$, then
+$q\nmid\alpha$ and $0<|\Xi|<B=q^\rho$ yield $v\le v_q(\Xi\alpha^2)=v_q(\Xi)\le\rho-1$; if $\Xi=0$, then
+$\xi_3\ne0$, $q\nmid\beta$, and $0<|\xi_3|<B/2<q^\rho$ yield $v\le v_q(\beta^2\xi_3)=v_q(\xi_3)\le\rho-1$.
+Write $P=q^vP'$ (whose coefficients are not all divisible by $q$) and set $s=2\rho$; note that
+$1\le s\le k/12<k/3\le r$. By Lemma~\ref{pp:lem:roots} (with $R=r$ and $s=2\rho$), at most
+$2q^\rho q^{r-2\rho}=2q^{r-\rho}$ values of $x_0\in\{0,\dots,q^r-1\}$ satisfy $q^s\mid P'(x_0)$; for each such
+$x_0$, use the trivial bound $|I(x_0)|\le N=q^{k-r}$. For each of the remaining $x_0$ (at most $q^r$ in
+number), we have $v_q(P(x_0))\le v+s-1\le3\rho-2$, so \eqref{pp:eq:I} gives
+$|I(x_0)|\le q^{(k-r)/2}q^{(r+3\rho-2)/2}=q^{(k+3\rho-2)/2}$. Therefore
+\[
+  |S_{6,e,d}|\;\le\;2q^{r-\rho}q^{k-r}+q^rq^{(k+3\rho-2)/2}
+  =2q^{k-\rho}+q^{(k+2r+3\rho-2)/2}
+  \;\le\;3q^{k-\rho}\;\le\;\frac{15\varphi}{4B}\;\le\;\frac{4\varphi}{B},
+\]
+since $k+2r+3\rho-2\le2(k-\rho)$ is equivalent to $2r+5\rho-2\le k$, which holds because
+$2r+5\rho-2\le(2k+4)/3+5k/24-2=7k/8-2/3<k$ (and again $q^k/\varphi\le5/4$). Summing over the at most
+$\varphi$ elements $d\in\Lambda_e$ yields $|S_{6,e}|\le4\varphi^2/B$.
+\end{proof}
+
+\subsection{From character sums to box counts and the proof of Theorem~\ref{pp:thm}}\label{pp:ss:counts}
+
+\begin{lemma}[Fej\'er majorant of an interval]\label{pp:lem:fejer}
+Let $M\ge1$, $1\le H\le M$, $0\le a<b\le M$, and $L\ge1$ be integers with $b-a+2L\le M$, and let
+$J=\{a-L,\dots,b+L-1\}$. Define, for $u,x\in\Z/M\Z$,
+\[
+  F(u)=\frac1H\Bigl|\sum_{j=0}^{H-1}\epsilon\Bigl(\frac{ju}{M}\Bigr)\Bigr|^2
+  =\sum_{|\xi|<H}\Bigl(1-\frac{|\xi|}H\Bigr)\epsilon\Bigl(\frac{\xi u}{M}\Bigr),\qquad
+  \psi(x)=\frac1M\sum_{y\in J}F(x-y).
+\]
+Then:
+\begin{enumerate}
+\item[\textup{(i)}] $\psi(x)\ge0$ for all $x\in\Z/M\Z$, and $\psi(x)\ge1-\dfrac{M}{2HL}$ for all $a\le x<b$;
+\item[\textup{(ii)}] $\psi(x)=\sum_{|\xi|<H}\widehat\psi_\xi\,\epsilon(\xi x/M)$ with
+  $|\widehat\psi_\xi|\le\widehat\psi_0=\dfrac{b-a+2L}{M}\le1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Expanding the square in $F(u)$ gives the second expression, because exactly $H-|\xi|$ pairs
+$(j,l)\in\{0,\dots,H-1\}^2$ satisfy $j-l=\xi$. Substituting into $\psi$ gives \textup{(ii)} with
+$\widehat\psi_\xi=(1-|\xi|/H)\frac1M\sum_{y\in J}\epsilon(-\xi y/M)$, so
+$|\widehat\psi_\xi|\le|J|/M=(b-a+2L)/M=\widehat\psi_0\le1$.
+
+For \textup{(i)}, nonnegativity is immediate from $F\ge0$. Since $1\le H\le M$, summing the Fourier expansion
+of $F(u)$ over all $u\in\Z/M\Z$ kills every term with $\xi\ne0$, giving $\sum_{u\bmod M}F(u)=M$. Because
+$|J|=b-a+2L\le M$, the elements of $J$ are pairwise distinct modulo $M$; writing $J'$ for the complement of
+$J\bmod M$ in $\Z/M\Z$, we have $\psi(x)=1-\frac1M\sum_{y\in J'}F(x-y)$. For any $u\not\equiv0\pmod M$, let
+$\|u\|\in\{1,\dots,\lfloor M/2\rfloor\}$ be the distance from $u$ to the nearest multiple of $M$. Summing the
+geometric series and using $\sin(\cpi t)\ge2t$ for $0\le t\le\tfrac12$ gives
+\[
+  F(u)=\frac{\sin^2(\cpi Hu/M)}{H\sin^2(\cpi u/M)}\;\le\;\frac1{H\sin^2(\cpi\|u\|/M)}
+  \;\le\;\frac{M^2}{4H\|u\|^2}.
+\]
+If $a\le x<b$ and $y\in J'$, then $\|x-y\|\ge L+1$ (if $x-y\equiv r\pmod M$ with $|r|\le L$, then
+$y\equiv x-r\pmod M$ with $a-L\le x-r\le b+L-1$, so $x-r\in J$, contradiction). Each integer
+$l\in\{L+1,\dots,\lfloor M/2\rfloor\}$ equals $\|x-y\|$ for at most two residues $y\in\Z/M\Z$, so
+\[
+  \frac1M\sum_{y\in J'}F(x-y)\;\le\;\frac1M\cdot2\sum_{l=L+1}^{\infty}\frac{M^2}{4Hl^2}
+  \;\le\;\frac{M}{2H}\sum_{l=L+1}^{\infty}\Bigl(\frac1{l-1}-\frac1l\Bigr)=\frac{M}{2HL}. \qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Counts in boxes]\label{pp:lem:box}
+Let $\nu\ge1$, let $N_1,\dots,N_\nu\ge1$ be integers, and let $\mathcal P$ be a finite family of points $P$
+with coordinates $\bigl(x_1(P),\dots,x_\nu(P)\bigr)\in\Z/N_1\Z\times\dots\times\Z/N_\nu\Z$. Let
+$1\le H\le\min_i N_i$ be an integer, and suppose there is $\mathcal E\ge0$ such that
+\[
+  \Bigl|\sum_{P\in\mathcal P}\epsilon\Bigl(\sum_{i=1}^\nu\frac{\xi_ix_i(P)}{N_i}\Bigr)\Bigr|\;\le\;\mathcal E
+\]
+for every nonzero integer vector $(\xi_1,\dots,\xi_\nu)$ with $|\xi_i|<H$ for all $i$. Let $0\le a_i<b_i\le N_i$
+and $L_i\ge1$ be integers satisfying $b_i-a_i+2L_i\le N_i$ for each $i$, and assume
+$\eta:=\max_i N_i/(2HL_i)<1$. Then
+\[
+  \#\{P\in\mathcal P:\ a_i\le x_i(P)<b_i\text{ for all }i\}\;\le\;
+  (1-\eta)^{-\nu}\Bigl(|\mathcal P|\prod_{i=1}^\nu\frac{b_i-a_i+2L_i}{N_i}+(2H-1)^\nu\,\mathcal E\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\psi_i$ be the majorant of Lemma~\ref{pp:lem:fejer} for $(M,H,a,b,L)=(N_i,H,a_i,b_i,L_i)$, and set
+$\Psi(P)=\prod_{i=1}^\nu\psi_i\bigl(x_i(P)\bigr)$. Then $\Psi(P)\ge0$ for all $P\in\mathcal P$, and
+$\Psi(P)\ge(1-\eta)^\nu>0$ whenever $a_i\le x_i(P)<b_i$ for all $i$. Hence the count is at most
+$(1-\eta)^{-\nu}\sum_{P\in\mathcal P}\Psi(P)$. Expanding each $\psi_i$ by Lemma~\ref{pp:lem:fejer}\textup{(ii)}
+gives
+\[
+  \sum_{P\in\mathcal P}\Psi(P)
+  =\sum_{|\xi_1|,\dots,|\xi_\nu|<H}\Bigl(\prod_{i=1}^\nu\widehat\psi^{(i)}_{\xi_i}\Bigr)
+   \sum_{P\in\mathcal P}\epsilon\Bigl(\sum_{i=1}^\nu\frac{\xi_ix_i(P)}{N_i}\Bigr).
+\]
+The term $\xi=0$ equals $|\mathcal P|\prod_{i=1}^\nu(b_i-a_i+2L_i)/N_i$. For each of the $(2H-1)^\nu-1$ nonzero
+vectors $\xi$, we have $\prod_{i=1}^\nu|\widehat\psi^{(i)}_{\xi_i}|\le1$ by
+Lemma~\ref{pp:lem:fejer}\textup{(ii)} and the exponential sum has modulus at most $\mathcal E$. Applying the
+triangle inequality completes the proof.
+\end{proof}
+
+\begin{proposition}[The three counts]\label{pp:prop:counts}
+For every real $\varepsilon>0$ there is an integer $K(\varepsilon)\ge24$, depending on $\varepsilon$ only, such
+that for every qualifying prime $q$ and every integer $k\ge K(\varepsilon)$,
+\[
+  M_0^2+M_1^2\;\le\;\bigl(\tfrac18+\varepsilon\bigr)\varphi^2,\qquad
+  N_{O,1}\;\le\;\bigl(\tfrac1{18}+\varepsilon\bigr)\varphi^2,\qquad
+  N_{O,2}\;\le\;\bigl(\tfrac1{18}+\varepsilon\bigr)\varphi^2 .
+\]
+\end{proposition}
+
+\begin{proof}
+Fix a real $\delta\in(0,\tfrac18]$, an integer $H>1/(2\delta)$, and an even integer $G\ge4$. Suppose $k\ge24$ is
+large enough that $B=q^{\lfloor k/24\rfloor}>2H$ and $\varphi=(q-1)q^{k-1}\ge4G$ (note that
+$B\le q^{k-1}<\varphi<m$, so $1\le H<B/2<\varphi<m$ and $\varphi\ge16$). For any modulus $N_i\in\{\varphi,m\}$,
+put $L_i=\lceil\delta N_i\rceil\ge1$, so that $\delta N_i\le L_i<\delta N_i+1$ and
+\[
+  \eta:=\max_i\frac{N_i}{2HL_i}\;\le\;\frac{1}{2H\delta}\;<\;1.
+\]
+
+\emph{Even lengths.} Let $\mathcal P$ be the $\varphi$ points $(t,i_t)\in\Z/\varphi\Z\times\Z/m\Z$ for
+$0\le t<\varphi$, with moduli $(N_1,N_2)=(\varphi,m)$. For $|\xi_1|,|\xi_2|<H<B/2<B$ with
+$(\xi_1,\xi_2)\ne(0,0)$, Proposition~\ref{pp:prop:2d} yields $|S_2(\xi_1,\xi_2)|\le\varphi/B$, so we may take
+$\mathcal E=\varphi/B$. Since $\varphi$ is even and $m$ is odd, $M_1$ counts the points in
+$[0,\varphi/2)\times[(m+1)/2,m)$ and $M_0$ counts the points in $[0,\varphi/2)\times[1,(m+1)/2)$ (as
+$1\le i_t\le m-1$). We check all hypotheses of Lemma~\ref{pp:lem:box}: we have $1\le H<\min(\varphi,m)$;
+$0<\varphi/2<\varphi$ and both $[(m+1)/2,m)$ and $[1,(m+1)/2)$ are nonempty (since $m>\varphi\ge16$); and for
+both boxes, $b_1-a_1=\varphi/2$ and $b_2-a_2=(m-1)/2<m/2$. Thus, for each $N_i\in\{\varphi,m\}$, since
+$\delta\le\tfrac18$ and $N_i\ge16$,
+\[
+  b_i-a_i+2L_i\;<\;\tfrac12N_i+2(\delta N_i+1)\;\le\;\tfrac34N_i+2\;\le\;N_i,
+\]
+and $(b_i-a_i+2L_i)/N_i<\tfrac12+2\delta+2/N_i\le\tfrac12+2\delta+2/\varphi$. Applying Lemma~\ref{pp:lem:box}
+and using $(2H-1)^2<(2H)^2$ gives, for both $i=0$ and $i=1$,
+\begin{equation}\label{pp:eq:Mbound}
+  \frac{M_i}{\varphi}\;\le\;\Bigl(1-\frac{1}{2H\delta}\Bigr)^{-2}
+  \Bigl(\bigl(\tfrac12+2\delta+\tfrac2\varphi\bigr)^2+\frac{(2H)^2}{B}\Bigr).
+\end{equation}
+
+\emph{Odd lengths.} Fix $e\in\{1,2\}$ and let $\mathcal P$ be the family of points
+\[
+  P(t,d)=\bigl(t,\ (t+d)\bmod\varphi,\ \tau(j),\ i_t,\ i_{t+d},\ j\bigr)
+  \in(\Z/\varphi\Z)^3\times(\Z/m\Z)^3
+\]
+for $(t,d)\in V_e$ and $j=j_e(t,d)$, with moduli $(N_1,N_2,N_3,N_4,N_5,N_6)=(\varphi,\varphi,\varphi,m,m,m)$. We have $|\mathcal P|=|V_e|\le\varphi^2$
+by \eqref{pp:eq:V}. For any nonzero integer vector $(\xi_1,\dots,\xi_6)$ with $|\xi_i|<H<B/2$,
+Proposition~\ref{pp:prop:6d} gives $|S_{6,e}(\xi_1,\dots,\xi_6)|\le4\varphi^2/B$, so we may take
+$\mathcal E=4\varphi^2/B$.
+
+For each pair $(t,d)\in V_e$ counted by $N_{O,e}$, write $\theta=\tau(j)$,
+$(\tau_1,\tau_2,\tau_3)=(t,t+d,\theta)/\varphi\in[0,1)^3$, and $(x,y,z)=(i_t,i_{t+d},j)/m\in(0,1)^3$. By
+\eqref{pp:eq:coll}, we have $0\le t\le t+d\le\varphi-2$ (so $(t+d)\bmod\varphi=t+d$ and $\tau_1\le\tau_2$) and
+$\theta+d\le\varphi-1-e<\varphi$ (so $\tau_3+\tau_2-\tau_1<1$). Moreover, since $1\le i_{\theta+d+e}\le m-1$
+and $m$ is odd (so $\sigma(i_{t+d})=[y\ge\tfrac12]$ and $\sigma(j)=[z\ge\tfrac12]$), setting
+$E=[y\ge\tfrac12]+[z\ge\tfrac12]$ turns the equality in \eqref{pp:eq:coll} into
+\[
+  1+E<x+y+z\le2+E\quad(e=1),\qquad E-1\le x+y+z<E\quad(e=2).
+\]
+Thus $(\tau_1,\tau_2,\tau_3,x,y,z)\in\mathcal W\times\mathcal U_e$, where
+$\mathcal W=\{(\tau_1,\tau_2,\tau_3)\in[0,1)^3:\ \tau_1\le\tau_2,\ \tau_3+\tau_2-\tau_1<1\}$ and
+$\mathcal U_e\subset[0,1)^3$ is defined by the displayed condition for $e$.
+
+Cut $[0,1)^3$ into $G^3$ half-open cubes
+$C(j_1,j_2,j_3)=[j_1/G,(j_1+1)/G)\times[j_2/G,(j_2+1)/G)\times[j_3/G,(j_3+1)/G)$ with $0\le j_1,j_2,j_3<G$.
+We count the cubes meeting $\mathcal W$ and those meeting $\mathcal U_e$:
+\begin{itemize}
+\item If $C(j_1,j_2,j_3)$ meets $\mathcal W$ at $(\tau_1,\tau_2,\tau_3)$, then
+  $j_1/G\le\tau_1\le\tau_2<(j_2+1)/G$ gives $j_1\le j_2$, and
+  $j_3/G+j_2/G-(j_1+1)/G<\tau_3+\tau_2-\tau_1<1$ gives $j_3+j_2-j_1\le G$. Putting $s=j_2-j_1\in\{0,\dots,G-1\}$,
+  there are $G$ choices of $j_3$ when $s=0$ (giving $G^2$ triples) and $G-s+1$ choices when $1\le s\le G-1$
+  (giving $(G-s)(G-s+1)$ triples). Writing $u=G-s$, the total is
+  \[
+    G^2+\sum_{u=1}^{G-1}u(u+1)=G^2+\frac{(G-1)G(G+1)}{3}=\frac{G^3+3G^2-G}{3}\;<\;G^3\Bigl(\frac13+\frac1G\Bigr).
+  \]
+\item Since $G$ is even, $\tfrac12=(G/2)/G$ lies on a grid plane, so both $[y\ge\tfrac12]$ and $[z\ge\tfrac12]$
+  (and hence $E$) are constant on each cube $C(j_1,j_2,j_3)$. For $e=1$, the slice $E=2$ of $\mathcal U_1$ is
+  empty (since $x+y+z<3$), leaving the three quadrants $([y\ge\tfrac12],[z\ge\tfrac12])\in\{(0,0),(1,0),(0,1)\}$.
+  For fixed $(y,z)$ in the quadrant $(0,0)$, the $x$-values in $\mathcal U_1$ satisfy $x>1-y-z$ (and $x<1$
+  gives $x+y+z<2$ automatically), contributing area-integral
+  $\int_0^{1/2}\int_0^{1/2}(y+z)\,dy\,dz=\tfrac18$; in each of $(1,0)$ and $(0,1)$, setting $u=1-y$ (or $1-z$)
+  and $v=\tfrac12-z$ (or $\tfrac12-y$), the condition is $x>\tfrac12+u+v$, giving
+  $\int_0^{1/2}\int_0^{1/2-u}(\tfrac12-u-v)\,dv\,du=\tfrac1{48}$. Hence $\operatorname{vol}(\mathcal U_1)=\tfrac18+\tfrac1{48}+\tfrac1{48}=\tfrac16$.
+  If a cube $C$ in one of these three quadrants meets $\mathcal U_1$ at $(x_0,y_0,z_0)$, then every
+  $(x,y,z)\in C$ satisfies $x+y+z>x_0+y_0+z_0-3/G>(1+E)-3/G$, so for each fixed $(y,z)$ in that quadrant the
+  length of the $x$-section increases by at most $3/G$ relative to $\mathcal U_1$. Integrating over the three
+  quadrants (total area $3\cdot\tfrac14=\tfrac34$) shows that the union of all cubes meeting $\mathcal U_1$ has
+  volume at most $\tfrac16+\tfrac34\cdot\tfrac3G=\tfrac16+\tfrac{9}{4G}$, so there are at most
+  $G^3(\tfrac16+\tfrac{9}{4G})$ such cubes.
+
+  For $e=2$, the measure-preserving map $(x,y,z)\mapsto(1-x,1-y,1-z)$ maps the interior of $\mathcal U_2$ onto
+  the interior of $\mathcal U_1$, so $\operatorname{vol}(\mathcal U_2)=\tfrac16$. The slice $E=0$ is empty, and
+  every cube $C$ meeting $\mathcal U_2$ lies in the enlargement $\{x+y+z<E+3/G\}$ across the three quadrants
+  $\{(1,1),(1,0),(0,1)\}$. Again each fixed $(y,z)$ sees its $x$-section lengthened by at most $3/G$, so there
+  are at most $G^3(\tfrac16+\tfrac{9}{4G})$ cubes meeting $\mathcal U_2$.
+\end{itemize}
+
+Each pair $(t,d)\in V_e$ counted by $N_{O,e}$ lies in a product $\mathcal B=C(j_1,j_2,j_3)\times C(j_4,j_5,j_6)$
+of one cube meeting $\mathcal W$ and one cube meeting $\mathcal U_e$. In the $i$-th coordinate (modulus $N_i$),
+membership $x_i(P)/N_i\in[j_i/G,(j_i+1)/G)$ for an integer $x_i(P)\in[0,N_i)$ is equivalent to
+$a_i\le x_i(P)<b_i$, where $a_i=\lceil j_iN_i/G\rceil$ and $b_i=\lceil(j_i+1)N_i/G\rceil$. We verify all
+hypotheses of Lemma~\ref{pp:lem:box}: we have $1\le H<\min_i N_i=\varphi$; $0\le a_i$ and $b_i\le N_i$
+(since $j_i+1\le G$); $a_i<b_i$ because $(j_i+1)N_i/G-j_iN_i/G=N_i/G\ge4>1$ (as $N_i\ge\varphi\ge4G$);
+$b_i-a_i<N_i/G+1$; and, using $G\ge4$, $\delta\le\tfrac18$, and $N_i\ge4G\ge16$,
+\[
+  b_i-a_i+2L_i\;<\;N_i\Bigl(\frac1G+2\delta\Bigr)+3\;\le\;\frac12N_i+3\;\le\;N_i,
+\]
+with $(b_i-a_i+2L_i)/N_i<\tfrac1G+2\delta+3/N_i\le\tfrac1G+2\delta+3/\varphi$. Applying
+Lemma~\ref{pp:lem:box} to each product $\mathcal B$ (using $(2H-1)^6<(2H)^6$) and summing over the at most
+$G^6(\tfrac13+\tfrac1G)(\tfrac16+\tfrac{9}{4G})$ such products yields
+\begin{equation}\label{pp:eq:NObound}
+  \frac{N_{O,e}}{\varphi^2}\;\le\;\Bigl(1-\frac{1}{2H\delta}\Bigr)^{-6}
+  \Bigl(\frac13+\frac1G\Bigr)\Bigl(\frac16+\frac{9}{4G}\Bigr)
+  \Bigl(\bigl(1+2\delta G+\tfrac{3G}{\varphi}\bigr)^6+\frac{4(2HG)^6}{B}\Bigr).
+\end{equation}
+
+\emph{Uniform choice of $K(\varepsilon)$.} Every qualifying prime satisfies $q\ge5$, so
+$\varphi\ge\varphi_*(k):=4\cdot5^{k-1}$ and $B\ge B_*(k):=5^{\lfloor k/24\rfloor}$. Both right-hand sides
+\eqref{pp:eq:Mbound} and \eqref{pp:eq:NObound} are nonincreasing functions of $\varphi$ and $B$. Given
+$\varepsilon>0$:
+\begin{itemize}
+\item For \eqref{pp:eq:Mbound}, set $\alpha=\sqrt{\varepsilon/2}$. Choose $\delta_1\in(0,\tfrac18]$ with
+  $(\tfrac12+3\delta_1)^2\le\tfrac14+\tfrac\alpha2$, then an integer $H_1>1/(2\delta_1)$ with
+  $(1-\tfrac{1}{2H_1\delta_1})^{-2}(\tfrac14+\tfrac{3\alpha}{4})\le\tfrac14+\alpha$, and finally $K_1\ge24$ so
+  that for all $k\ge K_1$, $\varphi_*(k)\ge\max(16,2/\delta_1)$ (giving $2/\varphi\le\delta_1$),
+  $B_*(k)>2H_1$, and $(2H_1)^2/B_*(k)\le\tfrac\alpha4$. Then \eqref{pp:eq:Mbound} yields
+  $M_i\le(\tfrac14+\alpha)\varphi$ for both $i=0,1$. Since $M_0+M_1=\varphi/2$, we also get
+  $M_i=\varphi/2-M_{1-i}\ge(\tfrac14-\alpha)\varphi$, so $|M_0-M_1|\le2\alpha\varphi$ and
+  \[
+    M_0^2+M_1^2=\tfrac12(M_0+M_1)^2+\tfrac12(M_0-M_1)^2\;\le\;\bigl(\tfrac18+2\alpha^2\bigr)\varphi^2
+    =\bigl(\tfrac18+\varepsilon\bigr)\varphi^2 .
+  \]
+  (Note that letting $\varepsilon\downarrow0$ gives $M_i/\varphi\to\tfrac14$ uniformly in $q$ as $k\to\infty$;
+  for $N_{O,e}$, by contrast, we prove only an upper bound.)
+\item For \eqref{pp:eq:NObound}, choose an even integer $G\ge4$ so that
+  $A_G:=(\tfrac13+\tfrac1G)(\tfrac16+\tfrac{9}{4G})\le\tfrac1{18}+\tfrac\varepsilon4$; choose
+  $\delta_2\in(0,\tfrac18]$ so that $A_G(1+3\delta_2G)^6\le\tfrac1{18}+\tfrac\varepsilon2$; choose an integer
+  $H_2>1/(2\delta_2)$ so that
+  $(1-\tfrac{1}{2H_2\delta_2})^{-6}(\tfrac1{18}+\tfrac{3\varepsilon}{4})\le\tfrac1{18}+\varepsilon$; and
+  choose $K_2\ge24$ so that for all $k\ge K_2$, $\varphi_*(k)\ge\max(4G,3/\delta_2)$ (giving
+  $3G/\varphi\le\delta_2G$), $B_*(k)>2H_2$, and $A_G\cdot4(2H_2G)^6/B_*(k)\le\tfrac\varepsilon4$. Then
+  \eqref{pp:eq:NObound} gives $N_{O,e}/\varphi^2\le\tfrac1{18}+\varepsilon$ for both $e=1,2$.
+\end{itemize}
+Setting $K(\varepsilon)=\max(K_1,K_2)$ (which depends only on $\varepsilon$) completes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pp:thm}]
+Given $D\ge1$, set $K_0=\max\bigl(K(\tfrac1{8D}),\,K(\tfrac1{18D})\bigr)$ using Proposition~\ref{pp:prop:counts};
+it depends on $D$ only. For any qualifying prime $q$, any $k\ge K_0$, and any $n\ge2q^k$,
+Propositions~\ref{pp:prop:exact} and~\ref{pp:prop:counts} yield a permutation $\pi$ of $\{1,\dots,n\}$ with
+\begin{align*}
+  |\Sodd(\pi)|
+  &\;\ge\;2\varphi^2-\frac{2\varphi^2}{q-1}-5\varphi
+    -\Bigl(1+\frac1D\Bigr)\Bigl(\frac18+\frac1{18}+\frac1{18}\Bigr)\varphi^2\\
+  &\;=\;\Bigl(\frac{127}{72}-\frac{17}{72D}-\frac2{q-1}\Bigr)\varphi^2-5\varphi .
+\end{align*}
+Multiplying both sides by $72D(q-1)$ gives
+\[
+  \bigl((127D-17)(q-1)-144D\bigr)\varphi^2\;\le\;72D(q-1)\,|\Sodd(\pi)|+360D(q-1)\,\varphi .
+\]
+Since $360\le576$, Theorem~\ref{thm:oddchain}\textup{(i)} follows immediately.
+\end{proof}
+
+\subsection{Deduction of Theorem~\ref{thm:oddchain}\textup{(iii)} and remarks}\label{pp:ss:deduction}
+
+\begin{corollary}\label{pp:cor:oddiii}
+There exists $K_0\ge1$ such that $\fodd(n)>f(n)+n^2/1000$ for all $k\ge K_0$ and all integers $n$ satisfying
+$2\cdot10007^k\le n\le\tfrac{1001}{1000}\cdot2\cdot10007^k$.
+\end{corollary}
+
+\begin{proof}
+Set $q=10007$ and $D=2000$. By Theorem~\ref{thm:oddchain}\textup{(ii)} (verified in Section~\ref{app:cert}:
+$10007$ and $5003=(10007-1)/2$ are prime, $(-2)^2=4\not\equiv1\pmod{10007}$,
+$(-2)^{5003}\equiv-1\pmod{10007}$, and $(-2)^{10006}\equiv95{,}526{,}823\not\equiv1\pmod{10007^2}$), the prime
+$q$ is qualifying. Let $K_1$ be the threshold given by Theorem~\ref{pp:thm} for $D=2000$, and let $C$ be the
+natural number of Theorem~\ref{thm:upper}, so that $10^7f(n)\le4{,}378{,}500\,n^2+Cn$ for every $n\ge1$
+(corresponding to $\limsup f(n)/n^2\le\cmaxup=\cmaxupdec<0.4378511<\tfrac{127}{288}<\tfrac{17}{36}$). Define
+the positive integers
+\begin{align*}
+  c_0&=\bigl((127D-17)(q-1)-144D\bigr)(q-1)=25{,}425{,}905{,}375{,}388,\\
+  W&=72Dq^2\cdot2002^2=57{,}796{,}087{,}241{,}116{,}224{,}000,\\
+  L_0&=576D(q-1)q\cdot2002^2=462{,}322{,}493{,}402{,}305{,}536{,}000,
+\end{align*}
+and put $K_0=\max(K_1,\,C+L_0+10^6)$.
+
+Let $k\ge K_0$, write $m=q^k$ and $\varphi=(q-1)q^{k-1}$, and take any $n$ with $2m\le n\le\tfrac{1001}{1000}\cdot2m$.
+Since $q^k\ge k$, we have $m\ge C+L_0+10^6$, and since $n\ge2m>m$ we have $m<n$ and $n\ge C+L_0+10^6$. By
+Theorem~\ref{pp:thm} (using $360\le576$), some permutation $\pi$ of $\{1,\dots,n\}$ satisfies
+\[
+  \bigl((127D-17)(q-1)-144D\bigr)\varphi^2\;\le\;72D(q-1)\,|\Sodd(\pi)|+576D(q-1)\,\varphi .
+\]
+Multiplying by $q^2$, substituting $\varphi q=(q-1)m$, and cancelling the positive factor $q-1$ gives
+$c_0m^2\le72Dq^2|\Sodd(\pi)|+576D(q-1)qm$. Since $1000n\le2002m$ implies $10^6n^2\le2002^2m^2$, multiplying by
+$2002^2$ yields
+\[
+  10^6c_0n^2\;\le\;W\,|\Sodd(\pi)|+L_0m\;\le\;W\,\fodd(n)+L_0m .
+\]
+Direct integer arithmetic verifies $4{,}389{,}500\,W\le10^7\cdot10^6c_0$ (equivalently
+$10^6c_0/W=0.439924337\dots>0.43895$) and $10^7\le500W$. Therefore
+\[
+  4{,}389{,}500\,Wn^2\;\le\;10^7W\,\fodd(n)+10^7L_0m .
+\]
+Since $L_0<n$ and $m<n$, we have $10^7L_0m\le500WL_0m\le500Wnm<500Wn^2$, and hence
+$4{,}389{,}000\,Wn^2<10^7W\fodd(n)$, so $10^7\fodd(n)>4{,}389{,}000\,n^2$. On the other hand, since $C<n$,
+Theorem~\ref{thm:upper} gives
+\[
+  10^7f(n)+10^4n^2\;\le\;4{,}388{,}500\,n^2+Cn\;<\;4{,}388{,}501\,n^2\;<\;4{,}389{,}000\,n^2\;<\;10^7\fodd(n).
+\]
+Dividing by $10^7$ yields $\fodd(n)>f(n)+n^2/1000$.
+\end{proof}
+
+\begin{remark}[Differences from the formal version]\label{pp:rem:lean}
+The proof here is strictly stronger than the formal statement of Theorem~\ref{thm:oddchain}\textup{(i)} in
+several minor ways: the linear term is $360D(q-1)\varphi$ rather than $576D(q-1)\varphi$ (from
+$|\mathcal R|\ge2\varphi^2-2\varphi^2/(q-1)-5\varphi$ rather than $-8\varphi$); the threshold $K_0$ is shown
+to depend on $D$ only, not on $q$; Lemma~\ref{pp:lem:even} gives $M_0(M_0-1)+(M_1-1)^2$ rather than
+$M_0^2+M_1^2$; Lemma~\ref{pp:lem:odd} gives an equality rather than an inequality;
+Lemma~\ref{pp:lem:padic} holds for $k\ge2$ (the formal version assumes $k\ge4$); and
+Propositions~\ref{pp:prop:2d} and~\ref{pp:prop:6d} hold for $k\ge24$ with constants $1$ and $4$ and
+frequencies up to $B$ and $B/2$ (the formal versions use constants $2$ and $6$ and frequencies below $B/2$,
+with $k\ge36$ in the six-dimensional sum). The formal development avoids real and complex numbers by working
+with rational approximations to roots of unity of order $(q-1)q^k$, carrying an extra approximation error through
+Lemmas~\ref{pp:lem:weyl}, \ref{pp:lem:fejer} and Propositions~\ref{pp:prop:2d}, \ref{pp:prop:6d}; with exact
+roots of unity those error terms vanish. No explicit value of $K(\varepsilon)$ is evaluated here (in the formal
+proof of Theorem~\ref{thm:oddchain}\textup{(iii)} at $D=2000$, the threshold is at least a $178$-digit number;
+see Section~\ref{cert:odd}).
+\end{remark}
+
+\begin{remark}[Relation to the prime-modulus chain and Remark~\ref{crit:rem:heur}]\label{pp:rem:chain}
+For $k=1$ and $q=p$, we have $m=p$, $\varphi=p-1$, and $i_{u-1}=(-2)^u\bmod p=w(u)$ in the notation of
+Definition~\ref{def:chain}. Cutting the chain of Definition~\ref{def:chain} before position $2$ places
+$(p-1)+w(1)$ at index $0$, $p-w(0)=p-1$ at index $1$, and then $(p-1)+w(t+2)$ and $p-w(t+1)$ for
+$0\le t\le\varphi-2$. Removing the single low entry $p-1$ and raising every high entry by $2$ yields exactly
+the first $2\varphi-1$ entries of the permutation $\pi$ of Section~\ref{pp:ss:structure}; for $n=2p$ the unused
+elements forming the tail are $p-1,p,p+1$.
+
+By Lemma~\ref{pp:lem:odd}, $N_{O,1}$ counts the pairs of a good $AB$ run (odd length, starting high) and a good
+$BA$ run (odd length, starting low) with equal sums and equal lengths, while $N_{O,2}$ counts such pairs in
+which the $BA$ run is longer by two. These are the two types of pairs discussed in Remark~\ref{crit:rem:heur},
+but restricted to good runs of this modified arrangement (without position $0$), and the factor $\tfrac13$ in
+$\operatorname{vol}(\mathcal W)=\int_0^1(1-\Delta)^2\,d\Delta=\tfrac13$ is the proportion of pairs of runs
+lying inside the arrangement. The regions $\mathcal U_1$ and $\mathcal U_2$ match those of
+Remark~\ref{crit:rem:heur} up to the shift from raising the high entries by $2$. Because the argument here
+bounds $N_{O,e}$ only from above and requires $k\to\infty$, it does not prove the two-sided $n^2/36$ law for
+the unmodified chain at prime moduli (proved in Section~\ref{app:odd}).
+\end{remark}

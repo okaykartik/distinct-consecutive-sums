@@ -1,0 +1,428 @@
+% supp/S_sec7.tex -- Supplement to Section 7 of the paper (open problems, many levels, sparse rulers #170).
+% Preserved labels: s6:ss:questions, s6:ss:manylevels, s6:lem:profiles, s6:eq:gain, s6:eq:variation,
+% s6:eq:gainprime, s6:eq:shares, s6:ss:reach, tab:nearest, s6:ss:shapes, tab:readings.
+% New label: s7:ss:170.
+The notation is that of Sections~\ref{sec:count} and~\ref{sec:open}.
+
+\subsection{The open questions}\label{s6:ss:questions}
+
+\emph{Question~\ref{q:oddlengths}.} For the runs of even length the error term is $\tfrac12e(e-1)$, and the
+integer $e$ of Theorem~\ref{thm:evenlaw} satisfies $|e|\le2\sqrt p\,(1+\log(p/2))^2$ at every cut
+(Corollary~\ref{odd:cor:even}), so that the loss among the runs of even length is $n^2/32+O(n\log^4n)$ at every
+cut. Whether it is $n^2/32+O(n)$ at every cut is not known: for the $172$ primes $p<3000$ of
+Definition~\ref{def:chain} an exact computation gives $|e|\le2.28\sqrt p$ (Section~\ref{app:cert}), and so
+$\tfrac12e(e-1)$ up to about $1.3\,n$.
+
+\emph{Question~\ref{q:nosidon}: a first step.} If all run sums of $2\pi(i)+1$ are distinct, then
+\emph{any three consecutive entries $x,y,z$ of $\pi$ have sum at least $n$}, because the runs of length one take
+every odd value in $[3,2n+1]$, so the odd sum $2(x+y+z)+3$ is at least $2n+3$.
+
+\emph{Question~\ref{q:nosidon}: the odd numbers from $1$.} The number of arrangements of $1,3,\dots,2n-1$ with all
+run sums distinct, up to reversal, is
+$1,\,1,\,3,\,8,\,15,\,39,\,68,\,84,\,125,\,117,\,95,\,73,\,32,\,13,\,5,\,0$ for $n=1,\dots,16$ (exhaustive search).
+Their prefix sums are $n+1$ integers among $n^2+1$, so the window count does not force a repeated sum here either. The largest
+number of distinct run sums for $3,5,\dots,2n+1$ and $n$ is at most that for $1,3,\dots,2n-1$ and $n+1$
+(Section~\ref{s2:ss:readings}); both enumerations are consistent with this inequality.
+
+\emph{Question~\ref{q:nosidon}: a conjecture on gaps.} Carter, O'Bryant and Tao conjecture that a Sidon set
+$a_1<\dots<a_k$ of diameter at most $k^2-bk^{3/2}$ has a gap $a_{i+1}-a_i$ of size at least
+$c(b)\,k^{3/2}-o(k^{3/2})$, with $c(b)>0$ \cite[Conjecture~7.4]{CarterOBryantTao2026}. A Sidon set with the gaps
+$3,5,\dots,2n+1$ has $k=n+1$ elements, diameter $k^2-1$ and largest gap $2k-1$, so the conjecture with $b=0$ would
+exclude it for large $n$.
+
+\emph{Question~\ref{q:half}.} The question would be settled by a loss $cn^2$ in the range between the two in
+which a loss is proved, or by
+arrangements with $(\tfrac12-o(1))n^2$ distinct sums.
+
+\emph{Question~\ref{q:exponent}: steps.} See Section~\ref{sec:min} and the companion paper \cite{CompanionMin} for the
+minimum-side proofs and open problems; in brief: (a)~a proof of $g(n)\ge n^{3/2+\delta}$ needs more than one-step
+extensions between two unrelated sets, for which the two-set extension inequality of \cite{CompanionMin} is best
+possible up to a constant (as shown there by the alternating divisor arrangement of Theorem~\ref{thm:overlap}\textup{(c)}); (b)~is the
+number of distinct run sums of the base-$3$ digit-additive permutations of \cite{CompanionMin} of the exact order
+$\bigl((9+\sqrt{33})/2\bigr)^k$? The two-state recursion gives an upper bound only; (c)~is the infimum of the
+exponents given by digit-additive sequences equal to $\tfrac32$? The cube bound of \cite{CompanionMin} shows only
+that the three tables of a pattern cannot all be smaller than $b^{3/2}$.
+
+\emph{Question~\ref{q:exponent}: the question in earlier work.}
+Solymosi \cite[Section~4]{Solymosi2005} remarks that for $B=A$ the sumset $A+B$ of a set $A$ with distinct
+consecutive differences may be much larger than his bound, ``maybe close to $|A|^2$'';
+\cite[Question~1]{RSSS2020} asks how small $|A+A|$ can be for such a set; and Konieczny
+\cite[Question~6]{Konieczny2015} asks for which $\delta>0$ one has $|B-B|\ge c_\delta n^{2-\delta}$ for all sets
+$B$ of $n$ positive integers with distinct consecutive differences, which is the corresponding question when the
+gaps are only required to be distinct. For sums instead of differences, Ruzsa and Solymosi
+\cite[Theorem~11]{RuzsaSolymosi2022} construct, also through digits, sets with distinct consecutive differences
+and $|A+A|=O(|A|^{2-c})$ for a constant $c>0.1$, and state that no lower bound better than the one of Solymosi's
+theorem is known. For the sets of prefix sums of the digit-additive permutations in \cite{CompanionMin}
+(summarised in Section~\ref{sec:min}), the base-$16$ bound answers Konieczny's
+question in the negative for $\delta<0.2365$, and the base-$3$ sum recursion gives $|A+A|<2\,|A|^{\sumexpthree}$. In the other direction Schoen \cite[Theorem~3.1]{Schoen2014} proved that
+$|A\pm A|\gg|A|^{3/2+c}$ with an absolute constant $c>0$ if for every $d$ the differences $a_i-a_{i-d}$ are
+pairwise distinct; for prefix sums this hypothesis says that runs of equal length have different sums. According
+to \cite{Schoen2014}, Solymosi conjectured $|A+A|\gg|A|^{3/2+c}$ for all sets with distinct consecutive
+differences. For convex sets, where the gaps increase,
+$|A-A|\gtrsim|A|^{8/5}$ was proved by Schoen and Shkredov~\cite{SchoenShkredov2011} (see also
+\cite[Theorem~5]{RSSS2020}), and Cushman, Demeter, and Wu~\cite[Theorem~1.6]{CushmanDemeterWu2026} establish
+$|A-A|\ge c_\varepsilon|A|^{5/3-\varepsilon}$ and $|A+A|\ge c_\varepsilon|A|^{8/5-\varepsilon}$ for every
+$\varepsilon>0$; since the exponents $\minexp$ and $\sumexpthree$ above exceed $\tfrac53$, only the conjectured
+$|A\pm A|\ge|A|^{2-o(1)}$ behaviour of convex sets is known to fail for sets with distinct consecutive
+differences, and \cite[Example~2]{RSSS2020} shows that an estimate used for convex sets fails for such sets.
+
+\emph{Question~\ref{q:limit}.} It would suffice to have an inequality of blow-up type with an error of lower
+order. Suppose that there are constants $C$ and
+$\delta>0$ with $f(kn)\ge k^2\bigl(f(n)-Cn^{2-\delta}\bigr)$ for every $n$ and all large $k$. Since $f$ is
+nondecreasing,
+$f(N)/N^2>(k/(k+1))^2\bigl(f(n)/n^2-Cn^{-\delta}\bigr)$ for $kn\le N<(k+1)n$, hence
+$\cinf\ge f(n)/n^2-Cn^{-\delta}$ for every $n$, and $\cinf=\csup$.
+
+\emph{A written proof of the upper bound.} The Fourier method behind Theorem~\ref{thm:upper} is described in
+Section~\ref{pa:method} and Section~\ref{supp:sec4}, but its finite part is
+a certificate that is evaluated by computer only, and we have no written proof of the bound.
+
+\subsection{Many levels: the limit of the bound}\label{s6:ss:manylevels}
+
+This subsection proves Proposition~\ref{open:prop:limit} and derives the three relations
+\eqref{open:eq:three} of Section~\ref{sec:lower}.
+
+\emph{Profiles.} Let the levels be continuous. A \emph{profile} is a measurable function
+$\varpi\colon[0,1]\to[0,1]$: $\varpi(x)$ is the share of the level $x$ that stands behind the odd block, and on
+each side the higher levels stand nearer to the block. In the units of Definition~\ref{proofs:def:layout} the
+levels between $x$ and $x+dx$ have the width $\tfrac12dx$ and the length $\tfrac12x\,dx$. So the level $x$ stands
+at the distances
+\[
+  d^{\mathrm b}(x)=\frac12\int_x^1\varpi(y)\,y\,dy,\qquad d^{\mathrm f}(x)=\frac12\int_x^1\bigl(1-\varpi(y)\bigr)\,y\,dy
+\]
+behind and in front of the block; the widths of the two sides are $m_{\mathrm b}=\tfrac12\int_0^1\varpi$ and
+$m_{\mathrm f}=\tfrac12-m_{\mathrm b}$; and $\Lambda_\varpi=\Lambda^{\mathrm b}_\varpi+\Lambda^{\mathrm f}_\varpi$,
+where $\Lambda^{\mathrm b}_\varpi(s)$ is the width of the levels behind the block at a distance of at most $s$,
+that is, $\tfrac12\int\varpi(x)\,dx$ over the $x$ with $d^{\mathrm b}(x)\le s$, and $\Lambda^{\mathrm f}_\varpi$ is the
+same in front. Put
+\[
+  \mathcal C(\varpi)=\frac7{16}+m_{\mathrm b}m_{\mathrm f}-\int_0^{1/4}\Lambda_\varpi(s)\,ds
+  -\int_0^{1/4}\bigl(\Lambda_\varpi(s)-2s\bigr)^{+}ds .
+\]
+This is the formula of Definition~\ref{proofs:def:layout} with $\Lambda_\varpi$ for $\Lambda_J$ and
+$m_{\mathrm b}m_{\mathrm f}$ for $m(K-m)/(4K^2)$.
+
+\begin{lemma}\label{s6:lem:profiles}
+\textup{(a)} Let $J\subseteq\{1,\dots,K\}$ and let $\varpi_J$ be $1$ on the intervals $\bigl((j-1)/K,\,j/K\bigr]$,
+$j\in J$, and $0$ elsewhere. Then $C(J)\le\mathcal C(\varpi_J)$. Hence
+$C_K\le\sup_\varpi\mathcal C(\varpi)$ for every $K$.
+
+\textup{(b)} Let $0<a<\theta<1$, and let $\varpi^*$ be $0$ on $(\theta,1]$, $\tfrac13$ on $(a,\theta]$ and $\tfrac12$
+on $[0,a]$. Let $J_K$ consist of the levels $j\le\lfloor aK\rfloor$ of one parity and of every third level from
+$\lfloor aK\rfloor+1$ to $\lfloor\theta K\rfloor$. Then $|C(J_K)-\mathcal C(\varpi^*)|\le c/K$ with an absolute
+constant $c$.
+\end{lemma}
+
+\begin{proof}
+(a) The two layouts have the same levels on each side, in the same order. On the stretch of a level $j$ the
+function of the layout rises linearly by $\tfrac1{2K}$, and that of $\varpi_J$ rises by the same amount over the
+same stretch as $s\mapsto\tfrac12\bigl(j/K-\sqrt{(j/K)^2-4(s-s_0)}\bigr)$ plus a constant, which is convex and
+therefore lies below its chord. So $\Lambda_{\varpi_J}\le\Lambda_J$ on $[0,\tfrac14]$, the two integrals of the
+formula do not increase, and the product term is the same.
+
+(b) For a level $x$ compare the width and the length of the levels above $x$ behind the block. For $\varpi^*$
+they are $\tfrac12\int_x^1\varpi^*$ and $d^{\mathrm b}(x)$; for $J_K$ they are $\tfrac1{2K}$ times the number of
+$j\in J_K$ with $j>xK$ and $\tfrac1{4K^2}$ times the sum of $2j-1$ over these $j$. Since $J_K$ has one level in
+every two, respectively three, consecutive levels of the two ranges, each pair of numbers differs by at most
+$3/K$; the same holds in front. So the graphs of the non-decreasing functions $\Lambda^{\mathrm b}_{J_K}$ and
+$\Lambda^{\mathrm b}_{\varpi^*}$, and those of $\Lambda^{\mathrm f}_{J_K}$ and $\Lambda^{\mathrm f}_{\varpi^*}$, lie within
+$3/K$ of each other in both coordinates, which gives
+$\int_0^{1/4}|\Lambda_{J_K}-\Lambda_{\varpi^*}|\le c'/K$. Both integrals of the formula change by at most this
+amount, and $|J_K|(K-|J_K|)/(4K^2)$ differs from $m_{\mathrm b}m_{\mathrm f}$ by at most $3/K$.
+\end{proof}
+
+\emph{The first variation.} Let $\varpi$ be a profile for which $\Lambda_\varpi(s)-2s$ has finitely many zeros in
+$(0,\tfrac14)$, at each of which it changes sign and $\Lambda_\varpi$ is Lipschitz nearby. Put
+$S^{+}=\{s\in[0,\tfrac14]:\Lambda_\varpi(s)>2s\}$,
+\begin{gather*}
+  \Psi(t)=t-\bigl|S^{+}\cap[t,\tfrac14]\bigr|,\\
+  J^{\mathrm b}(x)=\frac12\int_0^x\Psi'\bigl(d^{\mathrm b}(y)\bigr)\varpi(y)\,dy,\qquad
+  J^{\mathrm f}(x)=\frac12\int_0^x\Psi'\bigl(d^{\mathrm f}(y)\bigr)\bigl(1-\varpi(y)\bigr)\,dy,
+\end{gather*}
+so $\Psi'$ is $2$ on $S^{+}$ and $1$ off it, and
+\begin{equation}\label{s6:eq:gain}
+  \mathcal G(x)=m_{\mathrm f}-m_{\mathrm b}+\Psi\bigl(d^{\mathrm b}(x)\bigr)-\Psi\bigl(d^{\mathrm f}(x)\bigr)
+  +x\,\bigl(J^{\mathrm b}(x)-J^{\mathrm f}(x)\bigr).
+\end{equation}
+If $g$ is bounded and $\varpi+\varepsilon g$ is a profile for all small $\varepsilon>0$, then
+\begin{equation}\label{s6:eq:variation}
+  \frac{d}{d\varepsilon}\,\mathcal C(\varpi+\varepsilon g)\Big|_{\varepsilon=0^{+}}=\frac12\int_0^1\mathcal G(x)\,g(x)\,dx .
+\end{equation}
+Indeed, $\int_0^{1/4}(\Lambda-2s)^{+}=\max_S\int_S(\Lambda-2s)$ over measurable $S\subseteq[0,\tfrac14]$, the maximum
+being taken at $S^{+}$; under the hypothesis, replacing the set $S^{+}$ of the perturbed profile by that of
+$\varpi$ changes $\mathcal C$ by $o(\varepsilon)$ (and by $O(\varepsilon^2)$ when, as for $\varpi^*$ below,
+the one-sided slopes at the interior crossings are non-zero and $\Lambda_\varpi(s)-2s$ stays positive near $0$
+and $\tfrac14$). With $S^{+}$ fixed, $-\int_0^{1/4}(1+\mathbf 1_{S^{+}})\Lambda_\varpi$ is the integral of
+$\Psi(d)-\tfrac14$ over the width, where $d$ is the distance of a level; so, up to a constant and that error,
+$\mathcal C$ is $m_{\mathrm b}m_{\mathrm f}+\tfrac12\int_0^1\bigl(\Psi(d^{\mathrm b})\varpi+\Psi(d^{\mathrm f})(1-\varpi)\bigr)dx$.
+Moving the share $\varepsilon g(x)\,dx$ of the level $x$ behind the block changes $m_{\mathrm b}m_{\mathrm f}$ by
+$\tfrac12(m_{\mathrm f}-m_{\mathrm b})\varepsilon g\,dx$, adds $\tfrac12\Psi(d^{\mathrm b}(x))\varepsilon g\,dx$ for
+the level itself, and moves every lower level behind the block outwards by $\tfrac12x\,\varepsilon g\,dx$, which
+adds $\tfrac12x\,J^{\mathrm b}(x)\,\varepsilon g\,dx$; in front the signs are opposite. This is
+\eqref{s6:eq:variation}. Differentiating \eqref{s6:eq:gain}, the terms with $\Psi'$ cancel and
+\begin{equation}\label{s6:eq:gainprime}
+  \mathcal G'(x)=J^{\mathrm b}(x)-J^{\mathrm f}(x).
+\end{equation}
+At a profile that maximises $\mathcal C$ the right-hand side of \eqref{s6:eq:variation} is at most $0$ for every
+admissible $g$. So $\mathcal G=0$ on every interval on which $0<\varpi<1$, and then by \eqref{s6:eq:gainprime},
+differentiated once more,
+\begin{equation}\label{s6:eq:shares}
+  \Psi'\bigl(d^{\mathrm b}(x)\bigr)\,\varpi(x)=\Psi'\bigl(d^{\mathrm f}(x)\bigr)\,\bigl(1-\varpi(x)\bigr):
+\end{equation}
+a level that stands on both sides is shared in the ratio $1:1$ if its two places are both in $S^{+}$ or both
+outside, and in the ratio $1:2$ if only the place behind the block is in $S^{+}$. This is the pattern ``every
+second level, every third level'' of the layouts found by search.
+
+\emph{The stationary profile.} Let $\varpi^*$ be as in Lemma~\ref{s6:lem:profiles}(b), write
+$m=m_{\mathrm b}=\tfrac\theta6+\tfrac a{12}$, and let $r\in(\theta,1)$. Then
+\begin{align*}
+  d^{\mathrm b}(x)&=\begin{cases}\tfrac1{12}(\theta^2-x^2),&a\le x\le\theta,\\[0.5mm]
+  \tfrac1{12}(\theta^2-a^2)+\tfrac18(a^2-x^2),&x\le a,\end{cases}\\
+  d^{\mathrm f}(x)&=\begin{cases}\tfrac14(1-x^2),&x\ge\theta,\\[0.5mm]
+  \tfrac14(1-\theta^2)+\tfrac16(\theta^2-x^2),&a\le x\le\theta,\\[0.5mm]
+  \tfrac14(1-\theta^2)+\tfrac16(\theta^2-a^2)+\tfrac18(a^2-x^2),&x\le a.\end{cases}
+\end{align*}
+Put $s_1=d^{\mathrm f}(r)=\tfrac14(1-r^2)$, $s_2=d^{\mathrm f}(a)=\tfrac14-\tfrac1{12}\theta^2-\tfrac16a^2$ and
+$T_{\mathrm b}=d^{\mathrm b}(0)=\tfrac1{12}\theta^2+\tfrac1{24}a^2$, and suppose that $T_{\mathrm b}<s_1$ and that
+$\Lambda_{\varpi^*}(s)-2s$ is positive on $(0,s_1)$, negative on $(s_1,s_2)$ and positive on $(s_2,\tfrac14)$; so
+$s_1$ is the near crossing and $s_2$ the far crossing, and the far crossing lies at the level $a$ at which the
+share changes. At $s_1$ all of the part behind the block has been passed and the levels above $r$ in front, so
+$\Lambda_{\varpi^*}(s_1)=m+\tfrac12(1-r)$; at $s_2$ the levels above $a$ in front have been passed, so
+$\Lambda_{\varpi^*}(s_2)=m+\tfrac12(1-\theta)+\tfrac13(\theta-a)=\tfrac12-\tfrac14a$. The two crossings are therefore
+\[
+  \Lambda_{\varpi^*}(s_1)-2s_1=\tfrac12\bigl(r^2-r+\tfrac\theta3+\tfrac a6\bigr)=0,\qquad
+  \Lambda_{\varpi^*}(s_2)-2s_2=\tfrac1{12}\bigl(2\theta^2+4a^2-3a\bigr)=0 .
+\]
+The second is the ellipse $2\theta^2+4\bigl(a-\tfrac38\bigr)^2=\tfrac9{16}$, with the angle $\varphi$ of
+Section~\ref{sec:lower}: solving for $a$ gives $a=\tfrac18\bigl(3-\sqrt{9-32\theta^2}\bigr)$, and
+$\sqrt{9-32\theta^2}=3\cos\varphi$. In the notation of Proposition~\ref{proofs:prop:levels}, for the layouts $J_K$
+one has $\sigma=K^2(\theta^2/3+a^2/6)$ up to terms of lower order, the levels in front below $aK$ lower $\eta$ by
+$K^2(a-a^2)/2$, and what is left at the level $aK$ is, to the same order,
+$\eta=\tfrac16K^2(2\theta^2+4a^2-3a)$; and the near crossing is $\gamma(q)=0$ with $q=(1-r)K$ and
+$m=(\theta/3+a/6)K$.
+
+With these crossings, $\Psi'$ is $2$ on $[0,s_1]\cup[s_2,\tfrac14]$ and $1$ between. For $a<x\le\theta$ the place
+behind the block is before $s_1$ and the place in front is between $s_1$ and $s_2$ (because $r>\theta$), and
+\eqref{s6:eq:shares} reads $2\cdot\tfrac13=1\cdot\tfrac23$; for $x\le a$ both places are in $S^{+}$, and it reads
+$2\cdot\tfrac12=2\cdot\tfrac12$. So $J^{\mathrm b}=J^{\mathrm f}$ on $[0,\theta]$, and by \eqref{s6:eq:gainprime} the
+function $\mathcal G$ is constant there, equal to
+\[
+  \mathcal G(0)=m_{\mathrm f}-m_{\mathrm b}+\Psi(T_{\mathrm b})-\Psi(\tfrac14-T_{\mathrm b})
+  =4T_{\mathrm b}-s_1+s_2-2m=\tfrac14\bigl(\theta^2+r^2\bigr)-2m .
+\]
+For $x>\theta$ nothing stands behind the block, $J^{\mathrm b}(x)=J^{\mathrm b}(\theta)=J^{\mathrm f}(\theta)<J^{\mathrm f}(x)$,
+and $\mathcal G$ decreases. Hence, if
+\[ \theta^2+r^2=8m=\tfrac43\theta+\tfrac23a , \]
+then $\mathcal G=0$ on $[0,\theta]$ and $\mathcal G<0$ on $(\theta,1]$, and the right-hand side of
+\eqref{s6:eq:variation} is at most $0$ for every admissible $g$, since such a $g$ is non-negative where
+$\varpi^*=0$. Subtracting the equation of the near crossing, the condition becomes
+$r=\tfrac53\theta+\tfrac56a-\theta^2$, the third relation of \eqref{open:eq:three}.
+
+\emph{The solution and the value.} Eliminating $r$ and then $a$ from the three relations gives
+$\theta\cdot F(\theta)=0$ with the polynomial $F$ of degree~$7$ of Section~\ref{sec:lower}. The polynomial
+$F$ is irreducible over $\mathbb{Q}$ with Galois group $S_7$, because it is irreducible modulo~$17$ and has
+irreducible factors of degrees $2$ and $5$ modulo~$11$. At $\theta=0$ the first relation gives $a=0$ (hence
+$r=0$) or $a=\tfrac34$, which gives $r=\tfrac58$ and fails the second relation. Eliminating $a^2$ between the
+first two relations expresses $a$ (and hence $r$) as a rational function of $\theta$ whose denominator is
+quadratic and therefore cannot vanish at any root of the irreducible degree-$7$ polynomial $F$, so each root of
+$F$ determines a unique pair $(a,r)$. The polynomial $F$ has the real roots $-0.2846\ldots$, $0.1154\ldots$ and
+$0.4747\ldots$, of which the second belongs to a solution with $a=0.741\ldots>\theta$. For the third root,
+$\theta=0.47470951611618\ldots$, $a=0.20781615612037\ldots$, $r=0.73901353226935\ldots$, and
+$T_{\mathrm b}=0.0206<s_1=0.1135<\tfrac14(1-\theta^2)=0.1937<s_2=0.2240<\tfrac14-T_{\mathrm b}$. The sign pattern
+assumed above then holds: $\Lambda^{\mathrm b}_{\varpi^*}$ and $\Lambda^{\mathrm f}_{\varpi^*}$ are convex up to the
+ends $T_{\mathrm b}$ and $\tfrac14-T_{\mathrm b}$ of the two sides and constant afterwards, because the slope of each
+at the distance of the level $x$ is $1/x$. So $\Lambda_{\varpi^*}(s)-2s$ is convex on $[0,T_{\mathrm b}]$, where it
+vanishes at $0$ with the slope $1/\theta-1>0$; it is strictly convex on $[T_{\mathrm b},\tfrac14-T_{\mathrm b}]$, where
+it vanishes at $s_1$ and at $s_2$; and it equals $\tfrac12-2s$ on the rest of $[0,\tfrac14]$. Both $a$ and $r$ are polynomials in $\theta$ with rational coefficients.
+For a profile $\varpi^*$ with this sign pattern the integrals in $\mathcal C(\varpi^*)$ are elementary, and on the
+ellipse they give
+\begin{align*}
+  \mathcal C(\varpi^*)=\Phi(\theta,a,r)=\frac1{288}\bigl(&120-2\theta^4+4\theta^3-8\theta^2-2\theta^2a^2+6\theta^2a-8\theta a\\
+  &{}+4a^4-a^3-2a^2+18r^4-24r^3+12\theta r^2+6ar^2\bigr).
+\end{align*}
+At the solution this is
+\begin{align*}
+  C_\infty&=0.407577659216344815818830\ldots\\
+  &=\tfrac1{105948344}\bigl(-810744\,\theta^6+3701800\,\theta^5-6538186\,\theta^4+2531500\,\theta^3\\
+  &\qquad\qquad\qquad{}+3323795\,\theta^2-2410298\,\theta+43558610\bigr),
+\end{align*}
+a generator of $\mathbb{Q}(\theta)$; its minimal polynomial is the polynomial of degree~$7$ of
+Proposition~\ref{open:prop:limit}(c), which is irreducible. A direct numerical integration of
+$\Lambda_{\varpi^*}$ and of $(\Lambda_{\varpi^*}-2s)^{+}$, which does not use the sign pattern, agrees with
+$\Phi$ to $36$ digits, and the function $\mathcal G$ evaluated from its definition vanishes on $[0,\theta]$ and
+is negative above. The exact bounds of the layouts $J_K$ (the best of the six choices of the two phases) are
+$C_\infty-7.1\cdot10^{-5}$, $C_\infty-3.7\cdot10^{-6}$, $C_\infty-4.8\cdot10^{-7}$ and $C_\infty-2.1\cdot10^{-8}$ for
+$K=30$, $120$, $480$ and $1920$. For every $K$ from $9$ to $500$ the bound of $J_K$ exceeds $\tfrac{13}{32}$
+(Section~\ref{app:cert}).
+
+\emph{Other points of the ellipse.} For a pair $(\theta,a)$ on the ellipse, with $r$ the larger root of the
+equation of the near crossing, the bounds of the layouts $J_K$ also tend to $\Phi(\theta,a,r)$, by
+Lemma~\ref{s6:lem:profiles}(b) (as long as the sign pattern holds): for $\theta=0.3$, $0.4$ and $0.5$ the
+difference $|\Phi - C(J_K)|$ is $7.8\cdot10^{-5}$, $3.5\cdot10^{-5}$ and $2\cdot10^{-7}$ at $K=480$, and for
+$\theta=0.3$ and $0.4$ it is $1.2\cdot10^{-6}$ and $3.7\cdot10^{-6}$ at $K=3840$. Along the ellipse $\Phi$ has a
+local maximum at the solution.
+
+\emph{What is not proved.} That $\varpi^*$ maximises $\mathcal C$. The functional is not concave, and
+$\varpi\equiv\tfrac12$ is another profile with $\mathcal G=0$, with the value $\tfrac{19}{48}$. If $\varpi^*$ is a
+maximiser, then by Lemma~\ref{s6:lem:profiles} $C_K\le C_\infty$ for every $K$ and
+$\lim_{K\to\infty}C_K=\sup_KC_K=C_\infty$. The evidence is numerical. For every $K\le24$ the largest $C(J)$ over all $2^K$ layouts is below $C_\infty$
+(the largest is $C_{21}=0.407475\ldots$). Projected gradient ascent with the function $\mathcal G$ of
+\eqref{s6:eq:gain}, on profiles that are constant on $240$ intervals of levels, was run from twelve starting
+profiles: all levels in front, constant shares $\tfrac1{10}$, $\tfrac13$ and $\tfrac12$, four profiles with values $0$
+and $1$, three random ones, and $\varpi^*$ perturbed. Eleven runs ended at $\varpi^*$ or at its mirror image
+$1-\varpi^*$, with values between $C_\infty-1.3\cdot10^{-7}$ and $C_\infty-1.2\cdot10^{-8}$, where $\varpi^*$ itself
+has $C_\infty-1.1\cdot10^{-8}$ on these intervals; the run from $\varpi\equiv\tfrac12$ did not move. No run found
+a value above $C_\infty$. The same program compares $\mathcal G$ with difference quotients of $\mathcal C$ at a
+smooth profile; they agree to within $3\%$ at four levels.
+
+At a finite $K$ the two inequalities $\eta_t>0\ge\eta_{t+1}$ of Section~\ref{open:ss:picture} determine the
+number $t$ of levels passed and the integer $\eta_t$ that is left over. For the layouts that satisfy
+\textup{(H1)} and \textup{(H2)}, among them a maximising layout for each $K\le12$, $C(J)$ is given by the closed
+formula of Proposition~\ref{proofs:prop:levels}. For $4\le K\le8$ we have $\sigma=3\le K-1$, which is why the far
+crossing lies in the lowest level.
+
+\subsection{The marks of the chart and the curve}\label{s6:ss:reach}
+
+This subsection gives the data behind the comparison of the chart, Figure~\ref{fig:chart}, with the curve
+\eqref{open:eq:dashed} in Section~\ref{open:ss:picture}. The choice $x=1/(8K)$ for $K$ blocks is a convention: $\xi(\pi)$ depends on
+the odd entries, and at $n=960$ it is about $0.125$ and $0.066$ for $K=1,2$ with the pairs of odd entries in
+random order and orientation, and $0.186$ and $0.109$ with the pairs in increasing order.
+The marks are estimates of limits, obtained from exact counts at up to three sizes.
+Table~\ref{tab:nearest} lists the nine marks nearest to the curve \eqref{open:eq:dashed}. The error of
+the estimates is not known. The mark of the arrangement with two blocks of Table~\ref{tab:readings} is not an
+extrapolation: it stands at the values of that arrangement at $n=1152$, so that it stands for
+$0.35486-1/(2n)=0.35442$.
+The family of Theorem~\ref{thm:lower}, with $0.3548312\,n^2$ sums, lies $0.0045$ below the value $\tfrac{23}{64}$
+of two blocks. A construction slightly better than that of Section~\ref{sec:lower} would exceed the proposed
+value of Remark~\ref{rem:proposals}. The arrangement that is not shown in the figure, counted at nine sizes from $384$ to $4992$, has between
+$0.3419\,n^2$ and $0.3547\,n^2$ sums and satisfies \eqref{open:eq:dashed} by at least $0.0010$ at each of them.
+Its counts divided by $n^2$ are not monotone in $n$: they are $0.3419$, $0.3526$, $0.3544$, $0.3468$, $0.3547$,
+$0.3488$, $0.3539$, $0.3466$ and $0.3458$ at $n=384$, $768$, $1152$, $1536$, $1920$, $2304$, $3072$, $3840$ and
+$4992$. So a fit $a+b/n$ to its first three sizes does not estimate a limit: the fitted value is $0.3615$, which is
+$0.0068$ above the largest of the nine counts, $0.0060$ above the curve \eqref{open:eq:dashed} at its abscissa
+$0.0826$, and $0.0047$ above the proposed value. It is of the same kind as the arrangement with two blocks; this
+is the only arrangement of the data that was counted at more than three sizes.
+
+\begin{table}[ht]
+\centering
+\caption{The nine marks of Figure~\ref{fig:chart} nearest to the curve \eqref{open:eq:dashed}: estimated limits
+of $\xi(\pi)$ and of $|\Sset(\pi)|/n^2$, and the distance from the curve. The fourth row is the family of
+Theorem~\ref{thm:lower}, placed at its proved constant with the proportions of a smaller arrangement of the same
+kind; it and the last two rows have their even entries in two blocks, the other six in one block.}\label{tab:nearest}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+$\xi(\pi)$ & $|\Sset(\pi)|/n^2$ & $\tfrac{35}{96}-\tfrac43\xi^2-|\Sset(\pi)|/n^2$\\
+\midrule
+$0.13953$ & $0.33820$ & $0.00043$\\
+$0.13280$ & $0.34050$ & $0.00057$\\
+$0.12397$ & $0.34343$ & $0.00066$\\
+$0.08042$ & $0.35483$ & $0.00113$\\
+$0.12329$ & $0.34309$ & $0.00122$\\
+$0.12867$ & $0.34121$ & $0.00130$\\
+$0.14103$ & $0.33665$ & $0.00142$\\
+$0.08189$ & $0.35420$ & $0.00144$\\
+$0.08064$ & $0.35442$ & $0.00149$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Shapes, and more levels}\label{s6:ss:shapes}
+
+\emph{The random level of a shape.} The three arrangements of Table~\ref{tab:random}
+(Section~\ref{open:ss:picture}) have the same odd block: $288$ adjacent pairs of sum $1152$, formed as in
+Definition~\ref{def:family}(3) with $t=1$ and a table of $8\times36$ cells in place of
+Table~\ref{lower:tab:tau}; the arrangements are given as files (Table~\ref{cert:tab:data}). The means of the
+table are over six shuffles, and
+over forty for the first row, where the bound has standard deviation $0.0025$; in that row the bound and the
+prediction change by at most $0.0001$ if $16$, $32$ or $128$ intervals are used in place of $64$. Among the three arrangements with the odd block the random level rises
+with the bound; the straight line has the same bound as one block, $\tfrac38$ in the limit, and a higher random
+level. The arrangements themselves lie between their random level and the bound, nearer to the random level for
+eight levels than for two blocks. The formula of Section~\ref{open:ss:picture} for the expected number of distinct sums is for free shuffles: if the adjacent pairs of an arrangement are
+kept and only their order is shuffled inside each stretch, as for the full rings of Figure~\ref{fig:chart}, the
+counts are $0.303\,n^2$, $0.313\,n^2$ and $0.303\,n^2$ for the three shapes, larger than the formula by $0.01$ to
+$0.03$.
+
+\emph{More levels.} The readings $A\pi+B$ of
+Definition~\ref{def:S} show where the difference between two blocks and many levels arises.
+Table~\ref{tab:readings} compares three arrangements
+with $n=1152$ and the same odd block: the even entries in two blocks in front of it, in eight levels (level~$2$
+behind the block, the best layout for $K=8$), and in nine levels (levels $2$ and $4$ behind). With more levels there
+are more distinct pairs $(\text{length},\text{sum})$ and, for $K=8$, more distinct sums in each of the readings
+$6\pi+17$, $3\pi+1$ and $2\pi+1$; this depends on the reading, and in $3\pi+2$ the order is the opposite. The
+losses between the readings $2\pi+1$ and $\pi$ that are quoted in Section~\ref{open:ss:picture} are the differences of the last two
+columns.
+
+\begin{table}[ht]
+\centering
+\caption{Three arrangements with $n=1152$ and the same odd block (files of Section~\ref{app:cert}): the number
+$E$ of distinct pairs $(\text{length},\text{sum})$ and the number of distinct run sums in five readings, each
+divided by $n^2$ (exact counts). The counts depend on $B$: the arrangement with two blocks has $0.3981\,n^2$ and
+$0.3970\,n^2$ sums in the readings $6\pi+1$ and $6\pi+5$.}\label{tab:readings}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+even entries in & $E$ & $6\pi+17$ & $3\pi+1$ & $3\pi+2$ & $2\pi+1$ & $\pi$\\
+\midrule
+two blocks & $0.4198$ & $0.3930$ & $0.3793$ & $0.3905$ & $0.3552$ & $0.3549$\\
+eight levels & $0.4427$ & $0.4136$ & $0.3857$ & $0.3875$ & $0.3615$ & $0.3153$\\
+nine levels & $0.4378$ & $0.4086$ & $0.3821$ & $0.3817$ & $0.3549$ & $0.2922$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Formal calibration of the sparse-ruler relaxation}\label{s7:ss:170}
+
+This subsection states the exact finite Lean inequalities supporting Section~\ref{open:ss:rulers} in mathematical notation; the Lean theorem identifiers, files, line numbers, and axiom audits appear in Section~\ref{app:formal}.
+
+\emph{1. Modular zero-waste and Wichmann rulers \textup{(\leanok{})}.}
+Let $A \subseteq \{0, 1, \dots, N\}$ be a finite set of marks, let $D_+(A, N) = \#\bigl((A - A) \cap \{1, \dots, N\}\bigr)$ be the number of distinct positive differences, and let $\mathrm{pairsDiv}_q(A) = \#\{(b, a) \in A^2 : b < a,\; q \mid (a - b)\}$ be the number of ordered pairs in difference class~$0$ modulo $q \ge 1$. Lean verifies the general inequality
+\[
+  D_+(A, N) + \mathrm{pairsDiv}_q(A) \;\le\; \binom{|A|}{2} + \lfloor N/q \rfloor,
+\]
+because pairs in difference class~$0$ modulo $q$ can hit at most the $\lfloor N/q \rfloor$ multiples of $q$ in $\{1,\dots,N\}$. Moreover, if a union of intervals $[b, b + w]$ for $b \in B$, all contained in $[l, h]$ (meaning $l \le b$ and $b + w \le h$ for every $b \in B$), covers every integer of $[l, h]$ exactly once, then all elements of $B$ are congruent modulo $w + 1$ (Section~\ref{app:formal}), connecting exact interval tilings to single-residue-class blocks. For Wichmann's ruler $W(r, 2r)$ of $6r + 3$ marks on $\{0,\dots,N\}$ with $N = 12r^2 + 14r + 3$, the central progression of $2r+1$ marks with step $4r+3$ lies in one residue class modulo $q = 4r + 3$, giving for every $r \ge 0$
+\[
+  2\,D_+\bigl(W(r, 2r), N\bigr) + 2r(2r+1) + (6r+3) \;\le\; (6r+3)^2 + 2\,\lfloor N/(4r+3) \rfloor,
+\]
+and total pair count $\binom{6r+3}{2} = N + 6r^2 + r$ (so $6r^2 + r$ wasted pairs whenever $W(r, 2r)$ is complete). Completeness $D_+(W(5, 10), 373) = 373$ at $r = 5$ ($33$ marks, $N = 373$) is checked by Lean's kernel.
+
+\emph{2. Bochner positivity and Leech's bound for sets and integer weightings \textup{(\leanok{})}.}
+Let $r_A(d)$ denote the number of pairs $(b, a) \in A^2$ with $b < a$ and $a - b = d$, and let $h(A, N) = N - D_+(A, N)$ be the hole count. For any finite set $A \subseteq \{0,\dots,N\}$ and any rational unit-circle point $z \in \mathbb{Q}[i]$ ($|z|^2 = 1$), Lean verifies Bochner non-negativity $\bigl|\sum_{a\in A} z^a\bigr|^2 = |A| + 2\sum_{d=1}^N r_A(d)\operatorname{Re}(z^d) \ge 0$ and the Dirichlet-kernel lower bound
+\[
+  2N \;\le\; |A|^2 + 4\,h(A, N) + 2\operatorname{Re}\sum_{d=1}^N z^d.
+\]
+Using a $13$-step Pythagorean stereographic squaring chain ($R = 2^{13} = 8192$) targeting the first positive root $x_0 \approx 4.493409$ of $\tan x = x$, Lean certifies $2\operatorname{Re}\sum_{d=1}^N z^d \le -\tfrac{434467}{10^6}N + 20000$ for all $N \ge 0$, yielding the stable Leech inequality
+\[
+  2434467\,N \;\le\; 10^6\bigl(|A|^2 + 4\,h(A, N)\bigr) + 2\cdot 10^{10}.
+\]
+Setting $h(A, N) = 0$ gives Leech's bound \cite{Leech1956} $2434467\,N \le 10^6 |A|^2 + 2\cdot 10^{10}$ for every complete ruler $A \subseteq \{0,\dots,N\}$. Specializing instead to the prefix sums $A = \{P_0,\dots,P_n\}$ of any permutation $\pi$ of $\{1,\dots,n\}$ with $N = n(n+1)/2$ yields the gap-blind Erd\H{o}s~\#34 ceiling
+\[
+  8000000\,|\Sset(\pi)| \;\le\; 3565533\,n^2 + 5565533\,n + 40002000000
+\]
+($< 0.445692\,n^2 + O(n)$). Extending the Bochner identity to lists $A$ of marks in $\{0,\dots,N\}$ with repeats allowed (equivalently, nonnegative integer weightings) such that $r_A(d) \ge T$ for every $1 \le d \le N$, Lean proves the weighted Leech bound
+\[
+  2434467\,T\,N \;\le\; 10^6\,|A|^2 + 2\cdot 10^{10}\,T.
+\]
+
+\emph{3. Discrete relaxation witnesses at $M = 960$ and $M = 1920$.}
+For nonnegative integer lists $A = (A_0,\dots,A_M)$ (atoms at $k/M$) and $W = (W_0,\dots,W_{M-1})$ (cell masses on $[j/M, (j+1)/M)$), define the discrete cell sums
+\begin{gather*}
+  C_W(s) = \sum_j W_j W_{j+s}, \qquad
+  E_{A,W}(s) = \sum_k A_k W_{k+s} + \sum_j W_j A_{j+s+1},\\
+  D_{A,W}(s) = C_W(s) + \sum_k A_k W_{k+s} + \sum_j W_j A_{j+s}.
+\end{gather*}
+Lean~\texttt{v4.37.0} proves a general transfer theorem (\leanok): if $\min(C_W(s), C_W(s+1)) + E_{A,W}(s) \ge T$ for all $0 \le s < M$ and $D_{A,W}(s) \ge T$ for all $1 \le s \le M$, then for every integer blow-up factor $r \ge 1$ the integer weights $U_i = W_{\lfloor i/r \rfloor} + r\,A_{i/r}\mathbf{1}_{r\mid i}$ on $\{0,\dots,rM\}$ (with the boundary convention $W_M := 0$) satisfy $\sum_i U_i = r(\sum A_k + \sum W_j)$ and $\sum_i U_i U_{i+d} \ge rT$ for every $1 \le d \le rM$. Applying this transfer to the two cell-and-atom certificates yields:
+\begin{itemize}
+\item At $M = 960$ (kernel-checked in Lean~\texttt{v4.37.0}, \leanok), with $Q = \sum A_k + \sum W_j = 1{,}561{,}425{,}131$ and $T = 1{,}041{,}666{,}696{,}777{,}844$,
+  \[
+    10^7\,Q^2 \;\le\; 24{,}380{,}484 \cdot 960\,T,
+  \]
+  and hence for every $r \ge 1$ an explicit weight list $U$ on $\{0,\dots,960r\}$ with all autocorrelations $\ge rT$ and $(\sum U)^2/(960r \cdot rT) \le 2.4380484$ (also certified at the rational threshold $4877/2000 = 2.4385$).
+\item At $M = 1920$ (formalized under the same transfer theorem in the Lean repository and verified across all $1{,}920$ cells and boundaries in exact integer arithmetic by the standalone checker in Section~\ref{app:cert}), with $Q = 15{,}612{,}215{,}425$ and $T = 52{,}083{,}333{,}606{,}313{,}512$,
+  \[
+    10^7\,Q^2 \;\le\; 24{,}374{,}127 \cdot 1920\,T,
+  \]
+  yielding for every $r \ge 1$ weights on $\{0,\dots,1920r\}$ with $(\sum U)^2/(1920r \cdot rT) \le 2.4374127$.
+\end{itemize}
+Discrete relaxation witnesses at $K \in \{79, 120, 153, 200, 300, 400, 600\}$ (and $[0,1]$-capped weight witnesses at $K \in \{79, 153\}$) are also kernel-checked in Lean~\texttt{v4.37.0} (\leanok; Section~\ref{app:formal}).
+
+\emph{4. Details of the three-step continuation programme.}
+Together with Shenai Chen's continuous witness $< 2.436778$ \cite{ShenaiChen2026}, the $M = 1920$ discrete certificate $\le 2.4374127$ shows that global autocorrelation inequalities alone cannot push the $\#170$ lower bound significantly above $2.436778$. Breaking this ceiling requires combining global Fourier bounds with structural constraints unavailable to continuous weightings: (1)~coupling modular difference-class counts with the $q \ge 4$ strict facets and star-rigidity cuts of the circulation polytope $Q_q$ (Theorem~\ref{thm:polytope}(c)); (2)~transferring one-sided endpoint and wing-collision bounds (Proposition~\ref{prop:fourway}) to the outer wings of a sparse ruler, where marks are forced to thin out when covering differences near $N$ (compare~\cite{BernshteynTait2019}); and (3)~deploying localized sliding-window Fej\'er and Epanechnikov traps (Proposition~\ref{prop:mesotrap}) on long constant-step Wichmann plateaux.

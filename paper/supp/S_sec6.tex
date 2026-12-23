@@ -1,0 +1,46 @@
+% supp/S_sec6.tex -- Supplement to Section 6 of the paper (the minimum as a consequence).
+% Full proofs, tables, and minimum-side Lean verification appear in \cite{CompanionMin}.
+The full proofs, small-$n$ enumerations, digit-additive constructions, prefix-sum difference-set and sumset
+computations, and Lean~4 formalizations corresponding to the minimum-side results summarized in
+Section~\ref{sec:min} appear in the companion paper~\cite{CompanionMin}.
+
+For the maximum-to-minimum bridge recorded in Section~\ref{sec:min}, the finite-$n$ identities and bounds verified
+in Lean~4 (Section~\ref{app:formal} and Table~\ref{tab:lean}) work directly at the
+level of residue-class defects:
+\begin{enumerate}
+\item \emph{Simultaneous zero-defect equality across divisors.} In the modulo-$q$ decomposition of
+  Section~\ref{sec:decomp} and Proposition~\ref{prop:qdefect} (Section~\ref{sec:max}; see also
+  Remark~\ref{rem:residue}), the count $z_0$ (written $c_0$ in~\cite{CompanionMin}) of prefix sums
+  $P_j\equiv0\pmod q$ ($0\le j\le n$) satisfies $2z_0+D_q(\pi)=n+K_0(\pi)+2$ (with
+  $K_0(\pi)=\mathrm{keep}_q(\pi)=\lfloor n/q\rfloor$), where $D_q(\pi)\ge0$ vanishes if and only if $\pi$ decomposes
+  into minimal zero-sum atoms modulo $q$ (single entries divisible by $q$ and adjacent pairs of non-multiples summing to
+  $0\pmod q$). For any block multiplier $M\ge2$, $B\ge1$, and valid upper
+  bijections, the digit-additive block sequence of length $n=2BM$ satisfies $D_M(\pi)=0$ and hence $D_d(\pi)=0$
+  simultaneously for every divisor $d\mid M$ with $d\ge2$, together with a decomposition into valid modulo-$d$
+  atoms and the bound $8d\,|\Sset(\pi)|\le(3d+1)(2BM)^2+4d(2BM)$.
+  Whenever $M$ is even, $D_2(\pi)=0$ places $\pi$ in the fixed-parity class.
+\item \emph{Absence of a quadratic floor inside fixed parity.} Taking $M=10$ and $n=2\cdot10^k=4h$
+  ($h=5\cdot10^{k-1}$, $k\ge1$), the recursive base-$10$ digit-additive construction produces a fixed-parity
+  permutation of $\{1,\dots,4h\}$ with $z_0=3h+1$ even prefix sums and
+  $|\Sset(\pi)|\le(61^k-1)/2+(61^k-1)/2+64^k+4h=O(n^{1.8062})=o(n^2)$,
+  certifying in Lean~4 that the fixed-parity class admits no positive quadratic floor; base-$16$ refinements
+  in~\cite{CompanionMin} push this fixed-parity upper bound to $O(n^{\minexp}(\log n)^3)$.
+\item \emph{Single-transposition drop on the divisor arrangement $\sigma_{6r,6r}$.} Fix $r\ge5$ and put $n=12r$ and
+  $M=12r+1$. In $0$-based indexing, $\sigma_{6r,6r}(2p)=p+1$ and $\sigma_{6r,6r}(2p+1)=12r-p$ ($0\le p<6r$) has
+  prefix sums $P_{2p}=pM$ ($0\le p\le 6r$) and $P_{2p+1}=pM+p+1$ ($0\le p<6r$). Swapping positions $2r$ and $8r+1$
+  (values $r+1$ and $8r$, difference $\delta=7r-1$) produces a permutation $\tilde\sigma_r$ of $\{1,\dots,12r\}$
+  with prefix sums $Q_i=P_i+\Delta_i$, where $\Delta_i=\delta$ for $2r<i\le 8r+1$ and $\Delta_i=0$ otherwise; since
+  $0\le 2\Delta_i<2n$ and $|2P_i-iM|\le n$, it preserves flat shape ($|2Q_i-iM|\le 3n$, and fixed parity for odd
+  $r$). For each $d=v-u$, the even-to-even sums $Q_{2v}-Q_{2u}$ lie in $\{dM,\,dM\pm\delta\}$ and the odd-to-odd
+  sums $Q_{2v+1}-Q_{2u+1}$ lie in $\{d(M+1),\,d(M+1)\pm\delta\}$ ($0\le d\le 6r$), contributing at most $18r+3$
+  distinct values each. There are $2\binom{6r+1}{2}=36r^2+6r$ mixed-parity pairs $(2u+1,2v)$ and $(2u,2v+1)$.
+  Inside the even-to-odd rectangle $R=\{(u,v):2r\le u<4r,\ 4r+1\le v<6r-2\}$ of size $2r(2r-3)=4r^2-6r$, we have
+  $\Delta_{2u}=\delta$ and $\Delta_{2v+1}=0$, so $Q_{2v+1}-Q_{2u}=(v-u)M+v+1-\delta$. Every such sum already
+  occurs outside $R$: if $3r-3\le u<4r$, take the odd-to-even pair $(2u_2+1,2v_2)$ with $u_2=7r-3-v$ and
+  $v_2=7r-3-u$ (giving $r\le u_2<v_2\le 4r$ and $\Delta_{2u_2+1}=\Delta_{2v_2}=\delta$, so
+  $Q_{2v_2}-Q_{2u_2+1}=(v-u)M-u_2-1=(v-u)M+v+1-\delta$); if $2r\le u<3r-3$, take the even-to-odd pair
+  $(2u_2,2v_2+1)$ with $u_2=u-2r+4$ and $v_2=v-2r+3$ (giving $4\le u_2\le r<2r$, $2r+4\le v_2\le 4r$,
+  $\Delta_{2u_2}=0$, and $\Delta_{2v_2+1}=\delta$, so
+  $Q_{2v_2+1}-Q_{2u_2}=(v-u-1)M+v_2+1+\delta=(v-u)M+v+1-\delta$). Summing the classes gives
+  $|\Sset(\tilde\sigma_r)|\le(32r^2+12r)+2(18r+3)=32r^2+48r+6=\tfrac{2}{9}n^2+4n+6$.
+\end{enumerate}

@@ -1,0 +1,346 @@
+% P_levels.tex -- Appendix of the paper: the counting bound for K levels, the picture behind the proposal, and the chart.
+% Labels defined here: papp:levels, proofs:eq:limit, proofs:def:layout, proofs:prop:levels, tab:levels,
+% fig:ceilings, open:ss:picture, open:eq:dashed, tab:random, proofs:ss:chart, fig:chart, fig:chart:lower.
+% The proof of proofs:prop:levels and further remarks are in sections/D_proofs.tex (supplement, proofs:ss:levels).
+\section{The counting bound for \texorpdfstring{$K$}{K} levels, the heuristic picture, and a chart}\label{papp:levels}
+
+This appendix evaluates the bound of Proposition~\ref{prop:twosided} on arrangements in $K$ levels, records the
+supporting calculations behind the proposed maximum in Remark~\ref{rem:proposals}, and explains the comparison
+chart. \emph{The numbers $C_K$ below are values of an upper bound for a class of arrangements, not counts
+of arrangements.}
+
+We use the setting of Proposition~\ref{prop:twosided}: $n=4h$; $p$ even entries, then the odd entries in pairs
+of sum $n$, then the other $p'=2h-p$ even entries; the distance $d$ of an even position is the sum of the entries
+between it and the odd block; $\Lambda_\pi(s)=\frac1n\#\{d:\ d\le sn^2\}$. By part~(c) of that proposition and bounded convergence (Supplement, Section~\ref{supp:lower:ceilings}),
+if along a sequence of such permutations $\Lambda_\pi\to\Lambda$ pointwise on $[0,\frac14]$ and $pp'/n^2\to\mu$,
+then
+\begin{equation}\label{proofs:eq:limit}
+  \limsup\frac{|\Sset(\pi)|}{n^2}\;\le\;\frac7{16}+\mu-\int_0^{1/4}\Lambda(s)\,ds-\int_0^{1/4}\bigl(\Lambda(s)-2s\bigr)^{+}ds .
+\end{equation}
+
+\begin{definition}\label{proofs:def:layout}
+Let $K\ge1$. For $1\le j\le K$ and $4K\mid n$, \emph{level $j$} is the set of the $n/(2K)$ even numbers in
+$\bigl((j-1)n/K,\;jn/K\bigr]$; their sum is $(2j-1)n^2/(4K^2)+n/(2K)$. A \emph{layout} is a set
+$J\subseteq\{1,\dots,K\}$, the set of levels placed behind the odd block; put $m=|J|$. To $J$ we attach the
+function $\Lambda_J=\Lambda_J^{\mathrm f}+\Lambda_J^{\mathrm b}$ on $[0,\frac14]$: $\Lambda_J^{\mathrm b}$ is
+continuous, starts at $0$, and runs through the levels of $J$ in decreasing order, rising linearly by $\frac1{2K}$
+on an interval of length $\frac{2j-1}{4K^2}$ for the level $j$, and is constant afterwards;
+$\Lambda_J^{\mathrm f}$ is the same for the levels not in $J$. We put
+\[
+  C(J)=\frac7{16}+\frac{m(K-m)}{4K^2}-\int_0^{1/4}\Lambda_J(s)\,ds-\int_0^{1/4}\bigl(\Lambda_J(s)-2s\bigr)^{+}ds,
+  \qquad C_K=\max_{J\subseteq\{1,\dots,K\}}C(J).
+\]
+\end{definition}
+
+So $C(J)$ is the right-hand side of \eqref{proofs:eq:limit} for arrangements in which the levels of $J$ stand
+behind the odd block and the others in front of it, on each side the higher levels nearer to the odd block,
+and each level in an order whose partial sums are linear up to $O(n)$ (for instance alternately a large and a
+small entry of the level). For such arrangements $pp'/n^2=m(K-m)/(4K^2)$ and
+$\Lambda_\pi=\Lambda_J+O(1/n)$, hence $\limsup|\Sset(\pi)|/n^2\le C(J)$. Exchanging the two sides does not change
+$\Lambda_J$, so $C(J)=C(\{1,\dots,K\}\setminus J)$. For example, $K=1$ and $J=\emptyset$ is: all even entries in
+front in one level; then $\Lambda_J(s)=2s$, and $C(\emptyset)=\frac7{16}-\frac1{16}=\frac38$.
+
+\begin{proposition}[Closed formula\,\leanokw]\label{proofs:prop:levels}
+Let $J=\{j_1<\dots<j_m\}\subseteq\{1,\dots,K\}$, $x_i=2j_i-1$, $\sigma=x_1+\dots+x_m$, and
+$\mathcal N(J)=96K^3\bigl(\tfrac{13}{32}-C(J)\bigr)$.
+\begin{enumerate}
+\item[\textup{(a)}] $\mathcal N(\emptyset)=K^3+2K$, that is, $C(\emptyset)=\frac{19}{48}-\frac1{48K^2}$.
+\item[\textup{(b)}] Let $m\ge1$ and $\gamma(q)=(m-q)K+q^2$. Assume that
+\begin{itemize}
+\item[\textup{(H1)}] there is an integer $w$ with $m\le w\le K-1$, $\gamma(q)>0$ for $m\le q\le w$, and
+  $\gamma(w+1)\le0$;
+\item[\textup{(H2)}] none of the $w+1$ highest levels $K,K-1,\dots,K-w$ belongs to $J$.
+\end{itemize}
+Let $f_1<f_2<\dots<f_{K-m}$ be the levels not in $J$, and $\eta_0=\sigma$, $\eta_i=\eta_{i-1}-(K-2f_i+1)$. Then there
+is a least $t\ge0$ with $\eta_{t+1}\le0$, the numbers $K-2w-1$ and $\eta_t-\eta_{t+1}$ are positive, and
+\begin{align*}
+  \mathcal N(J)={}&(K-2m)^2(K-8m)+2(K+4m)+3\sum_{i=1}^{m}\bigl(x_i-3(2i-1)\bigr)^2\\
+  &+6\Bigl(\sum_{q=m}^{w-1}\bigl(\gamma(q)+\gamma(q+1)\bigr)+\frac{\gamma(w)^2}{K-2w-1}\Bigr)
+  +6\Bigl(\sum_{i=1}^{t}(\eta_{i-1}+\eta_i)+\frac{\eta_t^2}{\eta_t-\eta_{t+1}}\Bigr).
+\end{align*}
+\end{enumerate}
+\end{proposition}
+
+The proof is in Section~\ref{proofs:ss:levels} of the supplement, with the layouts in which the hypotheses fail.
+Part~(a) is the value for the $K$ blocks of Example~\ref{lower:ex:blocks}.
+
+\begin{table}[ht]
+\centering
+\caption{The largest value $C_K$ of the counting bound of Proposition~\ref{prop:twosided} over the $2^K$
+layouts with $K$ equal levels, and every layout that attains it, up to exchanging the two sides (computed by
+exact integration over all $2^K$ layouts for each $K\le12$; Supplement, Section~\ref{app:cert}).}\label{tab:levels}
+\begin{tabular}{@{}rll@{\qquad}l@{\qquad}r@{}}
+\toprule
+$K$ & levels behind & $C_K$ & rounded up & $\frac{13}{32}-C_K$\\
+\midrule
+$1$ & none & $3/8$ & $0.37500$ & $1/32$\\
+$2$ & none & $25/64$ & $0.39063$ & $1/64$\\
+$3$ & none; $\{1\}$; $\{2\}$ & $85/216$ & $0.39352$ & $11/864$\\
+$4$ & $\{1\}$; $\{2\}$ & $103/256$ & $0.40235$ & $1/256$\\
+$5$ & $\{2\}$ & $649/1600$ & $0.40563$ & $1/1600$\\
+$6$ & $\{2\}$ & $10529/25920$ & $0.40622$ & $1/25920$\\
+$7$ & $\{2\}$ & $8913/21952$ & $0.40603$ & $5/21952$\\
+$8$ & $\{2\}$ & $1817/4480$ & $0.40559$ & $3/4480$\\
+$9$ & $\{1,4\}$; $\{2,4\}$ & $527/1296$ & $0.40664$ & $-1/2592$\\
+$10$ & $\{1,4\}$; $\{2,4\}$ & $4071/10000$ & $0.40710$ & $-17/20000$\\
+$11$ & $\{1,4\}$; $\{2,4\}$ & $13007/31944$ & $0.40719$ & $-119/127776$\\
+$12$ & $\{2,4\}$ & $433303/1064448$ & $0.40707$ & $-871/1064448$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics{figures/fig_ceilings.pdf}
+\caption{The numbers $C_K$: the largest value of the counting bound $C(J)$ over the $2^K$ layouts with $K$ equal
+levels (Definition~\ref{proofs:def:layout}). Filled: $K\le12$, the values of Table~\ref{tab:levels}. Open:
+$13\le K\le24$, computed in the same way. Dashed: the reference value $\tfrac{13}{32}$ of
+Remark~\ref{rem:proposals}. Left: the bars are the differences $\tfrac{13}{32}-C_K$ for $K=1,3,4,\dots,8$; the
+value of the second proposal of Remark~\ref{rem:proposals} is $\tfrac{13}{32}$ minus their sum.
+Right: $1000\,(C_K-\tfrac{13}{32})$ for $K\ge4$; the difference changes sign between $K=8$ and
+$K=9$, and $C_K$ is not monotone. Dotted: the number $C_\infty=0.40757\ldots$ of
+Proposition~\ref{open:prop:limit}; $\liminf C_K\ge C_\infty$, and equality is not proved.}
+\label{fig:ceilings}
+\end{figure}
+
+Three facts are needed to read Table~\ref{tab:levels}; further ones are in Section~\ref{proofs:ss:levels} of the
+supplement.
+\begin{enumerate}
+\item[\textup{(1)}] \emph{The $C_K$ are not counts.} Each is the limit of the bound of
+Proposition~\ref{prop:twosided} along arrangements of one layout, and that bound registers a repeated sum only
+where a window is overfull (Remark~\ref{rem:blind}). For instance, the arrangement of the layout $K=4$,
+$J=\{2\}$ with $n=960$, each level in the order largest, smallest, second largest, second smallest, \dots, read from the odd block
+outwards, and the odd block
+$1,n-1,3,n-3,\dots$, has $|\Sset(\pi)|=233{,}892<0.2538\,n^2$, against $C_4n^2=370{,}800$.
+\item[\textup{(2)}] \emph{The family is small.} A layout has equal levels, with the higher levels nearer to
+the odd block. The number $C_K$ is not the supremum of the bound over the class of Proposition~\ref{prop:twosided}, that
+class is not known to contain the arrangements with the most sums, and for $n=8$ it does not
+(Supplement, Section~\ref{supp:lower:ceilings}).
+\item[\textup{(3)}] \emph{The number $\frac{13}{32}$ is not a threshold of any result in this paper.} It is the
+reference value of Remark~\ref{rem:proposals}. The difference $\frac{13}{32}-C_K$ is positive for $K\le8$ and
+negative for $9\le K\le24$ (Figure~\ref{fig:ceilings}), and $C_6$ is within $0.00004$ of $\frac{13}{32}$.
+\end{enumerate}
+
+\subsection{The picture behind the proposed value}\label{open:ss:picture}
+
+This subsection collects exact facts about the terms of the sum in the second proposal of
+Remark~\ref{rem:proposals}, the relation to the many-level limit $C_\infty$ of Section~\ref{sec:lower}
+(equations~\eqref{open:eq:three} and Proposition~\ref{open:prop:limit}), and counts of arrangements. For
+$J=\emptyset$ the $K$ levels of Definition~\ref{proofs:def:layout} are the $K$ blocks of
+Example~\ref{lower:ex:blocks}.
+
+\emph{The terms in closed form.} For $K\le3$ the largest value $C_K$ of the counting bound is taken with no level
+behind the odd block, and for $4\le K\le8$ with the level~$2$ alone behind it (Table~\ref{tab:levels}). In both
+cases Proposition~\ref{proofs:prop:levels} applies, in the second case with $w=1$ and $t=0$, and gives
+\[
+  96K^3\Bigl(\frac{13}{32}-C_K\Bigr)=
+  \begin{cases}
+    K^3+2K, & K\le3,\\[1mm]
+    (K-2)^2(K-8)+2(K+4)+\dfrac{54}{K-1}+\dfrac{6}{K-3}, & 4\le K\le8,
+  \end{cases}
+\]
+that is, $3$, $12$, $33$ and $24$, $\tfrac{15}2$, $\tfrac45$, $\tfrac{15}2$, $\tfrac{1152}{35}$. The proposed value
+is $\tfrac{13}{32}$ minus the sum of these numbers divided by $96K^3$, without the term of $K=2$. The polynomial part
+$(K-2)^2(K-8)+2(K+4)=(K-4)(K^2-8K+6)$ vanishes at $K=4$, where only the two fractions remain, $18+6=24$. For $K=9$
+a best layout has the levels $2$ and $4$ behind the block, and $\tfrac{13}{32}-C_9=-\tfrac1{2592}$ is negative.
+
+\emph{Numerical checks and finite-$K$ crossings.} In the continuum problem of Proposition~\ref{open:prop:limit}, a
+numerical search found no value larger than $C_\infty=0.4075776592\ldots$: gradient ascent from twelve starting
+profiles ended at $\varpi^*$ or at its mirror image, except from the profile $\varpi\equiv\tfrac12$, where the first
+variation also vanishes and the value is $\tfrac{19}{48}$. Computed exactly, the bound of $J_K$ is $0.4075763$ at
+$K=240$ and $0.4075772$ at $K=480$; the largest $C_K$ for $K\le24$ is $C_{21}=0.407475\ldots$, and the layout with the
+levels $2,4,6,8,11,14$ behind the block has the bound $0.407530\ldots$ at $K=31$ (Figures~\ref{fig:ceilings}
+and~\ref{fig:chart}). At a finite $K$ the equation of the far crossing in \eqref{open:eq:three} is replaced by the
+two inequalities $\eta_t>0\ge\eta_{t+1}$ between integers, and the formula of
+Proposition~\ref{proofs:prop:levels} uses $t$ and $\eta_t$ as they are. By its definition every $C(J)$ is a
+rational number; the angle $\varphi$ and the two polynomials belong to the limit. In the terms of the proposed value
+even $t$ is absent: for $4\le K\le8$ the far crossing lies in the lowest level, $f_1=1$, and its term is $54/(K-1)$.
+
+\emph{What the arrangements reach.} Figure~\ref{fig:chart} compares the arrangements counted with the curve
+$\tfrac{35}{96}-\tfrac43x^2$, which at $x=1/(8K)$ is the coefficient
+$\tfrac{35}{96}-\tfrac1{48K^2}$ that $c=\tfrac1{32}$ in Question~\ref{q:fixedparity} would give for $K$ blocks.
+The abscissa of an arrangement $\pi$ is its loss among runs of equal length,
+$\xi(\pi)=\bigl(\binom{n+1}2-E(\pi)\bigr)/n^2$ (the ``loss inside lengths'' of the figure). That the $K$ blocks are
+placed at $x=1/(8K)$ is a convention of the figure: $\xi(\pi)$ depends on the odd entries as well (Supplement,
+Section~\ref{s6:ss:reach}). The $108$ marks of the figure are estimates of limits (Section~\ref{proofs:ss:chart}),
+and none of them lies above the curve: each estimate satisfies
+\begin{equation}\label{open:eq:dashed}
+  \frac{|\Sset(\pi)|}{n^2}\;\le\;\frac{35}{96}-\frac43\,\xi(\pi)^2 .
+\end{equation}
+For $\xi(\pi)\ge0.1774$, \eqref{open:eq:dashed} follows from $|\Sset(\pi)|\le E(\pi)$ up to $1/(2n)$; this concerns
+$17$ of the marks. The nine marks nearest to the curve are within $0.0004$ to $0.0015$ of it. The error of the
+estimates is not known, so for the marks near the curve the estimates do not decide whether the inequality holds in
+the limit. One arrangement of the data is not shown. The limit fitted to its three sizes, $0.3615$, would lie
+$0.0060$ above the curve and $0.0047$ above the proposed value; but its counts divided by $n^2$ are not monotone in
+$n$, at nine sizes from $384$ to $4992$ they are at most $0.3547$, which is $0.0068$ below the fitted limit, and at
+each of these sizes the arrangement satisfies \eqref{open:eq:dashed} by at least $0.0010$ (Supplement,
+Section~\ref{s6:ss:reach}). The arrangement of Proposition~\ref{open:prop:snake} has $\xi=\tfrac14$ in the limit.
+Whether \eqref{open:eq:dashed} holds for every permutation, up to $O(1/n)$, we do not know.
+
+\emph{The random level of a shape.} The number $(1+e^{-2})/4$ of a uniformly random permutation
+\cite{Konieczny2015} is the random level of one shape, the straight line. Cut $[1,T]$ into cells, here $64$ equal
+intervals, each split by parity ($128$ cells), and let a cell contain $t$ integers and the sums of $r$ runs. The
+counting bounds of Section~\ref{sec:lower} are of the form $\sum\min(r,t)$, and if the run sums fell into each cell
+independently and uniformly, one would expect $\sum t\,(1-e^{-r/t})$ distinct sums. For a straight line,
+$r/t=2(1-\tau)$ at the fraction $\tau$ of the range, the bound is
+$\tfrac12\int_0^1\min\bigl(2(1-\tau),1\bigr)d\tau=\tfrac38$ and the expected number is
+$\tfrac12\int_0^1(1-e^{-2(1-\tau)})\,d\tau=(1+e^{-2})/4$, in accordance with Konieczny's theorem.
+Table~\ref{tab:random} shows three other shapes: the arrangement is shuffled inside each of sixteen equal stretches
+of positions, which keeps its shape and destroys its fine order. For these four shapes the formula gives the count to
+within $0.001\,n^2$ (more in the supplement, Section~\ref{s6:ss:shapes}).
+
+\begin{table}[ht]
+\centering
+\caption{Shapes at $n=1152$. The three arrangements have the same odd block, of the form of
+Definition~\ref{def:family}(3) with $t=1$ and a table of $8\times36$ cells (Supplement,
+Section~\ref{s6:ss:shapes}); each block or level is in the order of Definition~\ref{def:family}. A cell contains $t$ integers and the sums of $r$ runs, and a shuffle permutes the entries inside each of
+sixteen equal stretches of positions. Columns: the
+bound $\sum\min(r,t)$, as a mean over the shuffles; the exact count of the arrangement itself; the count of the
+arrangement shuffled inside sixteen stretches (its random level) and the prediction $\sum t(1-e^{-r/t})$, both
+as means over the shuffles. All divided by $n^2$.}\label{tab:random}
+\setlength{\tabcolsep}{4pt}%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+shape & bound & arrangement & random level & predicted\\
+\midrule
+straight line (uniformly random) & $0.376$ & & $0.285$ & $0.284$\\
+one block of even entries, then the odd block & $0.375$ & $0.2996$ & $0.277$ & $0.277$\\
+two blocks, then the odd block & $0.391$ & $0.3549$ & $0.287$ & $0.287$\\
+eight levels, level $2$ behind the odd block & $0.406$ & $0.3153$ & $0.294$ & $0.293$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{More levels.} The bounds $C_K$ are larger for every $K\ge3$ than for $K=2$, but the arrangements with many
+levels that we counted have fewer sums than those with two blocks. Of three arrangements with $n=1152$ and the
+same odd block, the even entries in two blocks, in eight and in nine levels, the first loses $0.0003\,n^2$ sums
+between the readings $2\pi+1$ and $\pi$, the other two lose $0.046\,n^2$ and $0.063\,n^2$
+(Table~\ref{tab:readings} of the supplement). Only the arrangement with two blocks keeps its count in the reading
+$\pi$, where runs of all lengths are compared by their sums.
+
+\emph{What would decide the proposal.} No theorem says where arrangements with more sums than the proposed value
+would lie. Theorem~\ref{thm:corner} confines only the permutations with more than $0.43745\,n^2$ sums, and the largest
+values of the bounds of Section~\ref{sec:lower} for arrangements with the even entries at the ends ($\tfrac{19}{48}$,
+and the $C_K$) are above the proposed value, so these bounds do not exclude a larger count. Arrangements in pairs of
+constant sum have at most $n^2/3+n$ sums (Proposition~\ref{crit:prop:third}), and all known arrangements with more
+than $n^2/3$ sums have fixed parity.
+
+\subsection{A chart of the constructions and of the proposal}\label{proofs:ss:chart}
+
+Figure~\ref{fig:chart} places the second proposal of Remark~\ref{rem:proposals} among the arrangements counted.
+The list at its top left gives the values $V_K$ defined below; $V_1,\dots,V_8$ are the stages of the sum of the
+proposal and not upper bounds. The label ``the family of the lower bound'' points to the mark of the family of
+Theorem~\ref{thm:lower}; ``chain'' is the chain of Definition~\ref{def:chain}, and ``second arrangement'' the
+arrangement of that name in Section~\ref{crit:ss:sparse}. Three further marks carry a name: the increasing
+arrangement, a uniformly random permutation, and the arrangement $1,n,2,n-1,\dots$ of
+Proposition~\ref{open:prop:snake}.
+
+\begin{figure}[p]
+\centering
+\rotatebox{90}{\begin{minipage}{0.97\textheight}
+\centering
+\includegraphics[width=0.94\linewidth]{figures/chart_upper.pdf}
+\caption{The second proposal of Remark~\ref{rem:proposals} among the arrangements counted, upper panel. \emph{Floor:} for an arrangement $\pi$ of $1,\dots,n$, the ``loss inside lengths''
+$\bigl(\binom{n+1}2-E(\pi)\bigr)/n^2$ and the ``meetings across lengths''
+$\bigl(E(\pi)-|\Sset(\pi)|\bigr)/n^2$, with $E$ as in Definition~\ref{def:S}; their sum is
+$\tfrac12+\tfrac1{2n}-|\Sset(\pi)|/n^2$. \emph{Marks:} $108$ arrangements. \emph{Orange:} the points
+$K=1,\dots,8$, which stand for the stages of the sum of the proposal, a point $K=0$, which stands for no
+arrangement, and the planes that join them; neither the values of these points nor their places on the floor
+are derived. The green curve and the
+height, hue, shape and size of a mark are defined in the text.}
+\label{fig:chart}
+\end{minipage}}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\rotatebox{90}{\begin{minipage}{0.97\textheight}
+\centering
+\includegraphics[width=0.9\linewidth]{figures/chart_lower.pdf}
+\addtocounter{figure}{-1}
+\caption{(continued) Lower panels. Both show the counting bound
+$C(J)$ of Definition~\ref{proofs:def:layout} for $K\le32$ and eight sets $J$ of levels behind the odd block. \emph{Right:} $C(J)$ against $K$, one
+curve for each set. \emph{Left:} the same values as heights over the floor $(\theta,a)$ defined in the text. The
+top line $0.40757\ldots$ and the marked point $(0.47470\ldots,0.20781\ldots)$ are the number $C_\infty$ and the
+point $(\theta,a)$ of Proposition~\ref{open:prop:limit}. A numbered dot marks the set that is best among the eight for that
+$K$; for every $K\le20$ it attains $C_K$, for $K=24$ it does not (see the text), and for $K=32$ this is not known.}
+\label{fig:chart:lower}
+\end{minipage}}
+\end{figure}
+
+\paragraph{How to read the chart.}
+\emph{Upper panel} (Figure~\ref{fig:chart}). It is a three-dimensional scatter plot seen from one side. Its
+floor has the two coordinates of the caption, $x=\xi(\pi)$ (Section~\ref{open:ss:picture}) and
+$y=\bigl(E(\pi)-|\Sset(\pi)|\bigr)/n^2$; a point $(x,y)$ of the floor stands for the count
+$|\Sset(\pi)|=(\tfrac12-x-y)\,n^2+O(n)$, and the corner is the trivial bound.
+
+\emph{The orange points and planes.} Let $V_0=\tfrac18$, $V_1=V_2=\tfrac38=C_1$, and
+$V_K=V_{K-1}-(\tfrac{13}{32}-C_K)$ for $3\le K\le8$, with $C_K$ as in Table~\ref{tab:levels}. These are the values
+printed on the panel, and $V_8$ is the value proposed in Remark~\ref{rem:proposals}. The point $K\ge1$ stands at
+$x=1/(8K)$, $y=\tfrac12-V_K-x$, and the point $K=0$ at $(\tfrac38,0)$. Each orange plane stands on the segment
+that joins the points of two consecutive $K$; its height carries no information, and neither does the height of
+the green hatched surface that stands on the green curve. The point $K=0$ stands for no
+arrangement. The
+dashed black segment joins the corner to the point $K=2$, the nearest of the nine to the corner (distance
+$0.088388$).
+
+\emph{The green curve} is $y=(5-8x)(1-8x)/48$. At $x=1/(8K)$ this is $\tfrac12-C(\emptyset)-x$, where
+$C(\emptyset)=\tfrac{19}{48}-\tfrac1{48K^2}$ is the bound for $K$ levels with none behind the odd block
+(Proposition~\ref{proofs:prop:levels}\textup{(a)}). The dashed green curve is the same curve moved by the
+$\tfrac1{32}$ of Question~\ref{q:fixedparity}, which is not proved; it is the curve of \eqref{open:eq:dashed}. The
+green points with $K<1$ are the formula read at a $K$ that is not an integer, and for $\tfrac18<x<\tfrac58$ the
+solid curve lies below the floor.
+
+\emph{The marks.} There are $108$: $75$ constructions, $32$ randomised versions of them, and the
+family of Theorem~\ref{thm:lower}, which is the large yellow star with the label ``the family of the lower
+bound''. One
+arrangement of the data is left out (Section~\ref{open:ss:picture}). For each, the two floor coordinates were counted exactly at up to
+three sizes $256\le n\le2432$ (for most near $300$, $600$ and $1200$) and extrapolated by a least-squares fit of
+$a+b/n$; an arrangement that was given to the program as one permutation, such as the arrangement with two
+blocks of Table~\ref{tab:readings} of the supplement, was counted at that size
+only and stands at its two values for that size; the count for which its place stands is then
+$|\Sset(\pi)|/n^2-1/(2n)$. The error of the extrapolation is not known (Section~\ref{open:ss:picture}), so the
+second decimal of a mark may be uncertain. The star is placed at
+$x+y=\tfrac12-\cmaxlow$, with the ratio $x:y$ of the arrangement with two blocks of Table~\ref{tab:readings} of the supplement.
+\emph{Height of a mark:} for $k=1,\dots,17$ let $X_k(\pi)=\bigl(E(\pi)-|\Sset(6\pi+k)|\bigr)/n^2$, where $6\pi+k$ is the
+sequence of the values $6\pi(i)+k$ (after division by $\gcd(6,k)$ these are values $A\pi+B$ of
+Definition~\ref{def:S} with $A\in\{1,2,3,6\}$); the height is the mean over $k$ of $X_k(\pi)/X_k(\rho)$, with
+$\rho$ one fixed random permutation of $1,\dots,1200$ and $\pi$ at one size between $1024$ and $1536$. The
+dashed line at height $1$ is the random permutation, and heights above $1.4$ are drawn at $1.4$.
+\emph{Hue:} half the spread $W(\pi)$ of Section~\ref{open:ss:scale}, divided by $n$, on a logarithmic scale.
+\emph{Shape:} among the pairs of runs with equal sum, separately for odd and for even sums, the proportion of
+pairs whose two runs start at prefix sums of the same parity minus the proportion of the other pairs; the seven
+classes of the legend are ranges of these two numbers.
+\emph{Size:} $\tfrac12+\tfrac1{2n}-n^{-2}\sum\min(r,t)$, the sum being over $64$ cells (thirty-two equal
+intervals of $[1,n(n+1)/2]$, each split by parity), where $r$ is the number of runs with sum in the cell and
+$t$ the number of integers in it.
+A full purple ring marks an arrangement whose adjacent pairs were shuffled inside each of sixteen equal stretches
+of positions, a dashed purple ring one whose entries were shuffled freely inside each stretch (the marks on the
+two lines described next carry a ring in the hue of their line); the formula
+$\sum t(1-e^{-r/t})$ of Section~\ref{open:ss:picture} is for the dashed rings. The blue-green line joins the chain
+of Definition~\ref{def:chain} and three variants of it, and the brown line joins the second arrangement of
+Section~\ref{crit:ss:sparse} and five variants of it; the variants are not discussed here.
+
+\emph{What the marks say.} All $108$ marks lie beyond the green curve, by at least $0.03168$ in $y$, and
+so beyond the dashed curve. The least value of $x+y$ among them is $0.14517$, that of the family of Theorem~\ref{thm:lower}, against
+$\tfrac12-V_8=0.14320$: the mark with the largest count is $0.00197\,n^2$ below $V_8\,n^2$. So the marks do not
+disprove the proposed value, nor distinguish it from a larger one or from one smaller by less than $0.00197$.
+
+\emph{Lower panels} (Figure~\ref{fig:chart}, continued). The eight sets $J$ are $\emptyset$, $\{2\}$,
+$\{2,4\}$, $\{2,4,6\}$, $\{2,4,7\}$, $\{2,4,6,9\}$, $\{2,3,5,7,10\}$ and $\{2,4,6,8,11,14\}$, each for
+$\max J<K\le32$. In the right panel the bars are $\tfrac{13}{32}-C_K$ for $K\le8$; the bar of $K=2$, dashed, is
+not counted in the proposal. The vertical scale of both panels is logarithmic in $C_\infty-C+3\cdot10^{-5}$,
+where $C_\infty=0.40757\ldots$ is the top line. In the left panel the layout $(K,J)$ stands at
+$\theta=(\max J-\tfrac12)/K$, $a=(f-\tfrac12)/K$,
+where $f$ is the level of the far crossing, the level $f_{t+1}$ of Proposition~\ref{proofs:prop:levels} (for
+$J=\emptyset$, $\theta=0$ and $f=1$; where no such level exists, which happens for $40$ of the $204$ pairs
+$(K,J)$, the chart uses the highest level in front; for these $40$ pairs the closed formula of the proposition
+does not apply, and $C(J)$ was computed from Definition~\ref{proofs:def:layout}). For a fixed $J$ and a fixed $f$
+both coordinates are proportional to $1/K$, so the layouts lie on a ray from the corner. The green curve is the
+ellipse $2\theta^2+4(a-\tfrac38)^2=\tfrac9{16}$, and the dashed curve is
+$r^2-r+\tfrac\theta3+\tfrac a6=0$ with $r=\tfrac53\theta+\tfrac56a-\theta^2$; these are the relations
+\eqref{open:eq:three} of Section~\ref{sec:lower}, and the marked point is their common point with $0.3<\theta<0.5$,
+given there; the arc at the corner marks the angle $\varphi$ of that section.
+A numbered dot marks the best of the eight sets for its $K$. For $K=24$ this set does not attain $C_K$, the
+maximum over all $2^K$ layouts: the value $C_{24}=\tfrac{101377}{248832}=0.4074114\ldots$ is attained by
+$\{2,4,6,8,11\}$, while the marked set $\{2,3,5,7,10\}$ gives $\tfrac{2635649}{6469632}=0.4073877\ldots$.

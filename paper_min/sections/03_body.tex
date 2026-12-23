@@ -1,0 +1,867 @@
+% 03_body.tex -- written by assemble.py from source_v3/04_minimum.tex and source_v3/S_sec4.tex. Do not edit by hand:
+% change assemble.py and run it again.
+\section{One-step extensions and the lower bound}\label{min:sec:lower}
+
+A run and the same run extended by one entry have sums that differ by that entry. If the entries are distinct,
+this one fact gives the order $n^{3/2}$, and the two sums need not be sought in the same set.
+
+\begin{lemma}[One-step extensions, after Solymosi {\cite{Solymosi2005}}\,\leanokw]\label{lem:extension}
+Let $P_0<P_1<\dots<P_n$ be real numbers whose gaps $P_i-P_{i-1}$, $1\le i\le n$, are pairwise distinct. Let $E$ be
+a set of pairs $(j,i)$ with $0\le j<i\le n$, let $r$ be the number of different $j$ that occur in $E$, and let
+$U$ and $V$ be finite sets of real numbers such that $P_{i-1}-P_j\in U$ and $P_i-P_j\in V$ for every $(j,i)\in E$.
+Then
+\[
+  |E|\,\bigl(|E|+1\bigr)\;\le\;2\,r\,|U|\,|V| .
+\]
+\end{lemma}
+
+In a picture: each pair of $E$ is an arrow on the real line from a point $u\in U$ to a point $v\in V$. Its length
+is a gap, and the arrows with the same $j$ follow one another without overlap.
+
+\begin{proof}
+We may assume that $E$ is not empty. For $(j,i)\in E$ put $u=P_{i-1}-P_j$ and $v=P_i-P_j$, and let $w(j,i)$ be
+the number of elements of $V$ in $(u,v]$. Then $w(j,i)\ge1$, because $v\in V$.
+
+\emph{The pair $(u,v)$ determines $(j,i)$.} The difference $v-u=P_i-P_{i-1}$ determines $i$, because the gaps
+are distinct, and then $P_j=P_{i-1}-u$ determines $j$.
+
+\emph{A lower bound for $\sum w$.} If $w(j,i)=t$, then $v$ is the $t$-th smallest element of $V$ that exceeds
+$u$; so $u$ and $t$ determine $v$ and hence $(j,i)$. So at most $|U|$ pairs of $E$ have $w=t$, and at most
+$t\,|U|$ have $w\le t$. List the numbers $w(j,i)$ in non-decreasing order. If the $m$-th of them is $t$, then at
+least $m$ pairs have $w\le t$, so $m\le t\,|U|$. Hence the $m$-th number is at least $m/|U|$, and
+\[
+  \sum_{(j,i)\in E}w(j,i)\;\ge\;\sum_{m=1}^{|E|}\frac{m}{|U|}\;=\;\frac{|E|\,(|E|+1)}{2\,|U|}.
+\]
+
+\emph{An upper bound for $\sum w$.} For a fixed $j$ the intervals $(P_{i-1}-P_j,\;P_i-P_j]$, $j<i\le n$, are
+pairwise disjoint, so the numbers $w(j,i)$ with this $j$ add up to at most $|V|$. Summing over the $r$ values of
+$j$ gives $\sum w\le r\,|V|$. Comparing the two bounds proves the lemma.
+\end{proof}
+
+\begin{theorem}[{Solymosi \cite[Theorem~1]{Solymosi2005}; for permutations, Konieczny
+\cite[Proposition~6.1]{Konieczny2015}}\,\leanokw]\label{thm:minlower}
+Let $n\ge1$, let $v_1,\dots,v_n$ be distinct positive integers, and let $s$ be the number of distinct run sums of
+$(v_1,\dots,v_n)$. Then
+\[
+  8\,s^{2}\;\ge\;(n+1)(n^{2}+n+2).
+\]
+In particular $g(n)>(n+1)\sqrt{n/8}$ and $\godd(n)>(n+1)\sqrt{n/8}$ for every $n\ge1$.
+\end{theorem}
+
+\begin{proof}
+The prefix sums satisfy $P_0<P_1<\dots<P_n$ and have distinct gaps $v_i$. Let $D$ be the set of run sums, so
+$s=|D|$. Apply Lemma~\ref{lem:extension} to the set $E$ of all $n(n+1)/2$ pairs $(j,i)$ with $0\le j<i\le n$, with $V=D$ and
+$U=(D\cup\{0\})\setminus\{\max D\}$. This is allowed: $P_{i-1}-P_j$ is $0$ or a run sum, and it is smaller than
+$P_i-P_j\le\max D$. Here $|U|=|V|=s$ and $r=n$, so $|E|\,(|E|+1)\le2ns^{2}$, and
+$|E|\,(|E|+1)=n(n+1)(n^{2}+n+2)/4$. The last
+assertion follows from $n^{2}+n+2>n(n+1)$, since the values $\pi(i)$ and $2\pi(i)+1$ are distinct
+positive integers.
+\end{proof}
+
+Compared with \cite[Proposition~6.1]{Konieczny2015} only the constant changes ($1/\sqrt8$ in place of
+$1/(4\sqrt2)$). The constant $1/\sqrt8$ is implicit in Solymosi's proof and is made explicit here;
+Lemma~\ref{lem:extension} is his argument with two target sets and a subfamily of pairs. The formal versions are
+weaker, with the constant $\tfrac14$ in the theorem (Appendix~\ref{app:formal}). The proof of the lemma also gives
+$|A+B|>(|A|-1)\sqrt{|B|/2}$ for every finite non-empty set $A$ with distinct consecutive differences and every
+finite non-empty set $B$ of real numbers; and for the runs of even
+length, with the sums of
+the runs of odd and of even length as the two target sets, the lemma cannot be improved by more than a constant
+factor (Remarks~\ref{rem:twosets} and~\ref{rem:sharp} below).
+
+For Solymosi's theorem \cite[Theorem~1]{Solymosi2005} see also \cite[Theorem~1]{RSSS2020}, which supersedes
+\cite{Solymosi2005}, and, read as a bound for the number of distinct consecutive
+differences, \cite[Theorem~1]{BGS2017}. By a construction of Ruzsa, given
+in \cite[Section~4]{Solymosi2005} and \cite[Section~3]{RSSS2020}, the theorem is best possible up to the constant
+when $|A|=|B|$. The proof of \cite[Theorem~1]{Solymosi2005} gives
+$|A+B|>\tfrac12(|A|-1)(\sqrt{2|B|}-1)$ for $|A|,|B|\ge3$. Applied to
+the set $A$ of the $n+1$ prefix sums and to $B=-A$, for which $|A+B|=2s+1$, that inequality gives, for $n\ge2$,
+$s>n\sqrt{(n+1)/8}-n/4-\tfrac12$: the order $n^{3/2}$ with the same leading constant $1/\sqrt8$.
+Theorem~\ref{thm:minlower} improves on it by a term of order $n$ only. So neither the statement for two sets,
+nor the constant, nor Lemma~\ref{lem:extension} is claimed as new. The inequality of Lemma~\ref{lem:extension}, with the
+product $|U|\,|V|$ of two target sets, is not stated in
+\cite{Solymosi2005,RSSS2020,BGS2017,RuzsaSolymosi2022}. The formal version of the lemma has a rounding parameter in
+place of the product form and gives $|E|^{2}<4(n-1)\,|U|\,|V|$, and that of the theorem is $n^{2}(n-1)<16s^{2}$ for
+$n\ge3$ (Appendix~\ref{app:formal}). Korsky's announcement and the note under it are
+described in Section~\ref{sec:intro}.
+
+\emph{Small $n$.} The inequality of Theorem~\ref{thm:minlower} is stronger than the elementary bound
+$s\ge2n-1$ only from $n=29$ on (for that bound let $v_k$ be the largest entry: the other $n-1$ entries are
+smaller than $v_k$, and the $n$ runs $v_k$;\ $v_k,v_{k+1}$;\ \dots;\ $v_k,\dots,v_n$;\ $v_{k-1},\dots,v_n$;\ \dots;\
+$v_1,\dots,v_n$ have strictly increasing sums, all at least $v_k$),
+and at $n=8$ it gives $s\ge10$, where $g(8)=20$ and $\godd(8)=25$ by enumeration of all permutations.
+
+\begin{remark}[The lemma for two sets, after Solymosi {\cite{Solymosi2005}}]\label{rem:twosets}
+The proof of Lemma~\ref{lem:extension} uses the numbers $-P_j$ only as translates. Let $a_0<a_1<\dots<a_n$ be
+real numbers whose differences $a_i-a_{i-1}$, $1\le i\le n$, are pairwise distinct, and put
+$A=\{a_0,\dots,a_n\}$. Let $B$ be a finite set of real numbers, let $E$ be a set of pairs $(\beta,i)$ with
+$\beta\in B$ and $1\le i\le n$, let $r$ be the number of different $\beta$ that occur in $E$, and let $U$ and
+$V$ be finite sets of real numbers such that $a_{i-1}+\beta\in U$ and $a_i+\beta\in V$ for every
+$(\beta,i)\in E$. Then
+\[
+  |E|\,\bigl(|E|+1\bigr)\;\le\;2\,r\,|U|\,|V| ,
+\]
+by the same proof, word for word, with $a_i$ in place of $P_i$ and $\beta$ in place of $-P_j$: the pair
+$(u,v)=(a_{i-1}+\beta,\,a_i+\beta)$ determines $i$ through $v-u$ and then $\beta=u-a_{i-1}$, and for a fixed
+$\beta$ the intervals $(a_{i-1}+\beta,\;a_i+\beta]$, $1\le i\le n$, are pairwise disjoint.
+Lemma~\ref{lem:extension} is the case in which $A$ is the set of prefix sums, $B=-A$, and $E$ consists of pairs
+$(-a_j,i)$ with $j<i$.
+
+Take for $E$ all $n\,|B|$ pairs, $V=A+B$ and $U=(A+B)\setminus\{\max(A+B)\}$; this is allowed because
+$a_{i-1}+\beta<a_i+\beta\le\max(A+B)$. Here $r=|B|$, and the inequality becomes
+\[
+  2\,|A+B|\,\bigl(|A+B|-1\bigr)\;\ge\;\bigl(|A|-1\bigr)\bigl((|A|-1)\,|B|+1\bigr),
+  \qquad\text{hence}\qquad
+  |A+B|\;>\;\bigl(|A|-1\bigr)\sqrt{|B|/2}
+\]
+for every finite non-empty set $A$ with distinct consecutive differences and every finite non-empty set $B$ of
+real numbers. This is Solymosi's theorem \cite[Theorem~1]{Solymosi2005} with the leading constant $1/\sqrt2$ of
+his proof and without the term $-\tfrac12(|A|-1)$; the argument is his.
+\end{remark}
+
+\begin{remark}[Two target sets: an example in which the lemma cannot be improved by more than a
+constant]\label{rem:sharp}
+Let $n\ge2$, and let $U$ and $V$ be the sets of sums of the runs of odd length and of even length of a sequence
+of $n$ distinct positive integers. The pairs $(j,i)$ with $i-j$ even and $i\le n$ number
+$\lfloor n^{2}/4\rfloor\ge(n^{2}-1)/4$, involve at most $n-1$ different $j$, and satisfy $P_{i-1}-P_j\in U$ and
+$P_i-P_j\in V$. So Lemma~\ref{lem:extension} gives
+\[
+  |U|\cdot|V|\;>\;\frac{(n-1)(n+1)^{2}}{32}.
+\]
+Now let $n$ be even and take the arrangement $1,n,2,n-1,\dots,n/2,n/2+1$. The sums of two adjacent entries are
+alternately $n+1$ and $n+2$, so $V=\{m(n+1):1\le m\le n/2\}\cup\{m(n+2):1\le m<n/2\}$ has at most $n-1$
+elements, and $|U|$ is at most the number $n^{2}/4+n/2$ of runs of odd length. Hence
+$|U|\,|V|\le(n-1)\,n(n+2)/4<(n-1)(n+1)^{2}/4$, which is $8$ times the lower bound. So, as a statement about two
+sets, the lemma cannot be improved by more than a constant factor for this family of pairs. For one target set
+and translates that have nothing to do with $A$ the corresponding fact is known: Ruzsa's construction
+\cite[Section~4]{Solymosi2005}, \cite[Section~3]{RSSS2020} gives sets $A$ with distinct consecutive differences
+and sets $B$ with $|B|=|A|=k$ and $|A+B|=O(k^{3/2})$, and by \cite[Theorem~10]{RuzsaSolymosi2022} the set $B$ can
+be chosen with distinct consecutive differences as well. In those examples $B$ is not $-A$. The example above is
+of another kind: the translates are the prefix sums themselves, the pairs are the runs of even length, and the
+two target sets are different. The example does not concern
+the family of all pairs used in the proof of Theorem~\ref{thm:minlower}, where the two sets coincide up to
+one element; whether that coincidence can be used is part of Question~\ref{q:exponent}. When all
+entries are odd, as for the values $2\pi(i)+1$, the sets $U$ and $V$ are the odd and the even run sums.
+\end{remark}
+
+\section{Digit-additive permutations}\label{min:sec:digit}
+
+The permutations of this subsection interleave small entries $x_j$ and large entries $y_j$
+so that $x_j+y_j$ is nearly constant, the deviation being governed by the digits of $j$ in a fixed base $b$. For
+$b=3$ and $n=18$ the permutation defined below is
+\[
+  9,\,10,\;\,7,\,11,\;\,8,\,12,\;\,3,\,16,\;\,1,\,17,\;\,2,\,15,\;\,6,\,13,\;\,4,\,14,\;\,5,\,18 ,
+\]
+with pair sums $19,18,20,\ 19,18,17,\ 19,18,23$. The prefix sum before pair number $j$ is then a sum of one term
+for each base-$3$ digit of $j$, so a difference of two such prefix sums depends only on the pairs of digits,
+through elements of a small table.
+
+\begin{definition}\label{def:digit}
+Let $b\ge2$ and $k\ge1$. A \emph{pattern} in base $b$ is a pair $(\rho,e)$, where $\rho$ is a bijection of
+$\{0,\dots,b-1\}$ and $e$ is a bijection from $\{0,\dots,b-2\}$ onto $\{1,\dots,b-1\}$; we write
+$\rho=(\rho(0),\dots,\rho(b-1))$ and $e=(e(0),\dots,e(b-2))$. For $0\le j<b^{k}$ write
+$j=\sum_{i=0}^{k-1}j_i b^{i}$ with digits $0\le j_i<b$, and let $t=t(j)$ be the number of consecutive digits equal
+to $b-1$ at the low end of $j$ (so $t=k$ only for $j=b^{k}-1$). Put
+\[
+  x_j=1+\sum_{i=0}^{k-1}\rho(j_i)\,b^{i},
+  \qquad
+  y_j=\begin{cases}
+     2b^{k}-b^{t+1}+e(j_t)\,b^{t}-\displaystyle\sum_{i=t+1}^{k-1}\rho(j_i)\,b^{i}, & t<k,\\[2mm]
+     2b^{k}, & t=k.
+  \end{cases}
+\]
+The \emph{digit-additive sequence} of the pattern at level $k$ is
+$\bigl(x_0,y_0,x_1,y_1,\dots,x_{b^{k}-1},y_{b^{k}-1}\bigr)$, of length $n=2b^{k}$. For a digit $d$ put
+$p(d)=\sum_{u<d}\bigl(\rho(u)+e(u)\bigr)$ and $q(d)=p(d)+\rho(d)$. The \emph{tables} of the pattern are the sets
+of integer pairs
+\[
+  T_{1}=\bigl\{\bigl(d'-d,\;p(d')-p(d)\bigr)\bigr\},\qquad
+  T_{2}=\bigl\{\bigl(d'-d,\;q(d')-q(d)\bigr)\bigr\},\qquad
+  T_{3}=\bigl\{\bigl(d'-d,\;q(d')-p(d)\bigr)\bigr\},
+\]
+each taken over all $b^{2}$ pairs $(d,d')$ of digits. They depend on the pattern and not on $k$.
+\end{definition}
+
+The example above is the pattern $\rho=(2,0,1)$, $e=(1,2)$ in base $3$ at level $2$; at level $1$ it gives
+$3,4,1,5,2,6$. Here $p=(0,3,5)$ and $q=(2,3,6)$, and the nine pairs of digits give
+\begin{equation}\label{min:eq:T3}
+  T_3=\{(0,0),\,(0,1),\,(0,2),\,(-1,-1),\,(-1,-2),\,(-2,-3),\,(1,3),\,(2,6)\},
+\end{equation}
+eight elements, because $(d,d')=(0,1)$ and $(1,2)$ both give $(1,3)$. Likewise $|T_1|=|T_2|=7$.
+
+The construction of Definition~\ref{def:digit} is the product construction for sets with a small difference
+set, made compatible with the requirement that the gaps be $1,\dots,n$.
+
+\begin{theorem}[\leanokw]\label{thm:digit}
+Let $(\rho,e)$ be a pattern in base $b\ge2$, let $k\ge1$, and let $\pi$ be its digit-additive sequence, of length
+$n=2b^{k}$.
+\begin{enumerate}
+\item[\textup{(i)}] $\pi$ is a permutation of $1,\dots,n$.
+\item[\textup{(ii)}] The number $E(\pi)$ of different pairs $(\text{length},\text{sum})$ of runs of $\pi$
+(Definition~\ref{def:S}) is at most
+\[
+  \frac{|T_1|^{k}-1}{2}+\frac{|T_2|^{k}-1}{2}+|T_3|^{k}+2b^{k}.
+\]
+Consequently, for all integers $a\ge1$ and $c\ge0$, the sequence $(a\pi(i)+c)_{1\le i\le n}$ has at most that many
+distinct run sums.
+\item[\textup{(iii)}] For $b=3$, $\rho=(2,0,1)$, $e=(1,2)$ this gives, for every $k\ge1$,
+\[
+  g(2\cdot3^{k})\;\le\;8^{k}+7^{k}+2\cdot3^{k}-1
+  \qquad\text{and}\qquad
+  \godd(2\cdot3^{k})\;\le\;8^{k}+7^{k}+2\cdot3^{k}-1 .
+\]
+\end{enumerate}
+In particular $g(n)$ and $\godd(n)$ are $O(n^{\log_3 8})$ along $n=2\cdot3^{k}$, where $\log_3 8<1.8928$.
+\end{theorem}
+
+\begin{proof}
+Write $B=b^{k}$ and $K=2B-b+1$.
+
+\emph{Permutation.} The map $j\mapsto x_j-1$ applies $\rho$ to each digit, so $j\mapsto x_j$ is a bijection from
+$\{0,\dots,B-1\}$ onto $\{1,\dots,B\}$. For $t(j)=t<k$ the number
+$2B-y_j=\bigl(b-e(j_t)\bigr)b^{t}+\sum_{i>t}\rho(j_i)b^{i}$ has its $t$ lowest digits equal to $0$, digit number
+$t$ equal to $b-e(j_t)\in\{1,\dots,b-1\}$, and higher digits $\rho(j_i)$. The $j$ with $t(j)=t$ are those with
+$j_i=b-1$ for $i<t$ and $j_t\le b-2$, the higher digits being free. Since $e$ and $\rho$ are bijections,
+$j\mapsto2B-y_j$ maps them bijectively onto the integers in $[1,B-1]$ with exactly $t$ zero digits at the low end.
+Taking all $t<k$ together, $j\mapsto y_j$ maps $\{0,\dots,B-2\}$ bijectively onto $\{B+1,\dots,2B-1\}$, and
+$y_{B-1}=2B$.
+
+\emph{Prefix sums.} For $0\le j<B$ let $F(j)=\sum_{i<j}(x_i+y_i)$ and $G(j)=F(j)+x_j$; these are the prefix sums
+$P_{2j}$ and $P_{2j+1}$ of $\pi$. We claim that
+\begin{equation}\label{smin:eq:prefix}
+  F(j)=\sum_{i=0}^{k-1}b^{i}\bigl(j_iK+p(j_i)\bigr),
+  \qquad
+  G(j)=1+\sum_{i=0}^{k-1}b^{i}\bigl(j_iK+q(j_i)\bigr)
+  \qquad(0\le j<B).
+\end{equation}
+The identity for $G$ follows from the one for $F$ and the definition of $x_j$. The identity for $F$ holds at
+$j=0$, since $p(0)=0$. Let $j\le B-2$, $t=t(j)$ and $d=j_t$. Passing from $j$ to $j+1$ changes digit number $t$
+from $d$ to $d+1$ and the $t$ lower digits from $b-1$ to $0$, so the right-hand side grows by
+$b^{t}\bigl(K+\rho(d)+e(d)\bigr)-\bigl((b-1)K+p(b-1)\bigr)\sum_{i<t}b^{i}$. Since $\rho$ and $e$ are bijections,
+$p(b-1)=b(b-1)-\rho(b-1)$, hence $(b-1)K+p(b-1)=(b-1)(2B+1)-\rho(b-1)$. As $(b-1)\sum_{i<t}b^{i}=b^{t}-1$, the
+growth equals
+\[
+  2B+1-b^{t+1}+b^{t}\bigl(\rho(d)+e(d)\bigr)+\rho(b-1)\sum_{i<t}b^{i}.
+\]
+This is $x_j+y_j$, because the digits of $j$ below $t$ are $b-1$ and the terms with $i>t$ cancel between $x_j$
+and $y_j$.
+
+\emph{Counting.} For $m=1,2,3$ let $Z_m=T_m+bT_m+\dots+b^{k-1}T_m$ be the set of all points
+$\sum_{i<k}b^{i}\tau_i\in\Z^{2}$ with $\tau_0,\dots,\tau_{k-1}\in T_m$; thus $|Z_m|\le|T_m|^{k}$. Let
+$\Phi(\delta,\varepsilon)=(2\delta,\;K\delta+\varepsilon)$. For $0\le j,j'<B$ put $h=j'-j$,
+$\delta_i=j'_i-j_i$ and
+\[
+  z_1=\sum_{i<k}b^{i}\bigl(\delta_i,\;p(j'_i)-p(j_i)\bigr),\quad
+  z_2=\sum_{i<k}b^{i}\bigl(\delta_i,\;q(j'_i)-q(j_i)\bigr),\quad
+  z_3=\sum_{i<k}b^{i}\bigl(\delta_i,\;q(j'_i)-p(j_i)\bigr),
+\]
+so that $z_m\in Z_m$ and $\sum_i b^{i}\delta_i=h$. By \eqref{smin:eq:prefix},
+\begin{equation}\label{min:eq:kinds}
+  (2h,\,F(j')-F(j))=\Phi(z_1),\;\;
+  (2h,\,G(j')-G(j))=\Phi(z_2),\;\;
+  (2h+1,\,G(j')-F(j))=(1,1)+\Phi(z_3).
+\end{equation}
+Exactly $2B$ runs end at the last position. Every other run lies between two of the prefix sums $F(j)$, $G(j)$.
+If it lies between $F(j)$ and $F(j')$, $j<j'$, its pair $(\text{length},\text{sum})$ is $\Phi(z_1)$, and the
+point $z_1\in Z_1$ has a positive first coordinate. Now $T_1$ contains $(0,0)$ and is closed under negation, and
+so is $Z_1$; of $z$ and $-z$ at most one has a positive first coordinate, so there are at most
+$(|Z_1|-1)/2\le(|T_1|^{k}-1)/2$ such points. The same holds for the runs between $G(j)$ and $G(j')$, with $Z_2$.
+Finally, $(1,1)+\Phi(z_3)$ is the pair $(\text{length},\text{sum})$ of the run between $F(j)$ and $G(j')$ if
+$j\le j'$, and it is minus the pair of the run between $G(j')$ and $F(j)$ if $j'<j$. So the runs of this third
+kind give at most one pair for each point of $Z_3$, that is, at most $|Z_3|\le|T_3|^{k}$ pairs. Adding the four
+contributions gives the bound for pairs. A run of $(a\pi(i)+c)$ of length $\ell$ whose entries $\pi(i)$ have sum
+$\sigma$ has sum $a\sigma+c\ell$ (compare Lemma~\ref{lem:readings}), so the number of pairs bounds the number of
+distinct run sums. This proves (ii), and (iii) follows with $|T_1|=|T_2|=7$, $|T_3|=8$, applied to the values
+$\pi(i)$ and $2\pi(i)+1$.
+\end{proof}
+
+For the permutation of Theorem~\ref{thm:digit}\textup{(iii)} the bound of the theorem is $20$, $130$, $908$ for
+$k=1,2,3$ ($n=6,18,54$), where the number of
+runs is $21$, $171$, $1485$. The bound of Proposition~\ref{prop:recursion} is $20$, $126$, $840$, $5838$,
+$41448$ for $k=1,\dots,5$. Direct enumeration gives
+$19$, $116$, $779$, $5468$, $39227$ pairs $(\text{length},\text{sum})$ and $15$, $96$, $678$, $4950$, $36491$
+distinct run sums of $\pi$ for these $k$, and $269059$, $1979393$, $14524617$ distinct run sums for $k=6,7,8$;
+these eight numbers are the circles of Figure~\ref{fig:minimum}. We do not know the true order of growth of the
+number of run sums of these permutations.
+
+The formal version of Theorem~\ref{thm:digit} has (i) and the bound of (ii) for $|\Sset(\pi)|$, for every
+pattern, but not the passage to
+pairs, and so not the values $a\pi(i)+c$. The pattern
+$\rho=(0,2,1)$, $e=(2,1)$, for which it states the inequality of (iii) explicitly, has tables of the same sizes
+and gives the same bound as the pattern of (iii) (Appendix~\ref{app:formal}). In base $6$ the pattern
+$\rho=(0,1,2,3,5,4)$, $e=(1,2,3,5,4)$ has $|T_1|=|T_2|=31$ and $|T_3|=35$, which reproduces Korsky's inequality
+$g(2\cdot6^{k})\le31^{k}+35^{k}+2\cdot6^{k}$ up to the term $-1$; his permutations are different ones
+(Section~\ref{sec:intro}).
+
+\section{Counting values instead of tuples}\label{min:sec:values}
+
+Different tuples can give the same point of $Z_m$. The set $Z_m$ is self-similar, and its size obeys a linear
+recursion; in base $3$ it has two states.
+
+\begin{proposition}[\leanokw]\label{prop:recursion}
+Let $\pi$ be the permutation of Theorem~\ref{thm:digit}\textup{(iii)} at level $k\ge1$, and let
+\[
+  a_0=1,\qquad a_1=8,\qquad a_{j+2}=9a_{j+1}-12a_j\quad(j\ge0),
+\]
+so that $a_2=60$ and $a_3=444$. Then the number $E(\pi)$ of different pairs $(\text{length},\text{sum})$ of
+runs of $\pi$ is at most $a_k+7^{k}-1+2\cdot3^{k}$; hence so are $g(2\cdot3^{k})$ and $\godd(2\cdot3^{k})$. Moreover
+$a_k<1.11\,\lambda^{k}$ with $\lambda=\tfrac12(9+\sqrt{33})=7.3722\ldots$, so $g(n)$ and $\godd(n)$ are
+$O(n^{\log_3\lambda})$ along $n=2\cdot3^{k}$, where $\log_3\lambda=1.81840\ldots<\minexpthree$.
+\end{proposition}
+
+\begin{proof}
+In the proof of Theorem~\ref{thm:digit} the runs of the third kind give at most $|Z_3|$ pairs, so it suffices to
+show that $|Z_3|=a_k$. The linear map $(\delta,\varepsilon)\mapsto(\delta,\varepsilon-2\delta)$ is injective and
+carries the set $T_3$ of \eqref{min:eq:T3} to
+$D=\{(0,0),\,(0,1),\,(0,2),\,(-1,0),\,(-1,1),\,(2,2),\,(1,1),\,(-2,1)\}$,
+so $|Z_3|=|Q_k|$, where $Q_0=\{(0,0)\}$ and $Q_{k+1}=D+3Q_k$. Put $\mathbf u=(1,0)$, and let $m_k$ be the number
+of $z\in Q_k$ with $z+\mathbf u\in Q_k$; thus $|Q_0|=1$ and $m_0=0$.
+
+Modulo $3$, six residue classes contain exactly one element of $D$: the classes of $(0,0)$, $(0,1)$, $(0,2)$,
+$(-1,0)$, $(-1,1)$ and $(2,2)$. The class of $(1,1)$ contains two, $(1,1)$ and $(-2,1)=(1,1)-3\mathbf u$, and the
+classes of $(1,0)$ and $(1,2)$ contain none. Therefore $Q_{k+1}$ is the disjoint union of six translates
+$d+3Q_k$ and of $(1,1)+3\bigl(Q_k\cup(Q_k-\mathbf u)\bigr)$, and since $|Q_k\cap(Q_k-\mathbf u)|=m_k$,
+$|Q_{k+1}|=6\,|Q_k|+\bigl(2\,|Q_k|-m_k\bigr)=8\,|Q_k|-m_k$.
+Next we count the $y\in Q_{k+1}$ with $y+\mathbf u\in Q_{k+1}$, by the class of $y$. In the table $z$
+runs over $Q_k$, except in the third row, where $z\in Q_k\cup(Q_k-\mathbf u)$.
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+$y$ & $y+\mathbf u$ & $y+\mathbf u\in Q_{k+1}$ & number of $y$\\
+\midrule
+$(0,1)+3z$ & $(1,1)+3z$ & always & $|Q_k|$\\
+$(0,0)+3z$,\ \ $(0,2)+3z$ & in the class of $(1,0)$, $(1,2)$ & never & $0$\\
+$(1,1)+3z$ & $(-1,1)+3(z+\mathbf u)$ & exactly if $z+\mathbf u\in Q_k$ & $|Q_k|$\\
+$(-1,0)+3z$,\ \ $(-1,1)+3z$ & $(0,0)+3z$,\ \ $(0,1)+3z$ & always & $2\,|Q_k|$\\
+$(2,2)+3z$ & $(0,2)+3(z+\mathbf u)$ & exactly if $z+\mathbf u\in Q_k$ & $m_k$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the third and the last row the condition is necessary and sufficient because the class of $y+\mathbf u$
+contains only one element of $D$, and in the third row every $z$ with $z+\mathbf u\in Q_k$ occurs. So
+$m_{k+1}=4\,|Q_k|+m_k$. Eliminating $m_k$ from the two relations gives
+$|Q_{k+2}|=9\,|Q_{k+1}|-12\,|Q_k|$, and $|Q_0|=1$, $|Q_1|=8$; hence $|Q_k|=a_k$.
+The roots of $x^{2}-9x+12$ are $\lambda$ and $\mu=\tfrac12(9-\sqrt{33})>0$, and
+$a_k=\alpha\lambda^{k}+(1-\alpha)\mu^{k}$ with $\alpha=\tfrac12+\tfrac{7}{2\sqrt{33}}<1.11$; as $1-\alpha<0$, this
+gives $a_k<1.11\,\lambda^{k}$. Finally $\lambda^{k}=(n/2)^{\log_3\lambda}$ for $n=2\cdot3^{k}$, and
+$1.8184<\log_3\lambda<\minexpthree$ follows from $7.37228<\lambda<7.37229$ and the inequalities of integers
+$737228^{10000}>3^{18184}\cdot10^{50000}$ and $737229^{10000}<3^{18185}\cdot10^{50000}$, which have formal
+proofs (last row of Table~\ref{tab:lean}).
+\end{proof}
+
+The formal version has, for this permutation, the
+weaker bound $|\Sset(\pi)|\le2\cdot7^{k}+2\cdot7.3724^{k}+2\cdot3^{k}$ (Appendix~\ref{app:formal}).
+
+The three tables of a pattern cannot all be smaller than $b^{3/2}$.
+
+\begin{proposition}[\leanok]\label{prop:cube}
+Let $M\ge1$ and let $F,G\colon\{0,\dots,M-1\}\to\Z$ be functions such that $G-F$ is injective. Let
+\[
+  A=\bigl\{\bigl(j'-j,\;F(j')-F(j)\bigr)\bigr\},\qquad C=\bigl\{\bigl(j'-j,\;G(j')-F(j)\bigr)\bigr\},
+\]
+both taken over all $0\le j,j'<M$. Then $|A|\,|C|\ge M^{3}$.
+\end{proposition}
+
+\begin{proof}
+For $|d|<M$ let $A_d$ and $C_d$ be the sets of elements of $A$ and of $C$ with first coordinate $d$. The
+$M-|d|$ values of $j$ with $0\le j,\,j+d<M$ give pairs $\bigl(F(j+d)-F(j),\;G(j+d)-F(j)\bigr)$ whose difference
+$(G-F)(j+d)$ determines $j$. These are $M-|d|$ different elements of the product of the sets of second
+coordinates of $A_d$ and of $C_d$, so $|A_d|\,|C_d|\ge M-|d|$; and $\sqrt x\ge x/\sqrt M$ for $0\le x\le M$. By
+the Cauchy--Schwarz inequality and $\sum_{|d|<M}(M-|d|)=M^{2}$,
+\[
+  |A|\,|C|\;\ge\;\Bigl(\sum_{|d|<M}\sqrt{|A_d|\,|C_d|}\Bigr)^{2}
+  \;\ge\;\Bigl(\sum_{|d|<M}\frac{M-|d|}{\sqrt M}\Bigr)^{2}=M^{3}. \qedhere
+\]
+\end{proof}
+
+With $M=b$, $F=p$, $G=q$ one has $G-F=\rho$, $A=T_1$, $C=T_3$, so $|T_1|\,|T_3|\ge b^{3}$ for every
+pattern; exchanging $F$ and $G$ gives $|T_2|\,|T_3|\ge b^{3}$.
+
+That the digit-additive permutations cannot have an exponent
+below $\tfrac32$ is already contained in Theorem~\ref{thm:minlower}. Proposition~\ref{prop:cube} adds that the
+lower bound and the construction stop at the same obstacle: the injection in its proof is the one in the proof
+of Lemma~\ref{lem:extension}. In base $3$ the
+tables of the pattern of Theorem~\ref{thm:digit}\textup{(iii)} have
+$|T_1|\,|T_3|=56$ against $27$, and the smallest value of $\max(|T_1|,|T_2|,|T_3|)$ over all patterns in bases
+$3$, $4$, $5$ is $8$, $13$, $19$ (exhaustive computation), against $b^{3/2}=5.2$, $8$, $11.2$.
+
+\section{The exponent in base \texorpdfstring{$16$}{16}}\label{min:sec:base16}
+
+In base $16$ a recursion of the same kind gives the smallest exponent we have. Its tables do not fit on a page.
+
+\begin{theorem}[\leanok]\label{thm:base16}
+Let $(\rho,e)$ be the pattern in base $16$ with
+\begin{align*}
+  \rho&=(8,\,9,\,11,\,10,\,12,\,13,\,15,\,14,\,6,\,7,\,5,\,4,\,2,\,3,\,1,\,0),\\
+  e&=(7,\,6,\,5,\,4,\,3,\,2,\,1,\,8,\,9,\,10,\,11,\,12,\,13,\,14,\,15),
+\end{align*}
+and for $k\ge1$ let $\pi_k$ be its digit-additive sequence, of length $n=2\cdot16^{k}$. Then $\pi_k$ is a
+permutation of $1,\dots,n$ and
+\[
+  10^{4k}\,|\Sset(\pi_k)|\;\le\;4\cdot1328647^{k}+2\cdot16^{k}\cdot10^{4k}.
+\]
+Consequently, for every $k\ge1$,
+\[
+  g(2\cdot16^{k})\;\le\;4\cdot\Bigl(\frac{1328647}{10000}\Bigr)^{k}+2\cdot16^{k}
+  \;=\;4\cdot132.8647^{k}+2\cdot16^{k}.
+\]
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:digit}\textup{(i)} and \textup{(ii)}, $\pi_k$ is a permutation of $1,\dots,2\cdot 16^k$ and
+\[
+  |\Sset(\pi_k)|\;\le\;E(\pi_k)\;\le\;\frac{|Z_1|-1}{2}+\frac{|Z_2|-1}{2}+|Z_3|+2\cdot 16^{k}.
+\]
+To bound $|Z_1|,|Z_2|,|Z_3|$, apply the unimodular shear $\sigma(\delta,\varepsilon)=(\delta,\varepsilon-15\delta)$, which preserves cardinalities and carries $T_1,T_2,T_3$ onto sheared digit sets $D_1,D_2,D_3\subset\Z^2$ of sizes $151,135,141$, respectively. Put $Q_{m,0}=\{(0,0)\}$ and $Q_{m,k+1}=D_m+16\,Q_{m,k}$, so $|Z_m|=|Q_{m,k}|$ for $m\in\{1,2,3\}$.
+
+Set $\mathbf{u}_1=\mathbf{u}_3=(1,1)$ and $\mathbf{u}_2=(1,0)$, and define
+\[
+  x_{m,k}=|Q_{m,k}|,
+  \qquad
+  y_{m,k}=\bigl|\{z\in Q_{m,k}: z+\mathbf{u}_m\in Q_{m,k}\}\bigr|,
+  \qquad
+  \mathbf{v}_{m,k}=\begin{pmatrix}x_{m,k}\\ y_{m,k}\end{pmatrix}.
+\]
+Clearly $\mathbf{v}_{m,0}=(1,0)^{T}$. Partitioning $D_m$ into the $256$ residue classes of $\Z^2$ modulo $16$ and examining overlaps between $d+16\,Q_{m,k}$ and $d'+16\,Q_{m,k}$ under shifts by $0$ and $\mathbf{u}_m$ (the three $16\times 16$ transition tables are verified by kernel computation in Lean; see Appendix~\ref{cert:base16}), one obtains exact two-state linear recursions $\mathbf{v}_{m,k+1}=M_m\mathbf{v}_{m,k}$ for all $k\ge 0$, with matrices
+\[
+  M_1=\begin{pmatrix}151 & -29\\ 100 & -8\end{pmatrix},
+  \qquad
+  M_2=\begin{pmatrix}135 & -3\\ 96 & -2\end{pmatrix},
+  \qquad
+  M_3=\begin{pmatrix}141 & -12\\ 93 & -1\end{pmatrix}.
+\]
+In particular, $x_{m,k}$ satisfies the scalar recurrences
+\begin{align*}
+  x_{1,k+2}&=143\,x_{1,k+1}-1692\,x_{1,k} && (x_{1,0}=1,\; x_{1,1}=151),\\
+  x_{2,k+2}&=133\,x_{2,k+1}-18\,x_{2,k} && (x_{2,0}=1,\; x_{2,1}=135),\\
+  x_{3,k+2}&=140\,x_{3,k+1}-975\,x_{3,k} && (x_{3,0}=1,\; x_{3,1}=141).
+\end{align*}
+Consider the Lyapunov vectors
+\[
+  \mathbf{w}_1=\begin{pmatrix}100000\\ -21017\end{pmatrix},\qquad
+  \mathbf{w}_2=\begin{pmatrix}1000000\\ -22244\end{pmatrix},\qquad
+  \mathbf{w}_3=\begin{pmatrix}1000000\\ -89786\end{pmatrix},
+\]
+and constants $P_1=1299831$, $P_2=1328647$, $P_3=1326500$. Direct integer matrix multiplication verifies componentwise that $10^{4}\mathbf{w}_m^{T}M_m \le P_m\mathbf{w}_m^{T}$ for each $m\in\{1,2,3\}$:
+\begin{align*}
+  10^4\mathbf{w}_1^{T}M_1 &= (129983000000,\;-27318640000) \le (129983100000,\;-27318548127),\\
+  10^4\mathbf{w}_2^{T}M_2 &= (1328645760000,\;-29555120000) \le (1328647000000,\;-29554423868),\\
+  10^4\mathbf{w}_3^{T}M_3 &= (1326499020000,\;-119102140000) \le (1326500000000,\;-119101129000).
+\end{align*}
+Since $\mathbf{v}_{m,k}$ has non-negative entries, induction on $k$ gives $\mathbf{w}_m^{T}\mathbf{v}_{m,k}\le (P_m/10^4)^k\mathbf{w}_m^{T}\mathbf{v}_{m,0}=(P_m/10^4)^k w_{m,0}$. On the other hand, $0\le y_{m,k}\le x_{m,k}$ and $w_{m,1}<0<w_{m,0}+w_{m,1}$, so
+\[
+  (w_{m,0}+w_{m,1})\,x_{m,k}\;\le\;w_{m,0}x_{m,k}+w_{m,1}y_{m,k}\;=\;\mathbf{w}_m^{T}\mathbf{v}_{m,k}.
+\]
+Checking $w_{m,0}\le 2(w_{m,0}+w_{m,1})$ in all three cases yields $|Z_m|=x_{m,k}\le 2(P_m/10^4)^k$. Moreover, $Z_1$ and $Z_2$ are symmetric under $z\mapsto -z$ with only $(0,0)$ fixed, so $|Z_1|$ and $|Z_2|$ are odd; hence
+\[
+  \frac{|Z_1|-1}{2}\;\le\;\Bigl(\frac{P_1}{10^4}\Bigr)^k\;\le\;132.8647^k,
+  \qquad
+  \frac{|Z_2|-1}{2}\;\le\;\Bigl(\frac{P_2}{10^4}\Bigr)^k\;=\;132.8647^k,
+\]
+and $|Z_3|\le 2(P_3/10^4)^k\le 2\cdot 132.8647^k$. Summing gives $10^{4k}|\Sset(\pi_k)|\le 4\cdot 1328647^k+2\cdot 16^k\cdot 10^{4k}$.
+\end{proof}
+
+\begin{lemma}[The exponent]\label{lem:exponent}
+Let $\theta=\log_{16}132.8647=1.76345351\ldots$; then $1.763453<\theta<\minexp$. For $n=2\cdot16^{k}$ with $k\ge1$,
+$4\cdot132.8647^{k}+2\cdot16^{k}=4\,(n/2)^{\theta}+n<5\,n^{\theta}$. Consequently, by Theorem~\ref{thm:base16},
+$g(n)<5\,n^{\theta}$ for these $n$, and
+\[
+  \liminf_{n\to\infty}\frac{\log g(n)}{\log n}\;\le\;\theta\;<\;\minexp .
+\]
+\end{lemma}
+
+\begin{proof}
+The inequality $\theta<\tfrac{881727}{500000}=1.763454$ is equivalent to the inequality of integers
+$1328647^{500000}<10^{2000000}\cdot16^{881727}$, and $\theta>1.763453$ to
+$1328647^{1000000}>10^{4000000}\cdot16^{1763453}$; both have formal proofs (last row of
+Table~\ref{tab:lean}). Since
+$132.8647=16^{\theta}$ and $16^{k}=n/2$, we have $132.8647^{k}=(n/2)^{\theta}$, which gives, by
+Theorem~\ref{thm:base16}, $g(n)\le4\,(n/2)^{\theta}+n$, and $4\,(n/2)^{\theta}+n<4n^{\theta}+n^{\theta}$ because $\theta>1$. Hence
+$\log g(n)/\log n\le\theta+\log5/\log n$ for $n=2\cdot16^{k}$, and the lower limit over all $n$ is at most the
+upper limit along this sequence.
+\end{proof}
+
+The
+inequality of Theorem~\ref{thm:base16} is trivial for $k=1$; what it improves is the exponent
+(Figure~\ref{fig:minimum}). The theorem concerns the values $\pi(i)$; for $2\pi(i)+1$ see
+Theorem~\ref{thm:everyn}. The formal proof checks a certificate: the pattern and, for each of the three kinds
+of run in the proof of Theorem~\ref{thm:digit}, a recursion with two states of the kind of
+Proposition~\ref{prop:recursion}, with the $256$ residue classes modulo $16$ in place of the nine classes modulo
+$3$ (Appendix~\ref{cert:base16}). The pattern was found by a randomised computer search, which is
+not part of the proof. It is not known whether it is the best pattern in base $16$, and nothing suggests that
+$\theta$ is the true exponent of $g$: Question~\ref{q:exponent} asks whether $\log g(n)/\log n$ tends to
+$\tfrac32$, the exponent of Theorem~\ref{thm:minlower}.
+
+\emph{The statement as formalised.} The displayed inequality of integers in Theorem~\ref{thm:base16} is the
+statement as formalised, for the sequence that Lean defines by
+recursion on $k$: $y^{(0)}=2$, and $y^{(k)}_j=b\,y^{(k-1)}_{\lfloor j/b\rfloor}$ if the lowest digit $j_0$ of $j$ is
+$b-1$, and $y^{(k)}_j=2b^{k}-(b-e(j_0))-b\,(x^{(k-1)}_{\lfloor j/b\rfloor}-1)$ otherwise. By induction on $k$ this
+is the $y_j$ of Definition~\ref{def:digit}: the second case is $t=0$, and the first case lowers $t$ by one and
+multiplies by $b$. For $k=1$ ($n=32$) the right-hand side,
+divided by $10^{4}$, is $563.4588$, more than the number $528$ of runs. For $k=2$ ($n=512$)
+it is less than $71125$, against $131328$ runs, and for every $k\ge2$ it is below the number of runs. Direct
+enumeration gives $|\Sset(\pi_k)|=240$, $33600$, $4659285$ for $k=1,2,3$. At such sizes the theorem is weaker
+than Proposition~\ref{prop:recursion}, whose bound at $n=486$ is $41448$; what it improves is the exponent. In
+Figure~\ref{fig:minimum} the bound at $n=32$ is $563.4\ldots$; for
+$k\le6$ the squares lie above the solid green line, and the square for $k=7$
+is the first below it: the smaller exponent gives the smaller bound only from there on.
+
+\emph{The certificate.} Lean checks by kernel evaluation that the three mod-$16$ transition tables are indeed those of the pattern of Theorem~\ref{thm:base16} and that the recursions and Lyapunov vectors satisfy the hypotheses of a general lemma, which is proved in Lean for every base, level and pattern. File and theorem names are in Appendix~\ref{app:formal}, the certificate and its checks in Appendix~\ref{cert:base16}.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.75\textwidth]{figures/fig_minimum.pdf}
+\caption{The least number of distinct run sums, divided by $n^2$ (logarithmic scales; a bound
+$c\,n^{\theta}$ is a straight line of slope $\theta-2$). Upper grey line: the number $n(n+1)/2$ of runs. Black line:
+Theorem~\ref{thm:minlower}. Black dots:
+$g(n)$ for $4\le n\le12$ (Table~\ref{small:tab:values}). Crosses, at $n=2\cdot6^k$: the bound
+announced by Korsky \cite{KorskyForum2026}. Green, at $n=2\cdot3^k$: the bounds of
+Theorem~\ref{thm:digit}\textup{(iii)} (dotted) and of Proposition~\ref{prop:recursion} (solid), and the exact
+numbers of distinct run sums of that permutation for $k\le8$ (circles;
+Section~\ref{min:sec:digit}). Squares, at $n=2\cdot16^k$:
+Theorem~\ref{thm:base16}; the square for $k=7$, $n\approx5.4\cdot10^8$,
+is the first below the solid green line.}
+\label{fig:minimum}
+\end{figure}
+
+Two further statements remove the restriction to $n=2\cdot16^{k}$.
+
+\begin{theorem}[Bounds for every $n$\,\leanok]\label{thm:everyn}
+\textup{(a)} For every $n\ge32$ there are $k\ge1$ with $2\cdot16^{k}\le n<2\cdot16^{k+1}$ and a permutation
+$\pi$ of $1,\dots,n$ such that $|\Sset(\pi)|$ and $|\Sodd(\pi)|$ are both at most
+$8\cdot132.8647^{k}\,K(k)+2n$, where $K(k)=256\,(128k+1)\bigl(2048k(k+1)+128k+1\bigr)$.
+
+\textup{(b)} For every $n\ge1$ there is a permutation $\pi$ of $1,\dots,n$ such that, for all integers
+$a\ge1$ and $c\ge0$, the sequence $(a\pi(i)+c)$ has at most $6\,n^{1181/653}$ distinct run sums; here
+$1181/653<1.80858$.
+\end{theorem}
+
+\begin{proof}
+For \textup{(a)}, we construct a variable-block-size version of the digit-additive permutation in general base $b\ge 2$ and apply it at $b=16$. Let $n\ge 32$ and $h=\lfloor n/2\rfloor\ge 16$, and choose $k\ge 1$ so that $B:=b^k\le h<b^{k+1}$ (so $2\cdot 16^k\le n<2\cdot 16^{k+1}$ when $b=16$). Write $h=MB+s$ with $M=\lfloor h/B\rfloor\in\{1,\dots,b-1\}$ and $0\le s<B$, and set $n'=2h$.
+
+For $0\le v<B$ with base-$b$ expansion $v=\sum_{i=0}^{k-1}v_i b^i$, let $\mathrm{rev}_{b,k}(v)=\sum_{i=0}^{k-1}v_i b^{k-1-i}$ be its digit reversal. Define $\mathrm{ext}(v)=\mathbf{1}[\mathrm{rev}_{b,k}(v)<s]$, the block size $L(v)=M+\mathrm{ext}(v)\in\{M,M+1\}$, and the cumulative count $E(v)=\sum_{w=0}^{v-1}\mathrm{ext}(w)$, so $O(v):=\sum_{w=0}^{v-1}L(w)=Mv+E(v)$ satisfies $E(0)=0$, $E(B)=s$, and $O(B)=h$. Let $(x_u,y_u)_{0\le u<B}$ be the sequences of Definition~\ref{def:digit} for a base-$b$ pattern $(\rho,e)$, and set $V(u)=x_u-1$ and $W(u)=2B-y_u$; both $V$ and $W$ are bijections of $\{0,\dots,B-1\}$. For $u=0,\dots,B-1$ in order, form the $u$-th block of length $2\ell_u$, where $v=V(u)$ and $\ell_u=L(v)$:
+\begin{multline*}
+  O(v)+1,\; n'-O(v)-1,\; O(v)+2,\; n'-O(v)-2,\;\dots,\\
+  O(v)+\ell_u-1,\; n'-O(v)-\ell_u+1,\; O(v)+\ell_u,\; n'-O(W(u)).
+\end{multline*}
+As $u$ varies over $\{0,\dots,B-1\}$, $V(u)$ covers $\{0,\dots,B-1\}$, so the odd-positioned entries partition $\{1,\dots,h\}$ into the intervals $[O(v)+1,O(v+1)]$, while the even-positioned entries cover $[n'-O(v+1)+1,n'-O(v)-1]$ together with $n'-O(W(u))$; since $W$ is also a bijection of $\{0,\dots,B-1\}$, this produces a permutation $\pi'$ of $1,\dots,n'$. When $n=n'+1$ is odd, we obtain $\pi$ by appending $n$ at the end of $\pi'$.
+
+Index the positions of $\pi'$ before each entry by $(u,i,p)$ with $0\le u<B$, $0\le i<\ell_u$, and $p\in\{0,1\}$, corresponding to index $m(u,i,p)=2\bigl(Mu+X(u)+i\bigr)+p$, where $X(u)=\sum_{j=0}^{u-1}\mathrm{ext}(V(j))$. Define
+\[
+  A_0(u)=\sum_{j=0}^{u-1}\bigl(V(j)+1-W(j)\bigr),\qquad
+  R(u)=\sum_{j=0}^{u-1}\bigl(E(V(j)+1)-E(W(j))\bigr),
+\]
+and set $A_p(u)=A_0(u)+p\,V(u)$ and $R_p(u)=R(u)+p\,E(V(u))$. Since each completed block $j$ has sum $\ell_j n'+O(V(j)+1)-O(W(j))$ and the first $i$ pairs inside block $u$ sum to $i\,n'$, the prefix sums $P_m$ of $\pi'$ satisfy
+\[
+  P_{m(u,i,p)}=n'\bigl(Mu+X(u)+i\bigr)+M\,A_p(u)+R_p(u)+p\,(1+i).
+\]
+We now bound the three remainders $\Delta_{k,s}(v):=B E_{k,s}(v)-sv$, $B X_{k,s}(u)-su$, and $H_{k,s}(u):=B R_{k,s}(u)-s A_{0}(u)=\sum_{j=0}^{u-1}(\Delta_{k,s}(V(j)+1)-\Delta_{k,s}(W(j)))$:
+\begin{enumerate}
+\item For $k=0$, $\Delta_{0,0}(v)=0$. At level $k+1$ with $s=q b^k+r$ ($0\le q<b$, $0\le r<b^k$), any $w=bw'+d$ has $\mathrm{rev}_{b,k+1}(w)=db^k+\mathrm{rev}_{b,k}(w')<s$ for all $d<q$, no $d>q$, and $d=q$ iff $\mathrm{rev}_{b,k}(w')<r$. Hence $E_{k+1,s}(by)=q y+E_{k,r}(y)$ and $\Delta_{k+1,s}(by)=b\,\Delta_{k,r}(y)$. As $v$ advances by $d'\in\{0,\dots,b-1\}$, both $b^{k+1}(E_{k+1,s}(by+d')-E_{k+1,s}(by))$ and $sd'$ lie in $[0,d'b^{k+1}]$, so $|\Delta_{k+1,s}(by+d')-\Delta_{k+1,s}(by)|\le (b-1)b^{k+1}$. By induction on $k$, $|\Delta_{k,s}(v)|\le (b-1)k B$ for all $0\le v\le B$.
+\item Since $V_{k+1}(bu+d)=b V_k(u)+\rho(d)$ and $\rho$ permutes $\{0,\dots,b-1\}$, the exact same digit-scaling gives $X_{k+1,s}(bu)=q u+X_{k,r}(u)$, and hence $|B X_{k,s}(u)-su|\le (b-1)k B$ for all $0\le u\le B$.
+\item For a full digit block $\{bu,\dots,bu+b-1\}$ at level $k+1$, Definition~\ref{def:digit} gives $V_{k+1}(bu+d)+1=b V_k(u)+\rho(d)+1$ (running over $bV_k(u)+1,\dots,bV_k(u)+b$), whereas $W_{k+1}(bu+d)=bV_k(u)+b-e(d)$ for $0\le d\le b-2$ (running over $bV_k(u)+1,\dots,bV_k(u)+b-1$) and $W_{k+1}(bu+b-1)=bW_k(u)$. Thus the $b-1$ non-multiples of $b$ cancel identically, leaving
+\[
+  \sum_{d=0}^{b-1}\bigl(\Delta_{k+1,s}(V_{k+1}(bu+d)+1)-\Delta_{k+1,s}(W_{k+1}(bu+d))\bigr)=b\bigl(\Delta_{k,r}(V_k(u)+1)-\Delta_{k,r}(W_k(u))\bigr).
+\]
+Summing over $u'<\lfloor u/b\rfloor$ and bounding the at most $b-1$ remaining terms by $2(b-1)(k+1)b^{k+1}$ each yields $|H_{k+1,s}(u)|\le b\,|H_{k,r}(\lfloor u/b\rfloor)|+2(b-1)^2(k+1)b^{k+1}$. By induction from $H_{0,0}=0$, $|H_{k,s}(u)|\le \sum_{m=1}^{k}2(b-1)^2 m B=(b-1)^2 k(k+1)B$.
+\end{enumerate}
+
+Now consider any run of $\pi'$ from $m(u_1,i_1,p_1)$ to $m(u_2,i_2,p_2)$ ($0\le u_1,u_2<B$). Comparing with the $M=1, s=0$ sequence in \eqref{smin:eq:prefix} shows that $\delta:=u_2-u_1$ and $\alpha:=A_{p_2}(u_2)-A_{p_1}(u_1)$ are determined by the four cases of $(p_1,p_2)$ and an element of $Z_1$ (when $p_1=p_2=0$), $Z_2$ (when $p_1=p_2=1$), $Z_3$ (when $p_1=0,p_2=1$), or $-Z_3$ (when $p_1=1,p_2=0$), giving at most $|Z_1|+|Z_2|+2|Z_3|$ possibilities for $(p_1,p_2,\delta,\alpha)$. Once these are fixed, there are at most $(M+1)^2$ choices for $(i_1,i_2)$. Writing $\Delta_X=X(u_2)-X(u_1)$, the bound $|B\Delta_X-s\delta|\le 2(b-1)kB$ implies that the integer $\Delta_X-\lfloor s\delta/B\rfloor$ lies in $[-2(b-1)k,\,2(b-1)k]$, giving at most $4(b-1)k+1$ values for $\Delta_X$. Similarly, $\Delta_R=R_{p_2}(u_2)-R_{p_1}(u_1)$ satisfies $|B\Delta_R-s\alpha|\le |H(u_2)|+|H(u_1)|+|\Delta(V(u_2))|+|\Delta(V(u_1))|\le 2(b-1)^2k(k+1)B+2(b-1)kB$, so $\Delta_R-\lfloor s\alpha/B\rfloor$ takes at most $4(b-1)^2k(k+1)+4(b-1)k+1$ values. Together with the at most $n'$ runs ending at position $n'$ (and at most $n$ additional runs ending at $n$ when $n$ is odd), the number of distinct pairs $(\text{length},\text{sum})$ of runs of $\pi$ is at most
+\[
+  (|Z_1|+|Z_2|+2|Z_3|)(M+1)^2\bigl(4(b-1)k+1\bigr)\bigl(4(b-1)^2k(k+1)+4(b-1)k+1\bigr)+2n.
+\]
+Taking $b=16$ and the pattern of Theorem~\ref{thm:base16}, the proof of Theorem~\ref{thm:base16} gives $|Z_1|+|Z_2|+2|Z_3|\le 2\cdot 129.9831^k+2\cdot 132.8647^k+4\cdot 132.6500^k\le 8\cdot 132.8647^k$, while $M+1\le 16$, $60k+1\le 128k+1$, and $900k(k+1)+60k+1\le 2048k(k+1)+128k+1$. By Lemma~\ref{lem:readings}, both $|\Sset(\pi)|$ and $|\Sodd(\pi)|$ are bounded by the number of distinct $(\text{length},\text{sum})$ pairs of $\pi$, proving \textup{(a)}.
+
+Part \textup{(b)} is formally verified in Lean (Appendix~\ref{app:formal}): for $n<4096$ the identity permutation already has $n(n+1)/2\le 6\,n^{1181/653}$ runs, while for $n\ge 4096$ a padded base-$14$ digit-additive construction governed by a three-state overlap automaton yields the uniform bound for every affine reading $(a\pi(i)+c)$ ($a\ge 1$).
+\end{proof}
+
+\begin{corollary}\label{cor:everyn}
+With $\theta$ as in Lemma~\ref{lem:exponent}, $g(n)$ and $\godd(n)$ are $O\bigl(n^{\theta}(\log n)^{3}\bigr)$. In
+particular $g(n)<n^{1.7635}$ and $\godd(n)<n^{1.7635}$ for all large $n$, and
+\[
+  \frac32\;\le\;\liminf_{n\to\infty}\frac{\log g(n)}{\log n}\;\le\;\limsup_{n\to\infty}\frac{\log g(n)}{\log n}
+  \;\le\;\theta\;<\;\minexp ,
+\]
+and the same for $\godd$.
+\end{corollary}
+
+\begin{proof}
+In Theorem~\ref{thm:everyn}(a), $132.8647^{k}=(16^{k})^{\theta}\le(n/2)^{\theta}$, and
+$K(k)\le256\cdot129k\cdot4225k^{2}=139526400\,k^{3}$ with $k\le\log_{16}(n/2)$. This gives the first assertion,
+and the second because $\theta<1.7635$. The lower bound $\tfrac32$ for the lower limit follows from
+Theorem~\ref{thm:minlower}.
+\end{proof}
+
+Both inequalities of Theorem~\ref{thm:everyn} are trivial for every $n$ at which $g(n)$ could be computed.
+
+\emph{Theorem~\ref{thm:everyn}: the exponent and the thresholds.} In (a), the bound
+$O\bigl(n^{\theta}(\log n)^{3}\bigr)$ of Corollary~\ref{cor:everyn} follows since $132.8647^{k}\le(n/2)^{\theta}$ and
+$K(k)\le139526400\,k^{3}$ with $k\le\log_{16}(n/2)$. The factor $(\log n)^{3}$ comes from the way the proof
+passes from the sizes
+$2\cdot16^{k}$ to the sizes in between; we do not know how to remove it. The smallest $n$ for which the bound of (a) is below the number
+$n(n+1)/2$ of runs is $172163416863933778816497818340657901773395398265\approx1.72\cdot10^{47}$.
+The inequality
+$6\,n^{1181/653}<n(n+1)/2$ fails for $n=434147$ and holds for every $n\ge434148$. We do not know whether
+$\log g(n)/\log n$ converges (Question~\ref{q:exponent}).
+
+\section{The prefix sums as a set: differences and sums}\label{min:sec:sets}
+
+For a permutation $\pi$ of $1,\dots,n$ the set $A(\pi)=\{P_0,P_1,\dots,P_n\}$ of its prefix sums consists of $n+1$
+non-negative integers, its consecutive differences are $1,\dots,n$ in the order given by $\pi$, and
+\begin{equation}\label{min:eq:diffset}
+  A(\pi)-A(\pi)=\Sset(\pi)\cup\{0\}\cup\bigl(-\Sset(\pi)\bigr),
+  \qquad\text{so}\qquad
+  |A(\pi)-A(\pi)|=2\,|\Sset(\pi)|+1 ,
+\end{equation}
+as Konieczny \cite[Section~6.5]{Konieczny2015} and Korsky \cite{KorskyForum2026} note. So $2g(n)+1$ is the least
+size of $A-A$ for a set $A$ with consecutive differences $1,\dots,n$, and our upper bounds for $g$ concern
+such sets.
+
+\begin{corollary}[Small difference sets]\label{cor:differences}
+\textup{(a)} For every $k\ge1$ and $n=2\cdot3^{k}$ there is a set $A$ of $n+1$ non-negative integers whose
+consecutive differences are $1,\dots,n$ in some order and for which
+\[
+  |A-A|\;\le\;2a_k+2\cdot7^{k}+2n-1\;<\;8.22\,\lambda^{k}\;<\;3\,n^{\minexpthree},
+\]
+where $a_k$ and $\lambda=\tfrac12(9+\sqrt{33})$ are as in Proposition~\ref{prop:recursion}.
+
+\textup{(b)} For every $k\ge1$ and $n=2\cdot16^{k}$ there is a set $A$ of $n+1$ non-negative integers whose
+consecutive differences are $1,\dots,n$ in some order and for which
+\[
+  |A-A|\;\le\;8\cdot132.8647^{k}+2n+1\;<\;11\,n^{\theta},
+\]
+where $\theta=\log_{16}132.8647<\minexp$ is as in Lemma~\ref{lem:exponent}.
+\end{corollary}
+
+\begin{proof}
+(a) Let $A=A(\pi)$ for the permutation $\pi$ of Theorem~\ref{thm:digit}\textup{(iii)}. By
+Proposition~\ref{prop:recursion}, $|\Sset(\pi)|\le E(\pi)\le a_k+7^{k}-1+2\cdot3^{k}$, and \eqref{min:eq:diffset}
+gives the first inequality, since $4\cdot3^{k}=2n$. As $a_k<1.11\,\lambda^{k}$, $7^{k}<\lambda^{k}$ and
+$3^{k}<\lambda^{k}$, the bound is less than $(2.22+2+4)\lambda^{k}$. Finally
+$\lambda^{k}=(n/2)^{\log_3\lambda}\le(n/2)^{\minexpthree}$, and $8.22/2^{\minexpthree}<8.22/2^{3/2}<3$.
+
+(b) Let $A=A(\pi_k)$ for the permutation $\pi_k$ of Theorem~\ref{thm:base16}. By that theorem and
+\eqref{min:eq:diffset}, $|A-A|\le2\,(4\cdot132.8647^{k}+2\cdot16^{k})+1$, and $4\cdot16^{k}=2n$. By the
+computation in Lemma~\ref{lem:exponent}, $4\cdot132.8647^{k}+2\cdot16^{k}<5\,n^{\theta}$, so
+$|A-A|<10\,n^{\theta}+1<11\,n^{\theta}$. At $k=1$ the bound of (b) exceeds
+the largest possible value $n^{2}+n+1$.
+\end{proof}
+
+\emph{Konieczny's Question~6} \cite{Konieczny2015} asks for which $\delta>0$ there is $c_\delta>0$ with
+$|B-B|\ge c_\delta\,|B|^{2-\delta}$ for every finite set $B$ of positive integers with distinct consecutive
+differences. The sets of Corollary~\ref{cor:differences}, translated by $1$, are such sets, so
+there is no such $c_\delta$ for $\delta<2-\log_3\lambda$, where $0.1815<2-\log_3\lambda<0.1816$, by (a); and none
+for $\delta<2-\theta$, where $0.236546<2-\theta<0.236547$, by (b). By Korsky's bound there is none for
+$\delta<2-\log_6 35$, where $0.0157<2-\log_6 35<0.0158$. For $\delta\ge\tfrac12$ there is one, by Solymosi's
+theorem; for $2-\theta\le\delta<\tfrac12$ we do not know the answer.
+In the sets $B$ obtained from Corollary~\ref{cor:differences} one has $|B|=n+1$.
+If $c_\delta$ exists for some $\delta$, then it exists for
+every larger one; so the set of these $\delta$ is a half-line whose left end lies in $[2-\theta,\tfrac12]$.
+Korsky's proof \cite{KorskyForum2026} bounds the
+difference set itself: for his set $P$ of prefix sums, with $n=2\cdot6^{k}$,
+$|P-P|\le2\cdot31^{k}+2\cdot35^{k}+4\cdot6^{k}$; he does not mention Question~6.
+
+\emph{Sums.} The same sets have small sumsets.
+
+\begin{definition}\label{def:sumtables}
+Let $(\rho,e)$ be a pattern in base $b$, with $p$ and $q$ as in Definition~\ref{def:digit}. The \emph{sum
+tables} of the pattern are the sets of integer pairs
+\[
+  \Sigma_{1}=\bigl\{\bigl(d+d',\,p(d)+p(d')\bigr)\bigr\},\quad
+  \Sigma_{2}=\bigl\{\bigl(d+d',\,q(d)+q(d')\bigr)\bigr\},\quad
+  \Sigma_{3}=\bigl\{\bigl(d+d',\,p(d)+q(d')\bigr)\bigr\},
+\]
+each taken over all $b^{2}$ pairs $(d,d')$ of digits. For $k\ge1$ and $m=1,2,3$ let
+$Y_m=\Sigma_m+b\,\Sigma_m+\dots+b^{k-1}\Sigma_m$ be the set of all points $\sum_{i<k}b^{i}s_i\in\Z^{2}$ with
+$s_0,\dots,s_{k-1}\in\Sigma_m$. For a sequence with prefix sums $P_0,\dots,P_n$ let $E^{+}$ be the number of
+distinct pairs $\bigl(i+i',\;P_i+P_{i'}\bigr)$, $0\le i,i'\le n$.
+\end{definition}
+
+In Definition~\ref{def:sumtables}, $|Y_m|\le|\Sigma_m|^{k}$; the tables $\Sigma_1$ and $\Sigma_2$ are symmetric in $d$ and
+$d'$ and have at
+most $b(b+1)/2$ elements, and $|\Sigma_3|\le b^{2}$. The number $E^{+}$ plays for sums the part that the
+number $E$ of pairs $(\text{length},\text{sum})$ plays for differences.
+
+\begin{theorem}[Sums of prefix sums]\label{thm:sumset}
+Let $(\rho,e)$ be a pattern in base $b\ge2$, let $k\ge1$, and let $\pi$ be its digit-additive sequence, of
+length $n=2b^{k}$, with prefix sums $P_0,\dots,P_n$. Then
+\[
+  E^{+}(\pi)\;\le\;|Y_1|+|Y_2|+|Y_3|+n+1\;\le\;|\Sigma_1|^{k}+|\Sigma_2|^{k}+|\Sigma_3|^{k}+n+1 .
+\]
+Consequently, for all integers $a\ge1$ and $c\ge0$, the set $A_{a,c}=\{aP_i+ci:\ 0\le i\le n\}$ of the prefix sums of
+the sequence $(a\pi(i)+c)_{1\le i\le n}$ satisfies
+\[
+  |A_{a,c}+A_{a,c}|\;\le\;|\Sigma_1|^{k}+|\Sigma_2|^{k}+|\Sigma_3|^{k}+n+1 .
+\]
+This holds in particular for $A_{1,0}=A(\pi)$, whose consecutive differences are $1,\dots,n$, and for
+$A_{2,1}$, whose consecutive differences are $3,5,\dots,2n+1$.
+\end{theorem}
+
+\begin{proof}
+Write $K=2b^{k}-b+1$ and, for $0\le j<b^{k}$, $F(j)=P_{2j}$ and $G(j)=P_{2j+1}$, as in the proof of
+Theorem~\ref{thm:digit}; let $\Phi(\gamma,\varepsilon)=(2\gamma,\;K\gamma+\varepsilon)$ be the map used there.
+For $0\le j,j'<b^{k}$, with digits $j_i$ and $j'_i$, put
+\begin{gather*}
+  y_1=\sum_{i<k}b^{i}\bigl(j_i+j'_i,\;p(j_i)+p(j'_i)\bigr),\qquad
+  y_2=\sum_{i<k}b^{i}\bigl(j_i+j'_i,\;q(j_i)+q(j'_i)\bigr),\\
+  y_3=\sum_{i<k}b^{i}\bigl(j_i+j'_i,\;p(j_i)+q(j'_i)\bigr),
+\end{gather*}
+so that $y_m\in Y_m$, and the first coordinate of each $y_m$ is $\sum_{i<k}b^{i}(j_i+j'_i)=j+j'$. The digits are
+added in $\Z$, so no carry occurs. By \eqref{smin:eq:prefix},
+\begin{equation}\label{min:eq:sumkinds}
+\begin{aligned}
+  \bigl(2j+2j',\;F(j)+F(j')\bigr)&=\Phi(y_1),\\
+  \bigl((2j+1)+(2j'+1),\;G(j)+G(j')\bigr)&=(2,2)+\Phi(y_2),\\
+  \bigl(2j+(2j'+1),\;F(j)+G(j')\bigr)&=(1,1)+\Phi(y_3).
+\end{aligned}
+\end{equation}
+The indices $0,\dots,n-1$ are the numbers $2j$ and $2j+1$ with $0\le j<b^{k}$. So a pair
+$\bigl(i+i',\,P_i+P_{i'}\bigr)$ with $i,i'\le n-1$ is $\Phi(y_1)$ if $i$ and $i'$ are even, $(2,2)+\Phi(y_2)$
+if both are odd, and $(1,1)+\Phi(y_3)$ if one is even and the other is odd, the pair being symmetric in $i$ and
+$i'$. These three kinds give at most $|Y_1|$, $|Y_2|$ and $|Y_3|$ pairs. The pairs in which $i=n$ or $i'=n$ are
+the $n+1$ pairs $\bigl(n+i,\,P_n+P_i\bigr)$, $0\le i\le n$. This proves the first assertion, with
+$|Y_m|\le|\Sigma_m|^{k}$. For the second, the sum of two elements of $A_{a,c}$ is
+$(aP_i+ci)+(aP_{i'}+ci')=a\,(P_i+P_{i'})+c\,(i+i')$, a function of the pair $\bigl(i+i',\,P_i+P_{i'}\bigr)$; so
+$|A_{a,c}+A_{a,c}|\le E^{+}(\pi)$.
+\end{proof}
+
+Since $\Phi$ is injective and every $k$-tuple of elements of $\Sigma_m$ comes from digits, the three kinds of
+pairs in \eqref{min:eq:sumkinds} number exactly $|Y_1|$, $|Y_2|$ and $|Y_3|$. As for differences, the sets
+$Y_m$ can be smaller than the number of tuples, and in base $3$ the size of $Y_3$ again obeys a recursion with
+two states.
+
+\begin{proposition}[Sums in base $3$]\label{prop:sumrecursion}
+Let $\pi$ be the permutation of Theorem~\ref{thm:digit}\textup{(iii)} at level $k\ge1$, of length
+$n=2\cdot3^{k}$, let $A=A(\pi)$ be the set of its $n+1$ prefix sums, and let
+\[
+  r_0=1,\qquad r_1=8,\qquad r_{j+2}=8r_{j+1}-8r_j\quad(j\ge0),
+\]
+so that $r_2=56$ and $r_3=384$. Then
+\[
+  |A+A|\;\le\;E^{+}(\pi)\;\le\;2\cdot6^{k}+r_k+n+1\;<\;5.21\,\bigl(4+2\sqrt2\bigr)^{k}\;<\;2\,n^{\sumexpthree},
+\]
+and the same bound holds for $|A_{a,c}+A_{a,c}|$ for all integers $a\ge1$ and $c\ge0$. Here
+$\log_3\bigl(4+2\sqrt2\bigr)=1.7486\ldots<\sumexpthree$.
+\end{proposition}
+
+\begin{proof}
+For this pattern $p=(0,3,5)$ and $q=(2,3,6)$, so
+\[
+  \Sigma_1=\{(0,0),(1,3),(2,5),(2,6),(3,8),(4,10)\},\quad
+  \Sigma_2=\{(0,4),(1,5),(2,6),(2,8),(3,9),(4,12)\}
+\]
+have six elements each, and
+\begin{equation}\label{min:eq:Sigma3}
+  \Sigma_3=\{(0,2),\,(1,3),\,(1,5),\,(2,6),\,(2,7),\,(3,8),\,(3,9),\,(4,11)\}
+\end{equation}
+has eight, because $(d,d')=(0,2)$ and $(1,1)$ both give $(2,6)$. Hence $|Y_1|,|Y_2|\le6^{k}$ (with equality,
+because the six elements of $\Sigma_1$, and those of $\Sigma_2$, lie in six different residue classes modulo $3$),
+and by Theorem~\ref{thm:sumset} it suffices to show that $|Y_3|=r_k$ and to estimate $r_k$.
+
+The affine map $(\gamma,\varepsilon)\mapsto(\gamma,\;\varepsilon-2\gamma-2)$ is injective and carries $\Sigma_3$ to
+\[
+  D'=\{(0,0),\,(1,-1),\,(1,1),\,(2,0),\,(2,1),\,(3,0),\,(3,1),\,(4,1)\}.
+\]
+Its linear part $L(\gamma,\varepsilon)=(\gamma,\varepsilon-2\gamma)$ carries $Y_3$ onto a translate of the set
+of all points $\sum_{i<k}3^{i}d_i$ with $d_i\in D'$, so $|Y_3|=|Q_k|$, where $Q_0=\{(0,0)\}$ and
+$Q_{k+1}=D'+3Q_k$. Put $\mathbf u=(1,0)$ and $R_k=Q_k\cup(Q_k+\mathbf u)$, and let $m_k$ be the number of
+$z\in Q_k$ with $z+\mathbf u\in Q_k$; thus $|Q_0|=1$, $m_0=0$ and $|R_k|=2\,|Q_k|-m_k$.
+
+Modulo $3$, four residue classes contain exactly one element of $D'$: the classes of $(1,-1)$, $(2,0)$,
+$(2,1)$ and $(3,1)$. The class of $(0,0)$ contains two, $(0,0)$ and $(3,0)=(0,0)+3\mathbf u$; the class of
+$(1,1)$ contains two, $(1,1)$ and $(4,1)=(1,1)+3\mathbf u$; and the classes of $(1,0)$, $(0,2)$ and $(2,2)$
+contain none. Therefore $Q_{k+1}$ is the disjoint union of four translates $d+3Q_k$ and of the two sets $3R_k$
+and $(1,1)+3R_k$, and
+\[
+  |Q_{k+1}|=4\,|Q_k|+2\,\bigl(2\,|Q_k|-m_k\bigr)=8\,|Q_k|-2m_k .
+\]
+Next we count the $y\in Q_{k+1}$ with $y+\mathbf u\in Q_{k+1}$, according to the class of $y$. In the table $z$
+runs over $Q_k$ and $w$ over $R_k$.
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+$y$ & $y+\mathbf u$ & $y+\mathbf u\in Q_{k+1}$ & number of $y$\\
+\midrule
+$3w$,\ \ $(1,-1)+3z$ & in the class of $(1,0)$, $(2,2)$ & never & $0$\\
+$(1,1)+3w$ & $(2,1)+3w$ & exactly if $w\in Q_k$ & $|Q_k|$\\
+$(2,0)+3z$,\ \ $(2,1)+3z$ & $(3,0)+3z$,\ \ $(3,1)+3z$ & always & $2\,|Q_k|$\\
+$(3,1)+3z$ & $(4,1)+3z$ & always & $|Q_k|$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the second row the condition is necessary and sufficient because $(2,1)$ is the only element of $D'$ in
+its class, and every $w\in Q_k$ occurs because $Q_k\subseteq R_k$. So $m_{k+1}=4\,|Q_k|$ for every $k\ge0$,
+and therefore $|Q_{k+2}|=8\,|Q_{k+1}|-8\,|Q_k|$; with $|Q_0|=1$ and $|Q_1|=8$ this gives $|Q_k|=r_k$.
+
+The roots of $x^{2}-8x+8$ are $\lambda'=4+2\sqrt2$ and $\mu'=4-2\sqrt2>0$, and
+$r_k=\alpha'\lambda'^{\,k}+(1-\alpha')\mu'^{\,k}$ with $\alpha'=\tfrac12+\tfrac1{\sqrt2}<1.21$; as
+$1-\alpha'<0$, this gives $r_k<1.21\,\lambda'^{\,k}$. Also $2\cdot6^{k}+n+1\le4\cdot6^{k}<4\,\lambda'^{\,k}$,
+which gives the third inequality. Finally $\lambda'^{\,k}=(n/2)^{\log_3\lambda'}\le(n/2)^{\sumexpthree}$ and
+$5.21/2^{\sumexpthree}<5.21/2^{3/2}<2$; and $1.7486<\log_3\lambda'<\sumexpthree$ follows from
+$6.82842<\lambda'<6.82843$ and the inequalities of integers $682842^{10000}>3^{17486}\cdot10^{50000}$ and
+$682843^{10000}<3^{17487}\cdot10^{50000}$, which have formal proofs (last row of Table~\ref{tab:lean}).
+\end{proof}
+
+So
+one and the same set $A$, with consecutive
+differences $1,\dots,n$, has $|A-A|<3\,n^{\minexpthree}$ and
+$|A+A|<2\,n^{\sumexpthree}$. For the pattern of Theorem~\ref{thm:base16} the sum tables have $100$, $92$ and
+$150$ elements, and Theorem~\ref{thm:sumset} gives $|A+A|<3\,(n/2)^{\log_{16}150}$ for $n=2\cdot16^{k}$ and
+$A=A(\pi_k)$, where $\log_{16}150<1.8073$: a larger exponent than in base~$3$.
+
+For $k\le6$ direct enumeration gives $E^{+}(\pi)=2\cdot6^{k}+r_k+n+1$, with
+equality, and the set $A_{2,1}$ has exactly that many sums; so for the number of pairs, and for the consecutive
+differences $3,5,\dots,2n+1$, the bound of Proposition~\ref{prop:sumrecursion} is exact at these levels.
+
+\emph{Base $16$.} The sizes $|\Sigma_1|=100$, $|\Sigma_2|=92$ and $|\Sigma_3|=150$ of the sum tables of the
+pattern of Theorem~\ref{thm:base16} come from a computation over the $256$ pairs of digits. In the bound
+\[
+  |A+A|\;\le\;150^{k}+100^{k}+92^{k}+n+1\;<\;3\cdot150^{k}=3\,(n/2)^{\log_{16}150}
+\]
+the second inequality holds because $n+1\le48^{k}$ and $92^{k}+48^{k}\le150^{k}$. The bound counts tuples: the
+sets $Y_1$, $Y_2$,
+$Y_3$ themselves have $9181$, $8278$, $19300$ elements at level~$2$, against $10000$, $8464$, $22500$ tuples,
+and we have not determined their order of growth. Table~\ref{min:tab:sets} lists the exact sizes.
+
+\begin{table}[ht]
+\centering
+\caption{The set $A$ of the $n+1$ prefix sums of the permutation of Theorem~\ref{thm:digit}\textup{(iii)}
+(base~$3$) and of Theorem~\ref{thm:base16} (base~$16$): the exact numbers of differences and of sums, by direct
+enumeration, and the bounds proved. In base~$3$ the bounds are $2a_k+2\cdot7^{k}+2n-1$
+(Corollary~\ref{cor:differences}) and $2\cdot6^{k}+r_k+n+1$ (Proposition~\ref{prop:sumrecursion}); in base~$16$
+they are $8\cdot132.8647^{k}+2n+1$, rounded down (Corollary~\ref{cor:differences}), and
+$150^{k}+100^{k}+92^{k}+n+1$ (Theorem~\ref{thm:sumset}). A set of $n+1$ integers has at most $n^{2}+n+1$
+differences and $(n+1)(n+2)/2$ sums; for $n=13122$ these are $172200007$ and $86113126$, and for $n=32$ the bound
+$1127$ for the differences exceeds $n^{2}+n+1=1057$.}
+\label{min:tab:sets}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+base & $k$ & $n$ & $|A-A|$ & bound & $|A+A|$ & bound\\
+\midrule
+$3$ & 1 & 6 & 31 & 41 & 24 & 27\\
+ & 2 & 18 & 193 & 253 & 130 & 147\\
+ & 3 & 54 & 1357 & 1681 & 794 & 871\\
+ & 4 & 162 & 9901 & 11677 & 5049 & 5379\\
+ & 5 & 486 & 72983 & 82897 & 32566 & 33959\\
+ & 6 & 1458 & 538119 & 594397 & 211261 & 217139\\
+ & 7 & 4374 & 3958787 & 4281745 & 1374907 & 1399831\\
+ & 8 & 13122 & 29049235 & 30914845 & 8971761 & 9078083\\
+\midrule
+$16$ & 1 & 32 & 481 & 1127 & 333 & 375\\
+ & 2 & 512 & 67201 & 142249 & 35733 & 41477\\
+ & 3 & 8192 & 9318571 & 18780099 & 3990782 & 5161881\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Comparison.} Ruzsa and Solymosi \cite[Theorem~11]{RuzsaSolymosi2022} construct sets $A$ with distinct
+consecutive differences and $|A+A|\le2\,|A|^{2-c}$, where $2-c=1+\log_{43}28>1.8859$.
+Proposition~\ref{prop:sumrecursion} has the exponent $\log_3(4+2\sqrt2)<\sumexpthree$ along the sizes
+$|A|=2\cdot3^{k}+1$, for sets whose consecutive differences are exactly $1,\dots,|A|-1$ and whose difference
+set is small as well (Corollary~\ref{cor:differences}). The only lower bound we know for $|A+A|$ and $|A-A|$
+in this class has order $|A|^{3/2}$ (Section~\ref{min:sec:lower}).
+In the bound $|A+A|\le2\,|A|^{2-c}$ of Ruzsa and Solymosi
+\cite[Theorem~11]{RuzsaSolymosi2022} one has $c=\log(43/28)/\log43=0.114\ldots$; they start from a Sidon
+set of seven elements and expand in base~$100$. How small $|A+A|$ can be for a set with distinct consecutive
+differences is \cite[Question~1]{RSSS2020}. No lower bound is improved in Section~\ref{min:sec:sets}, and we do
+not know the true order of $|A+A|$ or of $|A-A|$ for the sets constructed there. The results there do not concern convex
+sets, whose consecutive differences increase~\cite{SchoenShkredov2011,CushmanDemeterWu2026}.

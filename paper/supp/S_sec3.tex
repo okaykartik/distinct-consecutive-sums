@@ -1,0 +1,360 @@
+% supp/S_sec3.tex -- Supplement to Section 3 of the paper (residue-class decomposition, circulation polytopes and links).
+% Labels defined here: s2:ss:parity, rem:residue, count:tab:fp, s3:ss:polytope, s6:ss:fixedparity, s6:tab:links.
+\providecommand{\pbound}{\Theta}   % the parity bound of a permutation, Proposition prop:profile
+
+This section contains the residue-class count modulo any $q$, the proof of Proposition~\ref{prop:profile} and the
+small-$n$ fixed-parity table (Section~\ref{s2:ss:parity}); the complete proof of Theorem~\ref{thm:polytope} on the
+residue-class circulation polytopes $P_q=Q_q$ (Section~\ref{s3:ss:polytope}); and the proof of
+Remark~\ref{open:rem:oddrepeats} together with supporting counts for cross-class links (Section~\ref{s6:ss:fixedparity}).
+The notation is that of Section~\ref{sec:decomp}.
+
+\subsection{Residue classes; the parity profile}\label{s2:ss:parity}
+
+\begin{remark}[Residue classes]\label{rem:residue}
+The argument of Lemma~\ref{lem:parity} works modulo any integer $q\ge 1$. Let $V_r$ be the number of integers in
+$[1,T]$ congruent to $r$ modulo $q$, $R_r$ the number of runs whose sum is congruent to $r$ modulo $q$, and $z_c$ the
+number of prefix sums congruent to $c$ modulo $q$. The elements of $\Sset(a)$ in the residue class of $r$ are among
+$V_r$ integers and are sums of $R_r$ runs, and a run has sum divisible by $q$ precisely when its two prefix sums are
+congruent modulo $q$; hence
+\[
+  |\Sset(a)|\;\le\;\sum_{r\bmod q}\min(V_r,R_r)\;\le\;\Big\lfloor\frac Tq\Big\rfloor+\binom{n+1}{2}-\sum_{c\bmod q}\binom{z_c}{2}.
+\]
+Lemma~\ref{lem:parity} is the case $q=2$, and Lemma~\ref{lem:qvar} rewrites this bound for general $q$ in terms of the
+$q$-residue variance $V_q(\pi)$. Whenever the prefix sums of a permutation are equidistributed modulo $q$, in the sense
+that $z_c=(n+1)/q+O(1)$ for every $c$, the right-hand side is $\binom{n+1}{2}+O_q(n)$, so the bound becomes trivial up
+to a linear error term $O_q(n)$.
+\end{remark}
+
+Besides the example given before Proposition~\ref{prop:profile}, a permutation has fixed parity if all odd entries
+stand before all even entries, or if the even entries stand in several blocks separated by even numbers of odd entries.
+
+% proof-of: prop:profile
+\begin{proof}[Proof of Proposition~\ref{prop:profile}]
+Let $o_j$ be the number of odd entries among $a_1,\dots,a_j$; then $P_j\equiv o_j\pmod 2$. The sequence
+$o_0,\dots,o_n$ starts at $0$, ends at $m$, and increases by $0$ or $1$ at each step, so for each
+$v\in\{0,\dots,m\}$ the set $I_v=\{j:o_j=v\}$ is a non-empty interval. Its least element is $0$ (when $v=0$) or the
+position of the $v$-th odd entry; its other elements are precisely the positions of the even entries that are preceded
+by exactly $v$ odd entries. Summing $|I_v|$ over the $\lfloor m/2\rfloor+1$ even values of $v$ gives $z_0$, and summing
+over the $\lceil m/2\rceil$ odd values gives $z_1$. This proves \eqref{count:eq:profile}, and \eqref{count:eq:pbound}
+follows from Lemma~\ref{lem:parity} with $T=n(n+1)/2$.
+
+Put $\alpha=\lfloor m/2\rfloor+1$, $\beta=\lceil m/2\rceil$, and $e=\lfloor n/2\rfloor$, so that $\alpha\ge\beta$,
+$\alpha+\beta+e=n+1$, and $z_0 z_1=h(e_0)$ with $h(x)=(\alpha+x)(\beta+e-x)$. The function $h$ is a strictly concave
+quadratic, so on $\{0,1,\dots,e\}$ it attains its minimum only at an endpoint; moreover
+$h(0)-h(e)=e(\alpha-\beta)\ge 0$, with equality precisely when $e=0$ or $m$ is odd. Note also that
+$x\mapsto x(n+1-x)$ increases on $[0,\tfrac{n+1}{2}]$.
+
+\textup{(a)} The two values are $\lfloor n(n+1)/4\rfloor+h(e)$ and $\lfloor n(n+1)/4\rfloor+h(0)$, with
+$h(e)=\beta(n+1-\beta)$ and $h(0)=\alpha(n+1-\alpha)$. For $n\ge 3$ we have
+$\alpha=\lfloor\tfrac{n+1}{4}\rfloor+1\le\tfrac{n+5}{4}\le\tfrac{n+1}{2}$, hence
+$h(0)\le\tfrac{n+5}{4}\cdot\tfrac{3n-1}{4}$ and
+$\lfloor n(n+1)/4\rfloor+h(0)\le\tfrac{1}{16}(7n^2+18n-5)$; for $n=1$ and $n=2$ both values equal $1$ and $3$
+respectively, which also lie below $\tfrac{7}{16}n^2+\tfrac{9}{8}n$. When $n=4k$, one has $\alpha=k+1$, $\beta=k$, and
+$\lfloor n(n+1)/4\rfloor=4k^2+k$, yielding $7k^2+2k$ and $7k^2+4k$.
+
+\textup{(b)} The smallest value of $z_0 z_1$ is $h(e)=\beta(n+1-\beta)$. Since $\beta=\lceil n/4\rceil$ satisfies
+$\tfrac{n}{4}\le\beta\le\tfrac{n+1}{2}$, we obtain $h(e)\ge\tfrac{n}{4}\bigl(\tfrac{3n}{4}+1\bigr)$. Since
+$\lfloor n(n+1)/4\rfloor\ge\tfrac{n^2+n}{4}-\tfrac12$, adding the two gives $\tfrac{7}{16}n^2+\tfrac{n}{2}-\tfrac12$.
+\end{proof}
+
+The bound for $e_1=0$ is smaller than the number $\binom{n+1}{2}$ of runs for $n=4$ and every $n\ge 6$; the bound for
+$e_0=0$ is smaller for $n=6$ and every $n\ge 9$. By part~\textup{(b)}, Lemma~\ref{lem:parity} returns its least value
+precisely on the permutations with $e_1=0$, and also on those with $e_0=0$ when $m$ is odd; when $m$ is even, the
+permutations with $e_0=0$ receive a value larger by $\lfloor n/2\rfloor$. In Table~\ref{count:tab:fp} the bound is
+attained for $n=3$ and $n=4$ (by permutations with $e_1=0$) and by no permutation of fixed parity for $5\le n\le 10$,
+while $f(8)=32$ is not attained by any permutation of fixed parity, whose maximum is $31$.
+
+\begin{table}[ht]
+\centering
+\caption{The maximum $f(n)$, the maximum of $|\Sset(\pi)|$ over each half of the fixed-parity class, and the
+bounds of Proposition~\ref{prop:profile}\textup{(a)}. The values for $n\le 10$ were computed by exhaustive enumeration of
+all permutations (Section~\ref{app:cert}). The values of $f(n)$ agree with \cite{OEISA389241}.}\label{count:tab:fp}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+$n$ & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10\\
+\midrule
+$f(n)$ & 6 & 9 & 13 & 19 & 25 & 32 & 39 & 47\\
+maximum with $e_1=0$ & 6 & 9 & 13 & 19 & 24 & 30 & 39 & 47\\
+maximum with $e_0=0$ & 5 & 9 & 13 & 19 & 25 & 31 & 39 & 47\\
+bound for $e_1=0$ & 6 & 9 & 15 & 20 & 26 & 32 & 43 & 51\\
+bound for $e_0=0$ & 7 & 11 & 15 & 20 & 29 & 36 & 43 & 51\\
+number of runs $\binom{n+1}2$ & 6 & 10 & 15 & 21 & 28 & 36 & 45 & 55\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Proof of the residue-class circulation theorem}\label{s3:ss:polytope}
+
+This subsection gives the complete proof of Theorem~\ref{thm:polytope}, in the notation of Section~\ref{decomp:ss:polytope}.
+Fix $q\ge 2$. For a permutation $\pi$ of $\{1,\dots,n\}$, write $z^{\mathrm{val}}_r=\#\{1\le v\le n : v\equiv r\pmod q\}$
+for each $r\in\Z/q\Z$, $Z=z^{\mathrm{val}}_0=\lfloor n/q\rfloor$, and $M=n-Z$. Only the residue sequence
+$(\pi(1)\bmod q,\dots,\pi(n)\bmod q)$ determines the sequence of prefix-sum residue classes $(P_t\bmod q)_{0\le t\le n}$:
+conversely, any sequence $(r_1,\dots,r_n)$ over $\{0,\dots,q-1\}$ in which each residue $r$ occurs $z^{\mathrm{val}}_r$
+times lifts to a permutation $\pi$ of $\{1,\dots,n\}$ with $\pi(t)\equiv r_t\pmod q$ for all $t$, simply by assigning
+to the $s$-th occurrence of residue $r$ the $s$-th smallest integer in $\{1,\dots,n\}$ congruent to $r\pmod q$.
+
+\emph{Single-class bound and attainment.} Let $\pi$ be any permutation of $\{1,\dots,n\}$ and fix $a\in\Z/q\Z$. Every
+position $t\in\{1,\dots,n\}$ with $P_t\equiv a\pmod q$ is reached either by a keeping step at residue class $a$ (when
+$q\mid\pi(t)$) or by a moving arrival at residue class $a$ (when $q\nmid\pi(t)$ and $P_{t-1}\not\equiv a\pmod q$).
+There are at most $Z$ keeping steps in total. Two consecutive moving arrivals at $a$ are separated by a moving
+departure from $a$, so among the $M$ moving steps the arrivals at $a$ and departures from $a$ alternate; hence the
+number of moving arrivals at $a$ is at most $\lfloor M/2\rfloor$ when the walk starts at $a$ (that is, $a=0$) and at
+most $\lceil M/2\rceil$ when $a\ne 0$. Including $P_0=0$ for $a=0$ gives
+\begin{equation}\label{s3:eq:singlebound}
+  z_0\;\le\;1+Z+\Big\lfloor\frac M2\Big\rfloor,\qquad
+  z_a\;\le\;Z+\Big\lceil\frac M2\Big\rceil\quad(a\ne 0).
+\end{equation}
+When $q\mid n$, write $n=qz$, so $z^{\mathrm{val}}_r=z$ for every $r\in\Z/q\Z$, $Z=z$, and $M=(q-1)z$. Pair each
+residue $r$ ($1\le r<q/2$) with $q-r$, and if $q$ is even pair $q/2$ with itself (leaving one value over when $z$ is
+odd). Taking a sequence that places all $z$ multiples of $q$ first (staying at residue class $0$), followed by the pairs
+$(r,q-r)$ (each visiting some $r\ne 0$ and returning immediately to $0$), and finally the leftover value $q/2$ if any,
+produces $1+z+\lfloor M/2\rfloor$ prefix sums in residue class $0$. For general $n$, applying this construction to
+$n'=q\lfloor n/q\rfloor$ and appending the remaining fewer than $q$ entries gives $z_0\ge 1+n'/q+\lfloor (q-1)n'/(2q)\rfloor$,
+so $\sup_{\pi}z_0/(n+1)\to\frac{q+1}{2q}$ as $n\to\infty$. (When $q\nmid n$, attainment can fail: for instance, if $M$
+is even and $q\nmid n(n+1)/2$, attaining $1+Z+M/2$ forces every moving step to alternate between $0$ and non-zero, so
+$P_n\equiv 0\pmod q$, contradicting $q\nmid T$; this rules out attainment for $q=5$, $n=5k+2$, including $n=7$. When
+$M=2k+1$ is odd and $q\nmid T$, reaching $1+Z+k$ forces the first $2k$ moving steps to pair into inverse steps $(r,-r)$,
+bounded by $\sum_{1\le r<q/2}\min(z^{\mathrm{val}}_r,z^{\mathrm{val}}_{q-r})+\mathbf{1}_{2\mid q}\lfloor z^{\mathrm{val}}_{q/2}/2\rfloor$,
+which is strictly below $k$ for $q=7$, $n=7z+3$, including $n=10$.)
+
+\begin{proof}[Proof of Theorem~\ref{thm:polytope}\textup{(a)}]
+\emph{Inclusion $P_q\subseteq Q_q$.} Take a permutation $\pi$ of $\{1,\dots,n\}$. Let $F(i,j)$ ($i\ne j$ in $\Z/q\Z$)
+be the number of moving steps from residue class $i$ to residue class $j$, and let $K_j$ be the number of keeping steps
+taken at residue class $j$. Then $\sum_i F(i,i+r)=z^{\mathrm{val}}_r$ for $r\ne 0$, $\sum_j K_j=Z$, and since the
+prefix-sum walk is a single path on $\Z/q\Z$, the in-degree $\mathrm{in}_F(j)=\sum_{i\ne j}F(i,j)$ and out-degree
+$\mathrm{out}_F(j)=\sum_{i\ne j}F(j,i)$ differ by at most $1$ at every $j\in\Z/q\Z$. Counting prefix sums in residue
+class $j$ by the step that enters them gives
+\begin{equation}\label{s3:eq:flowcount}
+  z_j=[j=0]+\mathrm{in}_F(j)+K_j .
+\end{equation}
+Set $f=F/n$ and $k=K/n$. Suppose a sequence of permutations $\pi_m$ of $\{1,\dots,n_m\}$ ($n_m\to\infty$) has share
+vectors $p^{(q)}(\pi_m)\to p\in P_q$. The pairs $(f^{(m)},k^{(m)})$ lie in a compact subset of
+$\mathbb{R}^{q(q-1)}\times\mathbb{R}^q$, so by the Bolzano--Weierstrass theorem a subsequence converges to a limit
+$(f,k)$. Since $z^{\mathrm{val}}_r/n_m\to 1/q$ for every $r$ and the conservation defect
+$|\mathrm{in}_{f^{(m)}}(j)-\mathrm{out}_{f^{(m)}}(j)|\le 1/n_m\to 0$, the limit $f$ is an admissible flow, $k\ge 0$,
+and $\sum_j k_j=1/q$. Dividing \eqref{s3:eq:flowcount} by $n_m+1$ and passing to the limit gives
+$p=\mathrm{in}_f+k\in Q_q$.
+
+\emph{Inclusion $Q_q\subseteq P_q$.} Let $p=\mathrm{in}_f+k\in Q_q$, where $(f,k)$ satisfies the flow conservation,
+non-zero step supply, and keeping-sum equations. Let $u(i,j)=1/q^2$ ($i\ne j$) and $k^u_j=1/q^2$; this uniform pair
+$(u,k^u)$ is admissible and strictly positive in every coordinate, with uniform share vector
+$\mathrm{in}_u(j)+k^u_j=(q-1)/q^2+1/q^2=1/q$. For $0<\varepsilon<1$, set
+$f_\varepsilon=(1-\varepsilon)f+\varepsilon u$ and $k_\varepsilon=(1-\varepsilon)k+\varepsilon k^u$. Then
+$(f_\varepsilon,k_\varepsilon)$ is admissible, strictly positive in every coordinate, and
+$p_\varepsilon:=\mathrm{in}_{f_\varepsilon}+k_\varepsilon\to p$ as $\varepsilon\to 0$.
+
+The pairs $(g,h)\in\mathbb{R}^{q(q-1)}\times\mathbb{R}^q$ satisfying the linear equations
+$\sum_i g(i,i+r)=1/q$ ($r\ne 0$), $\sum_{i\ne j}g(i,j)=\sum_{i\ne j}g(j,i)$ ($j\in\Z/q\Z$), and $\sum_j h_j=1/q$ form
+an affine subspace $A\subset\mathbb{R}^{q^2}$ defined by linear equations with rational coefficients. Since $A$
+contains the strictly positive rational uniform point $(u,k^u)$, we may write $A=(u,k^u)+V$ where $V\subset\mathbb{R}^{q^2}$
+is a linear subspace defined over $\mathbb{Q}$; hence $V\cap\mathbb{Q}^{q^2}$ is dense in $V$, so $A\cap\mathbb{Q}^{q^2}$
+is dense in $A$, and in particular rational points are dense in $Q_q$. Because $(f_\varepsilon,k_\varepsilon)\in A$ has
+strictly positive coordinates, for any $\delta>0$ there exists a rational point $(f',k')\in A\cap\mathbb{Q}^{q^2}$
+within distance $\delta$ of $(f_\varepsilon,k_\varepsilon)$ whose coordinates are all strictly positive. Let $D$ be a
+common denominator of all coordinates of $(f',k')$, and for every integer $m\ge 1$ take $n=qDm$. Then $F=nf'$ and
+$K=nk'$ are positive integers. Consider the directed multigraph on $\Z/q\Z$ with $F(i,j)$ edges from $i$ to $j$. By flow
+conservation every vertex has equal in-degree and out-degree, and since $F(i,j)>0$ for all $i\ne j$, the multigraph is
+strongly connected. By Euler's theorem it admits a closed Eulerian trail starting and ending at $0$, visiting every
+residue class $j\in\Z/q\Z$. Inserting $K_j$ keeping steps ($0\bmod q$) at the first visit to each $j$ produces a sequence
+of $n$ residues in which each $r\ne 0$ appears $\sum_i F(i,i+r)=n/q=z^{\mathrm{val}}_r$ times and $0$ appears
+$\sum_j K_j=n/q=z^{\mathrm{val}}_0$ times. Lifting this residue sequence to a permutation of $\{1,\dots,n\}$ gives by
+\eqref{s3:eq:flowcount} the prefix counts $z_j=[j=0]+n\,\mathrm{in}_{f'}(j)+nk'_j$, whose share vector converges to
+$\mathrm{in}_{f'}+k'$ as $m\to\infty$. Thus $\mathrm{in}_{f'}+k'\in P_q$. Letting $\delta\to 0$ and then $\varepsilon\to 0$,
+and using that $P_q$ is closed, we conclude that $p\in P_q$.
+
+Finally, \eqref{s3:eq:singlebound} gives $p_0\le\frac{q+1}{2q}$ for every $p\in P_q=Q_q$, while the attainment
+construction for $q\mid n$ gives $\max_{p\in Q_q}p_0=\frac{q+1}{2q}$. Since the cyclic translation $j\mapsto j+s$ maps
+admissible flows to admissible flows, $\max_{p\in Q_q}p_a=\frac{q+1}{2q}$ for every $a\in\Z/q\Z$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:polytope}\textup{(b)}]
+\emph{The case $q=2$.} There is a single non-zero residue $r=1$, so any admissible flow has $f(0,1)=f(1,0)=\tfrac14$ and
+$\mathrm{in}_f=(\tfrac14,\tfrac14)$. As $k=(t,\tfrac12-t)$ ranges over $0\le t\le\tfrac12$, $p=\mathrm{in}_f+k$ traces
+out $\{(p_0,p_1):p_0+p_1=1,\ \tfrac14\le p_0\le\tfrac34\}$.
+
+\emph{The case $q=3$ at finite size $n=3z$ ($z\ge 2$).} Necessity: the upper bounds $z_0\le 2z+1$ and $z_1,z_2\le 2z$
+follow from \eqref{s3:eq:singlebound} with $Z=z$ and $M=2z$. Since $3\mid n$, $T=3z(3z+1)/2$ is divisible by $3$, so
+both $P_0=0$ and $P_n=T$ lie in residue class $0$, forcing $z_0\ge 2$. Sufficiency: put $c'=(z_0-1,z_1,z_2)$, so that
+$\sum_{i=0}^{2}c'_i=3z$, $c'_0\ge 1$, and $c'_i\le 2z$ for all $i$. We seek integers $a_0,a_1,a_2$ (moving arrivals)
+satisfying
+\begin{equation}\label{s3:eq:q3box}
+  \min(1,c'_i)\le a_i\le\min(z,c'_i)\quad(i=0,1,2),\qquad a_0+a_1+a_2=2z .
+\end{equation}
+The lower bounds sum to at most $3\le 2z$ (since $z\ge 2$). For the upper bounds, if no $c'_i$ exceeds $z$ then all three
+equal $z$ and their sum is $3z$; if exactly one $c'_j$ exceeds $z$, the sum is $z+(3z-c'_j)\ge 2z$ because $c'_j\le 2z$;
+if two exceed $z$, the sum is at least $2z$. Hence $2z$ lies between the sums of the lower and upper bounds, so an
+integer solution $(a_0,a_1,a_2)$ to \eqref{s3:eq:q3box} exists. Fix one and put
+\[
+  x=z-a_2,\qquad y=z-a_1,\qquad w=z-a_0 .
+\]
+These are non-negative integers with $x+y+w=z$, $a_0=x+y$, $a_1=x+w$, $a_2=y+w$, and $x+y=a_0\ge 1$. Call residues $1$
+\emph{up-steps} and residues $2$ \emph{down-steps}; we have $z$ of each. Build the moving walk from residue class $0$ as
+follows:
+\begin{itemize}
+\item $y$ times: a down-step then an up-step ($0\to 2\to 0$), if $x\ge 1$ or $w=0$;
+\item $x-1$ times: an up-step then a down-step ($0\to 1\to 0$), if $x\ge 1$;
+\item if $x\ge 1$: an up-step ($0\to 1$), then $w$ times an up-step followed by a down-step ($1\to 2\to 1$), then a
+  down-step ($1\to 0$);
+\item if $x=0$ and $w\ge 1$ (then $y\ge 1$): do $y-1$ loops $0\to 2\to 0$, then a down-step ($0\to 2$), then $w$ times
+  a down-step then an up-step ($2\to 1\to 2$), then an up-step ($2\to 0$).
+\end{itemize}
+In every case $x+y+w=z$ up-steps and $z$ down-steps are used, the walk returns to $0$, and the moving arrivals at
+classes $0,1,2$ number $x+y=a_0$, $x+w=a_1$, and $y+w=a_2$. Inserting $k_i=c'_i-a_i\ge 0$ keeping steps while the walk
+is at class $i$ is possible because $k_i>0$ forces $c'_i\ge 1$, hence $a_i\ge 1$ by \eqref{s3:eq:q3box} or $i=0$, so
+class $i$ is visited; moreover $\sum k_i=3z-2z=z$. Lifting the resulting residue sequence to a permutation of
+$\{1,\dots,3z\}$ gives counts $[i=0]+a_i+k_i=z_i$ by \eqref{s3:eq:flowcount}. Passing to rational limits and using
+closedness of $P_3=Q_3$ together with \eqref{s3:eq:singlebound} gives
+$Q_3=\{p\ge 0 : p_0+p_1+p_2=1,\ \max_j p_j\le\tfrac23\}$.
+
+\emph{The case $q=4$.} Every $p\in Q_4$ satisfies the $14$ inequalities of Theorem~\ref{thm:polytope}\textup{(b)} as
+special cases of the difference-set and star-rigidity inequalities proved in part~\textup{(c)} below (with $S=\{0,2\}$
+or $\{1,3\}$, $S=\{j,j+1\}$, and $a=j$, $S=\{1,3\}$). Conversely, if $p\in\mathbb{R}^4_{\ge 0}$ satisfies those $14$
+inequalities and $\sum_{j=0}^{3}p_j=1$, put $d_{\mathrm{ev}}=(|p_0-p_2|-\tfrac14)^{+}$ and
+$d_{\mathrm{od}}=(|p_1-p_3|-\tfrac14)^{+}$. Subtracting $\sum_{i=0}^{3}p_i=1$ from the star bounds
+$2p_j+p_{j-1}+p_{j+1}\le\tfrac32$ gives $|p_0-p_2|,|p_1-p_3|\le\tfrac12$ and hence
+$d_{\mathrm{ev}},d_{\mathrm{od}}\le\tfrac14$. Moreover, $d_{\mathrm{ev}}+d_{\mathrm{od}}\le\tfrac14$: if either
+term vanishes this is immediate, while if both are positive then picking adjacent $a,b\in\mathbb{Z}/4\mathbb{Z}$
+with $p_a-p_{a+2}>\tfrac14$ and $p_b-p_{b+2}>\tfrac14$ gives
+$d_{\mathrm{ev}}+d_{\mathrm{od}}=(p_a+p_b)-(p_{a+2}+p_{b+2})-\tfrac12=2(p_a+p_b)-\tfrac32\le 2\cdot\tfrac78-\tfrac32=\tfrac14$
+by the adjacent-pair facet bounds $p_j+p_{j+1}\le\tfrac78$. Since $p_0+p_2,p_1+p_3\le\tfrac34$ and $\sum p_j=1$
+give $p_0+p_2-\tfrac14\ge 0$ and $p_1+p_3-\tfrac14\ge 0$, nonnegativity of $p_j$ yields
+$d_{\mathrm{ev}}\le p_0+p_2-\tfrac14$ and $d_{\mathrm{od}}\le p_1+p_3-\tfrac14$, while their sum is $\tfrac12\ge\tfrac14$.
+Hence we may choose $S_{\mathrm{ev}},S_{\mathrm{od}}\ge 0$ with $S_{\mathrm{ev}}+S_{\mathrm{od}}=\tfrac14$,
+$d_{\mathrm{ev}}\le S_{\mathrm{ev}}\le p_0+p_2-\tfrac14$, and $d_{\mathrm{od}}\le S_{\mathrm{od}}\le p_1+p_3-\tfrac14$
+(explicitly, $S_{\mathrm{ev}}=d_{\mathrm{ev}}+\min(\tfrac14-d_{\mathrm{ev}}-d_{\mathrm{od}},\,p_0+p_2-\tfrac14-d_{\mathrm{ev}})$
+and $S_{\mathrm{od}}=\tfrac14-S_{\mathrm{ev}}$). Splitting
+$S_{\mathrm{ev}}=k_0+k_2$ and $S_{\mathrm{od}}=k_1+k_3$ with $0\le k_j\le p_j$ balances the residual degrees
+$p'_j=p_j-k_j\ge 0$ within $|p'_0-p'_2|\le\tfrac14$ and $|p'_1-p'_3|\le\tfrac14$, while $p'_0+p'_2\ge\tfrac14$ and
+$p'_1+p'_3\ge\tfrac14$; setting $e=\tfrac12(p'_0+p'_2-\tfrac14)\ge 0$ and
+$f=\tfrac12(p'_1+p'_3-\tfrac14)\ge 0$ gives $e+f=\tfrac18$ for the diagonal flows $f(0,2)=f(2,0)=e$ and
+$f(1,3)=f(3,1)=f$, and the remaining margins $r_0=p'_0-e$, $r_1=p'_2-e$ and $c_0=p'_1-f$, $c_1=p'_3-f$ sum to
+$\tfrac14$ on both sides and therefore admit a $2\times 2$ symmetric cycle flow on $(0,1,2,3)$ with total $\tfrac14$.
+Exact rational arithmetic verifies that these $14$ inequalities are irredundant facets and yield $16$ vertices in two
+dihedral orbits generated by $(0,\tfrac18,\tfrac14,\tfrac58)$ and $(0,\tfrac18,\tfrac12,\tfrac38)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:polytope}\textup{(c)}]
+\emph{Potential duality.} Let $(f,k)$ be an admissible pair with $p=\mathrm{in}_f+k$. Given any potential
+$\varphi\in\mathbb{R}^{\Z/q\Z}$, weight vector $w\in\mathbb{R}^{\Z/q\Z}$, and step-cap vector $c\in\mathbb{R}^{\Z/q\Z}$
+satisfying $w_j\le c_0$ for all $j\in\Z/q\Z$ and $w_{i+r}+\varphi_i-\varphi_{i+r}\le c_r$ for all $i\in\Z/q\Z$ and
+$r\ne 0$, flow conservation $\mathrm{in}_f(j)=\mathrm{out}_f(j)$ implies
+$\sum_{i\ne j}(\varphi_i-\varphi_j)f(i,j)=0$. Hence
+\[
+  \sum_{j\in\Z/q\Z}w_j p_j
+  =\sum_{j\in\Z/q\Z}w_j k_j+\sum_{i\ne j}(w_j+\varphi_i-\varphi_j)f(i,j)
+  \le \frac{c_0}{q}+\sum_{r\ne 0}\frac{c_r}{q}
+  =\frac{1}{q}\sum_{r\in\Z/q\Z}c_r .
+\]
+For a non-empty subset $S\subseteq\Z/q\Z$, choose $w_j=2\,\mathbf{1}_S(j)$, $\varphi_j=\mathbf{1}_S(j)$, and
+$c_r=1+\mathbf{1}_{S-S}(r)$. Since $0\in S-S$ we have $c_0=2\ge w_j$, and for $r\ne 0$,
+$w_{i+r}+\varphi_i-\varphi_{i+r}=\mathbf{1}_S(i+r)+\mathbf{1}_S(i)\le 1+\mathbf{1}_{S-S}(r)=c_r$ (if both indicators
+equal $1$, then $r=(i+r)-i\in S-S$). Potential duality gives $2\sum_{j\in S}p_j\le\frac{q+|S-S|}{q}$, the
+difference-set inequality.
+
+For a center $a\in\Z/q\Z$ and a subset $S\subseteq(\Z/q\Z)\setminus\{0\}$, choose
+$w_j=4\,\mathbf{1}_{\{a\}}(j)+2\,\mathbf{1}_{a+S}(j)$, $\varphi_j=2\,\mathbf{1}_{\{a\}}(j)+\mathbf{1}_{a+S}(j)$,
+$c_0=4$, and $c_r=2+\mathbf{1}_{S\cup(-S)}(r)$ ($r\ne 0$). Then $w_j\le 4=c_0$, and for $r\ne 0$ the expression
+$w_{i+r}+\varphi_i-\varphi_{i+r}=2\,\mathbf{1}_{\{a\}}(i+r)+\mathbf{1}_{a+S}(i+r)+2\,\mathbf{1}_{\{a\}}(i)+\mathbf{1}_{a+S}(i)$
+is at most $2+\mathbf{1}_{S\cup(-S)}(r)=c_r$: if $i=a$ it is $2+\mathbf{1}_S(r)$, if $i+r=a$ it is
+$2+\mathbf{1}_S(-r)$, and if $i,i+r\ne a$ it is at most $2$. Potential duality yields
+$4p_a+2\sum_{x\in S}p_{a+x}\le\frac{2q+2+|S\cup(-S)|}{q}$, the star-rigidity inequality.
+
+\emph{Maximal-face rigidity and $q\ge 4$ strictness.} Suppose $q\ge 3$ and $p\in Q_q$ satisfies $p_a=\frac{q+1}{2q}$.
+Applying the star-rigidity inequality with $S=\{r,-r\}$ gives $2p_a+p_{a+r}+p_{a-r}\le\frac{q+2}{q}$ for $r\ne -r$
+(and $4p_a+2p_{a+r}\le\frac{2q+3}{q}$ if $r=-r$, which also gives $p_{a+r}+p_{a-r}\le\frac1q$). Since
+$2p_a=\frac{q+1}{q}$, every $r\ne 0$ satisfies $p_{a+r}+p_{a-r}\le\frac{1}{q}$. Summing over $r\ne 0$ gives
+$\sum_{r\ne 0}(p_{a+r}+p_{a-r})=2(1-p_a)=\frac{q-1}{q}$, forcing $p_{a+r}+p_{a-r}=\frac{1}{q}$ for every $r\ne 0$.
+Conversely, if $p_a=\frac{q+1}{2q}$ and $p_{a+r}+p_{a-r}=\frac{1}{q}$ for all $r\ne 0$, setting $k_a=\frac{1}{q}$,
+$k_j=0$ ($j\ne a$), $f(a,j)=f(j,a)=p_j$ ($j\ne a$), and $f(i,j)=0$ otherwise defines an admissible pair realizing $p$.
+
+For $q\ge 4$, the vector $p^\ast=(\frac{q+1}{2q},\frac{q-1}{2q},0,\dots,0)$ satisfies $\sum_j p^\ast_j=1$ and
+$\max_j p^\ast_j\le\frac{q+1}{2q}$, but if $p^\ast\in Q_q$ then maximal-face rigidity at $a=0,r=1$ would require
+$p^\ast_1+p^\ast_{-1}=\frac1q$, whereas $-1\notin\{0,1\}$ in $\Z/q\Z$ gives $p^\ast_{-1}=0$ and
+$p^\ast_1=\frac{q-1}{2q}>\frac{1}{q}$. More generally, the difference-set inequality for $S=\{a,b\}$ ($a\ne b$) has
+$|S-S|\le 3$, giving $p_a+p_b\le\frac{q+3}{2q}<1$ for every $q\ge 4$. At $q=5$, the $25$ listed inequalities are
+specializations of $p_j\ge 0$, the pair inequality ($|S|=2$), and the opposite-pair star inequality ($S=\{r,-r\}$),
+and the four dihedral-orbit representatives are realized by $2$-cycle flows at scale $D=1$ on $\Z/5\Z$ (with unit
+keeping step at residue class $4$ for the first, third, and fourth, and at class $3$ for the second).
+\end{proof}
+
+\subsection{Repeated odd sums and cross-class links}\label{s6:ss:fixedparity}
+
+% proof-of: open:rem:oddrepeats
+\begin{proof}[Proof of Remark~\ref{open:rem:oddrepeats}]
+A run has odd sum precisely when its two prefix-sum endpoints have opposite parities, so the runs with odd sum are
+ordered pairs $(a,b)\in P_{\mathrm{ev}}\times P_{\mathrm{od}}$ (in either temporal order), with sum $|a-b|$; call such
+a run \emph{rising} if $a>b$ and \emph{falling} if $a<b$. The left-hand side of \eqref{open:eq:oddrepeats} counts the
+unordered pairs of distinct runs with equal odd sums, and $M$ counts those consisting of one rising run and one falling
+run. Two distinct runs $(a,b)$ and $(a',b')$, both rising or both falling, have equal sums if and only if
+$a'-a=b'-b$; this difference is non-zero (otherwise the two runs would coincide), and ordering the pair so that it is
+positive gives a common difference $d=a'-a=b'-b>0$ with $\{a,a'\}\subset P_{\mathrm{ev}}$ and
+$\{b,b'\}\subset P_{\mathrm{od}}$ of the form $\{x,x+d\}$. Conversely, if $a<a'$ in $P_{\mathrm{ev}}$ and $b<b'$ in
+$P_{\mathrm{od}}$ satisfy $a'-a=b'-b=d>0$, then $a-b=a'-b'$ is odd, hence non-zero, and $(a,b)$, $(a',b')$ define two
+distinct runs with equal odd sums, both rising or both falling. The two assignments are inverse to each other.
+\end{proof}
+
+\emph{Consequences for $K$ rising blocks and the anti-piling inequality.} For the arrangements of
+Proposition~\ref{prop:evenfirst} in Section~\ref{sec:max}, the proof bounds the number of distinct odd sums by the
+number $h(3h+1)$ of odd-sum runs, so $|\Sset(\pi)|\le\tfrac{19}{48}n^2-W(e)/n+n+\tfrac16-\ell_{\mathrm{odd}}(\pi)$. A
+positive answer to Question~\ref{q:fixedparity} with $c=\tfrac1{32}$ would therefore yield
+$|\Sset(\pi)|\le\tfrac{35}{96}n^2-W(e)/n+O(n)$, which for $K$ equal rising blocks gives
+$\bigl(\tfrac{35}{96}-\tfrac{1}{48K^2}\bigr)n^2+O(n)$, namely $\tfrac{11}{32}n^2$ for $K=1$ and $\tfrac{23}{64}n^2$ for
+$K=2$.
+
+Writing $Q=\sum_{s\ \mathrm{odd}}\binom{r(s)}{2}$ for the value of \eqref{open:eq:oddrepeats},
+$\ell_{\mathrm{odd}}=\sum_{s\ \mathrm{odd},\,r(s)\ge 1}(r(s)-1)$ for the number of lost odd sums, and
+$\mu_{\max}=\max_{s\ \mathrm{odd}}r(s)$ for the largest multiplicity of an odd sum, the elementary inequalities
+$r-1\le\binom{r}{2}\le\tfrac12\mu_{\max}(r-1)$ ($1\le r\le\mu_{\max}$) sum to give
+\eqref{decomp:eq:antipile}: $2Q/\mu_{\max}\le\ell_{\mathrm{odd}}\le Q$. For fixed-parity permutations, the larger of
+$P_{\mathrm{ev}}$, $P_{\mathrm{od}}$ has $\tfrac34n+O(1)$ elements of one parity in $[0,n(n+1)/2]$, where a Sidon set
+of one parity has at most $(\tfrac12+o(1))n$ elements~\cite{ErdosTuran1941}, while the smaller has about $n^2/32$ pairs.
+If every even integer up to a bound $H_0$ is a difference of two elements of $P_{\mathrm{ev}}$, then by
+\eqref{open:eq:oddrepeats} every pair of $P_{\mathrm{od}}$ at distance at most $H_0$ contributes to $Q$, making $Q$ of
+order $n^2/32$ or more. Turning such a lower bound on $Q$ into a linear lower bound on $\ell_{\mathrm{odd}}$ via
+\eqref{decomp:eq:antipile} still requires controlling $\mu_{\max}$ on average: with only the trivial bound
+$\mu_{\max}\le 2\min(|P_{\mathrm{ev}}|,|P_{\mathrm{od}}|)$, a quadratic $Q$ yields only $\ell_{\mathrm{odd}}=\Omega(n)$.
+
+\emph{Exact counts and mirror comparison.} Table~\ref{s6:tab:links} records exact link and collision counts for the
+cyclic chain of Definition~\ref{def:chain} (cut before position $0$) and the second arrangement of
+Section~\ref{crit:ss:sparse} in the sequence $2\pi+1$, alongside two fixed-parity permutations of $1,\dots,n$ in the
+sequence $\pi$. In addition, for the record family $\pi_n$ of Definition~\ref{def:family} at $n=57{,}600$,
+$P_{\mathrm{od}}$ has $\binom{14400}{2}=103{,}672{,}800$ pairs, of which $84{,}773{,}300$ share their difference with a
+pair in $P_{\mathrm{ev}}$; the link count is $\sum_{d>0}r_{\mathrm{ev}}(d)\,r_{\mathrm{od}}(d)=107{,}440{,}903$,
+$M=13{,}100{,}926$, $\mu_{\max}=6$, and $\ell_{\mathrm{odd}}=105{,}100{,}295=0.03168\,n^2$ (exact counts;
+Section~\ref{app:cert}). Among all fixed-parity arrangements counted by search, the smallest ratios
+$\ell_{\mathrm{odd}}(\pi)/n^2$ lie between $0.0311$ and $0.0316$, including the $n=1280$ arrangement in
+Table~\ref{s6:tab:links}.
+
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Links and repeated sums: the cyclic chain of Definition~\ref{def:chain} (cut before position $0$) and the
+second arrangement of Section~\ref{crit:ss:sparse} in $2\pi+1$, and two fixed-parity arrangements in $\pi$ (exact
+counts). For odd $n=1109$, $\lfloor n/4\rfloor=277$. ``Pairs'' is $\sum_{s\ \mathrm{odd}}\binom{r(s)}{2}=\text{links}+M$
+by \eqref{open:eq:oddrepeats}; ``odd lost'' and ``even lost'' are the numbers of runs with odd, respectively even, sum
+minus the numbers of distinct such sums; ``heavy'' is the number of odd sums taken by more than two runs, with
+$\mu_{\max}$ in parentheses.}\label{s6:tab:links}
+\begin{tabular}{@{}lrrrrrrl@{}}
+\toprule
+ & $n$ & $\binom{\lfloor n/4\rfloor}2$ & links & pairs & odd lost & even lost & heavy\\
+\midrule
+chain, $p=557$ & $1112$ & $38503$ & $38513$ & $72567$ & $34607$ & $38513$ & $4$ ($142$)\\
+chain, $p=1109$ & $2216$ & $153181$ & $153272$ & $289009$ & $136842$ & $153272$ & $4$ ($284$)\\
+second arrangement, $p=1109$ & $1109$ & $38226$ & $17342$ & $67459$ & $61634$ & $34321$ & $5417$ ($4$)\\
+two blocks & $1152$ & $41328$ & $44329$ & $49566$ & $42862$ & $150334$ & $5348$ ($6$)\\
+fixed parity, found by search & $1280$ & $51040$ & $65031$ & $65184$ & $50982$ & $187985$ & $8010$ ($7$)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the cyclic chain in $2\pi+1$, the links are precisely the repeats among runs of even length
+(Theorem~\ref{thm:evenlaw}), so $\text{even lost}=\text{links}$, each link accounting one-for-one for a lost even sum.
+On the odd-sum side, by \eqref{open:eq:oddrepeats}, the equal-sum pairs split into the links (same orientation) and $M$
+(opposite orientation), giving $\text{pairs}=\text{links}+M$. For the chain, the links on the odd side are the pairs
+among the runs on four heavy odd sums: at $p=557$, the $279$ runs of length $n/2-1$ starting at an odd position and the
+$278$ runs of length $n/2+1$ starting at an even position take two sums each (with multiplicities $142$, $137$, $141$,
+and $137$). They account for all $38{,}513$ links and $p-4=553$ lost odd sums (four sums taken $p=557$ times in total),
+while the remaining $M=34{,}054$ pairs belong to sums taken twice, so $\text{odd lost}=M+(p-4)=34{,}607$ at $p=557$
+(and $135{,}737+1{,}105=136{,}842$ at $p=1109$). Consequently, $\text{even lost}+\text{odd lost}=\text{links}+M+(p-4)$
+exceeds the total number of equal-sum pairs of odd-length runs by $p-4$ only. By contrast, the two fixed-parity
+arrangements of $\pi$ have more runs with even sum than there are even integers available, so they lose even sums by
+counting alone, while on the odd-sum side $M$ is small and the links account for most of the lost odd sums.
