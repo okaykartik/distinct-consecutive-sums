@@ -1,0 +1,58 @@
+prime_ap_readings.py -- stdlib-only exact verification
+Started at 2026-12-22 17:33:29 UTC
+
+--- p = 5623, d = 2171 [0-indexed i = 0..p-1 (SYNTHESIS.md convention)] ---
+Permutation of 1..5623: VERIFIED   T = p(p+1)/2 = 15,811,876   E(pi) = 15,811,876 (E == T: True)
+Drift spread: W_{p+1} = 24172, min_c W_c = 21863 (at c = 5625), min_c W_c / p = 3.888138
+reading       |S_{A,B}|  shortfall T-S   S/p^2 (trunc6)      S/p^2 (exact)  method
+v             9,780,108      6,031,768         0.309319   9780108/31618129  [direct bytearray]
+2v+1         13,421,665      2,390,211         0.424492  13421665/31618129  [direct bytearray]
+3v+1         15,068,329        743,547         0.476572  15068329/31618129  [direct bytearray]
+4v+1         15,669,099        142,777         0.495573  15669099/31618129  [direct bytearray]
+5v+1         15,796,717         15,159         0.499609  15796717/31618129  [E=T & k_max=1 exact set-intersection]
+6v+17        15,811,233            643         0.500068  15811233/31618129  [E=T & k_max=1 exact set-intersection]
+8v+1         15,811,876              0         0.500088  15811876/31618129  [E=T & k_max=0 (no interval overlap)]
+12v+1        15,811,876              0         0.500088  15811876/31618129  [E=T & k_max=0 (no interval overlap)]
+16v+1        15,811,876              0         0.500088  15811876/31618129  [E=T & k_max=0 (no interval overlap)]
+
+--- p = 5623, d = 2171 [1-indexed i = 1..p (key cross-check)] ---
+Permutation of 1..5623: VERIFIED   T = p(p+1)/2 = 15,811,876   E(pi) = 15,811,876 (E == T: True)
+Drift spread: W_{p+1} = 24172, min_c W_c = 21863 (at c = 5625), min_c W_c / p = 3.888138
+reading       |S_{A,B}|  shortfall T-S   S/p^2 (trunc6)      S/p^2 (exact)  method
+v             9,780,418      6,031,458         0.309329   9780418/31618129  [direct bytearray]
+2v+1         13,422,348      2,389,528         0.424514  13422348/31618129  [direct bytearray]
+6v+17        15,811,243            633         0.500068  15811243/31618129  [direct bytearray]
+8v+1         15,811,876              0         0.500088  15811876/31618129  [E=T & k_max=0 (no interval overlap)]
+12v+1        15,811,876              0         0.500088  15811876/31618129  [E=T & k_max=0 (no interval overlap)]
+16v+1        15,811,876              0         0.500088  15811876/31618129  [E=T & k_max=0 (no interval overlap)]
+
+--- Primes 23 <= p <= 997 in 6*pi + 17 (elapsed 2.55s) ---
+Total primes tested: 160   Achieving |S_{6,17}| == T (shortfall 0): 160/160: PASS
+Certified by Lemma 2 integer-c freeze (2*W_c < 6*c + 34): 139/160
+Representative primes (first 5, benchmark primes, last 5):
+  p= 23  d= 10  min_c W_c=  39 (c= 25)  T=   276  |S_{6,17}|=   276  shortfall=0  lemma2_freeze=True
+  p= 29  d= 18  min_c W_c=  40 (c= 31)  T=   435  |S_{6,17}|=   435  shortfall=0  lemma2_freeze=True
+  p= 31  d= 12  min_c W_c=  52 (c= 32)  T=   496  |S_{6,17}|=   496  shortfall=0  lemma2_freeze=True
+  p= 37  d= 11  min_c W_c=  63 (c= 39)  T=   703  |S_{6,17}|=   703  shortfall=0  lemma2_freeze=True
+  p= 41  d= 26  min_c W_c=  63 (c= 43)  T=   861  |S_{6,17}|=   861  shortfall=0  lemma2_freeze=True
+  p=503  d=186  min_c W_c=1328 (c=505)  T=126756  |S_{6,17}|=126756  shortfall=0  lemma2_freeze=True
+  p=739  d=324  min_c W_c=2256 (c=741)  T=273430  |S_{6,17}|=273430  shortfall=0  lemma2_freeze=False
+  p=953  d=394  min_c W_c=2985 (c=955)  T=454581  |S_{6,17}|=454581  shortfall=0  lemma2_freeze=False
+  p=971  d=359  min_c W_c=3004 (c=973)  T=471906  |S_{6,17}|=471906  shortfall=0  lemma2_freeze=False
+  p=977  d=626  min_c W_c=2887 (c=979)  T=477753  |S_{6,17}|=477753  shortfall=0  lemma2_freeze=True
+  p=983  d=608  min_c W_c=2925 (c=985)  T=483636  |S_{6,17}|=483636  shortfall=0  lemma2_freeze=True
+  p=991  d=387  min_c W_c=2951 (c=993)  T=491536  |S_{6,17}|=491536  shortfall=0  lemma2_freeze=True
+  p=997  d=381  min_c W_c=2970 (c=999)  T=497503  |S_{6,17}|=497503  shortfall=0  lemma2_freeze=True
+
+--- Exact fractions.Fraction arithmetic checks ---
+1. Drift-Freeze kappa(1, 1/4, 1/4)     = 7/1600 (= 0.00437500) == 7/1600: PASS
+   Drift-Freeze kappa(3/2, 1/8, 1/8)   = 11/29952 (= 0.0003672543) == 11/29952: PASS
+   Prop 5 threshold at W=n+1: n=92 max rhs = -0.374117 <= 0; n=93 (u=23,v=14) rhs = 920/19459 = 0.047279 > 0: PASS
+2. Continuous joint bound (Case 3, CoS) = 1796010286888057717/1917247200000000000 (~0.9367651114) < 93677/100000 (margin 0.000004889): PASS
+   Continuous joint bound (Case 4)      = 74367131357677/80000000000000 (~0.9295891420) < 93677/100000: PASS
+   Continuous joint bound (Case 1)      = 46404558637/50000000000 (~0.9280911727) < 93677/100000: PASS
+3. Alt-parity 2-set window bound: 1/8 + sqrt(2)/4 < 2393/5000 <==> 2 < (884/625)^2 = 781456/390625 (~2.00052736), val~0.4785533906: PASS
+   PSD rational: 7565533/16000000 (= 0.4728458125) < 9457/20000 (< 79/160 = 0.49375): PASS
+4. pi vs pi+2 separation: 127142465567/358318080000 - 49/144 = 5214785567/358318080000 (~0.0145535095) > 291/20000: PASS
+
+ALL CHECKS PASSED in 19.62s

@@ -1,0 +1,14 @@
+=== Section 1: Floor.lean (N = 512, REL-3 / REL-4 as first stated: 0.437241) ===
+  Floor.lean: N = 512, Q = 2^40; len_ok, mass_ok, classP_ok, value_ok hold for claim 437241/1000000
+    trapezoid value T/(4NQ^2) = 0.4372416161 (README 0.4372416); largest accepted claim at this scale 437241/10^6
+    exact integral of min(1, rho) for this step density = 0.4372417165 >= trapezoid ((F2) on this witness)
+    classP: tightest relative slack 1.276e-05 at r = 150 (r < N; at r = N it is 0 by mass_ok); midpoints also hold ((F1) on this witness); moving half a cell's mass to the heaviest cell fails classP_ok for 511 of 511 cells
+  Section 1 PASSED
+=== Section 2: Floor128.lean (N = 128, 0.437134) ===
+  Floor128.lean: N = 128, Q = 2^40; len_ok, mass_ok, classP_ok, value_ok hold for claim 437134/1000000
+    trapezoid value T/(4NQ^2) = 0.4371347770 (README 0.4371348); largest accepted claim at this scale 437134/10^6
+    exact integral of min(1, rho) for this step density = 0.4371368053 >= trapezoid ((F2) on this witness)
+    classP: tightest relative slack 4.235e-05 at r = 37 (r < N; at r = N it is 0 by mass_ok); midpoints also hold ((F1) on this witness); moving half a cell's mass to the heaviest cell fails classP_ok for 127 of 127 cells
+  Section 2 PASSED
+
+ALL RELAXATION FLOORS CHECKS PASSED.

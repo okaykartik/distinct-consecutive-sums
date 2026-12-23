@@ -1,0 +1,19 @@
+1. k, n, multiplicity of s = (21k+3)(12k+1) by brute force, 3k + 1
+   1   26   4    4
+   2   50   7    7
+   3   74   10   10
+   4   98   13   13
+   5   122  16   16
+   6   146  19   19
+   7   170  22   22
+   8   194  25   25
+   9   218  28   28
+   10  242  31   31
+   11  266  34   34
+   12  290  37   37
+2. k, n, multiplicity of s at the sizes where piKiller is in the corner
+   10000  240002   30001 (3k + 1 = 30001)
+   20000  480002   60001 (3k + 1 = 60001)
+   50000  1200002  150001 (3k + 1 = 150001)
+3. for every cap M tested up to 100000 the witness k = 10000 + M has 3k + 1 > M runs of one upper-half sum
+ALL CHECKS PASSED

@@ -1,0 +1,37 @@
+PASS identity has all sums of 2pi+1 distinct exactly for n <= 5  3+5+7+9 = 24 = 11+13
+PASS lemma (window count with a split)  13892 instances with Delta >= 0, 0 violations
+PASS theorem (stability): 2R > eps^4 N^2 - N  identity, n=300 eps=0.248; reverse, n=300 eps=0.248; a_k = M (k/n)^1.6, n=300 eps=0.171 ... 21 cases
+PASS stability, permutation form, all permutations n <= 7
+PASS prop (straight): 8|S| <= 3n^2+4n+1+4W, all permutations n <= 8  46233 permutations
+PASS W >= n-1 for every permutation, n <= 8
+PASS prop (small spread), all permutations n <= 8 (the bound is weak at these sizes)
+PASS prop (small spread) and prop (straight) on small-spread arrangements, n = 400, 700, 1000
+     k, n+1-k alternating n=400 W=399 eps=0.502 E=40599 bound=80082.2 runs=80200
+     random pairs (y, n+1-y) n=400 W=399 eps=0.502 E=56640 bound=80082.2 runs=80200
+     greedy small |z| n=400 W=792 eps=0.012 E=50743 bound=80401.0 runs=80200
+     k, n+1-k alternating n=700 W=699 eps=0.501 E=123549 bound=244733.0 runs=245350
+     random pairs (y, n+1-y) n=700 W=699 eps=0.501 E=172823 bound=244733.0 runs=245350
+     greedy small |z| n=700 W=1396 eps=0.004 E=154398 bound=245701.0 runs=245350
+     k, n+1-k alternating n=1000 W=999 eps=0.501 E=251499 bound=499032.2 runs=500500
+     random pairs (y, n+1-y) n=1000 W=999 eps=0.501 E=352543 bound=499032.2 runs=500500
+     greedy small |z| n=1000 W=1994 eps=0.004 E=314445 bound=501001.0 runs=500500
+PASS y_k = k^2 mod p: no repeated difference at any lag (p = 101)
+PASS example p = 5: values, pair sums 20, 30 sums of 36
+PASS thm (constant pair sums) (a): at most 3m(m+1)/2, random sequences
+PASS thm (constant pair sums) (b): equality iff differences distinct at every lag  2650 instances
+PASS thm (constant pair sums) (c): |Sodd| = 3m(m+1)/2 = 3n^2/8 + 3n/4, all primes 3 <= p < 120, all primitive roots  599 arrangements
+PASS cor (3/8): the construction is a permutation with at least 3m(m+1)/2 sums, 4 <= n < 260
+PASS prop (pairs of sum n+1 give at most n^2/3 + n for the values pi): all such permutations n <= 12, random n = 40, 120, 300  maxima {2: 3, 4: 9, 6: 17, 8: 29, 10: 43, 12: 59}
+PASS example p = 7: w, c and the chain
+PASS thm (even-length law) (a): levels  primes 5 7 13 23 29 37 47 53 61 71 79 101 103 149 167 173 181 191 197 199 239 263 269 271 293 311 317
+PASS thm (even-length law) (b): coincidences of arcs of equal even length, primes below 80, every k
+PASS thm (even-length law) (c): loss = h(h-1)/2 + e(e-1)/2 at every cut; equals the loss of even elements of Sodd  7644 cuts of 27 chains
+PASS thm (even-length law) (d): the minimum over the cuts is n^2/32 - n/8
+PASS p = 7: loss 3 at the cut before position 0 and 6 at the cut before position 3  (3, 6)
+PASS the condition for two arcs of equal odd length (four points of the orbit)
+PASS 10007 is prime, -2 is a primitive root, (-2)^(q-1) != 1 mod q^2  10007 = 2*5003 + 1
+PASS cor: ((q-1)/q)^2 (127/288 - 1/20012) = 3178450927/7210083528 > 0.4408341 > 0.43785  0.4408341338427834
+PASS thm (odd chain) (i): the two displayed forms agree
+PASS rem: p = 2837, cut before 0: n = 5672, e = 17, even loss 1,004,789, odd loss 895,339, |Sodd| = 14,188,500  n=5672 e=17 even loss=1004789 odd loss=895339 |Sodd|=14188500 = (127/288)n^2 +1725.1 ; n^2/36 = 893655.1
+PASS rem: the permutation of the formal statement, q = 2837, k = 1, n = 5674: |Sodd| = 14,195,078  |Sodd|=14195078 = (127/288)n^2 -1703.4 ; even loss 1006082, odd loss 898815
+ALL PASS

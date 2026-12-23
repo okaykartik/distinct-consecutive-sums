@@ -1,0 +1,43 @@
+=== Section 1: Upper-Half Kernel Tail Bernstein Cert & 2049-Row Cosine Bound ===
+  Piece [-5/5, -4/5]: 13 Bernstein coeffs exact match, min = 1208007724002 > 0
+  Piece [-4/5, -3/5]: 13 Bernstein coeffs exact match, min = 1208007724002 > 0
+  Piece [-3/5, -2/5]: 13 Bernstein coeffs exact match, min = 212030929662 > 0
+  2049-row check: Re(rows[2048][0] * rows[j][0]) / SC^2 in [-1.000000, -0.417069] <= -0.410000
+  Margin below -2/5 = -0.400000: 0.017069 (table+grid error <= 0.004)
+=== Section 2: 367-Leaf Global Mode Boxes, PSD Stability & Flat Exclusion ===
+  367 leaves: al_1 in [182202, 257504], be_1 in [-79989, 69747], al_2 in [-467187, -315900]
+  Gp_re(1)/n outside [0.145, 0.295]     : min PSD penalty = 0.0004077 > 0.0004000 => UB <= 0.4374500
+  |Gp_im(1)|/n > 0.117                  : min PSD penalty = 0.0004036 > 0.0004000 => UB <= 0.4374500
+  Gp_re(2)/n outside [-0.597, -0.186]   : min PSD penalty = 0.0004042 > 0.0004000 => UB <= 0.4374500
+  Flat profile: theta_T = 4.002029 rad, Gp_re(1)/n = sinc(theta_T/2) = +0.454207
+  Flat min dist to 367 leaves = 0.196703 => PSD penalty >= 0.011399 => S(flat)/n^2 <= 0.42645
+=== Section 3: 280-Leaf Near-5:3 Budget (FE-in-the-Box, M = 500) ===
+  5:3 cert header: ap = [38419, 48153, 9462, 0, 3447, 479], am = [16268, 9862, -15088, -11191, 149, 0], a_den = 100000
+  280 leaves: max pos_km = 2672078954 <= 2700000000 (= 0.027 * a_den * SA)
+  M = 500 exact budget breakdown:
+    base 5:3 certified UB        = 0.4358500 (8717/20000)
+    m = 0 defect term            = 0.0003254 (4067/12500000)
+    positive-mode L1 term        = 0.0001080 (27/250000)
+    negative-mode FE/Gm quad     = 0.0010554 (6596029/6250000000)
+    TOTAL near-5:3 UB            = 0.4373387 < 0.4373500 < 0.4375000 (7/16)
+=== Section 4: Finite-n Exact Identities, Reversal Invariance & Odd Cancellation ===
+  inc_5   : S= 12, T= 15, up_excess= 1, slack= 1.418 >= (19/20)*1 [EXACT Fraction OK]
+  EO_5    : S= 12, T= 15, up_excess= 1, slack= 1.583 >= (19/20)*1 [EXACT Fraction OK]
+  rand_5  : S= 12, T= 15, up_excess= 1, slack= 1.587 >= (19/20)*1 [EXACT Fraction OK]
+  inc_6   : S= 16, T= 21, up_excess= 1, slack= 2.588 >= (19/20)*1 [EXACT Fraction OK]
+  EO_6    : S= 18, T= 21, up_excess= 0, slack= 1.197 >= (19/20)*0 [EXACT Fraction OK]
+  rand_6  : S= 16, T= 21, up_excess= 1, slack= 2.699 >= (19/20)*1 [EXACT Fraction OK]
+  inc_7   : S= 21, T= 28, up_excess= 2, slack= 3.320 >= (19/20)*2 [EXACT Fraction OK]
+  EO_7    : S= 21, T= 28, up_excess= 2, slack= 3.322 >= (19/20)*2 [EXACT Fraction OK]
+  rand_7  : S= 22, T= 28, up_excess= 1, slack= 3.480 >= (19/20)*1 [EXACT Fraction OK]
+  rand_12 : S= 51, T= 78, up_excess= 3, slack=12.681 >= (19/20)*3 [EXACT OK]
+  rand_16 : S= 87, T=136, up_excess= 8, slack=21.820 >= (19/20)*8 [EXACT OK]
+  rand_24 : S=179, T=300, up_excess=30, slack=70.486 >= (19/20)*30 [EXACT OK]
+=== Section 5: Conditional Thresholds, Uncapped L^2 Counterexample & Left-Tip Parity Hiding ===
+  Primary bolt eps = 1/2500 => UB = 0.4374700 < 0.4375000 (pierces DiscreteMetaBarrier 0.4375029)
+  Exact critical threshold eps_crit = 7/19000 = 0.00036842
+  uncapped_L2_energy_insufficient verified for n in {4, 10, 50, 100}: sum(r^2) >= 2*sum(r) with only n-1 collisions
+  Left-tip parity hiding on f* (N = 1024): up to L_tip = 180/1024, alpha = 0.2961 (z0/n = 0.6480),
+    parity-aware relaxation still achieves 0.4375030 > 0.4375000 (= 7/16) with ZERO macroscopic loss!
+
+ALL CURVED SHAPE REDUCTION CHECKS PASSED.

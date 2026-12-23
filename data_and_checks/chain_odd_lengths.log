@@ -1,0 +1,8 @@
+p n | odd-length runs | equal length: H-L pairs with equal sum, same-type pairs, lost | n^2/72 | lengths differing by two: pairs, | lost in all (odd values of Sodd) | n^2/36 | criterion mismatches
+167 332 | 27722 | 1538 3404 1701 | 1530.9 | H shorter: 1465 L shorter: 0 same type: 0 | 3166 | 3061.8 | 0 || lost_eq/n^2 = 0.01543, (lost_all - lost_eq)/n^2 = 0.01329, lost_all/n^2 = 0.02872
+317 632 | 100172 | 5611 12413 5924 | 5547.6 | H shorter: 5372 L shorter: 0 same type: 0 | 11296 | 11095.1 | 0 || lost_eq/n^2 = 0.01483, (lost_all - lost_eq)/n^2 = 0.01345, lost_all/n^2 = 0.02828
+557 1112 | 309692 | 17190 38513 17743 | 17174.2 | H shorter: 16864 L shorter: 0 same type: 0 | 34607 | 34348.4 | 0 || lost_eq/n^2 = 0.01435, (lost_all - lost_eq)/n^2 = 0.01364, lost_all/n^2 = 0.02799
+607 1212 | 367842 | 20490 45753 20943 | 20402.0 | H shorter: 20307 L shorter: 0 same type: 0 | 41099 | 40804.0 | 0 || lost_eq/n^2 = 0.01426, (lost_all - lost_eq)/n^2 = 0.01372, lost_all/n^2 = 0.02798
+1109 2216 | 1228772 | 68267 153272 69372 | 68203.6 | H shorter: 67470 L shorter: 0 same type: 0 | 136842 | 136407.1 | 0 || lost_eq/n^2 = 0.01413, (lost_all - lost_eq)/n^2 = 0.01374, lost_all/n^2 = 0.02787
+2029 4056 | 4114812 | 229485 514371 230984 | 228488.0 | H shorter: 227155 L shorter: 0 same type: 0 | 457613 | 456976.0 | 0 || lost_eq/n^2 = 0.01404, (lost_all - lost_eq)/n^2 = 0.01378, lost_all/n^2 = 0.02782
+2837 5672 | 8045732 | 443834 1004789 446667 | 446827.6 | H shorter: 448672 L shorter: 0 same type: 0 | 895339 | 893655.1 | 0 || lost_eq/n^2 = 0.01388, (lost_all - lost_eq)/n^2 = 0.01395, lost_all/n^2 = 0.02783

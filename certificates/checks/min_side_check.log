@@ -1,0 +1,109 @@
+=== Section 1: FlatFloor.lean (CNT-18 update 2026-12-16, FAM-148): the floor of the flat class ===
+  flat_floor_perm: all 50362 arrangements of 1..2m in pairs of sum 2m + 1 (m = 1..6), read as v and as 2v + 1, have S >= (m + 1) m
+    least S found for m = 1..6: [3, 8, 15, 24, 35, 48]  (m(m + 2) = [3, 8, 15, 24, 35, 48])
+  flat_floor: 400 random sequences of positive distinct values in pairs of one sum C (any C, not permutations): the (m + 1) m sums flatSum are distinct run sums, so S >= (m + 1) m
+  flat_floor_form: 4 (m + 1) m = n^2 + 2n (n = 2m) for m = 0..10000
+  Section 1 passed.
+=== Section 2: DigitRecurrence.lean (CNT-20): the two-state step of the base-3 digit expansion ===
+  D3_eq: D = {(c - c', phi(c) - phi(c') + pi(c))} from pi = (2, 0, 1), e = (1, 2) is the stated list
+  card_step |D + 3X| + N(X) = 8|X| and nbr_step N(D + 3X) = 4|X| + N(X): all 4096 subsets of a 4 x 3 box, 300 random finite sets, and P_0..P_4
+  step_iff (step X = D + 3X) and the nine residue lemmas step00..step22 on 40 random sets
+  P_K counted directly for K = 0..6: a_K = [1, 8, 60, 444, 3276, 24156, 178092], N_K = [0, 4, 36, 276, 2052, 15156, 111780]; a_rec and a_n_pair hold there,
+    a_values [8, 60, 444, 3276, 24156, 178092, 1312956, 9679500] (K = 7, 8 from the two-state recurrence), and a_rec along it to K = 41
+  lattice_cell_constants: a_K / (4 9^K) = 2/9, 5/27, 37/243, 91/729, 671/6561, 1649/19683 (K = 1..6)
+  Section 2 passed.
+=== Section 3: LaneConstant.lean (CNT-21) and LaneConstantEval.lean: Theorem 1 in base 3 ===
+  lane_prefix: the prefix sums of digitLaneSeq for 200 random tables (V < B, any Y)
+  link (P_K = {(u - u', Phi(u) - Phi(u') + V(u))}) and P_bounds (0 <= A <= 3^K - 1, A = 3^K - 1 => L >= 0) for K = 0..5
+  lane_constant a_K M^2 <= S <= a_K M^2 + 2 9^K (2M - 1) + 2 3^K M and lane_constant_n, with F_eq, G_eq,
+    lane_isPerm (M >= 2): K = 0 (M <= 60), 1 (M <= 30), 2 (M <= 12), 3 (M <= 6), 4 (M <= 3), 5 (M <= 2)
+  run_val, val_inj, val_mem (exactly a_K M^2 distinct |val|, all run sums) and run_cover (every run sum in
+    the cover list of length a_K M^2 + 2 9^K (2M - 1) + n), K <= 3 with M <= 6 and K = 4 with M <= 2:
+    K = 0, M = 6, n = 12: 36 <= S = 52 <= 70
+    K = 1, M = 6, n = 36: 288 <= S = 345 <= 522
+    K = 2, M = 6, n = 108: 2160 <= S = 2471 <= 4050
+    K = 3, M = 6, n = 324: 15984 <= S = 18048 <= 32346
+    K = 4, M = 2, n = 324: 13104 <= S = 17377 <= 52794
+  LaneConstantEval: the six counts Lean printed (49, 99, 165, 331, 686, 2376) and a_K (8, 8, 8, 60, 60, 444) are recomputed here
+  Section 3 passed.
+=== Section 4: SnakeRetention.lean (CNT-19): the snake, its edits, the min_digit 1/4 cap ===
+  snakeSeq_isPerm, snakeSeq_fixed_parity_one, snakeSeq_exact_sandwich m(m + 1) <= S <= m^2 + 3m: m = 0..300
+  periodic_block_r_edit_bound 2 #(block-boundary run sums) <= M (r + 1)(r + 2): 400 random sequences
+  snake_r_broken_pairs_bound S <= m^2 + (r^2 + 5r + 3) m: 400 sequences with any values on r broken pairs
+  snake_k_swaps_bound IsPerm and 4S <= n^2 + 2(4k^2 + 10k + 3) n: every single swap for m <= 15 (4960), every pair of swaps for m <= 5 (15664), 300 random swap lists (k <= 10, m <= 100)
+  minDigit_all_patterns_quarter_cap (FF, GG <= b(b - 1) + 1, GF <= b^2, S(2 b^k) <= the cap): every pattern of bases 2..5 (3038 patterns; k <= 9, 5, 4, 2), 200 random patterns of bases 6..10 at k = 2, 100 of bases 5..7 at k = 3
+  Section 4 passed.
+=== Section 5: ShapeBlindness.lean (CNT-23): window blindness, one swap, flat 523, the 4-regime span ===
+  sameWindowMultiset_prefSum_boundary, _prefSum_close (|P_sigma - P_pi| <= L n), _isPerm: every window shuffle of every permutation of 1..6 (W = 2, L = 3; 25920 pairs) and 200 random cases
+  sameParityWindowMultiset_prefParity (prefix parities kept, FixedParityZero carried over): 352 parity-keeping window shuffles of six 5:3 designs, every window length dividing n
+  minDigitSeq_hasFlatMacroShape (C = b + 1): 6281 (base, level, pattern) cases; the largest max|2P(i) - i(n + 1)| / ((b + 1) n) is 0.3657
+  sameWindowMultiset_microscopic_gap (same W-windows; 4 S(snake) >= n^2 + 2n; S(snakeWindowDigit) <= (2W^2 + 2W) 8^k + n), W = 1..6 with k = 1..3, W = 1..3 with k = 4, W = 16 (win16) with k = 1..4; table sizes 7, 7, 8:
+    W = 1, k = 3, n = 54: S(snake)/n^2 = 0.2774, S(snakeWindowDigit)/n^2 = 0.2301
+    W = 6, k = 3, n = 324: S(snake)/n^2 = 0.2546, S(snakeWindowDigit)/n^2 = 0.1608
+    W = 3, k = 4, n = 486: S(snake)/n^2 = 0.2531, S(snakeWindowDigit)/n^2 = 0.1503
+    W = 16, k = 4, n = 2592: S(snake)/n^2 = 0.2506, S(snakeWindowDigit)/n^2 = 0.1156
+  snake_one_swap_drop and its parts (IsPerm, flat shape C = 3, the prefix shift 7r - 1 on (2r, 8r + 1], parities and FixedParityOne for odd r, 9S <= 2n^2 + 36n + 54): r = 5..100 and r = 288 (n = 3456)
+    (outside the hypothesis r >= 5, the upper bound holds at r = 1..4: [True, True, True, True])
+  seq523 (m = 1..60): IsPerm, FixedParityZero, HasFlatMacroShape n 2; evenList523_spec (12 m^2 distinct even run sums) for m <= 24; totalScore523 12 = 22548 and every tile score = its covered classes
+  seq523_lower_bound t = 3 (n = 1728): oddList523_spec (90192 distinct odd run sums), 13824 S + 3246912 n >= 4471 n^2 with S/n^2 = 0.340760 >= 4471/13824 - 234.875/n
+  seq523_lower_bound t = 4 (n = 2304): oddList523_spec (270576 distinct odd run sums), 13824 S + 3246912 n >= 4471 n^2 with S/n^2 = 0.340694 >= 4471/13824 - 234.875/n
+  seq523_lower_bound t = 5 (n = 2880): oddList523_spec (541152 distinct odd run sums), 13824 S + 3246912 n >= 4471 n^2 with S/n^2 = 0.340654 >= 4471/13824 - 234.875/n
+  flat_macro_shape_microscopic_span at k = 3 (n = 3456), all four IsPerm with HasFlatMacroShape n 24:
+    digit_ov12 (5:3) S/n^2 = 0.082993 (bound (4 803100^3 / 10^12 + n)/n^2 = 0.173758); snakeOneSwap 0.222539 (<= 2/9 + O(1/n));
+    the snake 0.250434 (1/4 + O(1/n)); 523 (5:3) 0.340627 (>= 0.323423 - O(1/n))
+  Section 5 passed.
+=== Section 6: VarLaneDesign.lean (CNT-35): the lane design with unequal blocks ===
+  varLane_perm, varLane_isPerm, varLane_append_isPerm: 400 random designs (B <= 12, sizes 1..5)
+  varLane_const_eq: with sizes M and W = 2B - Y the design is digitLaneSeq entry by entry (400 random tables, any V, Y <= 2B)
+  offs_extended and offs_add_periodic: 300 random cases
+  digitRev_lt, digitRev_top, digitRev_invol, digitRev_count: every x and s, bases 1..5, k = 0..4
+  digitRev_design_size and digitRev_design_isPerm: 1122 designs (PATTERNS[3] k <= 3, PATTERNS[8], digit_ov12, PATTERNS[14] k <= 2; M = 1..3; every s <= b^k)
+  Section 6 passed.
+=== Section 7: VarLaneParity.lean (CNT-36): the 5:3 colour, every size, the extended count ===
+  fiveThree_of_list / list_of_fiveThree (500 lists); varLane_fixedParityZero (300 designs, even sizes)
+  digitLane_fixedParityZero_of_even (M = 2, 4, 6) and digitLane_not_fixedParityZero_of_odd (M = 3, 5, 7): every valid table for B <= 3 (90 cases meet the odd hypothesis)
+  digitRev2_design_size, _isPerm, _fixedParityZero (M even), lane_sum_parity: PATTERNS[3], [8] k <= 2, digit_ov12, PATTERNS[14] k <= 1, M = 1..4, every s
+  pattern_low_digit_parity (levels 1..3) and pattern_odd_not_fixedParityZero (188 level/M cases): the four patterns and 48 random patterns of bases 2..9
+  pattern_fiveThree_iff_even and ov12_fiveThree_iff_even (5:3 exactly when M is even): 54 cases, levels 1..3 (base 3) and 1..2, M = 2..7
+  size_decomp (m = 2..3000, bases 2, 3, 8, 12, 14); every_even_size, every_odd_size, every_size_mod4_fiveThree, fiveThree_append_odd: n = 4..401 in bases 3 and 12 (796 sizes)
+  extCount_bounds extMain <= extCount <= extMain + k b: every s < b^k and x <= b^k (base 3 k <= 4, bases 8, 12, 14 k <= 2); largest extCount - extMain 25
+  padded_not_fixedParityZero: 168 padded designs (tail of 2..5 values, b^k M even)
+  balance (q > 0, p < 2q, all x, y in [-9, 9], q <= 8) and balance_tight (identities)
+  Section 7 passed.
+=== Section 8: VarLaneCount.lean (CNT-39, METH-114): the count of the digit-reversed design ===
+  b = 3, k = 1: 18 designs (M = 1..3, c = 1, 2, every s): IsPerm, design_prefix, position_decomp, Gsum_eq, Rsum_Hsum, the scalings, the cover, runVal at every run
+    measured max |B E - s v|/B = 0.667, |B X - s u|/B = 0.667, |H|/B = 0.667; proved 6, 6, 36
+    |P_k| FF, GG, GF = 7, 7, 8; at M = 2, c = 1, s = 2: S = 79 (v), 93 (2v + 1), 93 (3v + 5) against the bound 1140766 (holds, vacuously)
+  b = 3, k = 2: 54 designs (M = 1..3, c = 1, 2, every s): IsPerm, design_prefix, position_decomp, Gsum_eq, Rsum_Hsum, the scalings, the cover, runVal at every run
+    measured max |B E - s v|/B = 1.222, |B X - s u|/B = 1.222, |H|/B = 1.222; proved 12, 12, 108
+    |P_k| FF, GG, GF = 49, 49, 60; at M = 2, c = 1, s = 8: S = 645 (v), 739 (2v + 1), 739 (3v + 5) against the bound 46242430 (holds, vacuously)
+  b = 3, k = 3: 162 designs (M = 1..3, c = 1, 2, every s): IsPerm, design_prefix, position_decomp, Gsum_eq, Rsum_Hsum, the scalings, the cover
+    measured max |B E - s v|/B = 1.741, |B X - s u|/B = 1.741, |H|/B = 1.741; proved 18, 18, 216
+    |P_k| FF, GG, GF = 343, 343, 444; at M = 2, c = 1, s = 26: S = 4997 (v), 5547 (2v + 1), 5547 (3v + 5) against the bound 968968726 (holds, vacuously)
+  b = 8, k = 1: 48 designs (M = 1..3, c = 1, 2, every s): IsPerm, design_prefix, position_decomp, Gsum_eq, Rsum_Hsum, the scalings, the cover, runVal at every run
+    measured max |B E - s v|/B = 2.000, |B X - s u|/B = 1.500, |H|/B = 2.000; proved 16, 16, 256
+    |P_k| FF, GG, GF = 43, 39, 42; at M = 2, c = 1, s = 7: S = 476 (v), 530 (2v + 1), 530 (3v + 5) against the bound 105752836 (holds, vacuously)
+  b = 8, k = 2: 48 designs (M = 1..3, c = 1, 2, 8 values of s): IsPerm, design_prefix, position_decomp, Gsum_eq, Rsum_Hsum, the scalings, the cover
+    measured max |B E - s v|/B = 2.812, |B X - s u|/B = 2.375, |H|/B = 2.688; proved 32, 32, 768
+    |P_k| FF, GG, GF = 1655, 1233, 1686; at M = 2, c = 1, s = 63: S = 19793 (v), 20972 (2v + 1), 20972 (3v + 5) against the bound 23264420242 (holds, vacuously)
+  b = 12, k = 1: 72 designs (M = 1..3, c = 1, 2, every s): IsPerm, design_prefix, position_decomp, Gsum_eq, Rsum_Hsum, the scalings, the cover, runVal at every run
+    measured max |B E - s v|/B = 3.000, |B X - s u|/B = 2.667, |H|/B = 2.667; proved 24, 24, 576
+    |P_k| FF, GG, GF = 85, 77, 88; at M = 2, c = 1, s = 11: S = 969 (v), 1076 (2v + 1), 1076 (3v + 5) against the bound 708472744 (holds, vacuously)
+  b = 12, k = 2: 36 designs (M = 1..3, c = 1, 2, 6 values of s): IsPerm, design_prefix, position_decomp, Gsum_eq, Rsum_Hsum, the scalings, the cover
+    measured max |B E - s v|/B = 5.389, |B X - s u|/B = 4.833, |H|/B = 4.833; proved 48, 48, 1728
+    |P_k| FF, GG, GF = 6849, 5875, 7097; at M = 2, c = 1, s = 143: S = 83692 (v), 88210 (2v + 1), 88210 (3v + 5) against the bound 332205402292 (holds, vacuously)
+  b = 14, k = 1: 84 designs (M = 1..3, c = 1, 2, every s): IsPerm, design_prefix, position_decomp, Gsum_eq, Rsum_Hsum, the scalings, the cover
+    measured max |B E - s v|/B = 3.500, |B X - s u|/B = 3.429, |H|/B = 3.429; proved 28, 28, 784
+    |P_k| FF, GG, GF = 113, 107, 112; at M = 2, c = 1, s = 13: S = 1283 (v), 1406 (2v + 1), 1406 (3v + 5) against the bound 1467079534 (holds, vacuously)
+  Ecnt_mul, DeltaE_mul, Xcnt_mul (stated for every y, q) also beyond the design, y, q <= 3 b^K: 16350 cases
+  (the cover is checked for every pair of block endpoints: |a| <= CX = 4kb, |cc| <= CT = 4k(k + 1)b^2 + 4kb, and the planar point in P_k(D_FF), P_k(D_GG), P_k(D_GF) or -P_k(D_GF); for bases 8 and 12 at k = 2 on the sampled s with M = c = 1)
+  ov12_counts at k = 1, 2: |P_k| 10000^k <= 2 P^k for P = 801015, 762923, 803100 (digit sets of digit_ov12 computed here: 85, 77, 88 points, the lengths of the lists copied into VarLaneCount.lean)
+  base12_every_n_bound (n = 24..400, #34 and 2v + 1) and base12_fiveThree_bound (n = 48..400, n = 0, 1 mod 4, FixedParityZero): 377 and 177 sizes; IsPerm and the level window are real checks, the count bounds
+    hold vacuously here: 8 803100 Kb12(1) / 10^4 = 21546959696 > n(n + 1)/2 for every n < 3456
+  Section 8 passed.
+=== Section 9: SnakeLowerBound.lean (FAM-65): agent_13's split snake against the run 1 + t .. q + t ===
+  the two `example`s (the Python generator's output at (q, m, off) = (4, 3, 1) and (4, 5, 7)) hold
+  snake_ge_run S(1 + t, ..., q + t) <= S(split snake) with snake_col0, col0_run and decode: 720 cases (h = 0..5, m = 2h + 1, t = 0..3, off = tm + h, q = 0..14, n = off + qm and off + qm + 4); every split snake built is a permutation (not stated in the file)
+  Section 9 passed.
+
+ALL MIN SIDE CHECKS PASSED.

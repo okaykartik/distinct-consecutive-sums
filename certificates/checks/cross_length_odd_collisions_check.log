@@ -1,0 +1,58 @@
+=== SECTION 1: Exhaustive Verification on ALL n! Permutations (n = 1..7) ===
+  n=1: checked    1 perms | forest tight=   1 | diam<M exact=   1 | zero-odd-coll=   1
+  n=2: checked    2 perms | forest tight=   2 | diam<M exact=   2 | zero-odd-coll=   2
+  n=3: checked    6 perms | forest tight=   6 | diam<M exact=   6 | zero-odd-coll=   6
+  n=4: checked   24 perms | forest tight=  24 | diam<M exact=  24 | zero-odd-coll=  24
+  n=5: checked  120 perms | forest tight= 120 | diam<M exact= 120 | zero-odd-coll=  96
+  n=6: checked  720 perms | forest tight= 720 | diam<M exact= 720 | zero-odd-coll= 520
+  n=7: checked 5040 perms | forest tight=5040 | diam<M exact=5040 | zero-odd-coll=2072
+  TOTAL exhaustive perms verified: 5913 | transpose involutions checked: 2016 | PASS
+
+=== SECTION 2: Book Theorem 1.2 Meta-Obstructions & Concrete Witnesses ===
+  idPerm n=10: s1=24 in U_4, s2=96 in U_6, r=0, d=-2, quotPoly(d)=-16 < 0 (EXACT MATCH with Lean)
+  idPerm n=12: total crossStep2QuotPoly = -42 < 0 (EXACT MATCH with Lean)
+  Large-shift affine vanishing verified on 45 random (n, A, B, pi) instances: q^0 == 0, matched d == 0, cross2 == 0 | PASS
+  Ruzsa Sidon sets (strictly increasing in [0, p(p-1)-1], n = p-2):
+    Ruzsa(p= 11, g= 2): n= 9 | total_coll=0 | diam/M=1.409 | cvar/n^2=0.818 | qp/(2n^2)=+0.0000
+    Ruzsa(p= 13, g= 2): n=11 | total_coll=0 | diam/M=1.538 | cvar/n^2=0.987 | qp/(2n^2)=-0.1322
+    Ruzsa(p= 19, g= 2): n=17 | total_coll=0 | diam/M=2.237 | cvar/n^2=1.491 | qp/(2n^2)=-0.4152
+    Ruzsa(p= 29, g= 2): n=27 | total_coll=0 | diam/M=3.034 | cvar/n^2=2.328 | qp/(2n^2)=-0.7160
+    Ruzsa(p= 37, g= 2): n=35 | total_coll=0 | diam/M=3.041 | cvar/n^2=2.995 | qp/(2n^2)=-0.6514
+    Ruzsa(p= 53, g= 2): n=51 | total_coll=0 | diam/M=3.792 | cvar/n^2=4.330 | qp/(2n^2)=-1.2784
+    Ruzsa(p=101, g= 2): n=99 | total_coll=0 | diam/M=5.871 | cvar/n^2=8.332 | qp/(2n^2)=-14.1510
+
+=== SECTION 3: Open-Chain 2x2 Odd-Bucket Floor & Random Permutations ===
+  open_chain(p) (n = 2p, -2 primitive root mod p):
+    open_chain(p=13, n= 26): S_odd/n^2=0.43047 | same/n^2=0.06065 | cross2/n^2=0.02811 | qp/(2n^2)=+0.02811 | max_odd_m= 4, m(m-2)/4=   2.0 <= coll_even=24
+    open_chain(p=29, n= 58): S_odd/n^2=0.43728 | same/n^2=0.05529 | cross2/n^2=0.01605 | qp/(2n^2)=+0.01605 | max_odd_m= 8, m(m-2)/4=  12.0 <= coll_even=106
+    open_chain(p=37, n= 74): S_odd/n^2=0.43608 | same/n^2=0.05643 | cross2/n^2=0.01424 | qp/(2n^2)=+0.01424 | max_odd_m=12, m(m-2)/4=  30.0 <= coll_even=192
+    open_chain(p=53, n=106): S_odd/n^2=0.43930 | same/n^2=0.05002 | cross2/n^2=0.01540 | qp/(2n^2)=+0.01540 | max_odd_m=15, m(m-2)/4=  48.8 <= coll_even=363
+    open_chain(p=61, n=122): S_odd/n^2=0.43933 | same/n^2=0.04979 | cross2/n^2=0.01498 | qp/(2n^2)=+0.01498 | max_odd_m=18, m(m-2)/4=  72.0 <= coll_even=483
+  Random permutations (Regime IIIb mesoscopic L^4-heavy drift |z| ~ n^{3/2}):
+    random(n= 50): S_odd/n^2=0.38760 | same/n^2=0.08440 | cross2/n^2=0.03800 | qp/(2n^2)=+0.0380 | cvar=0.388 | max|z|/N=0.0423 | diam/M=1.46
+    random(n=100): S_odd/n^2=0.37290 | same/n^2=0.05750 | cross2/n^2=0.05430 | qp/(2n^2)=-0.3554 | cvar=3.411 | max|z|/N=0.0370 | diam/M=3.56
+    random(n=200): S_odd/n^2=0.37428 | same/n^2=0.03970 | cross2/n^2=0.04890 | qp/(2n^2)=-3.0385 | cvar=3.516 | max|z|/N=0.0303 | diam/M=3.88
+    random(n=400): S_odd/n^2=0.37052 | same/n^2=0.03392 | cross2/n^2=0.05091 | qp/(2n^2)=-4.7408 | cvar=3.540 | max|z|/N=0.0157 | diam/M=4.58
+
+=== SECTION 4: primeAP(p, d) Mod-2p Pigeonhole, Dirichlet q-Block, & Scaling to p = 1009 ===
+  Book Theorems 1.4B (mod-2p pigeonhole) & 1.4C (Dirichlet q-block drift) verified exhaustively for p in [5,7,13,31,61], ALL 1<=d<p | PASS
+  Exhaustive all-slope primeAP(p, d) sweep (p = 13, 31, 61, 101):
+    p= 13 (all  6 slopes): max S_odd/p^2=0.53846 (d=  3) | cross2/p^2=0.00000 | total_coll/p^2=0.00000 | qp/(2p^2)=+0.00000 | cvar=0.1698 | diam/M=0.733
+    p= 31 (all 15 slopes): max S_odd/p^2=0.49948 (d= 12) | cross2/p^2=0.01665 | total_coll/p^2=0.01665 | qp/(2p^2)=+0.01665 | cvar=0.2206 | diam/M=0.788
+    p= 61 (all 30 slopes): max S_odd/p^2=0.47863 (d= 18) | cross2/p^2=0.02956 | total_coll/p^2=0.02956 | qp/(2p^2)=+0.02956 | cvar=0.2943 | diam/M=1.095
+    p=101 (all 50 slopes): max S_odd/p^2=0.46799 (d= 44) | cross2/p^2=0.03696 | total_coll/p^2=0.03696 | qp/(2p^2)=+0.03696 | cvar=0.3325 | diam/M=1.155
+  Large-p primeAP(p, d) scaling at p = 503, 1009 (golden, badly-approx, & rational slopes):
+    p= 503 d=1 (q=1,r=1)        d=   1 | S_odd/p^2=0.26894 | cross2/p^2=0.01185 | qp/(2p^2)=-936126.91923 | cvar=1405.2622 | max|z|/N=0.24703 | diam/M=62.626
+    p= 503 d=2 (q=1,r=2)        d=   2 | S_odd/p^2=0.33943 | cross2/p^2=0.00914 | qp/(2p^2)=-66433.42997 | cvar=351.3173 | max|z|/N=0.12302 | diam/M=31.438
+    p= 503 d=(p-1)/2 (q=2,r=1)  d= 251 | S_odd/p^2=0.32852 | cross2/p^2=0.01447 | qp/(2p^2)=-57797.44189 | cvar=351.4797 | max|z|/N=0.12500 | diam/M=31.438
+    p= 503 d~p/3 (q=3,r=1)      d= 167 | S_odd/p^2=0.38067 | cross2/p^2=0.02905 | qp/(2p^2)=-820.85565 | cvar=39.2063 | max|z|/N=0.04265 | diam/M=10.893
+    p= 503 d~p/phi (golden)     d= 311 | S_odd/p^2=0.44491 | cross2/p^2=0.05596 | qp/(2p^2)=+0.05214 | cvar= 0.4269 | max|z|/N=0.00386 | diam/M=1.448
+    p= 503 d~p/sqrt(2)          d= 356 | S_odd/p^2=0.44051 | cross2/p^2=0.06010 | qp/(2p^2)=+0.05118 | cvar= 0.4656 | max|z|/N=0.00460 | diam/M=1.731
+    p=1009 d=1 (q=1,r=1)        d=   1 | S_odd/p^2=0.25734 | cross2/p^2=0.00691 | qp/(2p^2)=-15137266.31757 | cvar=5655.6589 | max|z|/N=0.24852 | diam/M=125.875
+    p=1009 d=2 (q=1,r=2)        d=   2 | S_odd/p^2=0.32694 | cross2/p^2=0.00521 | qp/(2p^2)=-1018096.41589 | cvar=1413.9156 | max|z|/N=0.12401 | diam/M=63.062
+    p=1009 d=(p-1)/2 (q=2,r=1)  d= 504 | S_odd/p^2=0.31718 | cross2/p^2=0.00857 | qp/(2p^2)=-933266.73810 | cvar=1414.0802 | max|z|/N=0.12500 | diam/M=63.062
+    p=1009 d~p/3 (q=3,r=1)      d= 336 | S_odd/p^2=0.34497 | cross2/p^2=0.01039 | qp/(2p^2)=-184431.90744 | cvar=628.5539 | max|z|/N=0.08350 | diam/M=42.291
+    p=1009 d~p/phi (golden)     d= 624 | S_odd/p^2=0.41083 | cross2/p^2=0.07229 | qp/(2p^2)=-0.32696 | cvar= 1.3194 | max|z|/N=0.00318 | diam/M=2.658
+    p=1009 d~p/sqrt(2)          d= 713 | S_odd/p^2=0.42426 | cross2/p^2=0.07243 | qp/(2p^2)=+0.01396 | cvar= 0.6815 | max|z|/N=0.00317 | diam/M=2.313
+
+ALL CHECKS PASSED in 10.96s

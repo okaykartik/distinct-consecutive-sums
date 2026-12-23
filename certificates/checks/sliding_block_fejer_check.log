@@ -1,0 +1,42 @@
+=== Section A: Single-Block Fejer Split, CS, Odd Sum, Fixed-Length Parity Ceiling ===
+  PASS: odd-Fejer sum, single_block_cs, single_block_fejer_split, fixed_len_fejer_parity_upper (0 remainder!)
+
+=== Section B: Master Local-Block q-Strand Sliding-Block Fejer Inequality ===
+  q=1: 2*sum(blkSq)=7624 <= RHS=15160 (coll_step=35, total_coll=110)
+  q=2: 2*sum(blkSq)=6568 <= RHS=13760 (coll_step=31, total_coll=77)
+  q=3: 2*sum(blkSq)=6456 <= RHS=13560 (coll_step=33, total_coll=146)
+  q=4: 2*sum(blkSq)=4856 <= RHS=10560 (coll_step=21, total_coll=116)
+
+=== Section C: Sharp H < 2n (K/n < 1) All-Affine & Costas Ceilings + Sharpness ===
+  open_chain_p53   n=106 H/n=1.5189 (gap r/s=0.4811): E/n^2=0.4547 <= 0.5 - 0.000223 + O(1/n)  PASS
+  open_chain_p101  n=202 H/n=1.5099 (gap r/s=0.4901): E/n^2=0.4539 <= 0.5 - 0.000235 + O(1/n)  PASS
+  snake_n120       n=120 H/n=0.9917 (gap r/s=1.0083): E/n^2=0.2624 <= 0.5 - 0.002050 + O(1/n)  PASS
+  welch_p61        n=120 H/n=0.9917 (gap r/s=1.0083): E/n^2=0.3812 <= 0.5 - 0.002050 + O(1/n)  PASS
+  costas K/n=0.50 (n=160): E(y)/n^2=0.3535  PASS
+  costas K/n=0.70 (n=160): E(y)/n^2=0.3759  PASS
+  costas K/n=0.85 (n=160): E(y)/n^2=0.3946  PASS
+  costas K/n=0.95 (n=160): E(y)/n^2=0.4088  PASS
+  sharpness quad_c1 p=53: K/n=1.0000 (2K/n=2.0000), C_same=0 (EXACT BOUNDARY!)
+  sharpness quad_c1 p=101: K/n=1.0000 (2K/n=2.0000), C_same=0 (EXACT BOUNDARY!)
+  sharpness quad_c1 p=251: K/n=0.9960 (2K/n=1.9920), C_same=0 (EXACT BOUNDARY!)
+
+=== Section D: Single-Strand < n & Two-Strand Harmonic-Mean < 2n Ceilings ===
+  asymmetric single-strand n=240: H_glob/n=2.5833 (> 2!), H0/n=0.6333 (< 1!), H1/n=2.5833: E/n^2=0.2962  PASS
+  two-strand harmonic n=240: H_glob/n=3.0500, H0/n=1.1000 (> 1!), H1/n=3.0500 (> 2!), n/H0+n/H1=1.2370 (> 1!): E/n^2=0.3160  PASS
+  open_chain p=101 (n=202): H0/n=1.5050, H1/n=1.0000, n/H0+n/H1=1.6645 (harm_mean=1.2016 n)
+
+=== Section E: Universal Prime-AP / Zero-Same-Length Discrepancy Floor ===
+  prime_ap p= 19 (d= 12): C_same=0, H/p=1.4737
+  prime_ap p= 31 (d= 19): C_same=0, H/p=1.6774
+  prime_ap p= 53 (d= 33): C_same=0, H/p=2.4528
+  prime_ap p=101 (d= 62): C_same=0, H/p=2.3564
+  prime_ap p=199 (d=123): C_same=0, H/p=2.5126
+  prime_ap p=307 (d=190): C_same=0, H/p=4.8404
+
+=== Section F: Sharp Dual-End Mesoscopic Flat Trap (odd_sharp_mesoscopic_flat_trap) ===
+  increasing_n120  n=120 H/n=30.00 max|z|/N=0.2459 S_odd/n^2=0.3010 -> B2(non-flat) [disjunction PASS]
+  snake_n120       n=120 H/n= 0.99 max|z|/N=0.0081 S_odd/n^2=0.2624 -> B1(drift<=1.9n) [disjunction PASS]
+  open_chain_p53   n=106 H/n= 1.52 max|z|/N=0.0140 S_odd/n^2=0.4393 -> B1(drift<=1.9n) [disjunction PASS]
+  prime_ap_p101    n=101 H/n= 2.36 max|z|/N=0.0150 S_odd/n^2=0.4674 -> B3(sharp-mesoscopic-strip) [disjunction PASS]
+
+ALL AUDITS PASSED.

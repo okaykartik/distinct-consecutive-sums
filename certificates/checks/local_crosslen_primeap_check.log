@@ -1,0 +1,93 @@
+==============================================================================
+PART 1: Disjoint-Window Superadditivity & Adaptive-Slope Quotient Floors
+==============================================================================
+[PASS] Exact superadditivity verified across 50 disjoint window families.
+[PASS] idPerm(12): global crossStep2QuotPoly = -42 (< 0), pos-clipped = +12, 2-window adaptive (T=8, 20) = +2 (= 2*crossStep2_loc).
+
+Adaptive-slope idPerm(n) quadratic-window partitioning (a_b = 4b^2, W_b = 8b+4, T_b = 2a_b+W_b+2):
+    n |   B | max_W |  glob_quotPoly |  sum_loc_exact_cs2 | true_totalColl
+   16 |   2 |    12 |           -840 |                  7 |             30
+   36 |   3 |    20 |        -103600 |                 18 |            211
+  100 |   5 |    36 |      -48468672 |                 55 |           1986
+  256 |   8 |    60 |   -12771747660 |                146 |          14478
+
+[PASS] primeAP(1009, 624) golden-ratio witness:
+  Global unclipped crossStep2QuotPoly =   -665738  (/ 2p^2 = -0.326957)
+  B=2 windows (W=504) unclipped sum   =    +26690  (/ 2p^2 = +0.013108)
+  Global pos-clipped QuotPolyPos      =    +34928  (/ 2p^2 = +0.017154)
+
+==============================================================================
+PART 2: Zero-diam Boundary Quotient Rigidity vs Odd-Gap Sidon Sets
+==============================================================================
+  n=3: all      6 permutations verified exact at (1,3), (n-3,n-1), (n-2,n); |U_1 cap U_3| in [0, 0].
+  n=4: all     24 permutations verified exact at (1,3), (n-3,n-1), (n-2,n); |U_1 cap U_3| in [0, 0].
+  n=5: all    120 permutations verified exact at (1,3), (n-3,n-1), (n-2,n); |U_1 cap U_3| in [0, 0].
+  n=6: all    720 permutations verified exact at (1,3), (n-3,n-1), (n-2,n); |U_1 cap U_3| in [0, 0].
+  n=7: all   5040 permutations verified exact at (1,3), (n-3,n-1), (n-2,n); |U_1 cap U_3| in [0, 1].
+  n=8: all  40320 permutations verified exact at (1,3), (n-3,n-1), (n-2,n); |U_1 cap U_3| in [0, 2].
+[PASS] Exhaustive boundary exactness verified on 46230 permutations (n=3..8) and 150 permutations at n in {50, 100, 200}.
+[PASS] oddGapSidon4 = [0, 3, 26, 51, 80]: steps = [3, 23, 25, 29] (all odd >= 3), totalColl = 0, crossStep2QuotPolyAt(L=1) = -180 (< 0).
+  Odd-gap Sidon n= 8: max_step = 6885 (vs perm cap 17), totalColl = 0, crossStep2QuotPolyAt(L=1) = -45191337376
+  Odd-gap Sidon n=12: max_step = 767637 (vs perm cap 25), totalColl = 0, crossStep2QuotPolyAt(L=1) = -61060837381270950
+  Odd-gap Sidon n=20: max_step = 7791456501 (vs perm cap 41), totalColl = 0, crossStep2QuotPolyAt(L=1) = -3700306433944029320250332320
+
+==============================================================================
+PART 3: Complete primeAP(p, d) All-Slope Sweep (2 <= p <= 251) & High-p Regimes
+==============================================================================
+[PASS] Swept all 54 primes 2 <= p <= 251 and all 6027 (p, d) pairs!
+[PASS] Perfect primeAP classification (Theorem 4.6): totalColl == 0 iff p in {2,3,5,7,11,13,17,19}:
+  p= 2: 1 perfect slopes d in [1]
+  p= 3: 2 perfect slopes d in [1, 2]
+  p= 5: 4 perfect slopes d in [1, 2, 3, 4]
+  p= 7: 5 perfect slopes d in [1, 2, 3, 4, 5]
+  p=11: 4 perfect slopes d in [3, 4, 6, 8]
+  p=13: 4 perfect slopes d in [3, 7, 8, 9]
+  p=17: 1 perfect slopes d in [5]
+  p=19: 1 perfect slopes d in [11]
+
+Selected prime summary across ALL 1 <= d < p:
+   p | #perf | min_coll | arg_d | min_cs2 | max S_odd/p^2 | min diam/M
+   2 |     1 |        0 |     1 |       0 |      0.750000 |     0.1250
+   3 |     2 |        0 |     1 |       0 |      0.666667 |     0.2000
+   5 |     4 |        0 |     1 |       0 |      0.600000 |     0.2857
+   7 |     5 |        0 |     1 |       0 |      0.571429 |     0.4444
+  11 |     4 |        0 |     3 |       0 |      0.545455 |     0.5385
+  13 |     4 |        0 |     3 |       0 |      0.538462 |     0.5333
+  17 |     1 |        0 |     5 |       0 |      0.529412 |     0.7368
+  19 |     1 |        0 |    11 |       0 |      0.526316 |     0.6667
+  23 |     0 |        4 |     5 |       4 |      0.514178 |     0.8000
+  29 |     0 |       10 |     8 |      10 |      0.505351 |     0.8065
+  31 |     0 |       15 |    19 |      15 |      0.500520 |     0.7879
+  37 |     0 |       29 |    14 |      29 |      0.492330 |     0.9231
+  41 |     0 |       31 |    15 |      31 |      0.493754 |     0.9070
+  43 |     0 |       37 |    18 |      37 |      0.491617 |     0.9333
+  47 |     0 |       40 |    29 |      40 |      0.492531 |     0.9184
+  73 |     0 |      174 |    27 |     174 |      0.474198 |     1.0133
+ 101 |     0 |      370 |    57 |     290 |      0.468680 |     1.1553
+ 149 |     0 |      986 |    55 |     486 |      0.458943 |     1.2914
+ 199 |     0 |     1834 |    76 |     698 |      0.456201 |     1.2438
+ 251 |     0 |     3163 |   104 |     946 |      0.451786 |     1.3597
+
+High-p slope-regime comparison (d = 1, ~p/3, p^(1/3), sqrt(p), p^(2/3), round(p/phi)):
+    p | regime       |     d |  S_odd/p^2 |   totColl |      cs2 |   diam/M | Dir(q,r)@sqrt
+  499 | d=1 (idPerm) |     1 |   0.269015 |     57765 |     2963 |  62.1257 | ( 1, 1)
+  499 | q=3,r=1      |   166 |   0.356653 |     35943 |     4304 |  21.0399 | ( 3, 1)
+  499 | p^(1/3)      |     8 |   0.379235 |     30320 |     8196 |   8.2315 | ( 1, 8)
+  499 | sqrt(p)      |    22 |   0.394420 |     26539 |    14612 |   3.8962 | ( 1,22)
+  499 | p^(2/3)      |    63 |   0.403950 |     24166 |    19176 |   2.6427 | ( 8, 5)
+  499 | golden p/phi |   308 |   0.444998 |     13945 |    13894 |   1.4571 | (13,12)
+  997 | d=1 (idPerm) |     1 |   0.257497 |    241549 |     6936 | 124.3754 | ( 1, 1)
+  997 | q=3,r=1      |   332 |   0.345066 |    154504 |    10426 |  41.7908 | ( 3, 1)
+  997 | p^(1/3)      |    10 |   0.374035 |    125709 |    22932 |  13.0120 | ( 1,10)
+  997 | sqrt(p)      |    31 |   0.379943 |    119836 |    55198 |   5.3604 | ( 1,31)
+  997 | p^(2/3)      |   100 |   0.388079 |    111749 |    47400 |   5.5045 | (10, 3)
+  997 | golden p/phi |   616 |   0.435598 |     64515 |    63780 |   1.6757 | (13,32)
+ 2003 | d=1 (idPerm) |     1 |   0.248228 |   1011113 |    16017 | 250.1252 | ( 1, 1)
+ 2003 | q=3,r=1      |   668 |   0.336221 |    658084 |    24720 |  83.5416 | ( 3, 1)
+ 2003 | p^(1/3)      |    13 |   0.347596 |    612449 |    85031 |  20.8534 | ( 1,13)
+ 2003 | sqrt(p)      |    44 |   0.378776 |    487352 |   161367 |   7.1890 | ( 1,44)
+ 2003 | p^(2/3)      |   159 |   0.391774 |    435204 |   280340 |   3.9322 | (25,31)
+ 2003 | golden p/phi |  1238 |   0.433746 |    266815 |   263666 |   1.8314 | (21,41)
+[PASS] Quadratic mod-p prefix identity P[k] ≡ d*k^2 + (d+3)*k (mod p) & secant uniformity verified.
+
+ALL CHECKS PASSED SUCCESSFULLY.

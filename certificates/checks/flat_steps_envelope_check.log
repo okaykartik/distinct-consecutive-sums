@@ -1,0 +1,6 @@
+Section 1 (preTot_perm, winv_split, cross_zero, cross_above): 500 random cases OK
+Section 2 (flat_block; preTot_blockSeq): 762 blocks OK; for the order low, high, next low, ... the flatness error is at most k and |W - (k^3 - k)/6| / k^2 is at most 0.250
+Section 3 (Blocks, blocks_lower, blocks_winv): 400 random block arrangements OK
+Section 4 (cs_identity, cauchy_schwarz, cs_eq_iff, csDefect_zero_iff, sum_sq_le on 781 lists, 17 of them with equality; cs_point, pair_term_zero on a 12 x 12 grid): OK
+Section 5 (flat_steps_cap, flat_steps_envelope and their rational forms): 234 permutations OK
+ALL FLAT_STEPS_ENVELOPE CHECKS PASSED.

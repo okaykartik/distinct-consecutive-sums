@@ -1,0 +1,22 @@
+# Lean / Cargo / Python build artefacts
+.lake/
+.build/
+target/
+*.olean
+*.ilean
+__pycache__/
+*.pyc
+
+# LaTeX build scratch (tracked verification .log files elsewhere are preserved)
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.blg
+paper/*.synctex.gz
+paper_min/*.aux
+paper_min/*.log
+paper_min/*.out
+paper_min/*.toc
+paper_min/*.blg
+paper_min/*.synctex.gz

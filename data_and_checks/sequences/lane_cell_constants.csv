@@ -1,0 +1,161 @@
+design,problem,m_mod_3,lanes,delay,numerator,denominator,source
+snake,34,0,,,1,4,FAM-138 METH-91; synthesis/cells_lanes.log
+snake,34,1,,,1,4,FAM-138 METH-91; synthesis/cells_lanes.log
+snake,34,2,,,1,4,FAM-138 METH-91; synthesis/cells_lanes.log
+two_snakes,34,0,,,173,576,FAM-138 METH-91; synthesis/cells_lanes.log
+two_snakes,34,1,,,173,576,FAM-138 METH-91; synthesis/cells_lanes.log
+two_snakes,34,2,,,19,64,FAM-138 METH-91; synthesis/cells_lanes.log
+agent03,34,0,,,97,324,FAM-138 METH-91; synthesis/cells_lanes.log
+agent03,34,1,,,97,324,FAM-138 METH-91; synthesis/cells_lanes.log
+agent03,34,2,,,97,324,FAM-138 METH-91; synthesis/cells_lanes.log
+best1,34,0,,,503,1440,FAM-138 METH-91; synthesis/cells_lanes.log
+best1,34,1,,,503,1440,FAM-138 METH-91; synthesis/cells_lanes.log
+best1,34,2,,,503,1440,FAM-138 METH-91; synthesis/cells_lanes.log
+4717,34,0,,,9161,27648,FAM-138 METH-91; synthesis/cells_lanes.log
+4717,34,1,,,4717,13824,FAM-138 METH-91; synthesis/cells_lanes.log
+4717,34,2,,,4717,13824,FAM-138 METH-91; synthesis/cells_lanes.log
+523,34,0,,,523,1536,FAM-138 METH-91; synthesis/cells_lanes.log
+523,34,1,,,523,1536,FAM-138 METH-91; synthesis/cells_lanes.log
+523,34,2,,,1525,4608,FAM-138 METH-91; synthesis/cells_lanes.log
+6277,34,0,,,6277,18432,FAM-138 METH-91; synthesis/cells_lanes.log
+6277,34,1,,,6205,18432,FAM-138 METH-91; synthesis/cells_lanes.log
+6277,34,2,,,6277,18432,FAM-138 METH-91; synthesis/cells_lanes.log
+snake,odd,0,,,1,4,FAM-138 METH-91; synthesis/cells_lanes_odd.log
+snake,odd,1,,,1,4,FAM-138 METH-91; synthesis/cells_lanes_odd.log
+snake,odd,2,,,1,4,FAM-138 METH-91; synthesis/cells_lanes_odd.log
+two_snakes,odd,0,,,11,32,FAM-138 METH-91; synthesis/cells_lanes_odd.log
+two_snakes,odd,1,,,11,32,FAM-138 METH-91; synthesis/cells_lanes_odd.log
+two_snakes,odd,2,,,11,32,FAM-138 METH-91; synthesis/cells_lanes_odd.log
+4717,odd,0,,,3299,9216,FAM-138 METH-91; synthesis/cells_lanes_odd.log
+4717,odd,1,,,1711,4608,FAM-138 METH-91; synthesis/cells_lanes_odd.log
+4717,odd,2,,,1711,4608,FAM-138 METH-91; synthesis/cells_lanes_odd.log
+523,odd,0,,,47,128,FAM-138 METH-91; synthesis/cells_lanes_odd.log
+523,odd,1,,,47,128,FAM-138 METH-91; synthesis/cells_lanes_odd.log
+523,odd,2,,,407,1152,FAM-138 METH-91; synthesis/cells_lanes_odd.log
+6277,odd,0,,,95,256,FAM-138 METH-91; synthesis/cells_lanes_odd.log
+6277,odd,1,,,827,2304,FAM-138 METH-91; synthesis/cells_lanes_odd.log
+6277,odd,2,,,95,256,FAM-138 METH-91; synthesis/cells_lanes_odd.log
+chain r=4 windows 0 3 2 1,34,0,"0,1,1;3,1,1;3,0,-1;2,0,-1",1,1207,4608,FAM-139; synthesis/lane_chain.py
+chain r=4 windows 0 3 2 1,odd,0,"0,1,1;3,1,1;3,0,-1;2,0,-1",1,523,1536,FAM-139; synthesis/lane_chain.py
+chain two halves up and down,34,0,"0,1,1;2,0,-1",1,17,64,FAM-139; synthesis/lane_chain.py
+chain two halves up and down,odd,0,"0,1,1;2,0,-1",1,5,16,FAM-139; synthesis/lane_chain.py
+chain three windows 0 2 1,34,0,"0,1,1;3,0,-1;1,1,1",2,19,72,FAM-139; synthesis/lane_chain.py
+chain three windows 0 2 1,odd,0,"0,1,1;3,0,-1;1,1,1",2,11,36,FAM-139; synthesis/lane_chain.py
+digit b=3 Kp=1,34,0,,,2,9,FAM-141; synthesis/digit_lanes.py
+digit b=3 Kp=1,odd,0,,,2,9,FAM-141; synthesis/digit_lanes.py
+digit b=4 Kp=1,34,0,,,13,64,FAM-141; synthesis/digit_lanes.py
+digit b=4 Kp=1,odd,0,,,13,64,FAM-141; synthesis/digit_lanes.py
+digit b=5 Kp=1,34,0,,,19,100,FAM-141; synthesis/digit_lanes.py
+digit b=5 Kp=1,odd,0,,,19,100,FAM-141; synthesis/digit_lanes.py
+digit b=8 Kp=1,34,0,,,21,128,FAM-141; synthesis/digit_lanes.py
+digit b=8 Kp=1,odd,0,,,21,128,FAM-141; synthesis/digit_lanes.py
+digit b=3 Kp=2,34,0,,,5,27,FAM-141; synthesis/digit_lanes.py
+digit b=3 Kp=2,odd,0,,,5,27,FAM-141; synthesis/digit_lanes.py
+chain all up windows 0 2 1 3,34,0,"0,1,1;2,1,1;1,1,1;3,1,1",1,3,16,FAM-141; synthesis/lane_chain_min.py
+chain all up windows 0 1 4 3 2,34,0,"0,1,1;1,1,1;4,1,1;3,1,1;2,1,1",1,9,50,FAM-141; synthesis/lane_chain_min.py
+chain all up windows 0 3 1 2 4 5,34,0,"0,1,1;3,1,1;1,1,1;2,1,1;4,1,1;5,1,1",1,23,144,FAM-141; synthesis/lane_chain_min.py
+chain all up windows 0 1 3 5 4 2 6,34,0,"0,1,1;1,1,1;3,1,1;5,1,1;4,1,1;2,1,1;6,1,1",1,31,196,FAM-141; synthesis/lane_chain_min.py
+chain all up windows 0 1 5 4 6 2 3,34,0,"0,1,1;1,1,1;5,1,1;4,1,1;6,1,1;2,1,1;3,1,1",1,5,28,FAM-141; synthesis/lane_chain_min.py
+chain all up windows 0 1 5 4 6 2 3,odd,0,"0,1,1;1,1,1;5,1,1;4,1,1;6,1,1;2,1,1;3,1,1",1,5,28,FAM-141; synthesis/lane_chain_min.py
+digit b=5 Kp=2,34,0,,,337,2500,FAM-141; synthesis/digit_lanes_exact.log (needs union_area2.exe)
+digit b=3 Kp=3,34,0,,,37,243,FAM-141; synthesis/digit_lanes_exact.log (needs union_area2.exe)
+digit b=4 Kp=3,34,0,,,997,8192,FAM-141; synthesis/digit_lanes_exact.log (needs union_area2.exe)
+digit b=8 Kp=2,34,0,,,843,8192,FAM-141; synthesis/digit_lanes_exact.log (needs union_area2.exe)
+digit b=3 Kp=4,34,0,,,91,729,FAM-141; synthesis/digit_lanes_exact.log (needs union_area2.exe)
+digit b=4 Kp=4,34,0,,,6113,65536,FAM-159; synthesis/digit_levels.log; slow: e34cells check-csv --slow (15 s)
+digit b=3 Kp=5,34,0,,,671,6561,FAM-159; synthesis/digit_levels.log; slow: e34cells check-csv --slow (10 s)
+digit b=3 Kp=6,34,0,,,1649,19683,FAM-159; synthesis/digit_levels.log; slow: e34cells check-csv --slow (6 min)
+digit b=4 Kp=5,34,0,,,74877,1048576,FAM-159; synthesis/digit_levels.log; slow: e34cells check-csv --slow (21 min; 3.4 GB)
+self_flat,34,0,,,2223,6400,FAM-142; synthesis/self_decomp.log synthesis/self_then_flat.log
+self_flat,34,1,,,2223,6400,FAM-142; synthesis/self_decomp.log synthesis/self_then_flat.log
+self_flat,34,2,,,2223,6400,FAM-142; synthesis/self_decomp.log synthesis/self_then_flat.log
+self_k4,34,0,,,200609,576000,FAM-142; synthesis/self_decomp.log synthesis/self_then_flat.log
+self_k4,34,1,,,200609,576000,FAM-142; synthesis/self_decomp.log synthesis/self_then_flat.log
+self_k4,34,2,,,40093,115200,FAM-142; synthesis/self_decomp.log synthesis/self_then_flat.log
+self_k8,34,0,,,200693,576000,FAM-142; synthesis/self_decomp.log synthesis/self_then_flat.log; needs union_area2.exe
+self_k8,34,1,,,200693,576000,FAM-142; synthesis/self_decomp.log synthesis/self_then_flat.log; needs union_area2.exe
+self_k8,34,2,,,200693,576000,FAM-142; synthesis/self_decomp.log synthesis/self_then_flat.log; needs union_area2.exe
+self_k16,34,0,,,25656883,73728000,FAM-142; synthesis/self_decomp.log synthesis/self_then_flat.log; needs union_area2.exe
+self_k16,34,1,,,25656883,73728000,FAM-142; synthesis/self_decomp.log synthesis/self_then_flat.log; needs union_area2.exe
+self_k16,34,2,,,25656883,73728000,FAM-142; synthesis/self_decomp.log synthesis/self_then_flat.log; needs union_area2.exe
+self_then_flat,34,0,,,16153,46080,FAM-142; synthesis/self_decomp.log synthesis/self_then_flat.log
+self_then_flat,34,1,,,16121,46080,FAM-142; synthesis/self_decomp.log synthesis/self_then_flat.log
+self_then_flat,34,2,,,16153,46080,FAM-142; synthesis/self_decomp.log synthesis/self_then_flat.log
+record_2phase,34,0,,,337,960,FAM-143; synthesis/record_chain.log
+record_2phase,34,1,,,337,960,FAM-143; synthesis/record_chain.log
+record_2phase,34,2,,,337,960,FAM-143; synthesis/record_chain.log
+record_3phase,34,0,,,492163,1393920,FAM-143; synthesis/record_chain.log; needs union_area2.exe
+record_3phase,34,1,,,2458991,6969600,FAM-143; synthesis/record_chain.log; needs union_area2.exe
+record_3phase,34,2,,,2453551,6969600,FAM-143; synthesis/record_chain.log; needs union_area2.exe
+two_cut,34,0,,,5393,15360,FAM-144; synthesis/tail_lanes.py
+two_cut,34,1,,,403309,1152000,FAM-144; synthesis/tail_lanes.py
+two_cut,34,2,,,26831,76800,FAM-144; synthesis/tail_lanes.py
+tail_two_cut,34,0,,,202313,576000,FAM-144; synthesis/tail_lanes.py
+tail_two_cut,34,1,,,32111,92160,FAM-144; synthesis/tail_lanes.py
+tail_two_cut,34,2,,,201521,576000,FAM-144; synthesis/tail_lanes.py
+flat_cut_g2_75665,34,0,,,71767,221184,FAM-173; synthesis/flat_cut_records_check.log; needs union_area2.exe
+flat_cut_g2_75665,34,1,,,75665,221184,FAM-173; synthesis/flat_cut_records_check.log; needs union_area2.exe
+flat_cut_g2_75665,34,2,,,75665,221184,FAM-173; synthesis/flat_cut_records_check.log; needs union_area2.exe
+flat_cut_g2_75665,odd,0,,,12895,36864,FAM-173; synthesis/flat_cut_records_check.log; needs union_area2.exe
+flat_cut_g2_75665,odd,1,,,13849,36864,FAM-173; synthesis/flat_cut_records_check.log; needs union_area2.exe
+flat_cut_g2_75665,odd,2,,,13849,36864,FAM-173; synthesis/flat_cut_records_check.log; needs union_area2.exe
+flat_cut_g4_11225,34,0,,,24425,73728,FAM-173; synthesis/flat_cut_records_check.log; needs union_area2.exe
+flat_cut_g4_11225,34,1,,,100187,294912,FAM-173; synthesis/flat_cut_records_check.log; needs union_area2.exe
+flat_cut_g4_11225,34,2,,,11225,32768,FAM-173; synthesis/flat_cut_records_check.log; needs union_area2.exe
+flat_cut_g4_11225,odd,0,,,25961,73728,FAM-173; synthesis/flat_cut_records_check.log; needs union_area2.exe
+flat_cut_g4_11225,odd,1,,,26761,73728,FAM-173; synthesis/flat_cut_records_check.log; needs union_area2.exe
+flat_cut_g4_11225,odd,2,,,27121,73728,FAM-173; synthesis/flat_cut_records_check.log; needs union_area2.exe
+flat_cut_g4_75889,34,0,,,145127,442368,FAM-173; synthesis/flat_cut_records_check.log; needs union_area2.exe
+flat_cut_g4_75889,34,1,,,75889,221184,FAM-173; synthesis/flat_cut_records_check.log; needs union_area2.exe
+flat_cut_g4_75889,34,2,,,75889,221184,FAM-173; synthesis/flat_cut_records_check.log; needs union_area2.exe
+flat_cut_g4_75889,odd,0,,,34843,98304,FAM-173; synthesis/flat_cut_records_check.log; needs union_area2.exe
+flat_cut_g4_75889,odd,1,,,110629,294912,FAM-173; synthesis/flat_cut_records_check.log; needs union_area2.exe
+flat_cut_g4_75889,odd,2,,,110767,294912,FAM-173; synthesis/flat_cut_records_check.log; needs union_area2.exe
+flat_cut_g8_50641,34,0,,,96629,294912,FAM-173; synthesis/flat_cut_records_check.log; needs union_area2.exe
+flat_cut_g8_50641,34,1,,,50641,147456,FAM-173; synthesis/flat_cut_records_check.log; needs union_area2.exe
+flat_cut_g8_50641,34,2,,,50641,147456,FAM-173; synthesis/flat_cut_records_check.log; needs union_area2.exe
+flat_cut_g8_50641,odd,0,,,417473,1179648,FAM-173; synthesis/flat_cut_records_check.log; needs union_area2.exe
+flat_cut_g8_50641,odd,1,,,220997,589824,FAM-173; synthesis/flat_cut_records_check.log; needs union_area2.exe
+flat_cut_g8_50641,odd,2,,,442207,1179648,FAM-173; synthesis/flat_cut_records_check.log; needs union_area2.exe
+flat_cut_g16_1620533,34,0,,,4627021,14155776,FAM-173; synthesis/flat_cut_records_check.log; slow: e34cells check-csv --slow (1 s in Rust; N=256 slow in Python)
+flat_cut_g16_1620533,34,1,,,1620533,4718592,FAM-173; synthesis/flat_cut_records_check.log; slow: e34cells check-csv --slow (1 s in Rust; N=256 slow in Python)
+flat_cut_g16_1620533,34,2,,,1620533,4718592,FAM-173; synthesis/flat_cut_records_check.log; slow: e34cells check-csv --slow (1 s in Rust; N=256 slow in Python)
+flat_cut_g16_1620533,odd,0,,,1664213,4718592,FAM-173; synthesis/flat_cut_records_check.log; slow: e34cells check-csv --slow (1.5 s in Rust; N=256 slow in Python)
+flat_cut_g16_1620533,odd,1,,,220913,589824,FAM-173; synthesis/flat_cut_records_check.log; slow: e34cells check-csv --slow (1.5 s in Rust; N=256 slow in Python)
+flat_cut_g16_1620533,odd,2,,,1768189,4718592,FAM-173; synthesis/flat_cut_records_check.log; slow: e34cells check-csv --slow (1.5 s in Rust; N=256 slow in Python)
+flat_cut_odd_589,34,0,,,9323,27648,FAM-173; synthesis/flat_cut_records_check.log; needs union_area2.exe
+flat_cut_odd_589,34,1,,,9323,27648,FAM-173; synthesis/flat_cut_records_check.log; needs union_area2.exe
+flat_cut_odd_589,34,2,,,72539,221184,FAM-173; synthesis/flat_cut_records_check.log; needs union_area2.exe
+flat_cut_odd_589,odd,0,,,589,1536,FAM-173; synthesis/flat_cut_records_check.log; needs union_area2.exe
+flat_cut_odd_589,odd,1,,,589,1536,FAM-173; synthesis/flat_cut_records_check.log; needs union_area2.exe
+flat_cut_odd_589,odd,2,,,13525,36864,FAM-173; synthesis/flat_cut_records_check.log; needs union_area2.exe
+flat_cut_odd_474541,34,0,,,1789457,5529600,FAM-173; synthesis/flat_cut_records_check.log; needs union_area2.exe
+flat_cut_odd_474541,34,1,,,180083,552960,FAM-173; synthesis/flat_cut_records_check.log; needs union_area2.exe
+flat_cut_odd_474541,34,2,,,178193,552960,FAM-173; synthesis/flat_cut_records_check.log; needs union_area2.exe
+flat_cut_odd_474541,odd,0,,,282739,737280,FAM-173; synthesis/flat_cut_records_check.log; needs union_area2.exe
+flat_cut_odd_474541,odd,1,,,474541,1228800,FAM-173; synthesis/flat_cut_records_check.log; needs union_area2.exe
+flat_cut_odd_474541,odd,2,,,94183,245760,FAM-173; synthesis/flat_cut_records_check.log; needs union_area2.exe
+flat_cut_mod3_185317,34,0,,,282389,921600,FAM-173; synthesis/flat_cut_records_check.log; needs union_area2.exe
+flat_cut_mod3_185317,34,1,,,94393,307200,FAM-173; synthesis/flat_cut_records_check.log; needs union_area2.exe
+flat_cut_mod3_185317,34,2,,,339611,1105920,FAM-173; synthesis/flat_cut_records_check.log; needs union_area2.exe
+flat_cut_mod3_185317,odd,0,,,1369889,3686400,FAM-173; synthesis/flat_cut_records_check.log; needs union_area2.exe
+flat_cut_mod3_185317,odd,1,,,1382333,3686400,FAM-173; synthesis/flat_cut_records_check.log; needs union_area2.exe
+flat_cut_mod3_185317,odd,2,,,1367413,3686400,FAM-173; synthesis/flat_cut_records_check.log; needs union_area2.exe
+flat_cut_mod6_1861,34,0,,,3316003,11059200,FAM-173; synthesis/flat_cut_records_check.log; needs union_area2.exe
+flat_cut_mod6_1861,34,1,,,3323011,11059200,FAM-173; synthesis/flat_cut_records_check.log; needs union_area2.exe
+flat_cut_mod6_1861,34,2,,,3255523,11059200,FAM-173; synthesis/flat_cut_records_check.log; needs union_area2.exe
+flat_cut_mod6_1861,odd,0,,,171823,460800,FAM-173; synthesis/flat_cut_records_check.log; needs union_area2.exe
+flat_cut_mod6_1861,odd,1,,,339119,921600,FAM-173; synthesis/flat_cut_records_check.log; needs union_area2.exe
+flat_cut_mod6_1861,odd,2,,,499729,1382400,FAM-173; synthesis/flat_cut_records_check.log; needs union_area2.exe
+flat_alive_right,34,0,,,587,1728,FAM-174; synthesis/flat_cuts.log
+flat_alive_right,34,1,,,587,1728,FAM-174; synthesis/flat_cuts.log
+flat_alive_right,34,2,,,587,1728,FAM-174; synthesis/flat_cuts.log
+flat_alive_right,odd,0,,,49,128,FAM-174; synthesis/flat_cuts.log
+flat_alive_right,odd,1,,,49,128,FAM-174; synthesis/flat_cuts.log
+flat_alive_right,odd,2,,,49,128,FAM-174; synthesis/flat_cuts.log
+flat_alive_both,34,0,,,216811,691200,FAM-174; synthesis/flat_cuts.log
+flat_alive_both,34,1,,,216811,691200,FAM-174; synthesis/flat_cuts.log
+flat_alive_both,34,2,,,216811,691200,FAM-174; synthesis/flat_cuts.log
+flat_alive_both,odd,0,,,353611,921600,FAM-174; synthesis/flat_cuts.log
+flat_alive_both,odd,1,,,353611,921600,FAM-174; synthesis/flat_cuts.log
+flat_alive_both,odd,2,,,353611,921600,FAM-174; synthesis/flat_cuts.log

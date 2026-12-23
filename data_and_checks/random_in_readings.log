@@ -1,0 +1,5 @@
+n = 2000, values 1 pi + 0: mean 0.2844 n^2 over 5 random permutations (least 0.2835, largest 0.2850)
+n = 2000, values 2 pi + 1: mean 0.3685 n^2 over 5 random permutations (least 0.3676, largest 0.3690)
+n = 2000, values 4 pi + 1: mean 0.4266 n^2 over 5 random permutations (least 0.4262, largest 0.4270)
+n = 2000, values 8 pi + 1: mean 0.4604 n^2 over 5 random permutations (least 0.4601, largest 0.4606)
+n = 2000, values 16 pi + 1: mean 0.4778 n^2 over 5 random permutations (least 0.4776, largest 0.4782)

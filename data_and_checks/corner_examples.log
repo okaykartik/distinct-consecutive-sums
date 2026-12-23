@@ -1,0 +1,8 @@
+odd increasing, then even decreasing         n=2000  G1/n=(0.175,-0.000)  ReG2/n=-0.455  window:True  e0/n=0.500 e1/n=0.000  |S|/n^2=0.2222  sum(iii)/n^2=0.0967
+smaller half at the two ends, random order   n=2000  G1/n=(0.242,-0.002)  ReG2/n=-0.428  window:True  e0/n=0.252 e1/n=0.248  |S|/n^2=0.3006  sum(iii)/n^2=0.0552
+uniformly random                             n=2000  G1/n=(0.457,-0.004)  ReG2/n=-0.179  window:False  e0/n=0.264 e1/n=0.236  |S|/n^2=0.2843  sum(iii)/n^2=0.0322
+increasing                                   n=2000  G1/n=(0.269,-0.377)  ReG2/n=-0.357  window:False  e0/n=0.250 e1/n=0.250  |S|/n^2=0.2051  sum(iii)/n^2=0.0556
+odd increasing, then even decreasing         n=4000  G1/n=(0.175,-0.000)  ReG2/n=-0.455  window:True  e0/n=0.500 e1/n=0.000  |S|/n^2=0.2139  sum(iii)/n^2=0.1010
+smaller half at the two ends, random order   n=4000  G1/n=(0.242,0.000)  ReG2/n=-0.424  window:True  e0/n=0.241 e1/n=0.259  |S|/n^2=0.3009  sum(iii)/n^2=0.0549
+uniformly random                             n=4000  G1/n=(0.453,-0.008)  ReG2/n=-0.194  window:False  e0/n=0.245 e1/n=0.255  |S|/n^2=0.2842  sum(iii)/n^2=0.0333
+increasing                                   n=4000  G1/n=(0.269,-0.377)  ReG2/n=-0.357  window:False  e0/n=0.250 e1/n=0.250  |S|/n^2=0.1981  sum(iii)/n^2=0.0576

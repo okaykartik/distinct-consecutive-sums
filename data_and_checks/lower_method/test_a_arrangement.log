@@ -1,0 +1,22 @@
+PASS the printed table has 35 rows; the Lean file has 35 segments and 2880 cells
+PASS each printed row equals the corresponding row of segTable (track, first column, length, class, first b, delta, omega), and delta = 1 exactly in the rows printed as 'const - v'
+PASS segTable is listed in the Lean file in the order (track, first column)
+PASS every (j, v) lies in exactly one printed row
+PASS tau(j, v) from the printed rows equals the Lean cell <fam, h, dir, ori> at index 360 j + v, all 2880 cells
+PASS for each j the column ranges are consecutive intervals from 0 to 359
+PASS the 35 intervals printed in the proof of the lemma are the images of the 35 rows (class, interval, track)  [35 printed]
+PASS for each c the image intervals are consecutive intervals from 0 to 359
+PASS (j, v) -> (c, b) is a bijection of {0..7} x {0..359}
+PASS tracks j and j+4 (j < 4): same b, delta, omega and another class c in every column, except exactly in the columns 240..299 of the tracks 0 and 4
+PASS rho_c: the eight odd residues modulo 16  [[3, 7, 11, 15, 1, 5, 9, 13]]
+PASS n = 1 (t = 0): printed definition = Lean definition entry for entry: True; permutation: True
+PASS n = 16 (t = 0): printed definition = Lean definition entry for entry: True; permutation: True
+PASS n = 57599 (t = 0): printed definition = Lean definition entry for entry: True; permutation: True
+PASS n = 57600 (t = 5): printed definition = Lean definition entry for entry: True; permutation: True; first 4m entries = even numbers up to N, odd pairs of sum N, the lambda = odd numbers below N/2: True
+PASS n = 57601 (t = 5): printed definition = Lean definition entry for entry: True; permutation: True; first 4m entries = even numbers up to N, odd pairs of sum N, the lambda = odd numbers below N/2: True
+PASS n = 60000 (t = 5): printed definition = Lean definition entry for entry: True; permutation: True; first 4m entries = even numbers up to N, odd pairs of sum N, the lambda = odd numbers below N/2: True
+PASS n = 5587199 (t = 5): printed definition = Lean definition entry for entry: True; permutation: True; first 4m entries = even numbers up to N, odd pairs of sum N, the lambda = odd numbers below N/2: True
+PASS n = 5587200 (t = 485): printed definition = Lean definition entry for entry: True; permutation: True; first 4m entries = even numbers up to N, odd pairs of sum N, the lambda = odd numbers below N/2: True
+PASS n = 5600000 (t = 485): printed definition = Lean definition entry for entry: True; permutation: True; first 4m entries = even numbers up to N, odd pairs of sum N, the lambda = odd numbers below N/2: True
+PASS n = 11116800 (t = 965): printed definition = Lean definition entry for entry: True; permutation: True; first 4m entries = even numbers up to N, odd pairs of sum N, the lambda = odd numbers below N/2: True
+ALL PASS

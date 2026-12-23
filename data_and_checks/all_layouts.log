@@ -1,0 +1,15 @@
+K= 1  C_K = 3/8  as in the table  layouts attaining it (up to exchanging the sides): [()]
+K= 2  C_K = 25/64  as in the table  layouts attaining it (up to exchanging the sides): [()]
+K= 3  C_K = 85/216  as in the table  layouts attaining it (up to exchanging the sides): [(), (1,), (2,)]
+K= 4  C_K = 103/256  as in the table  layouts attaining it (up to exchanging the sides): [(1,), (2,)]
+K= 5  C_K = 649/1600  as in the table  layouts attaining it (up to exchanging the sides): [(2,)]
+K= 6  C_K = 10529/25920  as in the table  layouts attaining it (up to exchanging the sides): [(2,)]
+K= 7  C_K = 8913/21952  as in the table  layouts attaining it (up to exchanging the sides): [(2,)]
+K= 8  C_K = 1817/4480  as in the table  layouts attaining it (up to exchanging the sides): [(2,)]
+K= 9  C_K = 527/1296  as in the table  layouts attaining it (up to exchanging the sides): [(1, 4), (2, 4)]
+K=10  C_K = 4071/10000  as in the table  layouts attaining it (up to exchanging the sides): [(1, 4), (2, 4)]
+K=11  C_K = 13007/31944  as in the table  layouts attaining it (up to exchanging the sides): [(1, 4), (2, 4)]
+K=12  C_K = 433303/1064448  as in the table  layouts attaining it (up to exchanging the sides): [(2, 4)]
+7/16 - 1/16 - sum_{K=3..8} (13/32 - C_K) = 63443263/177811200 = 0.3568012757351618 ; equals 63443263/177811200: True ; equals 23/64 - 457637/177811200: True
+lemma on repeated odd sums: 3000 random sequences, violations 0
+ALL PASS

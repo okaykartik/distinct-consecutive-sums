@@ -1,0 +1,29 @@
+# odd_perfect.c, 2026-12-14: perfect arrangements of 3, 5, ..., 2n+1 (all run sums distinct), exhaustive counts.
+# n = 8..16 on 4 threads; n = 17..20 on 20 threads.  The witnesses for n = 16..20 were verified separately in Python.
+n=8  at most 0 repeated sums: 1108 arrangements (both orientations)  nodes 13697  0.0 s  e.g. 3 5 13 9 7 17 11 15
+n=9  at most 0 repeated sums: 1940 arrangements (both orientations)  nodes 59865  0.0 s  e.g. 3 5 15 7 9 17 11 13 19
+n=10  at most 0 repeated sums: 2946 arrangements (both orientations)  nodes 260673  0.0 s  e.g. 3 5 19 7 9 13 17 11 21 15
+n=11  at most 0 repeated sums: 3628 arrangements (both orientations)  nodes 1135006  0.0 s  e.g. 3 5 23 11 15 21 19 13 9 7 17
+n=12  at most 0 repeated sums: 3746 arrangements (both orientations)  nodes 4897318  0.1 s  e.g. 3 5 25 9 13 15 23 21 19 17 7 11
+n=13  at most 0 repeated sums: 3066 arrangements (both orientations)  nodes 20720279  0.4 s  e.g. 3 5 27 13 25 9 21 23 19 17 7 15 11
+n=14  at most 0 repeated sums: 1888 arrangements (both orientations)  nodes 87898913  1.7 s  e.g. 3 5 27 7 19 21 25 29 15 23 13 9 11 17
+n=15  at most 0 repeated sums: 936 arrangements (both orientations)  nodes 369577523  8.2 s  e.g. 3 5 31 27 15 11 19 29 17 23 21 7 9 25 13
+n=16  at most 0 repeated sums: 330 arrangements (both orientations)  nodes 1537613822  36.6 s  e.g. 3 5 29 7 13 25 31 33 27 21 19 23 9 15 11 17
+n=17  at most 0 repeated sums: 104 arrangements (both orientations)  nodes 6371687668  54.9 s  e.g. 3 5 31 17 15 9 25 35 27 23 29 13 33 11 7 19 21
+n=18  at most 0 repeated sums: 28 arrangements (both orientations)  nodes 26239278813  187.8 s  e.g. 3 11 33 25 5 15 19 23 37 31 7 29 17 35 21 27 13 9
+n=19  at most 0 repeated sums: 16 arrangements (both orientations)  nodes 107016838509  634.4 s  e.g. 3 19 27 15 37 21 11 33 39 35 13 23 17 7 31 25 29 5 9
+n=20  at most 0 repeated sums: 2 arrangements (both orientations)  nodes 434992627551  1567.1 s  e.g. 7 11 31 19 33 5 29 25 37 9 39 41 35 21 23 3 27 13 15 17
+# the plain search (mode 2), a second implementation of the count:
+n=13  at most 0 repeated sums: 3066 arrangements (both orientations)  nodes 20720279  0.5 s  e.g. 3 5 25 7 13 21 23 19 27 9 15 11 17
+n=16 and n=17 with mode 2 on 20 threads: 330 and 104 arrangements, nodes 1537613822 and 6371687668 (the same)
+
+n=18, 19 and 20 with mode 2 on 20 threads (2026-12-14): 28, 16 and 2 arrangements, nodes 26239278813, 107016838509 and 434992627551 (the same), 262.9 s, 1229.4 s and 5202.5 s
+
+# n = 21, 20 threads, 2026-12-14 (mode 0; not yet repeated with mode 2 when this line was written: the repeat is at the end of this log):
+n=21  at most 0 repeated sums: 0 arrangements (both orientations)  nodes 1755883774091  5894.6 s
+n=21  at most 1 repeated sums: 2 arrangements (both orientations) [stopped at the first]  nodes 3260166281  38.9 s  e.g. 3 5 37 9 17 27 25 13 35 21 41 19 15 43 31 33 39 11 29 7 23
+# the arrangement above has 230 distinct sums of 231 runs; its one repeated sum is 69 (places 5-7 and 8-10); verified in Python
+
+# n = 21 repeated with the plain search (mode 2), 20 threads, 2026-12-14: the same count and the same number of nodes as mode 0.
+# (26,531.5 s against 5,894.6 s: mode 2 is slower, and other searches were running on the machine at the same time.)
+n=21  at most 0 repeated sums: 0 arrangements (both orientations)  nodes 1755883774091  26531.5 s

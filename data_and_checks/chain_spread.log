@@ -1,0 +1,15 @@
+p=7 n=12: W = 3n/2 - 1 = 17 at every cut: True
+p=13 n=24: W = 3n/2 - 1 = 35 at every cut: True
+p=23 n=44: W = 3n/2 - 1 = 65 at every cut: True
+p=29 n=56: W = 3n/2 - 1 = 83 at every cut: True
+p=37 n=72: W = 3n/2 - 1 = 107 at every cut: True
+p=47 n=92: W = 3n/2 - 1 = 137 at every cut: True
+p=53 n=104: W = 3n/2 - 1 = 155 at every cut: True
+p=61 n=120: W = 3n/2 - 1 = 179 at every cut: True
+p=557 n=1112: W = 3n/2 - 1 = 1667 at every cut: True
+p=1109: -2 is a primitive root: True
+p=2029: -2 is a primitive root: True
+p=4093: -2 is a primitive root: True
+second arrangement p=557: W/n = 2.880
+second arrangement p=1109: W/n = 2.934
+second arrangement p=2029: W/n = 2.944

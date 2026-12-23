@@ -1,0 +1,5 @@
+[PASS] Section 1A: de Bruijn clique duality bound
+[PASS] Section 1B: Block-CRT M=K^2 pigeonhole collapse
+[PASS] Section 1C: ∫ρ = 1.000000000000 (exact 1), ∫ρ^2 = 0.693147180560 (exact ln2=0.693147180560)
+[PASS] Sections 2, 3, 4: all 11 wings satisfy every Lean inequality!
+ALL CHECKS PASSED.

@@ -1,0 +1,36 @@
+PASS  1. S <= N_odd + T_e/2 + N_long - near(q) - far(q') for every q + q' <= h  1208 arrangements (exhaustive for n = 4, 8; random up to n = 64), 14276 inequalities, 18 of them equalities
+PASS  2. the three counts of the proof (long even runs; odd runs in the near window; in the far window)
+     K  behind      n   bound/n^2   C_K        (bound - C_K n^2)/n
+     1  []         5040   0.375149   0.375000   0.750
+     1  []        10080   0.375074   0.375000   0.750
+     1  []        20160   0.375037   0.375000   0.750
+     2  []         5040   0.390780   0.390625   0.781
+     2  []        10080   0.390703   0.390625   0.781
+     2  []        20160   0.390664   0.390625   0.781
+     3  []         5040   0.393667   0.393519   0.750
+     3  []        10080   0.393593   0.393519   0.750
+     3  []        20160   0.393556   0.393519   0.750
+     4  [2]        5040   0.402530   0.402344   0.938
+     4  [2]       10080   0.402437   0.402344   0.937
+     4  [2]       20160   0.402390   0.402344   0.938
+     5  [2]        5040   0.405879   0.405625   1.280
+     5  [2]       10080   0.405753   0.405625   1.290
+     5  [2]       20160   0.405687   0.405625   1.260
+     6  [2]        5040   0.406467   0.406211   1.287
+     6  [2]       10080   0.406339   0.406211   1.287
+     6  [2]       20160   0.406275   0.406211   1.287
+     7  [2]        5040   0.406271   0.406022   1.254
+     7  [2]       10080   0.406146   0.406022   1.249
+     7  [2]       20160   0.406085   0.406022   1.274
+     8  [2]        5040   0.405829   0.405580   1.253
+     8  [2]       10080   0.405706   0.405580   1.264
+     8  [2]       20160   0.405643   0.405580   1.264
+     9  [2, 4]     5040   0.406886   0.406636   1.262
+     9  [2, 4]    10080   0.406760   0.406636   1.256
+     9  [2, 4]    20160   0.406699   0.406636   1.271
+PASS  3. the continuum ceiling B of each layout, computed exactly, equals C_K, K = 1 .. 9
+PASS  4. at the best (q, q') the bound is between C_K n^2 and C_K n^2 + 2n at every size
+PASS  5a. TwoSidedCap.lean: two_sided_cap, two_sided_unclipped, ts_even_cover, ts_odd_cover, oddF_bound, oddG_bound  1208 arrangements, 5155 pairs (q, q')
+PASS  5b. TwoSidedCap.lean: gap_arith, gap_sum, keep_count, near_cnt, far_cnt, and farTerm = max(0, min(h - c, q' + f - c)), h <= 8
+
+ALL PASS

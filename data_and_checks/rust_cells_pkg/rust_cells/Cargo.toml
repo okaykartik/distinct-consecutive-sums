@@ -1,0 +1,16 @@
+[package]
+name = "e34cells"
+version = "0.1.0"
+edition = "2021"
+description = "Zero-dependency exact lattice-cell engine, Stage A-J pipeline, and multicore EPYC search tool for Erdos #34"
+
+[[bin]]
+name = "e34cells"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = false

@@ -1,0 +1,9 @@
+=== DiscreteMetaBarrier.lean Independent Verification ===
+[1] FloorAbove7_16: N=1024, Q=100000000, trapT=17920121034127269888
+    trapT / (4*N*Q^2)        = 0.437502954935
+    trapT / (4*N*Q^2) - 5e-8 = 0.437502904935 >= 0.4375029 > 0.4375 = 7/16  [OK]
+[2] Subdivision checkTop + subdivide_trapT_drop0 verified for K=2,3,5  [OK]
+[3] Pure-Nat 7-factor Bernoulli inequality verified for D=1..50 and D=20000000  [OK]
+[4] LinearCert soundness & pointwise secant domination verified on n=10  [OK]
+[5] End-to-end Robin-Hood (max_dev=1488 <= 41699232) + greedy ordering + 3-zone shift gadget (n=2063, M=6, W=1024) verified as genuine permutations with exact shifts  [OK]
+=== ALL CHECKS PASSED ===

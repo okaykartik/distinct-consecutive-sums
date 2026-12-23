@@ -1,0 +1,90 @@
+==============================================================================
+PART 1: CompressedDriftAntiSidon.lean (CNT-43, METH-120)
+==============================================================================
+[1A] Analytic Legendre-P2 pinch root alpha_* = 0.598331021881
+     alpha = 1/2   : LHS = 2.250000000 > 2*alpha = 1.000000000 (margin = +1.250000000 = 5/4)
+     alpha = 59/100: LHS = 1.238022227 > 2*alpha = 1.180000000 (margin = +0.058022227 = 70307627/1211736100)
+
+[1B] Direct audit of Step 1 & Step 2 inequalities on small sequences:
+     Passed 140 exact Step-1 + Step-2 Fejer-Legendre audits (even & odd n, 0 failures).
+
+[1C] Drift height K/n = H/(2n) vs E(pi)/n^2 across constructions + escape examples:
+     Design                       n      K/n  Caught?     E/n^2     v/n^2  (2v+1)/n^2
+     the snake                  200   0.4975 YES<=0.50   0.25748   0.25748     0.25748
+     Welch pairs (lo-first)     200   0.4975 YES<=0.50   0.37875   0.29688     0.37875
+     non-paired drift ~0.55     200   0.5375 YES<=0.59   0.26262   0.25765     0.26262
+     digit b=3 Kp=3              54   0.4907 YES<=0.50   0.26715   0.23903     0.26715
+     digit_ov8 Kp=2             128   0.4961 YES<=0.50   0.19165   0.17511     0.19165
+     two snakes                 200   0.7425   escapes   0.31185   0.25685     0.31185
+     523 (even/odd blocks)      200   0.7425   escapes   0.37057   0.30550     0.36097
+     open_chain (p=53)          106   0.7594   escapes   0.45470   0.31773     0.43930
+     open_chain (p=101)         202   0.7550   escapes   0.45390   0.31918     0.44003
+     increasing                 200  25.0000   escapes   0.50250   0.24155     0.28632
+     random (seed 20261217)     200   5.7325   escapes   0.46527   0.28425     0.36888
+
+[1D] Sharp scope boundary — quadratic U^3 phase y_k = (k^2 mod p) escapes at K/n = 1.0:
+     p =  31: K/n = 0.9032 > 0.5983, sameLenCountZ = 496 = p(p+1)/2 (ZERO collisions, E/n^2 = 0.51613)
+     p =  61: K/n = 0.9836 > 0.5983, sameLenCountZ = 1891 = p(p+1)/2 (ZERO collisions, E/n^2 = 0.50820)
+     p = 101: K/n = 0.9901 > 0.5983, sameLenCountZ = 5151 = p(p+1)/2 (ZERO collisions, E/n^2 = 0.50495)
+
+==============================================================================
+PART 2: BichromaticMinFloor.lean (CNT-44, METH-121)
+==============================================================================
+[2A] Exact identities for sumSqrt and triSqrt (matching Lean verbatim):
+     M =   1: triSqrt(M) =     1, triSqrt^2 =         1, M^3 =         1, ratio = 1.00000 (limit 16/9 = 1.77778)
+     M =   2: triSqrt(M) =     3, triSqrt^2 =         9, M^3 =         8, ratio = 1.12500 (limit 16/9 = 1.77778)
+     M =   3: triSqrt(M) =     5, triSqrt^2 =        25, M^3 =        27, ratio = 0.92593 (limit 16/9 = 1.77778)
+     M =   4: triSqrt(M) =     8, triSqrt^2 =        64, M^3 =        64, ratio = 1.00000 (limit 16/9 = 1.77778)
+     M =   5: triSqrt(M) =    12, triSqrt^2 =       144, M^3 =       125, ratio = 1.15200 (limit 16/9 = 1.77778)
+     M =   8: triSqrt(M) =    24, triSqrt^2 =       576, M^3 =       512, ratio = 1.12500 (limit 16/9 = 1.77778)
+     M =  12: triSqrt(M) =    47, triSqrt^2 =      2209, M^3 =      1728, ratio = 1.27836 (limit 16/9 = 1.77778)
+     M =  14: triSqrt(M) =    59, triSqrt^2 =      3481, M^3 =      2744, ratio = 1.26859 (limit 16/9 = 1.77778)
+     M =  27: triSqrt(M) =   165, triSqrt^2 =     27225, M^3 =     19683, ratio = 1.38317 (limit 16/9 = 1.77778)
+     M =  64: triSqrt(M) =   624, triSqrt^2 =    389376, M^3 =    262144, ratio = 1.48535 (limit 16/9 = 1.77778)
+     M = 144: triSqrt(M) =  2168, triSqrt^2 =   4700224, M^3 =   2985984, ratio = 1.57410 (limit 16/9 = 1.77778)
+     M = 196: triSqrt(M) =  3472, triSqrt^2 =  12054784, M^3 =   7529536, ratio = 1.60100 (limit 16/9 = 1.77778)
+     Note: triSqrt(M)^2 >= M^3 holds for EVERY M >= 1 EXCEPT M = 3 (triSqrt(3)=5, 25<27),
+           which Lean proves directly via M = 3 case analysis (|P_FF|*|P_GF| >= 27)!
+
+[2B] Exhaustive check of MIN-ALL n^2*(n-1) < 256 * S_ev * S_od for ALL n! permutations (n = 2..8):
+     n = 2 (    2 perms): min(S_ev*S_od) =    2, 256*min =     512 > n^2(n-1) =    4 (ratio = 128.00x) witness=(1, 2)
+     n = 3 (    6 perms): min(S_ev*S_od) =    6, 256*min =    1536 > n^2(n-1) =   18 (ratio = 85.33x) witness=(1, 2, 3)
+     n = 4 (   24 perms): min(S_ev*S_od) =   12, 256*min =    3072 > n^2(n-1) =   48 (ratio = 64.00x) witness=(3, 1, 2, 4)
+     n = 5 (  120 perms): min(S_ev*S_od) =   24, 256*min =    6144 > n^2(n-1) =  100 (ratio = 61.44x) witness=(4, 2, 3, 1, 5)
+     n = 6 (  720 perms): min(S_ev*S_od) =   40, 256*min =   10240 > n^2(n-1) =  180 (ratio = 56.89x) witness=(4, 2, 3, 1, 5, 6)
+     n = 7 ( 5040 perms): min(S_ev*S_od) =   70, 256*min =   17920 > n^2(n-1) =  294 (ratio = 60.95x) witness=(4, 6, 1, 3, 2, 5, 7)
+     n = 8 (40320 perms): min(S_ev*S_od) =  100, 256*min =   25600 > n^2(n-1) =  448 (ratio = 57.14x) witness=(7, 6, 2, 1, 4, 3, 5, 8)
+
+[2C] Corollaries 1-4 across constructions (showing order-exact n^3 scaling on the snake!):
+     Design                      n | Cor1(2v+1) 4(n-1)SodSev/LB | Cor2(#34) 256*Sev*Sod/n^2(n-1) | Cor4 E/sumSqrt
+     the snake (n=64)           64 |     15.99x (od= 1056,ev=  63) |                         310.56x |          3.63x
+     the snake (n=128)         128 |     16.00x (od= 4160,ev= 127) |                         565.28x |          4.75x
+     the snake (n=256)         256 |     16.00x (od=16512,ev= 255) |                        1076.64x |          6.45x
+     two snakes (n=128)        128 |    196.74x (od= 3032,ev=2143) |                         551.46x |          5.74x
+     increasing (n=128)        128 |    174.21x (od= 2937,ev=1959) |                         518.17x |          9.15x
+     digit b=3 Kp=3 (n=54)      54 |     57.87x (od=  471,ev= 308) |                         201.18x |          3.27x
+     digit b=3 Kp=4 (n=162)    162 |    106.02x (od= 3357,ev=2111) |                         380.95x |          4.23x
+     digit_ov8 Kp=2 (n=128)    128 |     73.88x (od= 1728,ev=1412) |                         244.89x |          3.48x
+     digit_ov12 Kp=1 (n=24)     24 |     31.61x (od=   95,ev=  75) |                          94.72x |          2.58x
+     523 (n=128)               128 |    251.71x (od= 3808,ev=2183) |                         787.50x |          6.81x
+     open_chain (p=53, n=106)  106 |    324.19x (od= 2490,ev=2446) |                         691.35x |          7.57x
+     random (n=128)            128 |    294.08x (od= 3137,ev=3096) |                         717.25x |          8.37x
+
+[2D] Exact sharpness of Corollary 1 (MIN-ODD-ALL) on `the snake`:
+     n =  32: S_ev =  31 (= n - 1), S_od =   272 (= m^2 + m), 4(n-1)*S_ev*S_od / (n^2/4)^2 = 15.9541 -> limit 16.0000 (order-exact n^3!)
+     n =  64: S_ev =  63 (= n - 1), S_od =  1056 (= m^2 + m), 4(n-1)*S_ev*S_od / (n^2/4)^2 = 15.9884 -> limit 16.0000 (order-exact n^3!)
+     n = 128: S_ev = 127 (= n - 1), S_od =  4160 (= m^2 + m), 4(n-1)*S_ev*S_od / (n^2/4)^2 = 15.9971 -> limit 16.0000 (order-exact n^3!)
+     n = 256: S_ev = 255 (= n - 1), S_od = 16512 (= m^2 + m), 4(n-1)*S_ev*S_od / (n^2/4)^2 = 15.9993 -> limit 16.0000 (order-exact n^3!)
+
+[2E] Corollary 5: Direct planar digit floors b^(3k) <= |P_FF|*|P_GF| and |P_GG|*|P_GF| (METH-110(c) PROVED):
+     base3        (b= 3, k=1): |FF|=  5, |GG|=  7, |GF|=  9 | FF*GF=   45 >= b^3=  27 (1.667x), GG*GF=   63 >= b^3 (2.333x)
+       k=2 (b^k= 9): |P_FF|=  49, |P_GG|=  49, |P_GF|=  60 | FF*GF/b^(3k)=4.033x >= triSqrt^2/b^(3k)=1.154x | th_FF+th_GF=3.6347 >= 3, th_GG+th_GF=3.6347 >= 3
+       k=3 (b^k=27): |P_FF|= 343, |P_GG|= 343, |P_GF|= 444 | FF*GF/b^(3k)=7.737x >= triSqrt^2/b^(3k)=1.383x | th_FF+th_GF=3.6208 >= 3, th_GG+th_GF=3.6208 >= 3
+     base8_pat    (b= 8, k=1): |FF|= 25, |GG|= 35, |GF|= 56 | FF*GF= 1400 >= b^3= 512 (2.734x), GG*GF= 1960 >= b^3 (3.828x)
+       k=2 (b^k=64): |P_FF|=3213, |P_GG|=2733, |P_GF|=3260 | FF*GF/b^(3k)=39.957x >= triSqrt^2/b^(3k)=1.485x | th_FF+th_GF=3.8867 >= 3, th_GG+th_GF=3.8478 >= 3
+     digit_ov8    (b= 8, k=1): |FF|= 55, |GG|= 53, |GF|= 63 | FF*GF= 3465 >= b^3= 512 (6.768x), GG*GF= 3339 >= b^3 (6.521x)
+       k=2 (b^k=64): |P_FF|=1541, |P_GG|=1597, |P_GF|=1664 | FF*GF/b^(3k)=9.782x >= triSqrt^2/b^(3k)=1.485x | th_FF+th_GF=3.5483 >= 3, th_GG+th_GF=3.5569 >= 3
+     digit_ov12   (b=12, k=1): |FF|=123, |GG|=129, |GF|=141 | FF*GF=17343 >= b^3=1728 (10.036x), GG*GF=18189 >= b^3 (10.526x)
+     base14_pat   (b=14, k=1): |FF|=105, |GG|=131, |GF|=162 | FF*GF=17010 >= b^3=2744 (6.199x), GG*GF=21222 >= b^3 (7.734x)
+
+ALL BOOK-PROOF AUDITS PASSED WITH ZERO FAILURES.

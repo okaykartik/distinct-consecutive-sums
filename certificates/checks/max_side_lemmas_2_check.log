@@ -1,0 +1,78 @@
+=== Section 1: TwoGrids.lean (METH-51) ===
+  400 random sequences (lengths up to 51, values 0..9; odd values; constant left pair sums):
+  run_even_iff_same_colour, odd_run_parity, odd_run_even_iff, even_even_run, odd_odd_run (every i, j, with
+  truncated subtraction), dead_family and reversal_swaps hold
+  pairs_split (a, b < 80), balanced_sizes, five_three_same, five_three_cross, nine_to_one (t < 200) hold;
+  and the even-sum runs number C(a,2) + C(b,2) on every sequence tested
+=== Section 2: PairsLemma.lean (ODD-1, ODD-3) ===
+  4000 random positive sequences (lengths 3..16; half with the first m >= 3 values odd):
+  pairs / coincidence on 78691 (EE run, OO run) pairs with one sum; forced_of_cover on 24407 OO runs
+  under the cover; single_value on 8133 cases; odd_block_parity; five_three_forced on 8165 pairs of
+  odd positions; five_three_coincidence on 1428 builds: all hold
+  the odd positions p <= m number ceil(m/2), so the pairs are C(ceil(m/2), 2): C(n/4, 2) at m = n/2
+=== Section 3: StrictCount.lean (CNT-10) ===
+  count_ge_two on 3095 repeated sums of random permutations; odd_strict on 1203 random lists: hold
+  strict_bound on 7005 arrangements with a coincidence (random positive lists, every permutation n <= 7)
+  oe_strict: 104756 O||E permutations (every one for n <= 11, 300 random for n = 12..40), 104734 with a
+  coincidence, all with 16 S <= 7n^2 + 16n (0 of them with equality); oe_upper holds on all
+  oe_strict_small_pair on 36513 O||E permutations with k even >= 4 and pi(1) + pi(2) <= n (every one at
+  n = 7, 8, 11; random at n = 12..24): the runs from position 1 to q - 1 and from 3 to q have one odd sum,
+  and 16 S <= 7n^2 + 16n
+=== Section 4: SortedDensity.lean (METH-56) ===
+  two_S, S_step, S_shift, S_min, S_inj (a, L < 60) and run_iff_factor (s <= 300, L <= 40) hold
+  window_le on 100650 cases and window_ge on 19903 (s <= 60, W < 25, 1 <= L < 12)
+  harmonic_le (W < 160, every m < 2^t, t < 8) and harmonic_ge (T < 8) hold
+  density_le on 600 random (s, W, m, t, N, M) and density_ge on 400 random (s, W, T, N): hold
+  collision_of_odd_factor, collision_three, odd_divisor_of_run, run_of_odd_divisor hold on their ranges
+  (context, not in Lean: for s <= 1000 the runs with sum s are as many as the odd divisors of s, and every
+  three consecutive integers from 6 on hold a sum of two runs)
+=== Section 5: StepBlocks.lean (METH-61) ===
+  col_eq on 101088 cases, col_step on 20000 random cases, six_shortfall (= s^3 - s) for s < 400: hold
+  block_bound on 3000 and steps_bound on 800 random steps (shortfalls up to t(s - t) + s): hold
+  sorted_prefix, snake_even, snake_shortfall for M < 45, s <= M, t <= s hold; the snake step is the
+  sorted step's values rearranged, in pairs of one sum when s is even
+=== Section 6: SizeRules.lean (METH-68, METH-79, FAM-101) ===
+  second_diff and third_diff on 20000 random integer forms
+  three_sizes_unique: no two different forms with coefficients in -2..2 agree at three sizes n, n + d,
+  n + 2d (n in -2, 0, 3; d in -2, -1, 1, 3), so a fortiori their leading coefficients agree
+  lowest_terms_dvd (D, a, e <= 40), three_sizes, leading_denominator and denominator_factor on 20000
+  random forms with D a divisor of the three values: the denominator of a/D divides 2 d^2
+  snake_pair, snake_pair_shifted, snake_run, snake_run_shifted (n < 45, j + k <= n); the snake 1, n, 2,
+  n - 1, ... is a permutation of 1..n at every even n < 60
+  drop_* (the good-to-bad drops 91, 88, 36, 100, 32 in 9216ths), degree_*, degree_agent03_fails, ladder_1,
+  ladder_2 (1/1152 apart), period_table (23 divisibilities), tent4_table and proper_divisors_420: hold
+=== Section 7: SplitLevels.lean (METH-69) ===
+  level_run on 3000 random runs; same_length, lengths_mod, full_depth for r < 5, s, s' < 30, L < 9, L' < 20
+  runs_same_length, runs_lengths_mod, runs_full_depth on 400 (permutation, level) pairs; and the count at
+  level r is at most E, the count with only equal-length collisions, with equality once 2^r > n
+  not_monotone: 2 1 3 5 9 4 8 7 6 10 has 45 distinct run sums and its image under v -> 2v + 1 has 44;
+  ooe_resonance on 2000 random values
+=== Section 8: PrimeForms.lean (METH-83) ===
+  all 29 rat_form_k (as rationals) and form_k (cleared of the denominator: the multipliers are b / p^k)
+  hold, and each form is the unique one with digits 0 <= d < p, recomputed by partial fractions; e.g. the
+  tail-reversed 3-phase O_4's 492163/1393920 has the bracket 6/11 + 4/11^2
+=== Section 9: StairCeiling.lean (CAND-30) ===
+  Part 1 on 6613 arrangements (every permutation for n <= 7, 300 random ones for n = 8..13, 400
+  random positive lists): ceiling_bound (random sets A), general_from_ceiling, cell_bound (random cell
+  rules) and window_bound (W = 0, 1, 2, 3, T, T + 1 and one random W) hold
+  ceiling_1 .. ceiling_10, ceiling_12, ceiling_16, ceiling_20 recomputed exactly from the definitions:
+  K=1: 3/8, K=2: 25/64, K=3: 85/216, K=4: 103/256, K=5: 649/1600, K=6: 10529/25920, K=7: 8913/21952
+  K=8: 1817/4480, K=9: 527/1296, K=10: 4071/10000, K=12: 433303/1064448, K=16: 36705/90112, K=20: 610037/1497600
+  all_runs_2, all_runs_4: 5/16 of n^2 with an even sum and 3/16 with an odd sum
+  best_1: all 2 layouts are at most 3/8, reached by [] | [1]
+  best_2: all 6 layouts are at most 25/64, reached by [1, 2] | []
+  best_3: all 24 layouts are at most 85/216, reached by [1, 2, 3] | []
+  best_4: all 120 layouts are at most 103/256, reached by [1, 3, 4] | [2]
+  tent_1 .. tent_10 recomputed exactly: 3/8, 41/96, 31/72, 12721/29568, ...,
+  196975499/456386080
+  as_if_stair, as_if_nested_stair, values_close, short_of_386, denominators, tent_4_denominator and
+  tents_close hold in exact arithmetic
+  (the definition's premise: for K <= 6 the run density at every half-integer is the mean of its two
+  integer neighbours, as a density linear on each unit cell must be)
+=== Section 10: RunDensity.lean (METH-82) ===
+  slots_le_band on 1500 random pairs of stretches; band_eq_ov, band_le_window and ov_count on 1500
+  runs_density on 2000 random windows and slot_ceiling on 2000 lists of windows, over 500 arrangements
+  (permutations and positive lists, n <= 11) with classes by (position parity, prefix parity), by prefix
+  parity, or at random, each meeting the theorem's hypotheses: hold
+
+ALL MAX SIDE LEMMAS 2 CHECKS PASSED.

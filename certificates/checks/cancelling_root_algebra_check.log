@@ -1,0 +1,7 @@
+cancelling roots tested (5 <= p < 90, d = 1..4): 206
+recurrences (cancel_next, cancel_recurrence, X_add_window): hold at every index
+odd condition: 2830222 triples (t, u, h), equal in 5551, the condition and the pinned sum agree in all
+even condition: 2830222 triples, equal in 293861, no constant, the congruence holds in all
+d = 2: cancelling iff (g+1)^2 = -1; norm lemma, no short vector, i^2 + 1 >= p: hold
+strands: PH, PL are the prefix sums of the arrangement at 37 (prime, primitive root) chains
+ALL CHECKS PASSED

@@ -1,0 +1,28 @@
+1. Each fixed set of levels behind, as K grows: where its ceiling peaks
+   behind nothing                peak at K = 32: 0.395813   (K = 32: 0.395813)
+   behind (2,)                   peak at K =  6: 0.406211   (K = 32: 0.399360)
+   behind (4, 2)                 peak at K = 11: 0.407181   (K = 32: 0.402226)
+   behind (6, 4, 2)              peak at K = 16: 0.407390   (K = 32: 0.404450)
+   behind (7, 4, 2)              peak at K = 16: 0.407382   (K = 32: 0.404457)
+   behind (9, 6, 4, 2)           peak at K = 21: 0.407475   (K = 32: 0.406075)
+   behind (10, 7, 5, 3, 2)       peak at K = 26: 0.407479   (K = 32: 0.407067)
+   behind (14, 11, 8, 6, 4, 2)   peak at K = 31: 0.407530   (K = 32: 0.407525)
+2. The envelope: for each K the best of these eight sets (the numbered dots), and its distance below 13/32
+   K=1 - 0.375000 | K=2 - 0.390625 | K=3 - 0.393519 | K=4 2 0.402344
+   K=5 2 0.405625 | K=6 2 0.406211 | K=7 2 0.406022 | K=8 2 0.405580
+   K=9 4,2 0.406636 | K=10 4,2 0.407100 | K=11 4,2 0.407181 | K=12 4,2 0.407068
+   K=13 4,2 0.406852 =note | K=14 6,4,2 0.407163 =note | K=15 6,4,2 0.407351 =note | K=16 6,4,2 0.407390 =note
+   K=17 6,4,2 0.407335 =note | K=18 7,4,2 0.407224 =note | K=19 9,6,4,2 0.407329 | K=20 9,6,4,2 0.407443
+   K=21 9,6,4,2 0.407475 | K=22 9,6,4,2 0.407448 | K=23 9,6,4,2 0.407380 | K=24 10,7,5,3,2 0.407388
+   K=25 10,7,5,3,2 0.407458 | K=26 10,7,5,3,2 0.407479 | K=27 10,7,5,3,2 0.407463 | K=28 10,7,5,3,2 0.407419
+   K=29 14,11,8,6,4,2 0.407448 | K=30 14,11,8,6,4,2 0.407507 | K=31 14,11,8,6,4,2 0.407530 | K=32 14,11,8,6,4,2 0.407525
+3. The limit equations: theta = 0.47470951611619, a = 0.20781615612037, r = 0.73901353226936
+   ellipse 2 theta^2 + 4 (a - 3/8)^2 = 0.56250000000000 (9/16 = 0.5625); a = (3/4) sin^2(phi/2) = 0.20781615612037; phi = 1.1087021956 rad = 63.523957 degrees
+   degree-7 polynomial at theta: 5.68e-14;  C_inf from the stated formula = 0.40757765921634
+4. The pattern at finite K (best of the six phases), exact ceiling, and its distance below C_inf
+   K =   16: ceiling 0.407382541   C_inf - ceiling = 1.95e-04
+   K =   32: ceiling 0.407525113   C_inf - ceiling = 5.25e-05
+   K =   64: ceiling 0.407557084   C_inf - ceiling = 2.06e-05
+   K =  128: ceiling 0.407572782   C_inf - ceiling = 4.88e-06
+   K =  256: ceiling 0.407576248   C_inf - ceiling = 1.41e-06
+5. All ceilings found are below C_inf: True ; 13/32 = 0.406250, C_inf - 13/32 = 0.001328

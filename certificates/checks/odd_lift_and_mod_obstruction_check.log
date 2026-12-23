@@ -1,0 +1,21 @@
+=== Audit 1: Single-branch mod_variance_sharp_coll_floor & tight single-class bias ===
+  Verified 84 (perm, modulus) instances: ALL PASS.
+=== Audit 2: Unconditional general k-lift (k=2,3,4,5) on flat & curved bases ===
+  k=2 (m= 4, N=29): asymptotic ceiling <= 0.497024 (loss >= 0.002976 N^2), all 6 base shapes PASS
+  k=3 (m= 9, N=44): asymptotic ceiling <= 0.497222 (loss >= 0.002778 N^2), all 6 base shapes PASS
+  k=4 (m=16, N=35): asymptotic ceiling <= 0.497837 (loss >= 0.002163 N^2), all 6 base shapes PASS
+  k=5 (m=25, N=44): asymptotic ceiling <= 0.498333 (loss >= 0.001667 N^2), all 6 base shapes PASS
+  Total k-lift instances verified: 24.
+=== Audit 3: Sharp 2-lift (79/160 = 0.49375) & METH-44(b) Dirichlet-lobe audit ===
+  All 30 (base x orientation) 2-lifts at N=91 PASS; max measured S_odd/N^2 = 0.37363 (bound 79/160 = 0.49375).
+  METH-44(b) Dirichlet-lobe audit (n=600, L=n/3=200, adv block b=130):
+    unweighted same-ori ratio = 0.44199 (< 0.50!), unweighted [0, N^2/3] excess = 0.016705 N^2 (< 1/48 = 0.020833)
+    PSD Fejer repair (D=n/2=300): Fejer same-ori ratio = 0.523949 (>= 0.5 - O(1/n), excess >= 1/64 = 0.015625 N^2 on flat bases).
+=== Audit 4: Gap-parity characterization (METH-44(d)), Ruzsa family & Singer sets (METH-44(c)) ===
+  n=20 perfect odd witness verified: S(20)=440=20^2+40, coll=0, recovered IsPerm 20.
+  Ruzsa (1993) zero-collision Sidon family verified for all 10 primes p=3..31.
+  All 7 certified Singer difference sets (q in [2, 3, 4, 5, 7, 11, 13]) PASS: coll=0 in [0, q^2+q].
+=== Audit 5: Discrete Bochner / Fejer autocorrelation positivity (METH-50) ===
+  Exact Fejer sum-of-squares identity and |R_h(d)| <= R_h(0) verified across all tests.
+
+ALL AUDITS PASSED.

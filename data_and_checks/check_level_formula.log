@@ -1,0 +1,23 @@
+K = 1..12, every set of at most 4 levels behind:
+  condition holds: formula = exact ceiling in 192 layouts, differs in 0
+  condition fails: formula differs in 54 layouts, happens to agree in 0; pieces undefined in 2128
+  least level term N_K over these layouts (levels behind; ceiling):
+    K= 1  N_K =          3   behind ()   C_K = 3/8 = 0.37500000   13/32 - C_K = 1/32
+    K= 2  N_K =         12   behind ()   C_K = 25/64 = 0.39062500   13/32 - C_K = 1/64
+    K= 3  N_K =         33   behind ()   C_K = 85/216 = 0.39351852   13/32 - C_K = 11/864
+    K= 4  N_K =         24   behind (1,)   C_K = 103/256 = 0.40234375   13/32 - C_K = 1/256
+    K= 5  N_K =       15/2   behind (2,)   C_K = 649/1600 = 0.40562500   13/32 - C_K = 1/1600
+    K= 6  N_K =        4/5   behind (2,)   C_K = 10529/25920 = 0.40621142   13/32 - C_K = 1/25920
+    K= 7  N_K =       15/2   behind (2,)   C_K = 8913/21952 = 0.40602223   13/32 - C_K = 5/21952
+    K= 8  N_K =    1152/35   behind (2,)   C_K = 1817/4480 = 0.40558036   13/32 - C_K = 3/4480
+    K= 9  N_K =        -27   behind (1, 4)   C_K = 527/1296 = 0.40663580   13/32 - C_K = -1/2592
+    K=10  N_K =     -408/5   behind (1, 4)   C_K = 4071/10000 = 0.40710000   13/32 - C_K = -17/20000
+    K=11  N_K =       -119   behind (1, 4)   C_K = 13007/31944 = 0.40718132   13/32 - C_K = -119/127776
+    K=12  N_K =  -10452/77   behind (2, 4)   C_K = 433303/1064448 = 0.40706826   13/32 - C_K = -871/1064448
+7/16 - 1/16 - sum_{K=3..8}(13/32 - C_K) = 63443263/177811200 = 0.3568012757351618
+23/64 - that = 457637/177811200
+K = 1..14, at most 4 levels behind:
+    3556  near crossing does not exist (g stays positive)
+     925  a top level is behind
+     457  formula = exact ceiling
+examples of differences: []

@@ -1,0 +1,12 @@
+=== erdos34_lower_127142465567_358318080000.lean (t8_g360_res) Companion Audit ===
+  [1] cellTree(2880) <-> invCellTree(2880) bijection, parametric match, segTable(35), & 40 famOfId specs: PASS
+  [2] piT8G360 & invPiT8G360 exact bijection verified at n = [100, 57600, 5587199, 5587200, 5587700]: PASS
+  [3] All 40 prefix-sum families matched actual prefix sums (57600 evaluations at t = 5, n = 57600): PASS
+  [4] All 541 witnesses (Cramer integrality + exact masks at t = 5, 485) & all 1318 profile counts: PASS
+  [5] All 3282 trapezoids valid & pairwise disjoint (106471 x-overlapping pairs): PASS
+      weightedAreaSum = 43940436099955200; constant = 127142465567/358318080000 = 0.3548312872378642
+      (+36529007/358318080000 = +0.0001019458 over BND-43; 1.34e-06 below r->inf limit 176587427/497664000 = 0.3548326320569702)
+  [6] At t = 485 (n = 5587200): 61243334 tiles (410502 columns) across 2955 populated trapezoids strictly interior with 0 <= R < 2793600; 5910 sampled claimed sums verified as actual run sums P[pv] - P[pu]: PASS
+  [7] Exact quadratic resonance curve c(r) -> 176587427/497664000 & main theorem linear bound (100000000000000000000000000): PASS
+
+ALL T8_G360_RES CHECKS PASSED in 10.31s.

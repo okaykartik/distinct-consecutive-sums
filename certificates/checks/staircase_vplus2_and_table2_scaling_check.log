@@ -1,0 +1,28 @@
+Check 1: IsDescE2OFlat, Intercept Conservation, G_H (v+2) & LH_oo (v+1) Collapses
+  PASS synth_desc_e2_oflat(h=8) (n=64, h=8): |GH|=33, |GH-GH|=64<=64, |LH_oo(v+1)|=29<=32
+  PASS synth_desc_e2_oflat(h=16) (n=128, h=16): |GH|=65, |GH-GH|=128<=128, |LH_oo(v+1)|=61<=64
+  PASS synth_desc_e2_oflat(h=32) (n=256, h=32): |GH|=129, |GH-GH|=256<=256, |LH_oo(v+1)|=125<=128
+
+Check 2: Exact v vs v+2 vs universal 49/144 ceiling & GCD scale invariance
+  PASS synth(h=16) (n=128): v=0.35260, v+2=0.28503 < 49/144=0.34028, drop=-0.06757
+  PASS synth(h=32) (n=256): v=0.35036, v+2=0.27974 < 49/144=0.34028, drop=-0.07062
+
+Check 3: Exact triple region collapse & pair-orientation flip trade-off (h=32, n=256)
+  v+0: HO_ee=2080 (0.03174), LO_oe=2080 (0.03174), LH_oe=1056 (0.01611)
+  v+2: HO_ee=220 (0.00336), LO_oe=160 (0.00244), LH_oe=128 (0.00195)
+  Pair-flip E_lo (h=32): v 0.35036 -> 0.30400 (-0.04636), v+2 0.27974 -> 0.29074 (+0.01100)
+
+Check 4: Table 2 6v+1 finite-n illusions (O_asc||E_asc & unzipped open_chain decay)
+  O_asc||E_asc (n=384, 2m-1=383 prime): 6v+1 = 0.46406
+  O_asc||E_asc (n=770, 2m-1=769 prime): 6v+1 = 0.45556
+  O_asc||E_asc (n=1550, 2m-1=1549 prime): 6v+1 = 0.44797
+  p=197 (n=394): open_chain 6v+1 = 0.45460, unzipped 6v+1 = 0.46304
+  p=389 (n=778): open_chain 6v+1 = 0.45454, unzipped 6v+1 = 0.46063
+  p=773 (n=1546): open_chain 6v+1 = 0.45477, unzipped 6v+1 = 0.45753
+
+Check 5: Table 2 v+2 true asymptotic survivor (flat_cut_g2_75665 + q2_val_rev-lattice)
+  m=13 (n=416): base v=0.343039, v+2=0.342005 | rev-even v=0.341352, v+2=0.344865 (> 49/144=0.340278)
+  m=25 (n=800): base v=0.342591, v+2=0.340844 | rev-even v=0.340502, v+2=0.343544 (> 49/144=0.340278)
+  m=49 (n=1568): base v=0.342347, v+2=0.340221 | rev-even v=0.340046, v+2=0.342835 (> 49/144=0.340278)
+
+ALL 5 CHECKS PASSED.

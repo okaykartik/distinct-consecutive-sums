@@ -1,0 +1,31 @@
+Check 1: Dual-5:3 (v+1) Klein-4 parity involution & appendOneShift reduction
+  PASS Dual-5:3 involution, appendOneShift FixedParity match, and < 0.43585 bound.
+
+Check 2: dualBalancedPerm evades CurvedShapeReduction.parityDefect (Reviewer 1B)
+  PASS dualBalancedPerm(m) has dualDef=0 and fpDef(0)=fpDef(1)=2m=n/4 for m=1,4,16,32.
+
+Check 3: O||E parity-role swap & 523 vs flat_alive_both inversion under v <-> v+1
+  PASS 523 (n=192): v=0.34285, v+1=0.31109, delta=-0.03177
+  PASS flat_alive_both (n=192): v=0.31836, v+1=0.33135, delta=+0.01299
+
+Check 4: Exact deletion-shift 3-way run decomposition (Left, Right, Crossing - 1)
+  PASS 3-way exact run identity verified for all 1128 runs (n+1=48, p=26).
+
+Check 5: Universal O(n) IsDescE2OFlat transfer to Dual-5:3 v+1 and boundary-shifted v+2
+  PASS best1 m=12 (n= 96): v=0.35829 -> Dual5:3 v+1=0.35801 (loss=71<=3n) | retuned v+2=0.35276 > 49/144=0.34028 (loss=185<=6n)
+  PASS best1 m=24 (n=192): v=0.35381 -> Dual5:3 v+1=0.35355 (loss=145<=3n) | retuned v+2=0.35114 > 49/144=0.34028 (loss=367<=6n)
+  PASS best1 m=48 (n=384): v=0.35153 -> Dual5:3 v+1=0.35148 (loss=277<=3n) | retuned v+2=0.35050 > 49/144=0.34028 (loss=688<=6n)
+
+Check 6: Ascending E_lo pair flip breaks LO_oe & LH_oe out of G_H at B = 2A
+  PASS h=24 (n=192): LO_oe 120->1176, LH_oe 96->600, HO_ee=164<=n (still collapsed).
+
+Check 7: BreakHit (`q2_ind_break-hit`) selective odd-A_eff filter on idPerm
+  PASS view 1v+0: id (S=0.2606, I=0.1006) -> BH (S=0.3071, I=0.0804)
+  PASS view 1v+1: id (S=0.2638, I=0.1008) -> BH (S=0.3109, I=0.0790)
+  PASS view 1v+2: id (S=0.2662, I=0.1004) -> BH (S=0.3115, I=0.0793)
+  PASS view 2v+1: id (S=0.3079, I=0.0000) -> BH (S=0.3107, I=0.0000)
+  PASS view 3v+2: id (S=0.4347, I=0.0501) -> BH (S=0.4403, I=0.0421)
+  PASS view 3v+1: id (S=0.4315, I=0.0532) -> BH (S=0.4417, I=0.0412)
+  PASS view 6v+1: id (S=0.4545, I=0.0000) -> BH (S=0.4542, I=0.0000)
+
+ALL 7 CHECKS PASSED.

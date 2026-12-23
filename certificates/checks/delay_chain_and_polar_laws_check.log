@@ -1,0 +1,7 @@
+[PASS 1/5] Polar exact identity & Cauchy-Schwarz verified on 120 run-sum multisets + const-mult equality.
+[PASS 2/5] Delay-d antipodal chain validity, 4-region prefixes, spread, & A>=2d+2 freeze verified (72 configs).
+[PASS 3/5] Welch interior EE=0, OO=0, & <=1 resonant odd length (EO, OE) verified across 47 (p,g,d) triples.
+[PASS 4/5] Delay-d Welch beats open_chain (131/288=0.45486): 4v+1=0.45594 (p=199,g=3,d=4), 6v+1=0.46819 (d=8) / 0.46692 (p=263,g=7,d=6), 12v+1=0.47751 (d=12).
+[PASS 5/5] Flat Poisson 1/(3A) sandwich, Psi_7(flat) > 131/288, and exact A=3 filter verified.
+
+ALL 5/5 DELAY-CHAIN & POLAR-LAW AUDITS PASSED!

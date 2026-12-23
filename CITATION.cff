@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this software, formalisation, or data archive, please cite it using the metadata below."
+title: "Lean 4 formalisation and verification data for \"Distinct consecutive sums of permutations\""
+type: software
+authors:
+  - family-names: Addanki
+    given-names: Kartik Jitendar
+    email: kartik.addanki@gmail.com
+version: 1.0.0
+date-released: 2026-12-22
+doi: 10.5281/zenodo.25547822
+license: Apache-2.0
+repository-code: "https://github.com/okaykartik/distinct-consecutive-sums"
+keywords:
+  - permutations
+  - consecutive sums
+  - Erdos problem 34
+  - Lean 4
+  - formal verification
+  - certificates
+references:
+  - type: article
+    title: "Distinct consecutive sums of permutations"
+    authors:
+      - family-names: Addanki
+        given-names: Kartik Jitendar
+    year: 2026
+    doi: 10.5281/zenodo.25547642
+  - type: article
+    title: "Permutations with few distinct consecutive sums"
+    authors:
+      - family-names: Addanki
+        given-names: Kartik Jitendar
+    year: 2026
+    doi: 10.5281/zenodo.25547817

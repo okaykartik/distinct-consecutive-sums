@@ -1,0 +1,4 @@
+primes p < 3000 with -2 a primitive root: 172 ; of these below 1500: 95 ; below 200: 20
+balance: the largest deviation is 1.1366 sqrt(p), at p = 2053
+cut before 0, the 95 primes below 1500: largest | |Sodd| - (127/288) n^2 | / n = 0.6210 at p = 757
+every cut, primes below 200: largest ratio 0.7222 at (p, cut) = (5, 1)

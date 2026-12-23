@@ -1,0 +1,12 @@
+n =   2000, odd increasing, then even decreasing       | theta_n: Re G1/n = 0.067, Im G1/n = -0.000, Re G2/n = -0.396, in the window: False | theta: Re G1/n = 0.175, Im G1/n = -0.000, Re G2/n = -0.455, in the window: True
+n =   2000, smaller half at the two ends, random order | theta_n: Re G1/n = 0.139, Im G1/n = -0.002, Re G2/n = -0.393, in the window: False | theta: Re G1/n = 0.242, Im G1/n = -0.002, Re G2/n = -0.428, in the window: True
+   theta_n T = 4.3640, theta T = 4.0020
+n =   4000, odd increasing, then even decreasing       | theta_n: Re G1/n = 0.154, Im G1/n = -0.000, Re G2/n = -0.448, in the window: True | theta: Re G1/n = 0.175, Im G1/n = -0.000, Re G2/n = -0.455, in the window: True
+n =   4000, smaller half at the two ends, random order | theta_n: Re G1/n = 0.223, Im G1/n = -0.002, Re G2/n = -0.425, in the window: True | theta: Re G1/n = 0.243, Im G1/n = -0.002, Re G2/n = -0.428, in the window: True
+   theta_n T = 4.0721, theta T = 4.0020
+n =  20000, odd increasing, then even decreasing       | theta_n: Re G1/n = 0.174, Im G1/n = -0.000, Re G2/n = -0.455, in the window: True | theta: Re G1/n = 0.175, Im G1/n = -0.000, Re G2/n = -0.455, in the window: True
+n =  20000, smaller half at the two ends, random order | theta_n: Re G1/n = 0.242, Im G1/n = 0.000, Re G2/n = -0.426, in the window: True | theta: Re G1/n = 0.243, Im G1/n = 0.000, Re G2/n = -0.426, in the window: True
+   theta_n T = 4.0072, theta T = 4.0020
+n = 100000, odd increasing, then even decreasing       | theta_n: Re G1/n = 0.175, Im G1/n = -0.000, Re G2/n = -0.455, in the window: True | theta: Re G1/n = 0.175, Im G1/n = -0.000, Re G2/n = -0.455, in the window: True
+n = 100000, smaller half at the two ends, random order | theta_n: Re G1/n = 0.244, Im G1/n = 0.000, Re G2/n = -0.425, in the window: True | theta: Re G1/n = 0.244, Im G1/n = 0.000, Re G2/n = -0.425, in the window: True
+   theta_n T = 4.0022, theta T = 4.0020

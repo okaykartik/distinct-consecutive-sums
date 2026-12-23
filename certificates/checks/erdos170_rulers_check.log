@@ -1,0 +1,32 @@
+=== Section 1: FourierCeiling170.lean (CNT-31, CNT-32, CNT-33, BND-37) ===
+  tiling_forces_ap: 131004 window sets B on [lo, hi], lo <= 3, hi - lo <= 12, every w; 148 exact covers, each one colour mod w + 1 (each the progression from lo)
+  class_zero_waste (with zero_targets, totalPairs_split, totalPairs_nodup): 25526 cases (every subset of {0..N}, N <= 9, every q <= N + 2, q = 0 included; 3000 random lists with repeats)
+  ruler_colour_bound, marksFrom_one_colour, pairsDiv_one_colour: 68380 cases (every gap list over 0..3 of length <= 5 with q <= 6 and every colour a; random longer ones)
+  Wichmann W(r, 2r), r = 0..60: lengths, marks, the step-(4r + 3) progression, totalPairs = N + 6r^2 + r and the class-0 waste inequality all hold; W(5, 10) is complete (373 lags)
+    side data (Wichmann 1963, quoted in the ledger, not a Lean claim beyond r = 5): W(r, 2r) is complete for every r <= 60; at r = 60 the bound forces 7079 of the 21660 repeated pairs
+  expandAt_length, diffMult_expandAt: 18228 cases (every weight list over 0..3 of length <= 5, p in {0, 3}, every lag; random longer ones)
+  sum_diffMult_multi and bochner_multi_eq (exact, 14 rational unit points z): 3500 cases, lists with repeats, N <= 14
+  multi_leech_dirichlet: 3000 cases (positive weights on 0..K, K <= 22, T = least cover, z near the minimiser included); 2TN <= RHS always, with equality in 2 cases (e.g. W = [1, 1], z = -1)
+  multi_leech_bound on W(r, 2r), r <= 60 (T = 1, N up to 44043): holds
+  Section 1 PASSED
+=== Section 2: RelaxWitness170.lean (BND-38) ===
+  K =  79 (uncapped                 ): 80 weights, T = 1000001274672, least cover - T = 0, (sum W)^2/(K T) = 2.4547805 <= L/10^6 = 2.454781
+  K = 120 (uncapped                 ): 121 weights, T = 1000000974908, least cover - T = 0, (sum W)^2/(K T) = 2.4484475 <= L/10^6 = 2.448448
+  K = 153 (uncapped                 ): 154 weights, T = 1000000909201, least cover - T = 0, (sum W)^2/(K T) = 2.4467919 <= L/10^6 = 2.446792
+  K = 200 (uncapped                 ): 201 weights, T = 1000000631136, least cover - T = 0, (sum W)^2/(K T) = 2.4438413 <= L/10^6 = 2.443842
+  K = 300 (uncapped                 ): 301 weights, T = 1000001209272, least cover - T = 0, (sum W)^2/(K T) = 2.4423865 <= L/10^6 = 2.442387
+  K = 400 (uncapped                 ): 401 weights, T = 1000002136144, least cover - T = 0, (sum W)^2/(K T) = 2.4418648 <= L/10^6 = 2.441865
+  K = 600 (uncapped                 ): 601 weights, T = 1000001927334, least cover - T = 0, (sum W)^2/(K T) = 2.4406308 <= L/10^6 = 2.440631
+  K =  79 (capped, weights in [0, 1]): 80 weights, T = 1000000000000, least cover - T = 0, (sum W)^2/(K T) = 2.4580596 <= L/10^6 = 2.458060
+  K = 153 (capped, weights in [0, 1]): 154 weights, T = 1000000000000, least cover - T = 0, (sum W)^2/(K T) = 2.4506258 <= L/10^6 = 2.450626
+  all 9 relax_ceiling_* statements parsed from the Lean file and recomputed; the nine L equal BND-38's ledger values
+  Section 2 PASSED
+=== Section 3: RulerSqrt3.lean (METH-101, METH-102) ===
+  gap_blind_margin (31/72 - 91/216 = 1/108), stable_at_36_5, b6_T, b6_M, b6_holes, b6_stable: hold for q = 0..3000; b6_stable_below holds exactly for q >= 1 (fails at q = 0, so its hypothesis is needed); (3T - M^2)/h = 36/5 - 2(99q - 9)/(5q^2 + 35q) < 36/5
+  b6_holes on real B6 x Singer sets (B6 = {0,1,4,10,12,17}, Singer sets found by search), (31v - 1)/2 distinct differences and 2h = 5q^2 + 35q:
+    q=2: 108/n^2 = 0.3737; q=3: 201/n^2 = 0.3800; q=4: 325/n^2 = 0.3864; q=5: 480/n^2 = 0.3918; q=7: 883/n^2 = 0.3997; q=8: 1131/n^2 = 0.4026; q=9: 1410/n^2 = 0.4051  (31/72 = 0.4306)
+  complete_repeats: 35241 integer pairs (M, L), |M| <= 400, L up to the largest allowed; its conclusion is its hypothesis rearranged; Wichmann W(r, 2r), r <= 60, satisfy both
+  above_flat_stays_above: 2531 integer cases; complete_bottom_values: odd losses 64, 52, 49 (1/24, 13/384, 49/1536) and above 48 = 1/32 at every k <= 39; complete_bottom_route: 0.36568 < 0.37609
+  Section 3 PASSED
+
+ALL ERDOS170 RULERS CHECKS PASSED.

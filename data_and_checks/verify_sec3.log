@@ -1,0 +1,22 @@
+PASS example n = 16: prefix sums, 136 runs, 52 odd-sum runs with 44 values, 84 runs with 59 even values, |S| = 103
+PASS example n = 16: locations and L(1), L(2), L(3) = 1, 2, 3
+PASS lemma (count) (a): exactly h(3h+1) odd-sum runs  700 random arrangements of the shape
+PASS lemma (count) (b): bound for the even values
+PASS lemma (rearrangement identity)  500 arrangements
+PASS prop (even entries first): |S| <= 19n^2/48 - W/n + 5n/4 + 1/6
+PASS prop (two-sided) (a), random windows
+PASS prop (two-sided) (b), random windows, exact integrals
+PASS prop (two-sided) (c), M = 1, 2, 3, 5, 8, exact integrals
+PASS the class at n = 8: maximum of |S| is 30 (exhaustive), f(8) = 32  960 arrangements
+PASS W of the decreasing order = n^3/24 - n/6
+PASS example (K rising blocks): W(e) = n^3/(48K^2) - n/3 and the bound
+PASS example n = 16: bound (a) gives 114  114
+PASS cell table: 160 chunks, 2880 rows
+PASS (j,g) -> (c,b) is a bijection onto {0..7} x {0..359}
+PASS pi_n as printed in the paper equals the Lean definition and is a permutation, n = 57600
+PASS pi_n as printed in the paper equals the Lean definition and is a permutation, n = 57601
+PASS pi_n as printed in the paper equals the Lean definition and is a permutation, n = 60000
+PASS direct enumeration at n = 57600: |S(pi_n)| = 1,177,281,273  |S| = 1177281273 = c n^2 +0.6288 n ; odd-sum runs 622094400 with 516994105 values (105100295 repeated = 0.03168 n^2); even values 660287168
+PASS pi_n at n = 57600: L(j) <= 2j for all j, bound (a) = 1,296,057,598, difference exceeds 0.0358 n^2  bound (a) = 1296057598 ; (a) - |S| = 118776325 = 0.03580 n^2
+PASS arithmetic: fraction in lowest terms, exceeds 0.3548312, vacuous up to 786,519,276,262,604  floor(10^26 / 127142465567) = 786519276262604
+ALL PASS

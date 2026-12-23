@@ -1,0 +1,34 @@
+=== Section 1: Multi-Region Kernel Weights & Exact Bernstein Certificates ===
+  omega_C = 4.002029 rad
+  Bernstein lowerFifth (u in [17/25, 1]):   PASSED (min Lambda_C on [0, T/5]  = 0.962966 > 0.950000)
+  Upper-half           (s in [T/2, T]):     PASSED (min 1-Lam  on [T/2, T]   = 0.967740 > 0.950000)
+  Bernstein top45      (u in [-1, -11/20]): PASSED (min 1-Lam  on [11T/20, T]= 0.998291 > 0.998000)
+  Top-quarter          (s in [3T/4, T]):    PASSED (min 1-Lam  on [3T/4, T]  = 0.998291 > 0.998000)
+
+=== Sections 2 & 3: Unclipped Transfers & Continuous Quadratic Joint #34 + ODD ===
+  Unclipped Delta=0.006 (lowerFifth + upperHalf, w=19/20):  c <= 8643/20000 = 0.432150
+  Unclipped Delta=0.006 (top45 / topQuarter,    w=499/500): c <= 215931/500000 = 0.431862
+  Continuous quadratic joint #34 + ODD across all x = Gp_re(1)/n:
+    x <= 0:               <= 0.928070
+    0 <= x <= 0.257504:   <= 0.936400
+    0.257504 <= x <= 0.425 <= 0.936763  (completing the square, peak at x* = 0.289123)
+    x >= 0.425:           <= 0.929585
+    Certified ceiling:    <= 0.93677  (margin below 15/16 = 0.00073, 14.60x sharper than 0.93745)
+
+=== Section 4: Unconditional Strict O, E, O, E BND-13 Ceiling (ALL 2v + B Odd B) ===
+  Proved finite-n ceiling for ALL 2v+B (B odd), ALL n >= 0: 7565533/16000000 = 0.4728458125 < 1/2
+  Verified exact 0 (mod 4) collapse & Lean finite-n bound on odd & even n in {20, 21, 50, 51}, B in {1, 3, 5, 7}.
+  NOTE: In 6v + 1 (A = 6), 0 mod 4 span is ~3n^2/4 vs n^2/4 pairs -> lambda_0(0^+) = 2/3 < 1,
+        so continuum relaxation Phi_alt^{(6v+1)}(flat) = (Phi_3 + Phi_6)/2 = 1/2 (NOT < 1/2).
+
+=== Section 5: Parabolic Tip-Wing Lower Bound & Top-Quarter Injection ===
+  Exhaustive n = 3..7 (5910 permutations, 2364 valid top-quarter wing checks): ALL PASSED
+
+  Band & Wing Diagnostics at n = 120 (divided by n^2):
+  Design            S/n^2    H_1/5    E_1/2    E_t45     E_tq  m_max   wingAB
+  mountain        0.27882  0.03222  0.07146  0.06361  0.03347     29  0.01646
+  snake           0.26243  0.00840  0.06250  0.05063  0.01562     15  0.00681
+  identity        0.25375  0.02375  0.04417  0.03486  0.00979     15  0.00035
+  random          0.28937  0.01451  0.03229  0.02361  0.00389     13  0.00097
+
+ALL UNIFYING ERDOS #34 CHECKS PASSED.

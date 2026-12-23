@@ -1,0 +1,5 @@
+[1] Multi-interval concentration K(K+1) <= 2W and vValleyEO/vValleyBal exact attainment: OK
+[2] Affine GCD invariance, S_{A,B} <= E(pi), and full-depth attainment (A > n): OK
+[3] Freeze hierarchy: ConstPairSum A>=3 (0/40 leaks), FlatPairBand A>=5 (leaks={(3, 1): 186, (3, 2): 162, (4, 1): 5, (4, 3): 5, (5, 1): 0, (6, 1): 0, (6, 5): 0}): OK
+[4] Mod-3 doubling involution, Pattern-5 degree-11 palindromic identity, base-6 termination: OK
+ALL TWO-AXIS AND AFFINE-VIEW CHECKS PASSED.

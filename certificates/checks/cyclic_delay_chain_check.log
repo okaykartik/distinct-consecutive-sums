@@ -1,0 +1,6 @@
+A1-A5. every permutation idx with m <= 5 and every delay (566 cases), and 60 random ones with 6 <= m <= 14: permutation, prefix formula, spread, freeze of every cut at A >= 2d+2, shared block hold
+A6. p = 13, g = 7, 3v+1, d = 2: necklace 278, its cut 22: 278, open chain (orbit from g^1) 266, open chain (orbit from g^0) 264
+A6. p = 17, g = 3, 3v+1, d = 2: necklace 483, its cut 30: 481, open chain (orbit from g^1) 475, open chain (orbit from g^0) 467
+A6. p = 29, g = 11, 3v+1, d = 2: necklace 1463, its cut 54: 1458, open chain (orbit from g^1) 1435, open chain (orbit from g^0) 1432
+B1-B5. every cancelling primitive root of every prime below 152, d = 1..6: 80 chains, 10696 cuts: staircase facts, partner identity, the even-length formula, the separated form, its period and the two half-cycle lengths hold at every cut
+ALL CHECKS PASSED

@@ -1,0 +1,10 @@
+n= 1 perms=1 f(n)=1 max(e1=0)=1 max(e0=0)=1 runs=1 | parity-bound violations 0, profile mismatches 0 | min of parity bound on the stated class 1, off it -1 | 16*min-7n^2-8(n-1) = 9 | all sums distinct: 1 perms
+n= 2 perms=2 f(n)=3 max(e1=0)=3 max(e0=0)=3 runs=3 | parity-bound violations 0, profile mismatches 0 | min of parity bound on the stated class 3, off it -1 | 16*min-7n^2-8(n-1) = 12 | all sums distinct: 2 perms
+n= 3 perms=6 f(n)=6 max(e1=0)=6 max(e0=0)=5 runs=6 | parity-bound violations 0, profile mismatches 0 | min of parity bound on the stated class 6, off it 7 | 16*min-7n^2-8(n-1) = 17 | all sums distinct: 2 perms
+n= 4 perms=24 f(n)=9 max(e1=0)=9 max(e0=0)=9 runs=10 | parity-bound violations 0, profile mismatches 0 | min of parity bound on the stated class 9, off it 11 | 16*min-7n^2-8(n-1) = 8 | all sums distinct: 0 perms
+n= 5 perms=120 f(n)=13 max(e1=0)=13 max(e0=0)=13 runs=15 | parity-bound violations 0, profile mismatches 0 | min of parity bound on the stated class 15, off it 16 | 16*min-7n^2-8(n-1) = 33 | all sums distinct: 0 perms
+n= 6 perms=720 f(n)=19 max(e1=0)=19 max(e0=0)=19 runs=21 | parity-bound violations 0, profile mismatches 0 | min of parity bound on the stated class 20, off it 22 | 16*min-7n^2-8(n-1) = 28 | all sums distinct: 0 perms
+n= 7 perms=5040 f(n)=25 max(e1=0)=24 max(e0=0)=25 runs=28 | parity-bound violations 0, profile mismatches 0 | min of parity bound on the stated class 26, off it 29 | 16*min-7n^2-8(n-1) = 25 | all sums distinct: 0 perms
+n= 8 perms=40320 f(n)=32 max(e1=0)=30 max(e0=0)=31 runs=36 | parity-bound violations 0, profile mismatches 0 | min of parity bound on the stated class 32, off it 36 | 16*min-7n^2-8(n-1) = 8 | all sums distinct: 0 perms
+n= 9 perms=362880 f(n)=39 max(e1=0)=39 max(e0=0)=39 runs=45 | parity-bound violations 0, profile mismatches 0 | min of parity bound on the stated class 43, off it 46 | 16*min-7n^2-8(n-1) = 57 | all sums distinct: 0 perms
+n=10 perms=3628800 f(n)=47 max(e1=0)=47 max(e0=0)=47 runs=55 | parity-bound violations 0, profile mismatches 0 | min of parity bound on the stated class 51, off it 55 | 16*min-7n^2-8(n-1) = 44 | all sums distinct: 0 perms

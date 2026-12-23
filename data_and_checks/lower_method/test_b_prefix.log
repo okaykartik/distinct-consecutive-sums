@@ -1,0 +1,18 @@
+PASS n = 57600, t = 5: the five formulas of the first display, all indices
+PASS n = 57600: the 35 rows: lambda, first entry and P_{4m+2k+1} as in the lemma, all i < l t
+PASS n = 57600: every k < 2m belongs to exactly one row and one i
+PASS n = 57600: the 40 progressions U_i = a_U + (beta_U H + e_U) i = P_{p_U t + s_U i + o_U}, all indices
+PASS n = 57600: their positions cover 0, ..., N-1 exactly once; each lies in its block
+PASS n = 5587200, t = 485: the five formulas of the first display, all indices
+PASS n = 5587200: the 35 rows: lambda, first entry and P_{4m+2k+1} as in the lemma, all i < l t
+PASS n = 5587200: every k < 2m belongs to exactly one row and one i
+PASS n = 5587200: the 40 progressions U_i = a_U + (beta_U H + e_U) i = P_{p_U t + s_U i + o_U}, all indices
+PASS n = 5587200: their positions cover 0, ..., N-1 exactly once; each lies in its block
+PASS n = 5600000, t = 485: the five formulas of the first display, all indices
+PASS n = 5600000: the 35 rows: lambda, first entry and P_{4m+2k+1} as in the lemma, all i < l t
+PASS n = 5600000: every k < 2m belongs to exactly one row and one i
+PASS n = 5600000: the 40 progressions U_i = a_U + (beta_U H + e_U) i = P_{p_U t + s_U i + o_U}, all indices
+PASS n = 5600000: their positions cover 0, ..., N-1 exactly once; each lies in its block
+PASS the 40 progressions of the paper, in the order (five, then the rows of tau by (j, v)), are the 40 rows of famOfId of the Lean file
+PASS differences are H+-2, 3H+-2, 2H, 16H+-16  [{'beta': [1, 2, 3, 16], 'e': [-16, -2, 0, 2, 16], 's': [2, 16], 'omax': 15}]
+ALL PASS

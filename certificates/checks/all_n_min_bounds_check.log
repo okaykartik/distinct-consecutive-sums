@@ -1,0 +1,28 @@
+=== 1. Part 1 (BND-24): exhaustive n=3..6 + sqrt-free identity ===
+  n=3: exhaustive 6 perms OK | min S_34=5, min S_odd=6, floor=1.061
+  n=4: exhaustive 24 perms OK | min S_34=7, min S_odd=9, floor=1.732
+  n=5: exhaustive 120 perms OK | min S_34=10, min S_odd=13, floor=2.500
+  n=6: exhaustive 720 perms OK | min S_34=13, min S_odd=17, floor=3.354
+  Sqrt-free identity & strict inequality verified for all m = 2..1000.
+
+=== 2. Part 2 (CNT-25 unconditional): TensorFloor b^3 <= m^2 ===
+  PATTERNS[3] (b=3): |FF|=7, |GG|=7, |GF|=8, m=8, b^3=27 <= m^2=64 OK
+  PATTERNS[14] (b=14): |FF|=113, |GG|=107, |GF|=112, m=113, b^3=2744 <= m^2=12769 OK
+
+=== 3. Part 3 (METH-93 (2)): digitLaneSeq prefix formulas & affine GF bound ===
+  PATTERNS[3] k=1 M=2 (N0=12): |P_k(D_GF)|=8, S_34=49, S_odd=58, S_4v3=58 <= ub=116 OK
+  PATTERNS[3] k=1 M=3 (N0=18): |P_k(D_GF)|=8, S_34=99, S_odd=115, S_4v3=115 <= ub=198 OK
+  PATTERNS[3] k=1 M=4 (N0=24): |P_k(D_GF)|=8, S_34=165, S_odd=188, S_4v3=188 <= ub=296 OK
+  PATTERNS[3] k=1 M=5 (N0=30): |P_k(D_GF)|=8, S_34=247, S_odd=277, S_4v3=277 <= ub=410 OK
+  PATTERNS[3] k=2 M=2 (N0=36): |P_k(D_GF)|=60, S_34=332, S_odd=384, S_4v3=384 <= ub=924 OK
+  PATTERNS[3] k=2 M=3 (N0=54): |P_k(D_GF)|=60, S_34=689, S_odd=780, S_4v3=780 <= ub=1566 OK
+  PATTERNS[3] k=2 M=4 (N0=72): |P_k(D_GF)|=60, S_34=1166, S_odd=1296, S_4v3=1296 <= ub=2328 OK
+  PATTERNS[3] k=2 M=5 (N0=90): |P_k(D_GF)|=60, S_34=1763, S_odd=1932, S_4v3=1932 <= ub=3210 OK
+  PATTERNS[14] k=1 M=2 (N0=56): |P_k(D_GF)|=112, S_34=647, S_odd=716, S_4v3=716 <= ub=2072 OK
+  PATTERNS[14] k=1 M=3 (N0=84): |P_k(D_GF)|=112, S_34=1322, S_odd=1439, S_4v3=1439 <= ub=3444 OK
+
+=== 4. Part 4 (BND-30 & BND-26): (528, 653) certificates & all-n C=6 check ===
+  All 5 Nat certificates PASSED (1181/653 = 1.808575804 < 1.80858, C = 6).
+  Certified P_term+E_term bound verified for 48 values up to n=10^12 (max C_eff=3.2811 <= 6).
+
+ALL CHECKS PASSED.

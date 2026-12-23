@@ -1,0 +1,9 @@
+n = 1152; each line: the arrangement itself | shuffled inside 16 stretches, mean of 6: counted, occupancy formula, box cap by cells
+straight line (a uniformly random permutation)  : itself   -    | counted 0.2840, formula 0.2834, cap 0.3740
+one block of even entries, then the odd block   : itself 0.2996 | entries free: counted 0.2769, formula 0.2766, cap 0.3754
+one block of even entries, then the odd block   : itself 0.2996 | pairs kept: counted 0.3030, formula 0.2766, cap 0.3756
+two blocks, then the odd block                  : itself 0.3549 | entries free: counted 0.2872, formula 0.2869, cap 0.3914
+two blocks, then the odd block                  : itself 0.3549 | pairs kept: counted 0.3127, formula 0.2868, cap 0.3913
+eight levels, level 2 behind the odd block      : itself 0.3153 | entries free: counted 0.2938, formula 0.2931, cap 0.4062
+eight levels, level 2 behind the odd block      : itself 0.3153 | pairs kept: counted 0.3028, formula 0.2931, cap 0.4062
+(1 + e^-2)/4 = 0.2838

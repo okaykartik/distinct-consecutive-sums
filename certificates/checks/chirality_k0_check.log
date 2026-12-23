@@ -1,0 +1,13 @@
+Part 1: permutations checked (n <= 9): 409113  violations: 0  (7/16 hypothesis met 121414 times, 0 of them with V_3 = 0)
+Part 2: chirWitness23 z6 = [4, 4, 4, 4, 4, 4]  chi+ = 111  chi- = 81  chi = 30  psi = -2  S = 173  chirality ceiling 266  trivial 276  section-4d ceiling 282
+Part 3:     n   K  chi/N^2  psi/N^2  S/N^2   chirality ceiling/N^2  mod-6 class bound/N^2  (class bound - N^2/2 + max|chi|,|psi| /2)/N  section-4d/N^2
+           77  0  0.0253   0.0036   0.2908  0.4832                 0.4780                 -0.731                                        0.4969
+          149  0  0.0332   0.0040   0.2857  0.4812                 0.4785                 -0.740                                        0.4984
+          293  0  0.0515   0.0047   0.2794  0.4731                 0.4717                 -0.745                                        0.4992
+Part 4: isoperimetric caps hold on every permutation n <= 8 and on the witnesses: violations 0
+        at K = 0: |chi| <= 0.0711 N^2 + O(N), |psi| <= 0.0817 N^2 + O(N); 7/16 needs > 0.1250 N^2; so the mod-6 class bound stays >= 0.4592 N^2 - O(N) > 7/16 = 0.4375
+Part 5: ideal six-phase design, m =   4, N =    294: z6 = 49 x 6, chi/N^2 = 0.0534, psi/N^2 = 0.0056
+Part 5: ideal six-phase design, m =  16, N =   1158: z6 = 193 x 6, chi/N^2 = 0.0584, psi/N^2 = 0.0049
+Part 5: ideal six-phase design, m =  64, N =   4614: z6 = 769 x 6, chi/N^2 = 0.0597, psi/N^2 = 0.0047
+Part 5: random pi in S_599: max(|chi|, |psi|)/N^2 over 10 samples = 0.00230
+Part 5: random pi in S_2399: max(|chi|, |psi|)/N^2 over 10 samples = 0.00066

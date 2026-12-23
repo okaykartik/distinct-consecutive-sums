@@ -1,0 +1,43 @@
+=== [1] topQuarter vs top45 Algebra, Thresholds, & FloorAbove7_16.masses Audit ===
+  Required weighted excess Delta > 7/19960 = 0.0003507 (denom primes [2, 5, 499], level 499)
+  [Audit catch] Old slip alpha^2 = 1/8   -> c0 > 7/2495 = 0.0028056 (primes [5, 499], level 499) [IMPOSSIBLE on S_n, n>=1!]
+  [True cap]    topQuarter alpha^2 = 1/16 -> c0 > 14/2495 = 0.0056112 (primes [5, 499], level 499)
+  [top45 rescue] top45 (P2) alpha^2 = 9/80 -> c0 > 14/4491 = 0.0031173 (primes [3, 499], level 499)
+  [top45 on f*] alpha_A*alpha_B >= 9/100   -> c0 > 35/8982 = 0.0038967 (primes [2, 3, 499], level 499)
+  FloorAbove7_16 topQuarter max alpha_A*alpha_B: 0.06249327 < 1/16 = 0.0625 at (128, 128) (alpha = 0.24998653, y/(2*alpha^2) = 1.000108)
+  FloorAbove7_16 top45 (k=200,200): alpha = 0.31103637, alpha^2 = 0.09674362, req c0 > 0.003625 (approx)
+  FloorAbove7_16 top45 (k=230,230): alpha = 0.32952630, alpha^2 = 0.10858758, req c0 > 0.003230 (approx)
+  FloorAbove7_16 top45 best asym (226, 234): alpha_A*alpha_B = 0.10859093, req c0 > 0.003230 (approx)
+  FloorAbove7_16 top45 asym (160,300): alpha_A=0.279496, alpha_B=0.366130, prod = 0.10233211 > 1/10
+  CNT-37 parity-hiding split theta=81/125 (0.648): continuum top45 alpha_A*alpha_B = 8019/78125 = 0.102643 > 1/10 (req c0 > 0.003417 approx)
+  [PASS] Section 1 verified.
+
+=== [2] Pure-(P2) 5-Line Greedy G-Thinning Verification ===
+  Verified 600 random/sorted (P2) trials (max random skip/(G-1) = 1.000) + exact sharpness witnesses attaining skipped = G - 1.
+  [PASS] Section 2 verified.
+
+=== [3] Asymmetric (P1_theta)+(P2) Theorems 1–3 & L^1 / L^2-Spike Identities ===
+  theta=0.20 (mA= 80, mB=320): delta=0.00500, eps=0.1714, Coll/pairs=0.39818, E/pairs=2.34641, floor(2/max_th)=2
+  theta=0.35 (mA=140, mB=260): delta=0.00650, eps=0.1869, Coll/pairs=0.24404, E/pairs=1.59819, floor(2/max_th)=3
+  theta=0.50 (mA=200, mB=200): delta=0.00500, eps=0.1713, Coll/pairs=0.37858, E/pairs=2.17210, floor(2/max_th)=4
+  theta=0.65 (mA=260, mB=140): delta=0.00800, eps=0.2002, Coll/pairs=0.24472, E/pairs=1.59509, floor(2/max_th)=3
+  theta=0.80 (mA=320, mB= 80): delta=0.00800, eps=0.2003, Coll/pairs=0.21711, E/pairs=1.51267, floor(2/max_th)=2
+  [PASS] Section 3 verified.
+
+=== [4] Adversarial Online Greedy (P1) + (P2) Collision-Minimization (m = 50..800) ===
+  -- Full-(P1)-tube online greedy, delta = 0.02 --
+    m=  50: Coll=   465, Coll/(m+1)^2 = 0.17878, |A+B|/(m+1)^2 = 0.82122, max_dev/m^2 = 0.02000, (0.27454-rate)/sqrt(ln m/m) = 0.342
+    m= 100: Coll=  1954, Coll/(m+1)^2 = 0.19155, |A+B|/(m+1)^2 = 0.80845, max_dev/m^2 = 0.02000, (0.27454-rate)/sqrt(ln m/m) = 0.387
+    m= 200: Coll=  8415, Coll/(m+1)^2 = 0.20829, |A+B|/(m+1)^2 = 0.79171, max_dev/m^2 = 0.02000, (0.27454-rate)/sqrt(ln m/m) = 0.407
+    m= 400: Coll= 35247, Coll/(m+1)^2 = 0.21920, |A+B|/(m+1)^2 = 0.78080, max_dev/m^2 = 0.02000, (0.27454-rate)/sqrt(ln m/m) = 0.452
+    m= 800: Coll=148516, Coll/(m+1)^2 = 0.23148, |A+B|/(m+1)^2 = 0.76852, max_dev/m^2 = 0.02000, (0.27454-rate)/sqrt(ln m/m) = 0.471
+  -- Full-(P1)-tube online greedy, delta = 0.05 --
+    m=  50: Coll=   418, Coll/(m+1)^2 = 0.16071, |A+B|/(m+1)^2 = 0.83929, max_dev/m^2 = 0.05000, (0.27454-rate)/sqrt(ln m/m) = 0.407
+    m= 100: Coll=  1834, Coll/(m+1)^2 = 0.17979, |A+B|/(m+1)^2 = 0.82021, max_dev/m^2 = 0.05000, (0.27454-rate)/sqrt(ln m/m) = 0.442
+    m= 200: Coll=  7855, Coll/(m+1)^2 = 0.19443, |A+B|/(m+1)^2 = 0.80557, max_dev/m^2 = 0.05000, (0.27454-rate)/sqrt(ln m/m) = 0.492
+    m= 400: Coll= 33729, Coll/(m+1)^2 = 0.20976, |A+B|/(m+1)^2 = 0.79024, max_dev/m^2 = 0.05000, (0.27454-rate)/sqrt(ln m/m) = 0.529
+    m= 800: Coll=143652, Coll/(m+1)^2 = 0.22390, |A+B|/(m+1)^2 = 0.77610, max_dev/m^2 = 0.05000, (0.27454-rate)/sqrt(ln m/m) = 0.554
+  [PASS] Section 4 verified: greedy (P1)+(P2) monotonically rises 0.1788 -> 0.2315 (delta=0.02)
+         and 0.1607 -> 0.2239 (delta=0.05), >57x above top45's 0.00390 threshold!
+
+ALL TRACK 1 CHECKS PASSED.

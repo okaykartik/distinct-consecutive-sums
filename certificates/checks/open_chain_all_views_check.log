@@ -1,0 +1,17 @@
+=== Section 1: Colour-Resolved Affine Algebra ===
+  Verified 1050 (perm, view, modulus) triples: partition, ceiling, length-lock, parity-split, GCD scaling OK
+
+=== Section 2: Master Spread Theorem, openChainPerm (A >= 4), & SawtoothBand (A >= 3) ===
+  200 random openChainPerm (m=30, ZERO primes/lanes): leaks by A = {3: 88, 4: 0, 5: 0, 6: 0} (A>=4 universal & sharp!) OK
+  Exhaustive negTwo_step_satisfies_sawtooth (odd p=3..201, 10100 pairs): <= 3p-1 & <= 3p+3 OK
+  SawtoothBand spread [0, 3p+1] (1-unit sharp 6p+2 < 6p+3) & mod-6 global+colour freeze (p=13,29,47,101) OK
+
+=== Section 3: 3-Prefix Lipschitz Invariance ===
+  200 point edits / 200 perm swaps (m=35): max changed prefixes = 3 (<=3) / 6 (<=6) OK
+
+=== Section 4: Exact 8-Rectangle 2D Simpson Integrals & All-Colour Convergence ===
+  Exact 2D Simpson IE integrals verified: c_v = 1945/6144, c_{2v+1} = 127/288, c_{A'>=3} = 131/288 (all den | 6^11) OK
+  Verified openChain_colour_targets_sum_to_view for all A in 1..12, B in 0..11, q in 1..12 OK
+  Prime open_chain (p=263, n=526) across 8 views x 23 colour classes: max error = 0.001226 (< 0.0025) OK
+
+ALL OPEN_CHAIN_ALL_VIEWS CHECKS PASSED.

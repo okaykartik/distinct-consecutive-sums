@@ -1,0 +1,25 @@
+=== Section 1: Universal q ∤ n Obstructions ===
+  q=5, n=7 (7! = 5040 perms): max cnt0 = 4 < bound 5 [PASS]
+  q=4, n=5 (5! = 120 perms):  max cnt0 = 3 < bound 4 [PASS]
+  q=7, n=3 (3! = 6 perms):    max cnt0 = 1 < bound 2, invPairCap = 0 < 1 [PASS]
+  q=7, n=7z+3 (z=0..20, incl. n=10): M=6z+3 odd, 7∤n(n+1)/2, invPairCap=3z < k=3z+1 => cnt0 <= 4z+1 < 4z+2 [PASS]
+=== Section 2: Exact q = 3, n = 3z Realization (thm_three_exact) ===
+  z=2, n=6: all 16 feasible colour profiles realized constructively [PASS]
+  z=3, n=9: all 33 feasible colour profiles realized constructively [PASS]
+  z=4, n=12: all 56 feasible colour profiles realized constructively [PASS]
+  z=5, n=15: all 85 feasible colour profiles realized constructively [PASS]
+  Total q=3 profiles verified: 190 [PASS]
+=== Section 3: Complete 14-Facet Characterization of Q_4 (Q4_exact_iff) ===
+  D=1: all 13 lattice points of H_4(D) realized in Q_4(4D) [PASS]
+  D=2: all 83 lattice points of H_4(D) realized in Q_4(4D) [PASS]
+  D=3: all 211 lattice points of H_4(D) realized in Q_4(4D) [PASS]
+  D=4: all 493 lattice points of H_4(D) realized in Q_4(4D) [PASS]
+  D=5: all 865 lattice points of H_4(D) realized in Q_4(4D) [PASS]
+  D=6: all 1503 lattice points of H_4(D) realized in Q_4(4D) [PASS]
+  Total H_4 lattice points verified: 3168 [PASS]
+  H_4 exact vertices: 16 vertices in 2 dihedral orbits: [(Fraction(0, 1), Fraction(1, 8), Fraction(1, 4), Fraction(5, 8)), (Fraction(0, 1), Fraction(1, 8), Fraction(1, 2), Fraction(3, 8))] [PASS]
+=== Section 4: Complete 25-Facet / 40-Vertex Characterization of Q_5 ===
+  H_5 exact vertices: 40 vertices = all 40 D=1 dihedral orbit flows [PASS]
+  realize_admissible_approx (q=5, v1, m=10, n=75): exact counts [6, 5, 15, 15, 35] [PASS]
+
+ALL CHECKS PASSED.

@@ -1,0 +1,11 @@
+exhaustive: all A in {0..9} with distinct consecutive differences, |A| >= 2, all non-empty B in {0..5}
+  sets A: 229; instances of the consequence: 14427; smallest value of 2|A+B|^2 / ((|A|-1)^2 |B|): 32/9 = 3.5556
+random (seed 34): integer and rational sets, random subfamilies E
+  instances so far: consequence 34427, lemma 94427
+mutation: sets A WITHOUT distinct consecutive differences must violate the consequence somewhere
+  arithmetic progressions A = B = {0..k-1}, 3 <= k < 30: violated for 21 values of k -> caught
+mutation: the constant 2 replaced by 1 (|E|(|E|+1) <= r|U||V|) must fail somewhere
+  violated in 360 instances -> caught
+failures: 0
+RESULT: PASS
+exit=0

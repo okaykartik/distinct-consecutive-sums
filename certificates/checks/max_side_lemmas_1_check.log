@@ -1,0 +1,63 @@
+=== Section 1: BandsLoss.lean (FAM-158, DESIGN) ===
+  the 4 theorems (19 relations over Rat) evaluated again exactly: all true
+  4717                         n = 592,1168,1744,2320: c = 4717/13824, parts 1/16, 1/16, 0, 467/13824 (recounted)
+  523                          n = 104,200,296,392: c = 523/1536, parts 1/16, 1/16, 0, 53/1536 (recounted)
+  best1                        n = 240,1200,2160,3120: c = 503/1440, parts 1/16, 3/64, 1/144, 11/320 (recounted)
+  the plain two-step           n = 160,280,400,520: c = 1001/2880, parts 1/16, 3/64, 5/576, 11/320 (recounted)
+  the odd block in the middle  n = 240,480,720,960: c = 2141/7200, parts 3/32, 1/32, 5/96, 23/900 (recounted)
+  the snake                    n = 96,104,112,120: c = 1/4, parts 5/64, 3/64, 5/64, 3/64 (recounted)
+  two snakes                   n = 96,144,192,240: c = 173/576, parts 1/16, 1/16, 5/128, 41/1152 (recounted)
+  caps 25/64 and 3/8, the holes' shares (<21% for the staircases, >60% for the middle) and 5/96 = 6 * 5/576 hold on the recounted parts
+  not rebuilt: the tent with four steps a side (its four parts are evaluated as arithmetic only)
+=== Section 2: BoundedDrift.lean (CNT-16, METH-97; E||O and A||B mod q) ===
+  q-colour bounds (TB_eq, pre_mod, cls0_mod, first moment, universal cap, reversed chirality) on all 34596 arrangements for (q, L) = (2,2), (2,4), (3,2), (4,2), (5,2), (6,2) and 432 random ones (q <= 7, n <= 36): hold
+  q_colour_escape_forces_macro_B_curvature: its hypothesis (S above the drift-free bound) holds in 0 of these cases (largest S/n^2 minus the drift-free bound: -0.0391), so it is exercised only through the first-moment bound it rests on
+  E||O (n = 4, 8 all; n = 12: 17280; n = 16..64 random, flat, sorted and jittered odd blocks): 18760 arrangements, 9136 with flat E, 396 with two-step E
+  eo_drift_first_moment / maxDrift, 19/48, 3/8 (flat E), 25/64 (two-step E): hold in every case
+  the five escape theorems: their hypothesis held in 0, 0, 0, 0 and 0 (O||E) cases; no tested arrangement beats a drift-free ceiling (largest S/n^2 minus ceiling: -0.0382, -0.0547, -0.0556, -0.0703, -0.0547), so they are exercised only through the drift bounds they rest on
+  oe_alt_odd_pairs_flat_e_3_8: all 192 arrangements at n = 8, 52 random at n = 16..80 (every even delta with a matching), and 4717 at n = 16..192 (delta = 4, 8S <= 3n^2 + 9n + 20): hold
+  flat 2r-tuples (r <= 4, n <= 96, 320 arrangements, 171 with flat E): the drift bound (r - 1)n and both ceilings hold
+=== Section 3: Checkerboard.lean (FAM-157, DESIGN: best1's even block) ===
+  whole_pairs at every Int point with |a|, |b|, |d|, |h| <= 6 and a + 3b = 2d (741 cases), whole_pairs_residue for |b| <= 300: hold
+  best1's even block, n = 8..240: its left pairs are n/8 of C/2 + 2 then n/8 of 3C/2 + 2, and all 9455 runs of whole pairs with a + 3b even land at dC + 4d - 4b, offset 0 or 4 mod 8
+=== Section 4: ClassSplit.lean (METH-71, FAM-94; DESIGN for the tables) ===
+  the 20 closed tables (split_*, drop_*, classes_*, more_pairs_*, three_runs; 50 relations): true
+  counting and direction lemmas on small boxes: lost_one 3721, same_le_pairs 301, no_piling_iff 301, one_direction_EO 1925, one_direction_OE 1925, both_directions 4356, cell_unique 224
+  class_A_inj, class_B_inj, class_A_B_disjoint (400 blocks), A_C_cell, A_C_residue, B_C_cell, C_C_cell (8000 cases), inside_runs_distinct (300 arrangements): hold
+  FAM-94 rows recounted (count, pairs, piled, both, odd loss) for 4717, 523, 6277 in both size classes, 523 with one odd half reversed (two classes) and best1: equal to the numbers of split_*; count = 3/8 - odd loss
+  FAM-94 class pairs recounted (B-C1, B-C2, C1-C1, C1-C2, C2-C2 and A-C1, A-C2) for the same designs: equal to classes_* and more_pairs_*; A-A = A-B = B-B = 0 in every design (inside_runs_distinct)
+=== Section 5: ColourCap.lean (METH-76 with METH-72, METH-75, METH-77, METH-80, FAM-95 to FAM-99, CAND-29 to CAND-31) ===
+  the 61 closed theorems (tables, values, as-if counts; 436 relations): true
+  24 parametric lemmas on small boxes: hold (satisfying cases >= 20 each, except the equations with few small solutions: as_if_contracts_twice 8, as_if_fixed 1, as_if_no_pair 1, closed_form_c 17)
+  same_sum_same_grid, link_gives_cross (60488 ordered pairs of runs with one sum), cross_gives_link_EO/OE on 500 random sequences: hold
+  sq_sum, ramp_partial, ramp_sum (t <= 300), lift_left and lift_right (300 random Int sequences): hold
+  recounted: 523 47/128 and 407/1152 as 2v+1 (523/1536, 1525/4608 in #34), 6277 95/256 and 827/2304, 4717 1711/4608 and 3299/9216, two snakes 11/32, 523 with one odd half reversed 3/8 (53/144 when 3 | n/8): odd_drop_*, odd_total_two_snakes, odd_total_523_moved and margin_4717 agree
+=== Section 6: CrossingRuns.lean (METH-57, BND-27) ===
+  crossing (12231 runs above both totals in 4000 random splits), topk and piece_bound (4000 lists, equality at the top k), odds_first (6052 runs) and three_first (6197 runs) on random parts, and every #34 arrangement with the odds first for n <= 10 (218232 runs): hold
+=== Section 7: EOEOddUpper.lean (CNT-4; E1||O||E2 permutations) ===
+  every E1||O||E2 permutation for n <= 10 (104455, all splits e1) and random ones for n = 11..60: 16S <= 7n^2 + 26n + 81 always, and 16S <= 7n^2 + 18n + 11 in the 101193 cases with |O| odd
+  closest approach 16S - (7n^2 + 18n + 11) at n = 2, 5, 6, 9, 10: -27, -68, -83, -148, -171
+=== Section 8: FlatForm.lean (METH-73, METH-74, METH-63, METH-84, METH-85, L88, FAM-103 to FAM-119) ===
+  the 11 closed theorems (chain_*, shift_*, band_*, perfect_two_forms; 59 relations): true
+  33 parametric lemmas on small boxes: hold (at least 31 satisfying cases each)
+  live_distinct (400 boxes), left/right_is_pairsum, level_colour_*, band, stretch, dead_run, live_run, right_point, right_gap, right_run, right_run_window, equal_length_collision, gaps_dvd_*, constant_gap_one_colour, constant_stretch (600 random sequences); minority_inv and minority_at_least for every parity pattern of length <= 14: hold
+  no_link_of_cross_distinct: 1200 random sequences with all cross sums distinct have no EE/OO coincidence (1364 others have one, each with repeated cross sums)
+  the flat lane form at 14 sizes of 523, 6277, 523 with one odd half reversed and two snakes: pair sums n then n + 2, left pairing exactly t^2 + 2t sums in #34 and as 2v + 1, odd count <= 7t^2 + 3t
+=== Section 9: ForcedPair.lean (CAND-31; the flat 5:3 class) ===
+  c_odd_above_cap (12 relations) true; left_right_apart (7168 cases), total_is_bound: hold
+  dead_pairs, dead_same_colour, lane_collision, right_run_misses_block (500 sequences), hole_gives_pair (2000 lists), live_count (t < 12, B < 25): hold
+  flat_five_three on 303 arrangements (permutations of 1..4t, t <= 5, and positive sequences in the class): for all 1499 pairs i < j < t the dead pair holds, a cross pair in 1357, a live pair in the other 142
+  three_run_pair: 715 short three-runs in 600 random odd arrangements each repeat a single value
+=== Section 10: HiddenColours.lean (FAM-112 and FAM-113 to FAM-136, CAND-37, CAND-40, CAND-44, METH-87) ===
+  46 closed theorems (rat_layers_*, layers_*, the tables of FAM-113 to FAM-136; 289 relations): true
+  band_roots by enumeration; junction_reflection (1296 cases); largest_colour: the exact maximum over all orderings is 13, 9, 13, 10, 13, 9 for (q, n) = (2,16), (3,12), (3,18), (5,15), (5,20), (7,14), as stated; extreme_forced's (q-1)/(8q) for every q <= 100; series_partial_products from the primes
+  recounted: 4717's loss 1/16 + 1/16 + 467/13824, best1's 1/16 + 27/576 + 11/320 + 4/576, the plain two-step's 7/36 + 49/320 = 1001/2880 and + 1/576 = 503/1440; 523 as 2v+1 = 1/8 + 31/128, 4717 as 2v+1 = 67/512 + 277/1152 (even- and odd-length runs)
+=== Section 11: PairSumCeiling.lean (CNT-11, FAM-132, FAM-133, METH-90; PAIRED and ODD-PAIRED) ===
+  mod6_741_slack_vs_211, stacked_cap_values, split_odd_cap_drop (32 relations, s2_741 / c3_741 / cap288_741 recomputed from their definitions): true
+  the mod-6 lemmas on boxes (10, 29791, 7 cases): the cap <= 126 for every a, b, c <= 30, = 126 only at (3,0,0) among the 7 splits; (19K^2 - 1)/(48K^2) = the stacked caps; sumTo_nonEE, four_minSum_le, minSum_step2 (m <= 300), cauchy_schwarz_blocks, the arithmetic steps: hold
+  random sequences (a third with generic values near 10^6): const_pair_bound 1500 (equality 8S = 3n^2 + 6n reached 525 times), two_pair_sums 1500, blocks_collapse / k_step / three_step / four_step 1500, single_stretch 1500, const_pairR / two_pairR / k_step_blocksR 1500, shift_pairR 1500, flat_half_k_steps / _sub / any_other 1500: hold
+  every permutation of 1..2m with one pair sum (m <= 6) and with at most two pair sums (m <= 4), in #34 and as 2v + 1 (53698 permutations): within 3/8 and 7/16 as stated
+  const_pair_bound is attained (8S = 3n^2 + 6n) by a one-pair-sum permutation read as 2v + 1 at every m <= 6; in #34 the best falls short by 0, 0, 8, 8, 16, 32
+  523 with one odd half reversed (the ledger's example of tightness in c_odd) has two left and four right pair sums as 2v + 1: it is under two_pair_sums_bound, not an instance of the one-pair-sum hypothesis
+
+ALL MAX SIDE LEMMAS 1 CHECKS PASSED.

@@ -1,0 +1,14 @@
+=== erdos34_lower_58845341_165888000.lean (t4_g24, BND-43) Companion Audit ===
+  [1] cellTable(96) <-> invCellTable(96) bijection, segTable(16) partition, & 21 famOfId specs: PASS
+  [2] piT4G24 & invPiT4G24 exact bijection verified at n = [100, 6912, 99071, 99072, 99572]: PASS
+  [3] All 21 prefix-sum families matched actual prefix sums (105984 evaluations at t = 18, 258): PASS
+  [4] All 204 witnesses (Cramer integrality + exact masks at t = 18, 258) & all 923 profile counts: PASS
+  [5] All 2411 trapezoids valid & pairwise disjoint (62922 x-overlapping pairs): PASS
+      weightedAreaSum = 12202169909760 = 207360 * 58845341; constant = 58845341/165888000 = 0.354729341483 (+21271/331776000 over BND-29)
+  [6] At t = 2418 (n = 928512): all 5892771 tiles (104548 columns) across 2358 populated trapezoids strictly interior with 0 <= R < 464256; 21222 sampled claimed sums verified as actual run sums P[pv] - P[pu]: PASS
+      claimed sums at t =   258 (n =   99072):     342125498 = 0.0348565 n^2 (limit 0.3547293)
+      claimed sums at t =  2418 (n =  928512):  247890795376 = 0.2875315 n^2 (limit 0.3547293)
+      claimed sums at t = 24018 (n = 9222912): 29561093897608 = 0.3475237 n^2 (limit 0.3547293)
+  [7] Final theorem arithmetic (207360-scaled reduction & linear constant 10^19): PASS
+
+ALL T4_G24 CHECKS PASSED in 18.32s.

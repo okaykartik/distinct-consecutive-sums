@@ -1,0 +1,10 @@
+'PaperLemmas.exponent16_upper' does not depend on any axioms
+'PaperLemmas.exponent16_lower' does not depend on any axioms
+'PaperLemmas.exponent3_lower' does not depend on any axioms
+'PaperLemmas.exponent3_upper' does not depend on any axioms
+'PaperLemmas.sumexponent3_lower' does not depend on any axioms
+'PaperLemmas.sumexponent3_upper' does not depend on any axioms
+'PaperLemmas.sqrt33_enclosure' does not depend on any axioms
+'PaperLemmas.sqrt2_enclosure' does not depend on any axioms
+'PaperLemmas.exponent_certificate' does not depend on any axioms
+'PaperLemmas.adapted_is_tight' depends on axioms: [propext, Classical.choice, Quot.sound]

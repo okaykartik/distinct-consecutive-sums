@@ -1,0 +1,7 @@
+=== Section 1: S <= ideal, and merging two windows never lowers the ideal ===
+  400 random cases (n <= 18, A <= 4, B <= 4, up to 13 windows): no violation
+=== Sections 2-3: Theorem 1 for the snake, every step, and its corollaries ===
+  A in (1, 2, 3, 4, 7), B in (0, 1, 2, 3, 5, 11), m = 1..40, six coarsenings each:
+  7200 partitions into whole cells checked; every step and both corollaries hold
+
+ALL ARITHMETIC COLLISIONS CHECKS PASSED.

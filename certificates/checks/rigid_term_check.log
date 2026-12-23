@@ -1,0 +1,19 @@
+1. the thirteen kernel-checked instances of RigidTerm.lean (p, g, d, u): N_E
+   13 11 1 1: 13
+   13 11 1 11: 10
+   13 7 2 1: 6
+   13 7 2 7: 7
+   17 3 2 1: 12
+   17 5 3 1: 9
+   29 11 2 1: 43
+   29 15 3 15: 25
+   37 35 1 1: 142
+   37 5 2 1: 74
+   53 51 1 1: 321
+   53 22 2 1: 183
+   53 3 3 3: 113
+2-3. every cancelling primitive root of every prime below 260, d = 1..5, u = 1 and u = g: 208 chains, count = N_E, strand lemma, ceiling and reflection hold in all
+4. p = 53, d = 1: partner pairs 625 = (h-d)^2 between full-window prefixes, 576 = (h-d-1)^2 trimmed
+4. p = 101, d = 2: partner pairs 2304 = (h-d)^2 between full-window prefixes, 2209 = (h-d-1)^2 trimmed
+4. p = 197, d = 3: partner pairs 9025 = (h-d)^2 between full-window prefixes, 8836 = (h-d-1)^2 trimmed
+ALL CHECKS PASSED

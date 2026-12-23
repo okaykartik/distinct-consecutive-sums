@@ -1,0 +1,19 @@
+PASS Lemma two: identity V_j - U_i = Hq + r for i, j of (lower:eq:ij), 20000 random rational instances
+PASS Lemma two on the actual prefix sums (t = 5, 485): random pairs of progressions and indices, with g = gamma t, d = d1 t + d0  [24322 instances]
+PASS Lemma classes for the 541 witnesses: C_w is a union of exactly 480^2/|Delta| classes, the same for other lifts of (q, r) and for t = 485, 965, 36965; differences of members lie in Lambda_w  [|Delta|: number of witnesses = {4: 8, 8: 4, 12: 2, 16: 105, 32: 70, 48: 53, 80: 54, 512: 245}]
+PASS Lemma classes on 300 random data satisfying its hypothesis (random t modulo 480): number of classes, independence of the lift and of t in its class, agreement with integrality of (lower:eq:ij)
+PASS Lemma margin: 4000 random (trapezoid, t, point well inside, affine function <= 0 at the vertices)
+PASS Proposition witness at t = 5: 3282 trapezoids, 16 squares inside them found, 60 sampled points well inside; 60 of the points lie in C_w for a witness of the list; 60 (point, witness) pairs with (q, r) in C_w, each with indices in [1, L t - 1], positions in order and P[pos V_j] - P[pos U_i] = Hq + r
+PASS Proposition witness at t = 485: 500 trapezoids, 9399498 squares inside them found, 110400 sampled points well inside; 81784 of the points lie in C_w for a witness of the list; 88637 (point, witness) pairs with (q, r) in C_w, each with indices in [1, L t - 1], positions in order and P[pos V_j] - P[pos U_i] = Hq + r
+PASS nu_exact (extreme points of a square) against the definition on a grid of points, 12 trapezoids at t = 5
+PASS Lemma squares, all 3282 trapezoids of the table at t = 1: nu_T(t) >= area(T) t^2/21600^2 - 250 t  [0 squares in all; the bound is positive for 0 trapezoids; largest observed loss (area t^2/21600^2 - nu)/t = 3.933]
+PASS Lemma squares, all 3282 trapezoids of the table at t = 5: nu_T(t) >= area(T) t^2/21600^2 - 250 t  [16 squares in all; the bound is positive for 0 trapezoids; largest observed loss (area t^2/21600^2 - nu)/t = 16.467]
+PASS Lemma squares, all 3282 trapezoids of the table at t = 485: nu_T(t) >= area(T) t^2/21600^2 - 250 t  [61586094 squares in all; the bound is positive for 37 trapezoids; largest observed loss (area t^2/21600^2 - nu)/t = 23.395]
+PASS Lemma squares, all 3282 trapezoids of the table at t = 965: nu_T(t) >= area(T) t^2/21600^2 - 250 t  [253016634 squares in all; the bound is positive for 273 trapezoids; largest observed loss (area t^2/21600^2 - nu)/t = 23.430]
+PASS Lemma squares, all 3282 trapezoids of the table at t = 4805: nu_T(t) >= area(T) t^2/21600^2 - 250 t  [6462487656 squares in all; the bound is positive for 1383 trapezoids; largest observed loss (area t^2/21600^2 - nu)/t = 23.459]
+PASS Lemma squares, all 3282 trapezoids of the table at t = 48005: nu_T(t) >= area(T) t^2/21600^2 - 250 t  [649379288860 squares in all; the bound is positive for 2534 trapezoids; largest observed loss (area t^2/21600^2 - nu)/t = 23.466]
+PASS Lemma squares, 3000 random trapezoids (also thin and steep) at random t  [largest observed loss / t = 175.016]
+PASS Lemma squares, 400 random thin trapezoids (x1 - x0 <= 50) at t = 10^5 ... 5*10^6  [largest observed loss / t = 70.667]
+PASS Lemma squares for T = R: nu against 288 t^2 - 250 t  [[(1, 108, 38), (2, 756, 652), (3, 1980, 1842), (10, 26676, 26300), (100, 2858436, 2855000), (1000, 287784036, 287750000)]]
+PASS constants of the proof: 135360*259200/21600^2 = 75.2, 24*(92160/21600 + 2) = 150.4, 75.2 + 24 + 150.4 = 249.6
+ALL PASS

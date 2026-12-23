@@ -1,0 +1,40 @@
+PASS sizes: 541 witnesses, 1318 lists, 3282 trapezoids; 541 + 1318 + 3282 = 5141  [541 1318 3282]
+PASS every witness names two of the 40 progressions; every list names witnesses; every trapezoid names a list
+PASS (T1) every witness is admissible: (W1), (W2), (W3) as printed  [541 541 541 of 541]
+PASS the witnesses use 416 ordered pairs (U, V), sigma between -16 and 16, |Delta| in {4, 8, 12, 16, 32, 48, 80, 512}  [pairs 416, sigma (-16, 16), |Delta| [4, 8, 12, 16, 32, 48, 80, 512]]
+PASS of the 541 witnesses 319 have U and V in the same block; in the others the block of U is the earlier
+     (W2): largest (|z_I| + |Delta|)/(1024 beta_V) = 0.0693, largest (|z_J| + |Delta|)/(1024 beta_U) = 0.0947
+PASS (T2) for each of the 1318 lists, chi = number of classes modulo 480 in the union of the C_w (t = 5; by Lemma classes, tested in test_c, the same for every t = 5 mod 480)  [0 lists differ]
+PASS the lists have at most 59 and together 29227 members  [max 59, total 29227, min 2]
+PASS chi <= 480^2 for every list  [min 9600, max 230400, 538 distinct values]
+PASS every list is used by a trapezoid and every witness by a list
+PASS every trapezoid: integer vertices, 0 <= x0 < x1 <= 518400, 0 <= y0 <= y0' <= 259200, 0 <= y1 <= y1' <= 259200
+PASS (T3) for every trapezoid T and every witness w of its list the four vertices of T lie in Q_w  [70869 pairs (T, w), 0 fail]
+PASS the number of pairs (T, w) is 70869
+     2565 of the trapezoids have a vertical side of length 0
+PASS (T4) for any two trapezoids the ranges have at most one common point, or over the common part the upper edge of one is nowhere above the lower edge of the other  [106471 pairs with overlapping ranges, 0 fail]
+PASS the number of pairs of trapezoids whose ranges have more than one point in common is 106471
+PASS the table is sorted by x0, and the loop of the formal proof compares the same 106471 pairs  [106471]
+PASS (T5) W = sum of chi_T * 2 area(T) = 43940436099955200  [43940436099955200]
+PASS the trapezoids cover 47/48 of R (sum of areas; they do not overlap by (T4))  [47/48]
+PASS mean over R of chi_T/480^2 (0 outside the trapezoids) = 0.70966...; half of it is 127142465567/358318080000  [0.7096625745]
+PASS area(R) = 45^2 * 11520^2 / 2 and 21600 = 45 * 480; R = [0, 45*11520] x [0, 45*5760]
+     t = 485 (N = 5587200): sum_T chi_T nu_T(t) = 10268682589332 = 0.328947 N^2 ; (W t^2 - 2*21600^2 * sum)/t = 1.5546e+18 ; the bound of (lower:eq:count) allows 1.7640e+20
+PASS t = 485: 2*21600^2 * sum_T chi_T nu_T(t) >= W t^2 - 3282*480^2*kappa_0*t
+     t = 4805 (N = 55353600): sum_T chi_T nu_T(t) = 1078985023051656 = 0.352147 N^2 ; (W t^2 - 2*21600^2 * sum)/t = 1.5974e+18 ; the bound of (lower:eq:count) allows 1.7640e+20
+PASS t = 4805: 2*21600^2 * sum_T chi_T nu_T(t) >= W t^2 - 3282*480^2*kappa_0*t
+     t = 48005 (N = 553017600): sum_T chi_T nu_T(t) = 108435128045601608 = 0.354562 N^2 ; (W t^2 - 2*21600^2 * sum)/t = 1.6013e+18 ; the bound of (lower:eq:count) allows 1.7640e+20
+PASS t = 48005: 2*21600^2 * sum_T chi_T nu_T(t) >= W t^2 - 3282*480^2*kappa_0*t
+PASS the Lean statement: 358318080000 * distinctSumCount n pi + 10^26 * n >= 127142465567 * (n * n)
+PASS the constant 72752902963201000 of trapTiles_area_lower and the sum 43940436099955200 of cert_weighted_area are in the source
+PASS the source has cert_segTable_ok (cells against the 35 rows) and cert_cell_fwd_*/cert_cell_bwd_* (cells against a table of the inverse)
+PASS no sorry, no native_decide outside comments
+--- erdos34_lower_1371049_3888000.lean
+PASS small file: 11 progressions, 72 witnesses, 96 lists, 235 trapezoids
+PASS small file: sum of chi_T * 2 area(T) = 758135255040 (as in its cert_weighted_area); divided by 2*120^2*8640^2 it is 1371049/3888000, in lowest terms, > 0.3526  [0.3526360597]
+PASS small file: squares of side 120 (crt120, residues modulo 120; chi <= 120^2)
+PASS small file: the Lean statement 3888000 * distinctSumCount n pi + 12000000000000000 * n >= 1371049 * (n * n), and 12000000000000000 = 1.2 * 10^16
+PASS 1371049/3888000 < 127142465567/358318080000
+PASS small file: the arrangement described in the text equals pi3Phase entry for entry, is a permutation, has its odd entries in adjacent pairs of sum N after the even entries (n = 1, 100, 8639, 8640, 8641, 17280, 30000, 86400)
+PASS small file: the 11 rows of famOfId are arithmetic progressions that contain each of P_0, ..., P_{N-1} of the arrangement exactly once (n = 8640 t + 17, t = 1, 2, 3)
+ALL PASS

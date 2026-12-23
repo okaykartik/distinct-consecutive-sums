@@ -1,0 +1,36 @@
+=== Part 1: Exact Leech Single-Cosine Optimum (50-digit Decimal) ===
+  x0 (tan x = x)      = 4.4934094579090641753078809272803220
+  sin(x0)/x0          = -0.217233628211221657408279325562470
+  2 + 2/sqrt(1+x0^2)  = 2.4344672564224433148165586511249414
+  2.43447 - c_opt     = 0.000002743577556685  (> 0 => 2.43447 is FALSE)
+  c_opt - 2.434467    = 0.000000256422443315  (> 0 => 2.434467 is TRUE)
+  gap-blind analytic  = 0.4456915929471945856479301686093823
+  Lean gap-blind cert = 3565533/8000000 = 0.4456916250 < 0.445692 < Konieczny 0.44635
+
+=== Part 2: Exact Rational 13-Step Squaring Chain (matching StableLeech.lean) ===
+  All 13 steps verified: max |psi(s_k)^2 - psi(s_{k+1})|^2 = 8.234e-23 <= 1e-22
+  psi(s_13).im = -997609457720000000000 / 1022015393832745292249 = -0.976119795983
+  Master certificate margin (rhs - lhs) = 1.288e-07 > 0  [PASS]
+  Constant budget: (2 + alpha)*(R - 1) + 2 = 19942.7192 <= 20000  [PASS]
+
+=== Part 3: Wichmann Complete Sparse Rulers W(r, 2r) (Erdos #170, h = 0) ===
+  W( 2, 4): M= 15, N=   79, h=0, M^2/N=2.848101 >= 2.434467, dirichlet_margin=   31.469
+  W( 3, 6): M= 21, N=  153, h=0, M^2/N=2.882353 >= 2.434467, dirichlet_margin=   67.314
+  W( 5,10): M= 33, N=  373, h=0, M^2/N=2.919571 >= 2.434467, dirichlet_margin=  179.728
+  W( 8,16): M= 51, N=  883, h=0, M^2/N=2.945640 >= 2.434467, dirichlet_margin=  450.149
+  W(12,24): M= 75, N= 1899, h=0, M^2/N=2.962085 >= 2.434467, dirichlet_margin= 1000.730
+  W(15,30): M= 93, N= 2913, h=0, M^2/N=2.969104 >= 2.434467, dirichlet_margin= 1556.180
+
+=== Part 4: B6 x Singer Partial Difference Bases (gap-blind lower witness -> 31/72) ===
+  q= 2 (v=  7, n=17, T= 153): pos= 108 (0.373702 -> 31/72=0.430556), h=  45, dirichlet_margin=   130.31
+  q= 3 (v= 13, n=23, T= 276): pos= 201 (0.379962 -> 31/72=0.430556), h=  75, dirichlet_margin=   202.87
+  q= 5 (v= 31, n=35, T= 630): pos= 480 (0.391837 -> 31/72=0.430556), h= 150, dirichlet_margin=   361.07
+  q= 7 (v= 57, n=47, T=1128): pos= 883 (0.399728 -> 31/72=0.430556), h= 245, dirichlet_margin=   536.70
+  q=11 (v=133, n=71, T=2556): pos=2061 (0.408847 -> 31/72=0.430556), h= 495, dirichlet_margin=   940.28
+
+=== Part 5: Permutations of {1..n} (exact prefix bijection & gap-blind ceiling) ===
+  inc_120   : n=120, T=7260, S=pos=3654 (0.253750 <= 0.445692), dirichlet_margin= 11389.55
+  snake_120 : n=120, T=7260, S=pos=3779 (0.262431 <= 0.445692), dirichlet_margin= 10889.55
+  rand_120  : n=120, T=7260, S=pos=4250 (0.295139 <= 0.445692), dirichlet_margin=  9005.55
+
+ALL CHECKS PASSED.

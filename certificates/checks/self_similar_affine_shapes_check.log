@@ -1,0 +1,18 @@
+=== [1] Run-Supply Ceiling (1/2) vs. Target-Box Expansion (A/2) ===
+  [1] All run-supply ceilings (<= n(n+1)/2) and target-box spans (A*n(n+1)/2 + B*n): PASS
+=== [2] Discrete Cauchy-Schwarz Short-Run Density Inversion (A=1 vs A=2) ===
+  flat (1/2)                : rho(0+)=2.0000 (2) | Phi_1=0.37500 (3/8) | Phi_2=0.50000 (1/2)
+  2-step staircase          : rho(0+)=2.3333 (7/3) | Phi_1=0.40625 (13/32) | Phi_2=0.49597 (123/248)
+  3-block (1/6, 1/2, 5/6)   : rho(0+)=3.0667 (46/15) | Phi_1=0.37885 (197/520) | Phi_2=0.47896 (1457/3042)
+  tent K=4                  : rho(0+)=3.3524 (352/105) | Phi_1=0.43023 (12721/29568) | Phi_2=0.49025 (253471/517024)
+  [2] Exact Cauchy-Schwarz inversion (Phi_1 > 3/8 iff non-flat => rho(0+) > 2 & Phi_2 < 1/2): PASS
+=== [3] Two-Branch (L, R) Affine Renormalization, METH-98 Steps, & Dyadic Window Bands ===
+  [3] Two-branch (L, R) affine renormalization, METH-98 steps, & dyadic window bands: PASS
+=== [4] Terminal flat vs constant Inversion & K=1 Damped 2-Octave Rigidity in 2v+1 ===
+  pure open_chain (self->const, n=392): 2v+1=0.44062, E=0.45453
+  oc_2slope       (self->flat,  n=400): 2v+1=0.38234, E=0.48302
+  cyclic d=1 (p=101)                  : spread=2.991*m, 2v+1=0.44272, E=0.45582
+  damped 2-octave (alpha=0.25, 24sw) : spread=3.430*m (<4m, K=1), 2v+1=0.37860, E=0.38960
+  [4] Terminal flat-vs-constant inversion and K=1 multiplicative-strand rigidity: PASS
+
+ALL SELF_SIMILAR_AFFINE_SHAPES CHECKS PASSED.

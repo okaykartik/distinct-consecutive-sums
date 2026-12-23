@@ -1,0 +1,60 @@
+1. Symbolic part (sympy 1.14.0)
+   Lambda(s2) - 2 s2 = (2 theta^2 + 4 a^2 - 3a)/12  : True
+   Lambda(s1) - 2 s1 = (r^2 - r + theta/3 + a/6)/2   : True
+   G(0) = (theta^2 + r^2)/4 - 2m                      : True
+   4 G(0) - (r^2 - r + theta/3 + a/6) = r - 5theta/3 - 5a/6 + theta^2 : True
+   B(f*) - Phi as a polynomial in theta, a, r: -a**4/24 + a**3/32 - a**2*theta**2/48
+   288 (B(f*) - Phi) = (-3*a**2) * (2 theta^2 + 4 a^2 - 3 a) + (0)
+   resultant in a of the near relation (with r from the third relation) and the far relation:
+      theta*(288*theta**7 - 1920*theta**6 + 5216*theta**5 - 6888*theta**4 + 3864*theta**3 - 108*theta**2 - 393*theta + 42)/18
+   the polynomial of degree 7 divides it: True
+   irreducible over Q: True
+   a   =  14065920*theta**6/13243543 - 64224000*theta**5/13243543 + 105774672*theta**4/13243543 - 43920000*theta**3/13243543 - 31816998*theta**2/13243543 + 969664*theta/13243543 + 10176000/13243543
+   r   =  11721600*theta**6/13243543 - 53520000*theta**5/13243543 + 88145560*theta**4/13243543 - 36600000*theta**3/13243543 - 39757708*theta**2/13243543 + 22880625*theta/13243543 + 8480000/13243543
+   C_inf =  -101343*theta**6/13243543 + 462725*theta**5/13243543 - 3269093*theta**4/52974172 + 632875*theta**3/26487086 + 3323795*theta**2/105948344 - 1205149*theta/52974172 + 21779305/52974172
+   polynomial satisfied by C_inf:
+      1014454095446016*c**7 - 2934298034307072*c**6 + 3636865244594176*c**5 - 2503825897816064*c**4 + 1034088327970816*c**3 - 256204676844544*c**2 + 35258866286180*c - 2079205172563
+   irreducible over Q: True   degree 7
+
+2. Numerical part (mpmath, 40 digits)
+   real roots of the polynomial: -0.284625217078, 0.11549445678, 0.474709516116
+   theta = 0.474709516116187357773127964255
+   a     = 0.207816156120372601299440536594
+   r     = 0.739013532269358019276980058045
+   residuals of the three relations: 1.38e-40, -4.52e-41, 3.73e-41
+   Phi(theta, a, r)      = 0.407577659216344815818830165960649292
+   polynomial for C_inf at this value: 3.28e-28
+   breakpoints: TL = 0.0205785752 < s1 = 0.11346475 < (1-theta^2)/4 = 0.193662719 < s2 = 0.22402298 < TR = 0.229421425
+   B(f*) by direct integration = 0.407577659216344815818830165960649292
+   difference from Phi          = 0.0
+   sign changes of Lambda - 2s on a grid of 20000 points: +1 to -1 near s = 0.113462, -1 to +1 near s = 0.224013
+   (s1 = 0.113465, s2 = 0.224023)
+   gain function G(c) (the first variation of B is int G(c) delta f(c) dc / 2):
+     c = 0     G = 0.0
+     c = 0.1   G = 6.46235e-27
+     c = 0.2   G = 6.46235e-27
+     c = 0.3   G = 6.46235e-27
+     c = 0.4   G = 3.23117e-27
+     c = 0.47  G = 3.23117e-27
+     c = 0.48  G = -6.9973e-6
+     c = 0.6   G = -0.00392443
+     c = 0.74  G = -0.017595
+     c = 0.9   G = -0.0516972
+     c = 1     G = -0.086011
+
+3. Exact bounds of the layouts that follow f* (every second level below aK, every third level up to theta K)
+   K =    30   C(J_K) = 0.4075069549   C_inf - C(J_K) = 7.070e-05   K * gap = 0.0021
+   K =    60   C(J_K) = 0.4075471829   C_inf - C(J_K) = 3.048e-05   K * gap = 0.0018
+   K =   120   C(J_K) = 0.4075739914   C_inf - C(J_K) = 3.668e-06   K * gap = 0.0004
+   K =   240   C(J_K) = 0.4075763473   C_inf - C(J_K) = 1.312e-06   K * gap = 0.0003
+   K =   480   C(J_K) = 0.4075771800   C_inf - C(J_K) = 4.792e-07   K * gap = 0.0002
+   K =   960   C(J_K) = 0.4075775984   C_inf - C(J_K) = 6.086e-08   K * gap = 0.0001
+   K =  1920   C(J_K) = 0.4075776379   C_inf - C(J_K) = 2.134e-08   K * gap = 0.0000
+
+4. Other points of the ellipse: the sign pattern, and C(profile) by direct integration against Phi
+   theta = 0.2   a = 0.027689 r = 0.922751   C(profile) = 0.402943938983   Phi = 0.402943938983   difference 4.93e-32   sign changes near 0.0371, 0.2465   (TL, s1, (1-theta^2)/4, s2) = (0.0034, 0.0371, 0.2400, 0.2465)
+   theta = 0.3   a = 0.065767 r = 0.872879   C(profile) = 0.405455696854   Phi = 0.405455696854   difference 4.93e-32   sign changes near 0.0595, 0.2417   (TL, s1, (1-theta^2)/4, s2) = (0.0077, 0.0595, 0.2275, 0.2418)
+   theta = 0.4   a = 0.128779 r = 0.808551   C(profile) = 0.407107095182   Phi = 0.407107095182   difference 4.93e-32   sign changes near 0.0865, 0.2339   (TL, s1, (1-theta^2)/4, s2) = (0.0140, 0.0866, 0.2100, 0.2339)
+   theta = 0.45  a = 0.176569 r = 0.765654   C(profile) = 0.407517487536   Phi = 0.407517487536   difference 0.0   sign changes near 0.1034, 0.2279   (TL, s1, (1-theta^2)/4, s2) = (0.0182, 0.1034, 0.1994, 0.2279)
+   theta = 0.5   a = 0.250000 r = 0.704124   C(profile) = 0.407494360607   Phi = 0.407494360607   difference -1.62e-25   sign changes near 0.1260, 0.2188   (TL, s1, (1-theta^2)/4, s2) = (0.0234, 0.1261, 0.1875, 0.2188)
+   theta = 0.52  a = 0.301345 r = 0.662611   C(profile) = 0.407237619935   Phi = 0.407237619935   difference 7.79e-30   sign changes near 0.1402, 0.2123   (TL, s1, (1-theta^2)/4, s2) = (0.0263, 0.1402, 0.1824, 0.2123)

@@ -1,0 +1,4 @@
+[AUDIT 1 PASS] Identities & exact arithmetic certificates (book_3_3_certificates, crt_balanced_certificates).
+[AUDIT 2 PASS] Exhaustive n <= 8 (46233 permutations, q <= 7): 0 violations (multi-colour <7/16 triggers: 90565; CRT <7/16 triggers: 9293).
+[AUDIT 3 PASS] Balanced profile max K = N^2/9 (k <= 15, 6 extremal rotations), crtWitness23 (S=165, K=64), periodic family m=1..20 (CRT -> 7/18 vs q=6 -> 4/9), and random S_59/S_119 checks.
+ALL AUDITS PASSED.

@@ -1,0 +1,13 @@
+PASS kappa_0 = 2 * 21600^2 * 250 = 233280000000  [233280000000]
+PASS W = 345600 * 127142465567 and 2 * 21600^2 * 11520^2 = 345600 * 358318080000
+PASS 345600 divides 11520^2, so (lower:eq:count) times 11520^2/345600 has integer coefficients  [11520^2/345600 = 384]
+PASS K_1 = (11520/345600) * 3282 * 480^2 * kappa_0 is an integer below 5.9 * 10^18  [K_1 = 5879999692800000000 = 5.88000e+18]
+PASS the three terms of (lower:eq:count) times 11520^2/345600 are those of (lower:eq:N)
+PASS K_2 = K_1 + 127142465567 * 11059200 < 7.3 * 10^18 <= 10^26; the tail term is below 1.5 * 10^18  [K_2 = 7286093647998566400 = 7.28609e+18, tail term 1.40609e+18]
+PASS 11059200 = 2 * 5529600 and 5529600 = 480 * 11520; (n - 5529600)^2 >= n^2 - 11059200 n
+PASS for n < 5529600: 127142465567 n < 127142465567 * 5529600 < 7.1 * 10^17 <= K_2  [7.03047e+17]
+PASS t = 5 mod 480, N <= n < N + 5529600, and N^2 >= n^2 - 11059200 n for n >= 5529600 (sample of n)
+PASS the fraction: gcd(127142465567, 358318080000) = 1; it exceeds 0.3548312  [0.3548312872379]
+PASS with the formal constant 72752902963201000 in the place of kappa_0 the same two steps give a linear term below 10^26 (the term of Theorem thm:lower)  [1.83379e+24]
+     the inequality 358318080000 |S| + K_2 n >= 127142465567 n^2 is void for n <= K_2/127142465567 = 57306531
+ALL PASS

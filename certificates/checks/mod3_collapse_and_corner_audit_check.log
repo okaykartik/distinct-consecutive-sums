@@ -1,0 +1,34 @@
+=== PART 1A: mod3ClusterRightPerm m (increasing + q3_val_cluster-right) ===
+  m= 16 (n= 48): 2v+1=0.37674 (Ro=0.1949, Re=0.1819), 2v+3=0.31944 (Ro=0.1845, Re=0.1350), delta=+0.05729, I=0 OK
+  m= 32 (n= 96): 2v+1=0.36198 (Ro=0.1900, Re=0.1720), 2v+3=0.28971 (Ro=0.1692, Re=0.1206), delta=+0.07227, I=0 OK
+  m= 64 (n=192): 2v+1=0.34920 (Ro=0.1834, Re=0.1658), 2v+3=0.26752 (Ro=0.1565, Re=0.1110), delta=+0.08168, I=0 OK
+  m=128 (n=384): 2v+1=0.33672 (Ro=0.1776, Re=0.1591), 2v+3=0.25185 (Ro=0.1482, Re=0.1036), delta=+0.08487, I=0 OK
+
+=== PART 1B: oddFirstCollapsePerm h (S_{24h}, Unconditional Omega(n^2) Gap) ===
+  h= 1 (n= 24): 2v+1=0.36458 (7-band LB=0.0000), 2v+3=0.36979 (Re=  80 <= 521), delta=-0.00521, all Lean bounds OK
+  h= 2 (n= 48): 2v+1=0.34852 (7-band LB=0.1988), 2v+3=0.30252 (Re= 186 <= 1025), delta=+0.04601, all Lean bounds OK
+  h= 4 (n= 96): 2v+1=0.33290 (7-band LB=0.2138), 2v+3=0.26139 (Re= 398 <= 2033), delta=+0.07151, all Lean bounds OK
+  h= 8 (n=192): 2v+1=0.32959 (7-band LB=0.2214), 2v+3=0.23896 (Re= 822 <= 4049), delta=+0.09063, all Lean bounds OK
+  h=12 (n=288): 2v+1=0.32787 (7-band LB=0.2240), 2v+3=0.23120 (Re=1246 <= 6065), delta=+0.09667, all Lean bounds OK
+
+=== PART 2A: Q2 Independent Audit of Saved SA Permutations (InCurvedNon53Corner) ===
+  sa_mincoll_n48      : S/n^2=0.3290, coll/n^2=0.00521 (12.4x thr), I_hi/n^2=0.02517, exc/n^2=0.03038, re1=+0.2931, re2=-0.3173, pd=(10,14) OK
+  sa_minI_n48         : S/n^2=0.3290, coll/n^2=0.03255 (77.3x thr), I_hi/n^2=0.00391, exc/n^2=0.03646, re1=+0.2932, re2=-0.3458, pd=(8,16) OK
+  sa_minexc_n48       : S/n^2=0.3403, coll/n^2=0.00998 (23.7x thr), I_hi/n^2=0.01128, exc/n^2=0.02127, re1=+0.2941, re2=-0.3168, pd=(6,18) OK
+  sa_mincoll_n96      : S/n^2=0.3211, coll/n^2=0.00987 (23.5x thr), I_hi/n^2=0.02593, exc/n^2=0.03581, re1=+0.2946, re2=-0.3471, pd=(27,21) OK
+  sa_minI_n96         : S/n^2=0.3200, coll/n^2=0.02832 (67.3x thr), I_hi/n^2=0.00770, exc/n^2=0.03602, re1=+0.2939, re2=-0.3356, pd=(27,21) OK
+  sa_minexc_n96       : S/n^2=0.3291, coll/n^2=0.01389 (33.0x thr), I_hi/n^2=0.01302, exc/n^2=0.02691, re1=+0.2946, re2=-0.3176, pd=(32,16) OK
+  sa_mincoll_n192     : S/n^2=0.3141, coll/n^2=0.01649 (39.2x thr), I_hi/n^2=0.02352, exc/n^2=0.04001, re1=+0.2944, re2=-0.3466, pd=(50,46) OK
+  sa_minI_n192        : S/n^2=0.2839, coll/n^2=0.05602 (133.0x thr), I_hi/n^2=0.00806, exc/n^2=0.06407, re1=+0.2472, re2=-0.4288, pd=(37,59) OK
+  sa_minexc_n192      : S/n^2=0.3152, coll/n^2=0.01866 (44.3x thr), I_hi/n^2=0.01687, exc/n^2=0.03554, re1=+0.2950, re2=-0.3392, pd=(53,43) OK
+
+=== PART 2B: Q4 Exact 2x2 Cross-Wing Transpose & Bridge Identities ===
+  fstar_rand(96)      : OE=   65, SP_L2=   174, I_hi= 209, OE/I_hi= 0.31, maxN= 4  [4 eqs + 3 bridges OK]
+  mountain(96)        : OE=  121, SP_L2=   116, I_hi= 350, OE/I_hi= 0.35, maxN= 4  [4 eqs + 3 bridges OK]
+  piKiller(98, qtr)   : OE=    0, SP_L2=  2156, I_hi=  31, OE/I_hi= 0.00, maxN=12  [4 eqs + 3 bridges OK]
+  piKiller(98, hi)    : OE=  137, SP_L2=  3536, I_hi=  31, OE/I_hi= 4.42, maxN=13  [4 eqs + 3 bridges OK]
+  SA_mincoll(96, qtr) : OE=   70, SP_L2=    58, I_hi= 239, OE/I_hi= 0.29, maxN= 3  [4 eqs + 3 bridges OK]
+  SA_minI(96, qtr)    : OE=   21, SP_L2=   128, I_hi=  71, OE/I_hi= 0.30, maxN= 3  [4 eqs + 3 bridges OK]
+  SA_minI(192, qtr)   : OE=    0, SP_L2= 17294, I_hi= 297, OE/I_hi= 0.00, maxN=24  [4 eqs + 3 bridges OK]
+
+ALL PACKAGE C AUDIT CHECKS PASSED (exit 0).

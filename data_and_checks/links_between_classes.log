@@ -1,0 +1,31 @@
+chain, p = 557, cut before position 0, values 2 pi + 1: n = 1112, |A| = 557, |B| = 556
+   links = 38513 = 0.03115 n^2;  binom(n/4, 2) = 38503;  binom(|B|, 2) = 154290
+   pairs of runs with equal odd sums = 72567 = 0.05869 n^2, so M = 34054 = 0.02754 n^2
+   odd sums lost = 34607 = 0.02799 n^2;  even sums lost = 38513 = 0.03115 n^2
+   odd sums taken by 2 runs: 34054; by more than 2: 4 (largest multiplicity 142; these account for 38513 pairs)
+chain, p = 1109, cut before position 0, values 2 pi + 1: n = 2216, |A| = 1109, |B| = 1108
+   links = 153272 = 0.03121 n^2;  binom(n/4, 2) = 153181;  binom(|B|, 2) = 613278
+   pairs of runs with equal odd sums = 289009 = 0.05885 n^2, so M = 135737 = 0.02764 n^2
+   odd sums lost = 136842 = 0.02787 n^2;  even sums lost = 153272 = 0.03121 n^2
+   odd sums taken by 2 runs: 135737; by more than 2: 4 (largest multiplicity 284; these account for 153272 pairs)
+second arrangement, p = 1109, values 2 pi + 1: n = 1109, |A| = 555, |B| = 555
+   links = 17342 = 0.01410 n^2;  binom(n/4, 2) = 38226;  binom(|B|, 2) = 153735
+   pairs of runs with equal odd sums = 67459 = 0.05485 n^2, so M = 50117 = 0.04075 n^2
+   odd sums lost = 61634 = 0.05011 n^2;  even sums lost = 34321 = 0.02791 n^2
+   odd sums taken by 2 runs: 50596; by more than 2: 5417 (largest multiplicity 4; these account for 16863 pairs)
+two_blocks_n1152.perm, values pi: n = 1152, |A| = 865, |B| = 288
+   links = 44329 = 0.03340 n^2;  binom(n/4, 2) = 41328;  binom(|B|, 2) = 41328
+   pairs of runs with equal odd sums = 49566 = 0.03735 n^2, so M = 5237 = 0.00395 n^2
+   odd sums lost = 42862 = 0.03230 n^2;  even sums lost = 150334 = 0.11328 n^2
+   odd sums taken by 2 runs: 31504; by more than 2: 5348 (largest multiplicity 6; these account for 18062 pairs)
+fixed_parity_searched_n1280.perm, values pi: n = 1280, |A| = 961, |B| = 320
+   links = 65031 = 0.03969 n^2;  binom(n/4, 2) = 51040;  binom(|B|, 2) = 51040
+   pairs of runs with equal odd sums = 65184 = 0.03979 n^2, so M = 153 = 0.00009 n^2
+   odd sums lost = 50982 = 0.03112 n^2;  even sums lost = 187985 = 0.11474 n^2
+   odd sums taken by 2 runs: 32250; by more than 2: 8010 (largest multiplicity 7; these account for 32934 pairs)
+chain, p = 557: the odd sums taken by more than two runs
+   sum 617157: 142 runs; lengths {555: 142}; starting at even / odd positions (counted from 0): 0 / 142; pairs 10011
+   sum 618271: 137 runs; lengths {555: 137}; starting at even / odd positions (counted from 0): 0 / 137; pairs 9316
+   sum 620497: 141 runs; lengths {557: 141}; starting at even / odd positions (counted from 0): 141 / 0; pairs 9870
+   sum 621611: 137 runs; lengths {557: 137}; starting at even / odd positions (counted from 0): 137 / 0; pairs 9316
+   pairs among them: 38513

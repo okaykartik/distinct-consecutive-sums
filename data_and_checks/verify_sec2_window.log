@@ -1,0 +1,7 @@
+window proposition: instances 188272 violations 0
+corollary (a): the bound is positive first at n = 25
+sqrt(2)/2 - 1/4 lies in (0.4571, 0.4572): True
+corollary (b): (n+1)^2 <= N+1 for A >= 2, with equality for (A,B) = (2,1) (and trivially at n = 1 when A+B = 3): True
+parity profile: second value is the larger, at most 7n^2/16 + 9n/8, at least 7n^2/16 + (n-1)/2; exact values for 4 | n: True
+e1 = 0 bound below the number of runs for n in [4, 6, 7, 8, 9, 10] ...
+e0 = 0 bound below the number of runs for n in [6, 9, 10, 11, 12, 13] ...

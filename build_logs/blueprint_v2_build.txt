@@ -1,0 +1,141 @@
+# Phase-2 Blueprint v2 Lean 4.37.0 Kernel Audit Summary (cloud container, 2026-12-22)
+
+Source: verified Lean 4 modules archived in lean/ (initial repository snapshot)
+Additional standalone source: standalone_lean/PaperLemmas.lean
+Lean version: leanprover/lean4:v4.37.0 (Linux x86_64, /tmp/lean/lean-4.37.0-linux/bin/lean)
+Build output cache: /tmp/leanbuild/out/
+
+## Compilation Status
+- Newly compiled in this pass:
+  - TensorFloor.lean -> TensorFloor.olean (.olean.ok): exit 0, warnings 0, errors 0
+  - AllNMinBounds.lean -> AllNMinBounds.olean (.olean.ok): exit 0, warnings 0, errors 0
+  - VarLaneParity.lean -> VarLaneParity.olean (.olean.ok): exit 0, warnings 0, errors 0
+  - PaperLemmas.lean -> PaperLemmas.olean (.olean.ok): exit 0, warnings 0, errors 0
+  - DigitAutomatonBounds.lean -> DigitAutomatonBounds.olean (.olean.ok): exit 0, warnings 0, errors 0
+  - SnakeRetention.lean -> SnakeRetention.olean (.olean.ok): exit 0, warnings 0, errors 0
+  - ShapeBlindness.lean -> ShapeBlindness.olean (.olean.ok): exit 0, warnings 0, errors 0
+- Additionally compiled in the omitted-proof audit pass:
+  - AllAffineOneOverNineAConjecture.lean -> AllAffineOneOverNineAConjecture.olean (.olean.ok): exit 0
+  - EvenFirstInversionCap.lean -> EvenFirstInversionCap.olean (.olean.ok): exit 0
+  - FlatStepsEnvelope.lean -> FlatStepsEnvelope.olean (.olean.ok): exit 0
+  - GoodRunCount.lean -> GoodRunCount.olean (.olean.ok): exit 0
+  - TwoGrids.lean -> TwoGrids.olean (.olean.ok): exit 0
+- Additionally compiled in the final cited-module pass:
+  - ColourCap.lean -> ColourCap.olean (.olean.ok): exit 0
+  - DiscreteMetaBarrier.lean -> DiscreteMetaBarrier.olean (.olean.ok): exit 0
+  - Mod3CollapseAndCornerAudit.lean -> Mod3CollapseAndCornerAudit.olean (.olean.ok): exit 0
+  - OpenChainCore.lean -> OpenChainCore.olean (.olean.ok): exit 0
+  - SelfSimilarAffineShapes.lean -> SelfSimilarAffineShapes.olean (.olean.ok): exit 0
+  - TwoSidedCap.lean -> TwoSidedCap.olean (.olean.ok): exit 0
+- Total cached .olean.ok modules in /tmp/leanbuild/out/: 75 (plus RelaxBarrier170.olean = 76 compiled modules)
+  AllAffineOneOverNineAConjecture
+  AllNMinBounds
+  AllUpperEndToEnd
+  AllUpperHeader
+  AllUpperPart1
+  AllUpperPart2
+  AllUpperPart3
+  AllUpperPart4
+  BoundedL2EnergyRefuted
+  BundleA
+  CancellingRootAlgebra
+  ColourBound
+  ColourCap
+  ColourPolytope
+  CompressedDriftAntiSidon
+  CrossLengthOddCollisions
+  CrossWingAntiTiling
+  CurvedShapeReduction
+  CyclicChainRigidTerm
+  CyclicDelayChain
+  DelayChainAndPolarLaws
+  DelayWelchAffineChains
+  DigitAdditiveDefect
+  DigitAutomatonBounds
+  DiscreteMetaBarrier
+  EpanechnikovAntiSidon
+  EvenFirstInversionCap
+  FiveThreeTuples
+  FiveThreeUpperEndToEnd
+  FixedParity
+  FlatStepsEnvelope
+  FloorAbove7_16
+  FourierCeiling170
+  FourierCertEngine
+  FourierEndToEnd
+  FourierKantorovich
+  FourierPhiEngine
+  GoodRunCount
+  KStepClosedForm
+  Layouts
+  LocalCrossLengthAndPrimeAP
+  LocalSlidingFejer
+  Mod3CollapseAndCornerAudit
+  MomentChirality
+  OddDesignAndJointCeilings
+  OddDivisorSnakeAndShiftRamp
+  OddEvenOverlapAndJointCeiling
+  OddFlatShapeReduction
+  OddLiftAndModObstruction
+  OddParityEnergyAndAltPairs
+  OEUpper
+  OpenChainAllViews
+  OpenChainCore
+  PairedSplitBounds
+  PaperLemmas
+  QColourAtomicDefect
+  QColourMoment
+  RelaxTransfer170
+  RelaxWitness170
+  RigidTerm
+  SelfSimilarAffineShapes
+  ShapeBlindness
+  ShiftDualityAndFilters
+  SlidingBlockFejer
+  SnakeRetention
+  StableLeech
+  StaircaseJacobianCollapse
+  TensorFloor
+  Top45ParabolicWingBridge
+  TwoAxisAndAffineViews
+  TwoGrids
+  TwoSidedCap
+  UnifyingErdos34Bound
+  VarLaneDesign
+  VarLaneParity
+- Additional compiled .olean files present in /tmp/leanbuild/out/ (without .olean.ok marker):
+  - RelaxBarrier170.olean (2.79 MB; M = 960; standalone #print axioms on E34RB170.{relax_value_170, relax_ceiling_960_all, relax_barrier_170, relax_ceiling_960} returned [propext, Classical.choice, Quot.sound] with exit 0)
+- Not compiled in the cloud batch:
+  - RelaxBarrier170M1920.lean (M = 1920; single-threaded Elab.async false, ~22 min locally) was not compiled in the cloud container; it is verified cell-by-cell in exact integer arithmetic by data/verify_relax170_witnesses.py.
+  - lean_mathlib/Erdos34Mathlib/ (5 Mathlib 4 modules, including OddEvenOverlapMathlib.lean:787 oAscEAsc_zero_sameLen_iff_prime) depends on Mathlib 4 and was audited in source rather than compiled in the Init-only cloud batch.
+
+## Axiom Check (AxiomsPhase2.lean + standalone #print axioms + AxiomsOmitted/GR/GR2 + AxiomsSixNew -> blueprint_v2_axioms.txt)
+- Command (batch): LEAN_PATH=/tmp/leanbuild/out /tmp/lean/lean-4.37.0-linux/bin/lean -M 9000 /tmp/leanbuild/AxiomsPhase2.lean (109 declarations across 27 modules, including gap_blind_mod15_I_zero)
+- Additional standalone #print axioms check against /tmp/leanbuild/out (19 declarations across ShapeBlindness, SnakeRetention, DigitAutomatonBounds, RelaxBarrier170, EpanechnikovAntiSidon, DelayChainAndPolarLaws, ColourPolytope, and UnifyingErdos34Bound):
+  E34ShapeBlindness.snake_one_swap_drop, E34SnakeRetention.{snake_k_swaps_bound, minDigit_all_patterns_quarter_cap},
+  E34DigitAutomatonBounds.base3_automaton_bound, E34RB170.{relax_value_170, relax_ceiling_960_all, relax_barrier_170, relax_ceiling_960},
+  E34Epanechnikov.{epanechnikov_profile_sharp_9_125, tent_profile_sharp_2_9}, E34DelayPolar.polar_mult_cauchy_schwarz_bound,
+  E34CP.{attained_of_dvd, no_attain_even_mov_nonzero_sum, no_attain_odd_mov_nonzero_sum, prop_rigid_iff},
+  E34Unifying.{allUpper_three_band_le_slack, allUpper_holes_and_collisions_le_slack, allUpper_top45_excess_le_slack, unifying_master_bound_with_shape_tax}
+  (subtotal before omitted-proof pass: 109 + 19 = 128 declarations; correcting the prior stale count of 124).
+- Omitted-proof audit pass (AxiomsOmitted.lean + AxiomsGR.lean + AxiomsGR2.lean; 23 declarations):
+  E34AllAffine1Over9A.{affine_run_collision_iff_step_mul, prefixSpread_K0_freeze_sharp, affineAtLen_nodup},
+  TwoGrids.odd_run_parity, E34GoodRun.{count_closed_form, parity_value, run_counts_even},
+  E34EvenFirst.even_first_cap, E34FlatSteps.{cs_eq_iff, flat_steps_envelope},
+  E34CyclicRigid.{stairLevel_spec, stairLevel_bounds, stairLevel_half, cyclicChain_strand_shift, cyclicChain_rigid_pair_iff, cyclicChain_EE_inj, cyclicChain_OO_inj, cyclicChain_EO_partner, closedForm_general},
+  E34BundleA.odd_welch_all_n_extension, E34DelayWelch.{delaySawtooth_affine_eq_sameLen, delayWelch_quadratic_lower_bound},
+  E34CyclicChain.cyclicDelayChain_cut_affine_eq_sameLen
+- Final cited-module audit pass (AxiomsSixNew.lean; 20 declarations across the 6 newly compiled modules):
+  ColourCap.{link_gives_cross, cross_gives_link_EO, cross_gives_link_OE},
+  E34DMB.{no_linear_cert_below_7_16, LinearCert},
+  E34Mod3Corner.{modq_zeroTrap_unique_residue, mod_zero_channel_cap, qColour_zeroTrap_block_ceiling, even_A_odd_B_zero_oddEvenOverlap, oddFirstCollapsePerm, oddFirstCollapse_2v3_upper, oddFirstCollapse_2v1_lower, intraParity_2v1_vs_2v3_asymptotic_gap},
+  E34UncondSep.{open_chain_proposition, IsQualifyingPrime, qualifying_10007},
+  E34SelfSimilarShapes.{leftPairSeq_affine_renorm, rightPairSeq_affine_renorm, iterLeftPairSeq_affine_renorm},
+  E34TwoSided.two_sided_cap
+- Result: exit 0, 171 unique declarations checked in blueprint_v2_axioms.txt (128 + 23 + 20), 0 errors, 0 warnings, 0 sorryAx.
+- Every checked declaration depends solely on a subset of [propext, Classical.choice, Quot.sound] (161 on a subset thereof, 10 axiom-free).
+
+## Independent Second-Route Witness Verification (#170)
+- Script: python3 -I data_and_checks/verify_relax170_witnesses.py > data_and_checks/verify_relax170_witnesses.log
+- Verified SHA-256 checksums, array lengths, mass sums, every cell inequality T <= min(C[s], C[s+1]) + E[s], every boundary inequality T <= D[s], rational bounds 10^7 * Q^2 <= num * M * T, and blowup transfers for both RelaxBarrier170.lean (M = 960, 2.4380483692 <= 2.4380484) and RelaxBarrier170M1920.lean (M = 1920, 2.4374126920 <= 2.4374127).
+- Result: ALL CHECKS PASSED (runtime 3.297 s).

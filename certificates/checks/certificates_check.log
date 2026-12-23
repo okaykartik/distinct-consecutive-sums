@@ -1,0 +1,82 @@
+=== Section 1: erdos34_audit.lean -- Singer / B6 x Singer audit, zero-drift clones, majorization ===
+  majorization duality on all 4083 subsets of {1..n}, n <= 11; B6 Golomb
+  Singer sets built from GF(q^3) for q in [2, 3, 5, 7, 11, 13]: unique differences, disjoint/covering (D-D)+,
+  B6 x Singer has exactly (31N - 1)/2 positive differences in [0, n(n+1)/2], violates 2L >= (m-r)(m-r+1)
+  (which 400 random permutation tests obey) and has a gap > n; 300 zero-drift clone tests; band overlap
+=== Section 2: erdos34_bijection_laws.lean -- slack identity, escape bounds, Laws 1-4, tiling corollaries ===
+  slack identity (2000 cases); Laws 1-2 on 300 random permutations; Law 3 on 267 random 50/50 splits
+  zero-escape and unbalanced-tiling implications on full small grids; subgroup tilings on 1400 walks;
+  Cantor tilings (base 2, r = 2, 3; base 3, r = 2): union sizes and forced escape on 60 walks; 150 energy cases
+=== Section 3: erdos34_rigidity.lean -- global L2 identity, local bound under its hypothesis hsq_bound ===
+  identity on all permutations of n <= 7 and 300 random ones up to n = 70 (6213 permutations);
+  hsq_bound held on all 57818 prefixes, and the local bound with it; exact prefix identity on 500 integer sequences
+=== Section 4: erdos34_unified_L1.lean -- exact L1 identity, L-infinity duality, L2 floors, zero gap ===
+  482 multiplicity vectors (150 from real permutations): L1 identity, duality, sandwich, zero gap;
+  k-level quadratic bound with equality at r = k, k+1; rounding variance floor on 2000 cases
+=== Section 5: erdos34_secant_soundness.lean -- secant/box algebra, Markov-Lukacs, magic kernel in [0, 1] ===
+  indicator, PSD completion and secant-box steps on 3000 random cases each; Abel majorization
+  magic kernel: SOS identity and odd symmetry exact as polynomials; 0 <= Lambda_A <= 1 at all 40001 grid points (touches 0 and 1 at u = -S, S)
+=== Section 6: erdos34_strict_upper.lean -- Lambda_B margin 7/480000, strict slack, staircase bound ===
+  kernelBNum is Theorem B's cosine series; four Bernstein margin identities exact as polynomials, all
+  coefficients >= 0; on a 8001-point grid Lambda_B lies in [0.0000774, 0.9999226] (margin 7/480000 = 0.0000146)
+  strict slack, strict kernel bound, missed-sum charge and staircase bound on 60 real permutations;
+  (U - m)/(1 - 2m) = 26274253/59998250 = 0.437916989 < 0.4379170 (exact)
+=== Section 7: erdos34_parity_kantorovich_soundness.lean -- parity-split linear bound, finite Kantorovich dual, envelope convexity ===
+  parity-split indicator bound, plus/minus split, |f_-| bound, D-monotonicity on 3000 cases each;
+  finite-n Kantorovich dual on 400 step lists from real permutations; envelope secant bound and trapezoid >= exact integral on 300 envelopes
+=== Section 8: erdos34_upper_cert_verified.lean -- Theorems A (0.4382132) and B (0.4379188), given AnalyticBridge ===
+  kernels A and B equal their cosine series (Chebyshev form); SOS / four Bernstein identities exact;
+  on a 8001-point grid Lambda_A in [0, 1], Lambda_B in [0.0000774, 0.9999226]
+  trig tables: 4096 entries (grid 1/512 for A, 1/512 for B) within 1 unit of 2^25 (1 + cos), 2^25 (1 + sin),
+  by an independent 256-bit evaluation; int_0^(1/2) Lambda_A = 0.1884923701 <= 1884923702/10^10, Lambda_B = 0.1900888805 <= 1900888807/10^10
+  leaf boxes tile the root boxes exactly: 91 (2D) and 201 (4D); 10 root certificates pass;
+  re-evaluated leaf checks (file's checker, transcribed): largest certified value 4382079058/10^10 (A, target 4382132000/10^10), 4379174509/10^10 (B, target 4379188000/10^10)
+  NOT checked: the AnalyticBridge fields (root enclosure, leaf soundness for densities, the limit step); the headline bounds are conditional on them
+=== Section 9: erdos34_upper_cert_tight_04379032.lean -- Theorem B on the 1/1024 grid (0.4379032), given AnalyticBridge ===
+  kernels A and B equal their cosine series (Chebyshev form); SOS / four Bernstein identities exact;
+  on a 8001-point grid Lambda_A in [0, 1], Lambda_B in [0.0000774, 0.9999226]
+  trig tables: 6656 entries (grid 1/512 for A, 1/1024 for B) within 1 unit of 2^25 (1 + cos), 2^25 (1 + sin),
+  by an independent 256-bit evaluation; int_0^(1/2) Lambda_A = 0.1884923701 <= 1884923702/10^10, Lambda_B = 0.1900888805 <= 1900888807/10^10
+  leaf boxes tile the root boxes exactly: 91 (2D) and 201 (4D); 10 root certificates pass;
+  re-evaluated leaf checks (file's checker, transcribed): largest certified value 4382079058/10^10 (A, target 4382132000/10^10), 4379031616/10^10 (B, target 4379032000/10^10)
+  NOT checked: the AnalyticBridge fields (root enclosure, leaf soundness for densities, the limit step); the headline bounds are conditional on them
+=== Section 10: erdos34_lower_1371049_3888000.lean -- c >= 1371049/3888000 for every n, 3-phase O_4 design (unconditional) ===
+  design is a permutation at n = 50, 8640, 17279, 25931; 25920 family values equal the actual prefix sums (t = 1, 2)
+  72 witnesses: residue sets recomputed from Cramer integrality (same at t = 1 and 2); all 96 profile counts match
+  235 trapezoids valid and pairwise disjoint (1994 overlapping x-ranges compared); weighted area 758135255040 gives
+  constant exactly 1371049/3888000 = 0.3526360597
+  at t = 128 (n = 1105920): all 38691762 tiles (101515 columns) of 235 trapezoids lie strictly inside their trapezoid, with R < K
+  (so all claimed sums are distinct); 2115 sampled claimed sums (9 per trapezoid) are actual run sums
+  P(pos_V) - P(pos_U) of the design, with both indices in their family's range
+  claimed sums at t = 1 (n = 8640): 172800, i.e. 0.002315 n^2 (limit 0.352636)
+  claimed sums at t = 8 (n = 69120): 1028102746, i.e. 0.215193 n^2 (limit 0.352636)
+  claimed sums at t = 64 (n = 552960): 101643481402, i.e. 0.332424 n^2 (limit 0.352636)
+  exact S at n = 8640: 26329492 = 0.352708 n^2 >= 172800 claimed; the main inequality holds there
+  not computed: the exact S at the larger n of the family (S is counted at n = 8640 only)
+=== Section 11: erdos34_lower_492163_1393920.lean -- c >= 492163/1393920 for every n, tail-reversed 3-phase O_4 design (unconditional) ===
+  design is a permutation at n = 100, 31680, 63359, 63367; 95040 family values equal the actual prefix sums (t = 1, 2)
+  70 witnesses: residue sets recomputed from Cramer integrality (same at t = 1 and 2); all 139 profile counts match
+  366 trapezoids valid and pairwise disjoint (3843 overlapping x-ranges compared); weighted area 10205491968000 gives
+  constant exactly 492163/1393920 = 0.3530783689
+  at t = 16 (n = 506880): all 7867955 tiles (52149 columns) of 366 trapezoids lie strictly inside their trapezoid, with R < K
+  (so all claimed sums are distinct); 3294 sampled claimed sums (9 per trapezoid) are actual run sums
+  P(pos_V) - P(pos_U) of the design, with both indices in their family's range
+  claimed sums at t = 1 (n = 31680): 109098168, i.e. 0.108704 n^2 (limit 0.353078)
+  claimed sums at t = 8 (n = 253440): 19580367482, i.e. 0.304839 n^2 (limit 0.353078)
+  claimed sums at t = 64 (n = 2027520): 1425253467958, i.e. 0.346706 n^2 (limit 0.353078)
+  not computed: the exact S of the design (n >= 31680 has 5 * 10^8 runs, too many here)
+=== Section 12: erdos34_lower_13074379_36864000.lean -- c >= 13074379/36864000 for every n, t4g8 design (unconditional) ===
+  design is a permutation at n = 100, 1152, 31871, 31872, 32372; 33024 family values equal the actual prefix sums (t = 9, 249)
+  445 witnesses: residue sets recomputed from Cramer integrality (same at t = 9 and 249); all 1183 profile counts match
+  2814 trapezoids valid and pairwise disjoint (81998 overlapping x-ranges compared); weighted area 1355551614720 gives
+  constant exactly 13074379/36864000 = 0.3546652289
+  at t = 9609 (n = 1229952): all 10798758 tiles (159579 columns) of 2814 trapezoids lie strictly inside their trapezoid, with R < K
+  (so all claimed sums are distinct); 25326 sampled claimed sums (9 per trapezoid) are actual run sums
+  P(pos_V) - P(pos_U) of the design, with both indices in their family's range
+  claimed sums at t = 249 (n = 31872): 100800, i.e. 0.000099 n^2 (limit 0.354665)
+  claimed sums at t = 2409 (n = 308352): 15929874262, i.e. 0.167540 n^2 (limit 0.354665)
+  claimed sums at t = 24009 (n = 3073152): 3125076256126, i.e. 0.330897 n^2 (limit 0.354665)
+  exact S at n = 1152: 471498 = 0.355283 n^2 >= 0 claimed; the main inequality holds there
+  not computed: the exact S at n >= 31872 (S is counted at n = 1152 only, t = 9)
+
+ALL CERTIFICATES CHECKS PASSED.

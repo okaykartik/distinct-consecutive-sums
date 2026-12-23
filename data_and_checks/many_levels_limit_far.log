@@ -1,0 +1,9 @@
+theta = 0.3, K =  480: exact bound 0.40553329, Phi 0.40545570, Phi - bound -7.76e-05   (1 s)
+theta = 0.3, K =  960: exact bound 0.40548095, Phi 0.40545570, Phi - bound -2.52e-05   (3 s)
+theta = 0.3, K = 1920: exact bound 0.40545448, Phi 0.40545570, Phi - bound +1.22e-06   (12 s)
+theta = 0.3, K = 3840: exact bound 0.40545449, Phi 0.40545570, Phi - bound +1.21e-06   (49 s)
+theta = 0.4, K =  480: exact bound 0.40714162, Phi 0.40710710, Phi - bound -3.45e-05   (1 s)
+theta = 0.4, K =  960: exact bound 0.40711702, Phi 0.40710710, Phi - bound -9.92e-06   (3 s)
+theta = 0.4, K = 1920: exact bound 0.40711705, Phi 0.40710710, Phi - bound -9.95e-06   (11 s)
+theta = 0.4, K = 3840: exact bound 0.40711077, Phi 0.40710710, Phi - bound -3.67e-06   (43 s)
+rc 0

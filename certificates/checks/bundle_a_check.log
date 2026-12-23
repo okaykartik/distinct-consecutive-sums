@@ -1,0 +1,37 @@
+=== Section 1: METH-41 Planar Difference-Set Blow-Up ===
+  v= 7 (k=3): |A-A|=v*|X-X| verified; X=[0,1] -> |A-A|=21, pos_diffs=10
+  v=13 (k=4): |A-A|=v*|X-X| verified; X=[0,1] -> |A-A|=39, pos_diffs=19
+  v=21 (k=5): |A-A|=v*|X-X| verified; X=[0,1] -> |A-A|=63, pos_diffs=31
+  v=31 (k=6): |A-A|=v*|X-X| verified; X=[0,1] -> |A-A|=93, pos_diffs=46
+=== Section 2: FAM-41 Identity Run Sums & Ford Dyadic Reduction ===
+  n=10: |R(n)|=  40, lower=  21, upper(|M(n,2n)|)= 100
+  n=20: |R(n)|= 134, lower=  81, upper(|M(n,2n)|)= 336
+  n=40: |R(n)|= 474, lower= 284, upper(|M(n,2n)|)=1248
+  n=80: |R(n)|=1713, lower=1076, upper(|M(n,2n)|)=4579
+=== Section 3: FAM-149 Flat Colour-Level 1/3 Cutoff & Odd Separation ===
+  flat (n+1) n= 4: S=   9, S/n^2=0.562500, cap/(2n^2)=0.625000
+  flat (n+1) n= 8: S=  27, S/n^2=0.421875, cap/(2n^2)=0.484375
+  flat (n+1) n=10: S=  39, S/n^2=0.390000, cap/(2n^2)=0.450000
+  flat (n+1) n=40: S= 459, S/n^2=0.286875, cap/(2n^2)=0.362500
+  flat (n+1) n=60: S= 989, S/n^2=0.274722, cap/(2n^2)=0.353056
+  flat (n)   n= 6: S=  16, S/n^2=0.444444, (n^2+8n)/(3n^2)=0.777778
+  flat (n)   n=20: S= 128, S/n^2=0.320000, (n^2+8n)/(3n^2)=0.466667
+  flat (n)   n=60: S= 988, S/n^2=0.274444, (n^2+8n)/(3n^2)=0.377778
+  odd flat   n=10: S_odd=  39 = even(9) + odd(30), S_odd/n^2=0.390000
+  odd flat   n=20: S_odd= 129 = even(19) + odd(110), S_odd/n^2=0.322500
+  odd flat   n=40: S_odd= 459 = even(39) + odd(420), S_odd/n^2=0.286875
+=== Section 4: BND-16 / FAM-39 Constant-L Block Cap & Welch Pairs ===
+  const_L_block_sum_cap verified on random constant-sum L-block arrays (L=2,3,4; m=3,5,8)
+  p=  3 (g= 2, n=  4): S_odd =     9 == 3(p-1)p/2 (S/n^2 = 0.562500)
+  p=  5 (g= 2, n=  8): S_odd =    30 == 3(p-1)p/2 (S/n^2 = 0.468750)
+  p=  7 (g= 3, n= 12): S_odd =    63 == 3(p-1)p/2 (S/n^2 = 0.437500)
+  p= 11 (g= 2, n= 20): S_odd =   165 == 3(p-1)p/2 (S/n^2 = 0.412500)
+  p= 13 (g= 2, n= 24): S_odd =   234 == 3(p-1)p/2 (S/n^2 = 0.406250)
+  p= 17 (g= 3, n= 32): S_odd =   408 == 3(p-1)p/2 (S/n^2 = 0.398438)
+  p= 19 (g= 2, n= 36): S_odd =   513 == 3(p-1)p/2 (S/n^2 = 0.395833)
+  p= 23 (g= 5, n= 44): S_odd =   759 == 3(p-1)p/2 (S/n^2 = 0.392045)
+  p= 53 (g= 2, n=104): S_odd =  4134 == 3(p-1)p/2 (S/n^2 = 0.382212)
+  p=101 (g= 2, n=200): S_odd = 15150 == 3(p-1)p/2 (S/n^2 = 0.378750)
+  Verified exact S = 3(p-1)p/2 for ALL 25 odd primes 3 <= p <= 101!
+
+ALL BUNDLE A CHECKS PASSED.

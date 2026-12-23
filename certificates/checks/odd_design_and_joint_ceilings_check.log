@@ -1,0 +1,5 @@
+[AUDIT 1 PASS] Checked 16 permutations across flat/curved/tent/random families (Theorems 1-7).
+[AUDIT 2 PASS] Checked 9 rigid q-lane designs (balanced & unbalanced) + wild-strand q-tests (Theorems 8-12).
+[AUDIT 3 PASS] Checked 14 primeAP large-shift witnesses (c_inf=1/2) & 7 Ruzsa Sidon sets (Theorems 13-18).
+[AUDIT 4 PASS] Checked 16 quadMod K/n=1 zero-collision witnesses, compressed K/n<1 ceilings, and constant-window (T=29) vertical oscillation on quadMod & Welch Costas arrays (Theorems 19-21).
+ALL AUDITS PASSED.

@@ -1,0 +1,25 @@
+Section 0: the transfer (RelaxTransfer170.transfer) on random small witnesses
+   1500 of 1500 (witness, r) pairs: length r M + 1, sum r Q, corr >= r T at every lag 1..r M
+Section 1 (RelaxBarrier170.lean): the cell certificate, M = 960, Q = 1561425131, T = 1041666696777844
+   lengths 961, 960; mass = Q; all 960 cell sums and 960 boundary sums >= T (T the minimum); chunks 14 + 14 cover the ranges exactly (largest chunk work 39997)
+   atoms at k/M: [960] (mass 0.401592); cells with W > 0: 807
+   value Q^2/(M T) = 2.4380483692 <= 24380484/10^7; tightest cells: [801, 765, 739, 775, 780]
+Section 2 (RelaxBarrier170.lean): the bridge, from the definition of the measure
+   16 of 16 rational points: density from the definition equals the cell formula and is >= M T/Q^2
+Section 3 (RelaxBarrier170.lean): the discrete relaxation at K = r M, r = 1, 2 (relax_ceiling_960_all)
+   r = 1: U = blowup A W 1, sum U = 1Q, min corr = 1041666696777844 >= 1T: lambda(960) <= 24380484/10^7
+   r = 2: U = blowup A W 2, sum U = 2Q, min corr = 2083333393555688 >= 2T: lambda(1920) <= 24380484/10^7
+Section 4 (M = 960): barrier_ratio and ceiling_ratio
+   2000 Q^2 <= 4877 * 960 T (value < 2.4385) and 10^6 Q^2 <= 2438049 * 960 T (lambda(960) <= 2.438049)
+   sanity: value - Leech = 0.0035811 > 0
+Section 1 (RelaxBarrier170M1920.lean): the cell certificate, M = 1920, Q = 15612215425, T = 52083333606313512
+   lengths 1921, 1920; mass = Q; all 1920 cell sums and 1920 boundary sums >= T (T the minimum); chunks 97 + 97 cover the ranges exactly (largest chunk work 19992)
+   atoms at k/M: [1920] (mass 0.401635); cells with W > 0: 1614
+   value Q^2/(M T) = 2.4374126920 <= 24374127/10^7; tightest cells: [1549, 1593, 1541, 1454, 1595]
+Section 2 (RelaxBarrier170M1920.lean): the bridge, from the definition of the measure
+   16 of 16 rational points: density from the definition equals the cell formula and is >= M T/Q^2
+Section 3 (RelaxBarrier170M1920.lean): the discrete relaxation at K = r M, r = 1, 2 (relax_ceiling_1920_all)
+   r = 1: U = blowup A W 1, sum U = 1Q, min corr = 52083333606313512 >= 1T: lambda(1920) <= 24374127/10^7
+   r = 2: U = blowup A W 2, sum U = 2Q, min corr = 104166667212627024 >= 2T: lambda(3840) <= 24374127/10^7
+   sanity: value - Leech = 0.0029454 > 0
+ALL CHECKS PASSED

@@ -1,0 +1,8 @@
+[PASS] Audit 1: Sub-interval monotonicity, multi-block superadditivity & arbitrary-slope detrending invariance
+  3-block piecewise curved perm (n=180): H_glob/n=40.33 (curved!), H_blk/L<=1.00, C_same/n^2=0.0959, S_odd/n^2=0.3505
+[PASS] Audit 2: Arbitrary-slope detrended sub-interval & piecewise-compressed partition ceilings
+  Hybrid wild-wings/flat-core (n=140): H_glob/n=12.60 (>2!), good windows M=100/127, H_good/M=1.110, C_same/n^2=0.1571
+[PASS] Audit 3: Non-contiguous good-window master & linear-scale all-affine ceilings
+  Prime-AP checks: 100% zero same-length collisions across 12 primes; AP(401,153) at const T=65: median-201 local H = 866 > 201 (floor verified)
+[PASS] Audit 4: Prime-AP exact IsPerm, zero same-length collisions & constant-window floor
+ALL AUDITS PASSED.

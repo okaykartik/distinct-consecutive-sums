@@ -1,0 +1,15 @@
+1. Theorem 1: 1500 random states under (H1)-(H4), brute force = 2 sum g^2 - 3m + 9j in all; without (H3) or (H4) it fails in 317 of 317
+2. Corollary 2 (the warp from the snake to the -2 open chain), p: states 1 <= j < p/4, equal
+   p = 5   1 states
+   p = 7   1 states
+   p = 13  3 states
+   p = 23  5 states
+   p = 29  7 states
+   p = 37  9 states
+   p = 47  11 states
+   p = 53  13 states
+   p = 61  15 states
+   p = 13, j = 4 (4j > p): the formula fails, as corollary2_fails_p13_j4 says
+3. the cost of one more cut is 4 g' g'' + 4 (g' + g'') - 7: 146 cases
+4. the parity-luck identity: 400 random permutations (n = 3..14, A even, B odd), exact in all
+ALL CHECKS PASSED

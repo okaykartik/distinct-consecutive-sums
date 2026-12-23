@@ -1,0 +1,4 @@
+Section 1 (every lemma, and KNnum = KNformula for every layout of K <= 9 levels and every d, L): 84989 identities OK
+Section 2 (under the Book Proof's hypotheses KNnum/(tau sig K) is 96K^3(13/32 - C) for the exactly integrated ceiling C, every layout of K <= 10 levels): 77 layouts OK
+Section 3 (value_K4 .. value_K12: N = 24, 15/2, 4/5, 15/2, 1152/35, -27, -408/5, -119, -10452/77, each equal to the exactly integrated ceiling; C_4 .. C_9 of OWNER_GUESS section 3): OK
+ALL KSTEP_CLOSED_FORM CHECKS PASSED.

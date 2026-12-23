@@ -1,0 +1,5 @@
+Section 1 (tri_point, winv_add_weighted, absAll_split, weighted_add_preTot, inv_key on 400 random sequences; sumTo_evenSeq, winv_evenSeq, sumTo_mod_two, odd_runs_le for 60 sizes): OK
+Section 2 (evens_perm, even_total, pre_tot_inversion, parities; W = 0 only for the increasing order, m <= 4): 762 permutations OK
+Section 3 (ef_odd_runs, three_bucket, ef_even_hi_form, ef_master, ef_div_sum_bound, even_first_cap and its rational form, three values of E each): 762 permutations OK; largest ratio of the two sides 0.8392
+Section 4 (eo_flat_19_48_inv, and the hypothesis of even_first_cap with E = 0 for a paired odd part): 347 permutations OK
+ALL EVEN_FIRST_INVERSION_CAP CHECKS PASSED.

@@ -1,0 +1,123 @@
+# Compiler output for LowerBoundFamily.lean
+# date (UTC): 2026-12-22 04:12:51
+# lean: Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+# sha256 of LowerBoundFamily.lean: 43cafd52323019ea7aae9bf39aed1ec97fd6121aa878bf6330d547abde6e240e
+# sha256 of the imported module's source (lean/erdos34_lower_127142465567_358318080000.lean; local build paths redacted): a62b6a009f0bcf1e3230cb952d49ff2162923b957ed8c47b680e4a645dd0739c
+# sha256 of the imported .olean: 7b00dad865e24ebde04ba9a35bc87759ffef87374c914bcc3f580725e85c20fc
+# source modules: archived verbatim in lean/ and standalone_lean/
+
+## Run 1: the command of the task
+$ cd <repo>/standalone_lean && LEAN_PATH=<build-cache> lean LowerBoundFamily.lean
+--- stdout+stderr ---
+Erdos34LowerT8G360.lower_bound_family : ∀ (n : Nat),
+  358318080000 * Erdos34LowerT8G360.distinctSumCount n (Erdos34LowerT8G360.piT8G360 n) +
+      100000000000000000000000000 * n ≥
+    127142465567 * (n * n)
+Erdos34LowerT8G360.family_isPerm : ∀ (n : Nat), Erdos34LowerT8G360.IsPerm n (Erdos34LowerT8G360.piT8G360 n)
+Erdos34LowerT8G360.lower_bound_family_perm : ∀ (n : Nat),
+  Erdos34LowerT8G360.IsPerm n (Erdos34LowerT8G360.piT8G360 n) ∧
+    358318080000 * Erdos34LowerT8G360.distinctSumCount n (Erdos34LowerT8G360.piT8G360 n) +
+        100000000000000000000000000 * n ≥
+      127142465567 * (n * n)
+Erdos34LowerT8G360.allTrapSums_props' : ∀ (n : Nat),
+  57600 ≤ n →
+    ∀ (ts : List Erdos34LowerT8G360.TrapSpec),
+      Erdos34LowerT8G360.isSortedX0 ts = true →
+        Erdos34LowerT8G360.allTrapsDisjointLoop ts = true →
+          ts.all Erdos34LowerT8G360.trapCornersOk = true →
+            (Erdos34LowerT8G360.allTrapSums n ts).Nodup ∧
+              (∀ (s : Nat),
+                  s ∈ Erdos34LowerT8G360.allTrapSums n ts →
+                    Erdos34LowerT8G360.IsConsecSum n (Erdos34LowerT8G360.piT8G360 n) s) ∧
+                Erdos34LowerT8G360.weightedAreaSum ts * (Erdos34LowerT8G360.tParam n * Erdos34LowerT8G360.tParam n) ≤
+                  2 * 466560000 * (Erdos34LowerT8G360.allTrapSums n ts).length +
+                    ts.length * (230400 * 72752902963201000) * Erdos34LowerT8G360.tParam n
+theorem Erdos34LowerT8G360.allTrapSums_props' : ∀ (n : Nat),
+  57600 ≤ n →
+    ∀ (ts : List Erdos34LowerT8G360.TrapSpec),
+      Erdos34LowerT8G360.isSortedX0 ts = true →
+        Erdos34LowerT8G360.allTrapsDisjointLoop ts = true →
+          ts.all Erdos34LowerT8G360.trapCornersOk = true →
+            (Erdos34LowerT8G360.allTrapSums n ts).Nodup ∧
+              (∀ (s : Nat),
+                  s ∈ Erdos34LowerT8G360.allTrapSums n ts →
+                    Erdos34LowerT8G360.IsConsecSum n (Erdos34LowerT8G360.piT8G360 n) s) ∧
+                Erdos34LowerT8G360.weightedAreaSum ts * (Erdos34LowerT8G360.tParam n * Erdos34LowerT8G360.tParam n) ≤
+                  2 * 466560000 * (Erdos34LowerT8G360.allTrapSums n ts).length +
+                    ts.length * (230400 * 72752902963201000) * Erdos34LowerT8G360.tParam n :=
+fun n hn => Erdos34LowerT8G360.allTrapSums_props✝ n hn
+'Erdos34LowerT8G360.lower_bound_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos34LowerT8G360.family_isPerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos34LowerT8G360.lower_bound_family_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos34LowerT8G360.existential_from_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos34LowerT8G360.allTrapSums_props'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos34LowerT8G360.trapTable_length_eq'' depends on axioms: [propext]
+'Erdos34LowerT8G360.sq_sub_le'' depends on axioms: [propext]
+'Erdos34LowerT8G360.erdos34_lower_bound_127142465567_358318080000' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+--- exit code 0, wall time 2.97 s, maximum resident memory 383972 kB ---
+
+## Run 2: with the memory limit of the project's rules (-M 4000)
+$ cd <repo>/standalone_lean && LEAN_PATH=<build-cache> lean -M 4000 LowerBoundFamily.lean
+--- stdout+stderr ---
+Erdos34LowerT8G360.lower_bound_family : ∀ (n : Nat),
+  358318080000 * Erdos34LowerT8G360.distinctSumCount n (Erdos34LowerT8G360.piT8G360 n) +
+      100000000000000000000000000 * n ≥
+    127142465567 * (n * n)
+Erdos34LowerT8G360.family_isPerm : ∀ (n : Nat), Erdos34LowerT8G360.IsPerm n (Erdos34LowerT8G360.piT8G360 n)
+Erdos34LowerT8G360.lower_bound_family_perm : ∀ (n : Nat),
+  Erdos34LowerT8G360.IsPerm n (Erdos34LowerT8G360.piT8G360 n) ∧
+    358318080000 * Erdos34LowerT8G360.distinctSumCount n (Erdos34LowerT8G360.piT8G360 n) +
+        100000000000000000000000000 * n ≥
+      127142465567 * (n * n)
+Erdos34LowerT8G360.allTrapSums_props' : ∀ (n : Nat),
+  57600 ≤ n →
+    ∀ (ts : List Erdos34LowerT8G360.TrapSpec),
+      Erdos34LowerT8G360.isSortedX0 ts = true →
+        Erdos34LowerT8G360.allTrapsDisjointLoop ts = true →
+          ts.all Erdos34LowerT8G360.trapCornersOk = true →
+            (Erdos34LowerT8G360.allTrapSums n ts).Nodup ∧
+              (∀ (s : Nat),
+                  s ∈ Erdos34LowerT8G360.allTrapSums n ts →
+                    Erdos34LowerT8G360.IsConsecSum n (Erdos34LowerT8G360.piT8G360 n) s) ∧
+                Erdos34LowerT8G360.weightedAreaSum ts * (Erdos34LowerT8G360.tParam n * Erdos34LowerT8G360.tParam n) ≤
+                  2 * 466560000 * (Erdos34LowerT8G360.allTrapSums n ts).length +
+                    ts.length * (230400 * 72752902963201000) * Erdos34LowerT8G360.tParam n
+theorem Erdos34LowerT8G360.allTrapSums_props' : ∀ (n : Nat),
+  57600 ≤ n →
+    ∀ (ts : List Erdos34LowerT8G360.TrapSpec),
+      Erdos34LowerT8G360.isSortedX0 ts = true →
+        Erdos34LowerT8G360.allTrapsDisjointLoop ts = true →
+          ts.all Erdos34LowerT8G360.trapCornersOk = true →
+            (Erdos34LowerT8G360.allTrapSums n ts).Nodup ∧
+              (∀ (s : Nat),
+                  s ∈ Erdos34LowerT8G360.allTrapSums n ts →
+                    Erdos34LowerT8G360.IsConsecSum n (Erdos34LowerT8G360.piT8G360 n) s) ∧
+                Erdos34LowerT8G360.weightedAreaSum ts * (Erdos34LowerT8G360.tParam n * Erdos34LowerT8G360.tParam n) ≤
+                  2 * 466560000 * (Erdos34LowerT8G360.allTrapSums n ts).length +
+                    ts.length * (230400 * 72752902963201000) * Erdos34LowerT8G360.tParam n :=
+fun n hn => Erdos34LowerT8G360.allTrapSums_props✝ n hn
+'Erdos34LowerT8G360.lower_bound_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos34LowerT8G360.family_isPerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos34LowerT8G360.lower_bound_family_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos34LowerT8G360.existential_from_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos34LowerT8G360.allTrapSums_props'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos34LowerT8G360.trapTable_length_eq'' depends on axioms: [propext]
+'Erdos34LowerT8G360.sq_sub_le'' depends on axioms: [propext]
+'Erdos34LowerT8G360.erdos34_lower_bound_127142465567_358318080000' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+--- exit code 0, wall time 2.87 s, maximum resident memory 377808 kB ---
+
+## Text search in LowerBoundFamily.lean outside comments (expected: no hit)
+  sorry: 0 hit(s)
+  native_decide: 0 hit(s)
+  axiom: 0 hit(s)
+  unsafe: 0 hit(s)
+  implemented_by: 0 hit(s)
+  extern: 0 hit(s)
+  opaque: 0 hit(s)
+  admit: 0 hit(s)
+  imports: ['erdos34_lower_127142465567_358318080000']
+## warnings in the two runs above: 0

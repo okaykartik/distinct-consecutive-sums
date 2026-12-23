@@ -1,0 +1,5 @@
+increasing, n=10: W = 25 (floor(n^2/4) = 25); E = all runs: True; least A with A*id+1 perfect: 3; largest A that fails: 2; n/2 = 5
+increasing, n=50: W = 625 (floor(n^2/4) = 625); E = all runs: True; least A with A*id+1 perfect: 20; largest A that fails: 19; n/2 = 25
+increasing, n=200: W = 10000 (floor(n^2/4) = 10000); E = all runs: True; least A with A*id+1 perfect: 80; largest A that fails: 79; n/2 = 100
+Welch, p=101 (n=100): E = all runs for each root; largest A (B = 1) with a repeated sum, by root: [8, 8, 10, 11, 11, 16]; sqrt n = 10.0; (largest failing A, root, spread W) for the best root: (8, 11, np.int64(784)); lemma threshold 2W/(n+1) = 15.5
+Welch, p=503 (n=502): E = all runs for each root; largest A (B = 1) with a repeated sum, by root: [15, 15, 20, 23, 23, 43]; sqrt n = 22.4; (largest failing A, root, spread W) for the best root: (15, 15, np.int64(6407)); lemma threshold 2W/(n+1) = 25.5

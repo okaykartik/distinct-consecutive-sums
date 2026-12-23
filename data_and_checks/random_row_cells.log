@@ -1,0 +1,8 @@
+seed 7,  16 intervals x 2 parities: formula 0.2845, bound 0.3760 (sd 0.0025)
+seed 7,  32 intervals x 2 parities: formula 0.2844, bound 0.3760 (sd 0.0025)
+seed 7,  64 intervals x 2 parities: formula 0.2844, bound 0.3760 (sd 0.0025)
+seed 7, 128 intervals x 2 parities: formula 0.2844, bound 0.3759 (sd 0.0025)
+seed 11,  16 intervals x 2 parities: formula 0.2844, bound 0.3757 (sd 0.0025)
+seed 11,  32 intervals x 2 parities: formula 0.2843, bound 0.3757 (sd 0.0025)
+seed 11,  64 intervals x 2 parities: formula 0.2843, bound 0.3757 (sd 0.0025)
+seed 11, 128 intervals x 2 parities: formula 0.2843, bound 0.3757 (sd 0.0025)

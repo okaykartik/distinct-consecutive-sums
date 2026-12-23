@@ -1,0 +1,16 @@
+chain, p = 557: n = 1112; runs of even length 0.2500 n^2, of odd length 0.2504 n^2; lost among equal even lengths 0.0311, equal odd lengths 0.0143; spread of P_k - k(n+1)/2: 0.7496 n
+   2 pi + 1: even lengths 0.2189, odd lengths 0.2225, all 0.4413
+   3 pi + 1: even lengths 0.2189, odd lengths 0.2361, all 0.4550
+   4 pi + 1: even lengths 0.2189, odd lengths 0.2361, all 0.4550
+   6 pi + 17: even lengths 0.2189, odd lengths 0.2361, all 0.4550
+second arrangement, p = 1109: n = 1109; runs of even length 0.2500 n^2, of odd length 0.2505 n^2; lost among equal even lengths 0.0004, equal odd lengths 0.0274; spread of P_k - k(n+1)/2: 1.4671 n
+   2 pi + 1: even lengths 0.2221, odd lengths 0.2003, all 0.4224
+   3 pi + 1: even lengths 0.2496, odd lengths 0.2230, all 0.4660
+   4 pi + 1: even lengths 0.2496, odd lengths 0.2230, all 0.4726
+   6 pi + 17: even lengths 0.2496, odd lengths 0.2230, all 0.4726
+snake n = 8: 27 sums; n^2/4 + 3n/2 - 1 = 27
+snake n = 10: 39 sums; n^2/4 + 3n/2 - 1 = 39
+snake n = 12: 53 sums; n^2/4 + 3n/2 - 1 = 53
+snake n = 54: 809 sums; n^2/4 + 3n/2 - 1 = 809
+snake n = 200: 10299 sums; n^2/4 + 3n/2 - 1 = 10299
+snake n = 800: 161199 sums; n^2/4 + 3n/2 - 1 = 161199

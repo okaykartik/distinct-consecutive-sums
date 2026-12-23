@@ -1,0 +1,13 @@
+second arrangement p=317: spread with slope p: 633 (2p-1 = 633); with slope n+1: 2.833 n
+    2 pi + 1: pairs of runs with equal sums, by difference of lengths: {0: 3050, 2: 5620}
+    3 pi + 1: pairs of runs with equal sums, by difference of lengths: {0: 3050, 3: 640}
+    4 pi + 1: pairs of runs with equal sums, by difference of lengths: {0: 3050}
+    6 pi + 17: pairs of runs with equal sums, by difference of lengths: {0: 3050}
+    lost among runs of equal even length: 119 (2n = 634)
+second arrangement p=557: spread with slope p: 1113 (2p-1 = 1113); with slope n+1: 2.880 n
+    2 pi + 1: pairs of runs with equal sums, by difference of lengths: {0: 9242, 2: 17430}
+    3 pi + 1: pairs of runs with equal sums, by difference of lengths: {0: 9242, 3: 2129}
+    4 pi + 1: pairs of runs with equal sums, by difference of lengths: {0: 9242}
+    6 pi + 17: pairs of runs with equal sums, by difference of lengths: {0: 9242}
+    lost among runs of equal even length: 233 (2n = 1114)
+chain p=317, 2 pi + 1: by difference of lengths: {0: 30437, 2: 5372}

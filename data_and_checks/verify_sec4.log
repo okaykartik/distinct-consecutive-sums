@@ -1,0 +1,21 @@
+PASS lemma (one-step extensions): |E|(|E|+1) <= 2 r |U||V|  20000 random instances
+PASS theorem (order n^(3/2)): 8 s^2 >= (n+1)(n^2+n+2); all permutations n <= 8 (both kinds of values), random sequences
+PASS s >= 2n-1 for distinct positive entries
+PASS g(8) = 20 and g_odd(8) = 25  g: {1: 1, 2: 3, 3: 5, 4: 7, 5: 10, 6: 13, 7: 17, 8: 20}  g_odd: {1: 1, 2: 3, 3: 6, 4: 9, 5: 13, 6: 17, 7: 22, 8: 25}
+PASS the theorem exceeds 2n-1 from n = 29 on; at n = 8 it gives s >= 10
+     note: for (1,4,6,2,3) the initial and the final runs give only 7 different numbers, not 2n-1 = 9
+PASS remark (two sets): |U||V| > (n-1)(n+1)^2/32 always; the zigzag has |V| <= n-1 and |U||V| < (n-1)(n+1)^2/4
+PASS base 3, rho = (2,0,1), e = (1,2): the printed level-1 and level-2 sequences, p, q, T3, |T1| = |T2| = 7
+PASS theorem (digit-additive): closed form = the recursive Lean definition, permutation, prefix identities, E(pi) <= bound, and a*pi+c has at most E(pi) sums  260 random patterns in bases 2-7
+PASS theorem (iii): bound 20, 130, 908 for k = 1, 2, 3; runs 21, 171, 1485
+PASS pattern (0,2,1),(2,1): tables 7, 7, 8; base 6 pattern: tables 31, 31, 35
+PASS the linear map carries T3 to the printed set D
+PASS |Z_3| = |Q_k| = a_k for k <= 8, and m_{k+1} = 4|Q_k| + m_k  a_k = [1, 8, 60, 444, 3276, 24156, 178092, 1312956, 9679500] ; m_k = [0, 4, 36, 276, 2052, 15156, 111780, 824148, 6075972]
+PASS prop (recursion): bound 20, 126, 840, 5838, 41448; pairs 19, 116, 779, 5468, 39227; sums 15, 96, 678, 4950, 36491  bound [20, 126, 840, 5838, 41448] pairs [19, 116, 779, 5468, 39227] sums [15, 96, 678, 4950, 36491] sums of 2pi+1 [19, 116, 779, 5468, 39227]
+PASS lambda in (7.37228, 7.37229); 737228^10000 > 3^18184 10^50000; 737229^10000 < 3^18185 10^50000; alpha < 1.11  log_3 lambda = 1.818410
+PASS prop (|A||C| >= M^3), random functions; |T1||T3|, |T2||T3| >= b^3 for all patterns in bases 3, 4, 5; minima of the largest table 8, 13, 19  {3: 8, 4: 13, 5: 19}
+PASS theorem (base 16): |S(pi_k)| = 240, 33600, 4659285; right side 563.4588 at k = 1 (528 runs), < 71125 at k = 2 (131328 runs)  counts [240, 33600, 4659285], right sides [563.4588, 71124.11402436, 9390049.346212383], table sizes 151 135 141
+PASS lemma (exponent): 1328647^500000 < 10^2000000 16^881727 and 1328647^1000000 > 10^4000000 16^1763453  theta = 1.76345351
+PASS remark (every n) (a): K(k) <= 139526400 k^3; the bound is below n(n+1)/2 first at n = 172163416863933778816497818340657901773395398265  172163416863933778816497818340657901773395398265
+PASS remark (every n) (b): 6 n^(1181/653) < n(n+1)/2 fails at n = 434147 and holds at 434148 (and at 10^6, 10^9)
+ALL PASS
